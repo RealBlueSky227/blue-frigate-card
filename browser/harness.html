@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;background:#111;color:white}blue-frigate-card{display:block;max-width:700px;margin:auto}</style></head>
+<body><script type="module">
+import "../src/ui/blue-frigate-card.ts";
+import { verifiedSeek } from "../src/player/seek-verifier.ts";
+import { waitForMediaReady, waitForFrameAdvance } from "../src/player/frame-health.ts";
+import { MetadataRepository } from "../src/api/metadata-repository.ts";
+import { FrigateApi } from "../src/api/frigate-api.ts";
+import { PlaybackController } from "../src/state/playback-controller.ts";
+window.testMedia = { verifiedSeek, waitForMediaReady, waitForFrameAdvance };
+window.testRequests = { MetadataRepository, FrigateApi, PlaybackController };
+// Windows WebKit decodes this fixture but reports zero frame counters and has
+// no rVFC. Pixel evidence is used only by tests, never as a production clock.
+window.fixtureFrame = async video => {
+  const canvas = document.createElement("canvas"); canvas.width = 160; canvas.height = 120;
+  const context = canvas.getContext("2d");
+  const sample = () => {
+    if(video.readyState<2 || !video.videoWidth)return "";
+    context.drawImage(video,0,0);return [...context.getImageData(0,0,1,1).data].join(",");
+  };
+  const first = sample(), end = Date.now()+5000;
+  while(Date.now()<end){await new Promise(resolve=>setTimeout(resolve,80));const value=sample();if(value&&value!==first)return;}
+  throw new Error("Synthetic fixture did not produce a changing decoded image");
+};
+</script></body></html>

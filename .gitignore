@@ -1,0 +1,10 @@
+node_modules/
+dist/*
+!dist/blue-frigate-card.js
+coverage/
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+test-results/
+playwright-report/
