@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { FrameProgressTracker, waitForMediaReady } from "../src/player/frame-health";
+import { FrameProgressTracker, MediaMetadataTimeout, waitForMediaReady } from "../src/player/frame-health";
 import { connectionLabel, RecoveryBackoff, retryDelayMs } from "../src/player/recovery";
 
 describe("live connection recovery", () => {
@@ -60,5 +60,33 @@ describe("live connection recovery", () => {
     video.dispatchEvent(new Event("loadedmetadata"));
     await expect(ready).resolves.toBeUndefined();
     expect(video.currentTime).toBe(0);
+  });
+
+  it("allows an active fragment transfer to cross the idle timeout", async () => {
+    vi.useFakeTimers();
+    const video = document.createElement("video");
+    const activity = new EventTarget();
+    const ready = waitForMediaReady(video, undefined, 20_000, {activity, maximumMs: 75_000});
+    await vi.advanceTimersByTimeAsync(19_000);
+    activity.dispatchEvent(new Event("progress"));
+    await vi.advanceTimersByTimeAsync(16_000);
+    Object.defineProperty(video, "readyState", {value: 1});
+    video.dispatchEvent(new Event("loadedmetadata"));
+    await expect(ready).resolves.toBeUndefined();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("bounds the total metadata wait even if the browser keeps reporting progress", async () => {
+    vi.useFakeTimers();
+    const video = document.createElement("video");
+    const ready = waitForMediaReady(video, undefined, 20_000, {activity: new EventTarget(), maximumMs: 75_000});
+    const result = expect(ready).rejects.toBeInstanceOf(MediaMetadataTimeout);
+    for (let i = 0; i < 7; i++) {
+      await vi.advanceTimersByTimeAsync(10_000);
+      video.dispatchEvent(new Event("progress"));
+    }
+    await vi.advanceTimersByTimeAsync(5_000);
+    await result;
+    expect(vi.getTimerCount()).toBe(0);
   });
 });

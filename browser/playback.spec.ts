@@ -5,6 +5,27 @@ test.beforeEach(async ({ page }) => {
   await page.waitForFunction(() => Boolean((window as any).testMedia));
 });
 
+test("shows indeterminate buffering until bytes are measurable and hides it on playback", async ({ page }) => {
+  await page.evaluate(async () => {
+    const card = document.createElement("blue-frigate-card") as any;
+    card.load = async () => undefined;
+    card.loadTimeline = async () => "ok";
+    card.setConfig({cameras: [{name: "fixture"}], controls_collapsed: true});
+    document.body.append(card);
+    await card.updateComplete;
+    card.mode = "history";
+    card.busy = true;
+  });
+  const bar = page.getByRole("progressbar", {name: "Footage buffering"});
+  await expect(bar).toBeVisible();
+  await expect(bar).not.toHaveAttribute("value");
+  await page.evaluate(() => (document.querySelector("blue-frigate-card") as any).startupBufferPercent = 25);
+  await expect(bar).toHaveAttribute("value", "25");
+  await expect(page.locator(".buffer-status")).toContainText("25%");
+  await page.evaluate(() => (document.querySelector("blue-frigate-card") as any).busy = false);
+  await expect(bar).toHaveCount(0);
+});
+
 test("finite recording tail recovers without an ended event on the same video", async ({ page }) => {
   await page.evaluate(async () => {
     const card = document.createElement("blue-frigate-card") as any;

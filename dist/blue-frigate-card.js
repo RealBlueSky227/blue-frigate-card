@@ -280,18 +280,18 @@ Apache License
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
-*/const ls = globalThis, Xr = ls.ShadowRoot && (ls.ShadyCSS === void 0 || ls.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, Zr = /* @__PURE__ */ Symbol(), Nn = /* @__PURE__ */ new WeakMap();
-let Ko = class {
+*/const ls = globalThis, Qr = ls.ShadowRoot && (ls.ShadyCSS === void 0 || ls.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, Xr = /* @__PURE__ */ Symbol(), Fn = /* @__PURE__ */ new WeakMap();
+let Vo = class {
   constructor(e, t, i) {
-    if (this._$cssResult$ = !0, i !== Zr) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+    if (this._$cssResult$ = !0, i !== Xr) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
     this.cssText = e, this.t = t;
   }
   get styleSheet() {
     let e = this.o;
     const t = this.t;
-    if (Xr && e === void 0) {
+    if (Qr && e === void 0) {
       const i = t !== void 0 && t.length === 1;
-      i && (e = Nn.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), i && Nn.set(t, e));
+      i && (e = Fn.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), i && Fn.set(t, e));
     }
     return e;
   }
@@ -299,28 +299,28 @@ let Ko = class {
     return this.cssText;
   }
 };
-const oh = (r) => new Ko(typeof r == "string" ? r : r + "", void 0, Zr), Jr = (r, ...e) => {
+const lh = (r) => new Vo(typeof r == "string" ? r : r + "", void 0, Xr), Zr = (r, ...e) => {
   const t = r.length === 1 ? r[0] : e.reduce((i, s, n) => i + ((a) => {
     if (a._$cssResult$ === !0) return a.cssText;
     if (typeof a == "number") return a;
     throw Error("Value passed to 'css' function must be a 'css' function result: " + a + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
   })(s) + r[n + 1], r[0]);
-  return new Ko(t, r, Zr);
-}, lh = (r, e) => {
-  if (Xr) r.adoptedStyleSheets = e.map((t) => t instanceof CSSStyleSheet ? t : t.styleSheet);
+  return new Vo(t, r, Xr);
+}, ch = (r, e) => {
+  if (Qr) r.adoptedStyleSheets = e.map((t) => t instanceof CSSStyleSheet ? t : t.styleSheet);
   else for (const t of e) {
     const i = document.createElement("style"), s = ls.litNonce;
     s !== void 0 && i.setAttribute("nonce", s), i.textContent = t.cssText, r.appendChild(i);
   }
-}, Un = Xr ? (r) => r : (r) => r instanceof CSSStyleSheet ? ((e) => {
+}, Nn = Qr ? (r) => r : (r) => r instanceof CSSStyleSheet ? ((e) => {
   let t = "";
   for (const i of e.cssRules) t += i.cssText;
-  return oh(t);
+  return lh(t);
 })(r) : r;
-const { is: ch, defineProperty: hh, getOwnPropertyDescriptor: dh, getOwnPropertyNames: uh, getOwnPropertySymbols: fh, getPrototypeOf: mh } = Object, Ns = globalThis, Bn = Ns.trustedTypes, gh = Bn ? Bn.emptyScript : "", ph = Ns.reactiveElementPolyfillSupport, Ei = (r, e) => r, Es = { toAttribute(r, e) {
+const { is: hh, defineProperty: dh, getOwnPropertyDescriptor: uh, getOwnPropertyNames: fh, getOwnPropertySymbols: mh, getPrototypeOf: gh } = Object, Ns = globalThis, Un = Ns.trustedTypes, ph = Un ? Un.emptyScript : "", yh = Ns.reactiveElementPolyfillSupport, Ei = (r, e) => r, Es = { toAttribute(r, e) {
   switch (e) {
     case Boolean:
-      r = r ? gh : null;
+      r = r ? ph : null;
       break;
     case Object:
     case Array:
@@ -345,7 +345,7 @@ const { is: ch, defineProperty: hh, getOwnPropertyDescriptor: dh, getOwnProperty
       }
   }
   return t;
-} }, en = (r, e) => !ch(r, e), Gn = { attribute: !0, type: String, converter: Es, reflect: !1, useDefault: !1, hasChanged: en };
+} }, Jr = (r, e) => !hh(r, e), Bn = { attribute: !0, type: String, converter: Es, reflect: !1, useDefault: !1, hasChanged: Jr };
 Symbol.metadata ??= /* @__PURE__ */ Symbol("metadata"), Ns.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
 let ei = class extends HTMLElement {
   static addInitializer(e) {
@@ -354,14 +354,14 @@ let ei = class extends HTMLElement {
   static get observedAttributes() {
     return this.finalize(), this._$Eh && [...this._$Eh.keys()];
   }
-  static createProperty(e, t = Gn) {
+  static createProperty(e, t = Bn) {
     if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
       const i = /* @__PURE__ */ Symbol(), s = this.getPropertyDescriptor(e, i, t);
-      s !== void 0 && hh(this.prototype, e, s);
+      s !== void 0 && dh(this.prototype, e, s);
     }
   }
   static getPropertyDescriptor(e, t, i) {
-    const { get: s, set: n } = dh(this.prototype, e) ?? { get() {
+    const { get: s, set: n } = uh(this.prototype, e) ?? { get() {
       return this[t];
     }, set(a) {
       this[t] = a;
@@ -372,17 +372,17 @@ let ei = class extends HTMLElement {
     }, configurable: !0, enumerable: !0 };
   }
   static getPropertyOptions(e) {
-    return this.elementProperties.get(e) ?? Gn;
+    return this.elementProperties.get(e) ?? Bn;
   }
   static _$Ei() {
     if (this.hasOwnProperty(Ei("elementProperties"))) return;
-    const e = mh(this);
+    const e = gh(this);
     e.finalize(), e.l !== void 0 && (this.l = [...e.l]), this.elementProperties = new Map(e.elementProperties);
   }
   static finalize() {
     if (this.hasOwnProperty(Ei("finalized"))) return;
     if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(Ei("properties"))) {
-      const t = this.properties, i = [...uh(t), ...fh(t)];
+      const t = this.properties, i = [...fh(t), ...mh(t)];
       for (const s of i) this.createProperty(s, t[s]);
     }
     const e = this[Symbol.metadata];
@@ -401,8 +401,8 @@ let ei = class extends HTMLElement {
     const t = [];
     if (Array.isArray(e)) {
       const i = new Set(e.flat(1 / 0).reverse());
-      for (const s of i) t.unshift(Un(s));
-    } else e !== void 0 && t.push(Un(e));
+      for (const s of i) t.unshift(Nn(s));
+    } else e !== void 0 && t.push(Nn(e));
     return t;
   }
   static _$Eu(e, t) {
@@ -428,7 +428,7 @@ let ei = class extends HTMLElement {
   }
   createRenderRoot() {
     const e = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-    return lh(e, this.constructor.elementStyles), e;
+    return ch(e, this.constructor.elementStyles), e;
   }
   connectedCallback() {
     this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(!0), this._$EO?.forEach((e) => e.hostConnected?.());
@@ -460,7 +460,7 @@ let ei = class extends HTMLElement {
   requestUpdate(e, t, i, s = !1, n) {
     if (e !== void 0) {
       const a = this.constructor;
-      if (s === !1 && (n = this[e]), i ??= a.getPropertyOptions(e), !((i.hasChanged ?? en)(n, t) || i.useDefault && i.reflect && n === this._$Ej?.get(e) && !this.hasAttribute(a._$Eu(e, i)))) return;
+      if (s === !1 && (n = this[e]), i ??= a.getPropertyOptions(e), !((i.hasChanged ?? Jr)(n, t) || i.useDefault && i.reflect && n === this._$Ej?.get(e) && !this.hasAttribute(a._$Eu(e, i)))) return;
       this.C(e, t, i);
     }
     this.isUpdatePending === !1 && (this._$ES = this._$EP());
@@ -528,47 +528,47 @@ let ei = class extends HTMLElement {
   firstUpdated(e) {
   }
 };
-ei.elementStyles = [], ei.shadowRootOptions = { mode: "open" }, ei[Ei("elementProperties")] = /* @__PURE__ */ new Map(), ei[Ei("finalized")] = /* @__PURE__ */ new Map(), ph?.({ ReactiveElement: ei }), (Ns.reactiveElementVersions ??= []).push("2.1.2");
-const tn = globalThis, Hn = (r) => r, Ts = tn.trustedTypes, Vn = Ts ? Ts.createPolicy("lit-html", { createHTML: (r) => r }) : void 0, qo = "$lit$", Pt = `lit$${Math.random().toFixed(9).slice(2)}$`, Wo = "?" + Pt, yh = `<${Wo}>`, Yt = document, Ii = () => Yt.createComment(""), Ri = (r) => r === null || typeof r != "object" && typeof r != "function", sn = Array.isArray, vh = (r) => sn(r) || typeof r?.[Symbol.iterator] == "function", Ws = `[ 	
-\f\r]`, hi = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Kn = /-->/g, qn = />/g, Bt = RegExp(`>|${Ws}(?:([^\\s"'>=/]+)(${Ws}*=${Ws}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), Wn = /'/g, jn = /"/g, jo = /^(?:script|style|textarea|title)$/i, Eh = (r) => (e, ...t) => ({ _$litType$: r, strings: e, values: t }), ce = Eh(1), bt = /* @__PURE__ */ Symbol.for("lit-noChange"), ne = /* @__PURE__ */ Symbol.for("lit-nothing"), Yn = /* @__PURE__ */ new WeakMap(), Wt = Yt.createTreeWalker(Yt, 129);
-function Yo(r, e) {
-  if (!sn(r) || !r.hasOwnProperty("raw")) throw Error("invalid template strings array");
-  return Vn !== void 0 ? Vn.createHTML(e) : e;
+ei.elementStyles = [], ei.shadowRootOptions = { mode: "open" }, ei[Ei("elementProperties")] = /* @__PURE__ */ new Map(), ei[Ei("finalized")] = /* @__PURE__ */ new Map(), yh?.({ ReactiveElement: ei }), (Ns.reactiveElementVersions ??= []).push("2.1.2");
+const en = globalThis, Gn = (r) => r, Ts = en.trustedTypes, Hn = Ts ? Ts.createPolicy("lit-html", { createHTML: (r) => r }) : void 0, Ko = "$lit$", Pt = `lit$${Math.random().toFixed(9).slice(2)}$`, Wo = "?" + Pt, vh = `<${Wo}>`, Yt = document, Ii = () => Yt.createComment(""), Ri = (r) => r === null || typeof r != "object" && typeof r != "function", tn = Array.isArray, Eh = (r) => tn(r) || typeof r?.[Symbol.iterator] == "function", qs = `[ 	
+\f\r]`, hi = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Vn = /-->/g, Kn = />/g, Bt = RegExp(`>|${qs}(?:([^\\s"'>=/]+)(${qs}*=${qs}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), Wn = /'/g, qn = /"/g, qo = /^(?:script|style|textarea|title)$/i, Th = (r) => (e, ...t) => ({ _$litType$: r, strings: e, values: t }), le = Th(1), bt = /* @__PURE__ */ Symbol.for("lit-noChange"), ie = /* @__PURE__ */ Symbol.for("lit-nothing"), jn = /* @__PURE__ */ new WeakMap(), qt = Yt.createTreeWalker(Yt, 129);
+function jo(r, e) {
+  if (!tn(r) || !r.hasOwnProperty("raw")) throw Error("invalid template strings array");
+  return Hn !== void 0 ? Hn.createHTML(e) : e;
 }
-const Th = (r, e) => {
+const Sh = (r, e) => {
   const t = r.length - 1, i = [];
   let s, n = e === 2 ? "<svg>" : e === 3 ? "<math>" : "", a = hi;
   for (let o = 0; o < t; o++) {
     const l = r[o];
     let c, h, d = -1, u = 0;
-    for (; u < l.length && (a.lastIndex = u, h = a.exec(l), h !== null); ) u = a.lastIndex, a === hi ? h[1] === "!--" ? a = Kn : h[1] !== void 0 ? a = qn : h[2] !== void 0 ? (jo.test(h[2]) && (s = RegExp("</" + h[2], "g")), a = Bt) : h[3] !== void 0 && (a = Bt) : a === Bt ? h[0] === ">" ? (a = s ?? hi, d = -1) : h[1] === void 0 ? d = -2 : (d = a.lastIndex - h[2].length, c = h[1], a = h[3] === void 0 ? Bt : h[3] === '"' ? jn : Wn) : a === jn || a === Wn ? a = Bt : a === Kn || a === qn ? a = hi : (a = Bt, s = void 0);
+    for (; u < l.length && (a.lastIndex = u, h = a.exec(l), h !== null); ) u = a.lastIndex, a === hi ? h[1] === "!--" ? a = Vn : h[1] !== void 0 ? a = Kn : h[2] !== void 0 ? (qo.test(h[2]) && (s = RegExp("</" + h[2], "g")), a = Bt) : h[3] !== void 0 && (a = Bt) : a === Bt ? h[0] === ">" ? (a = s ?? hi, d = -1) : h[1] === void 0 ? d = -2 : (d = a.lastIndex - h[2].length, c = h[1], a = h[3] === void 0 ? Bt : h[3] === '"' ? qn : Wn) : a === qn || a === Wn ? a = Bt : a === Vn || a === Kn ? a = hi : (a = Bt, s = void 0);
     const f = a === Bt && r[o + 1].startsWith("/>") ? " " : "";
-    n += a === hi ? l + yh : d >= 0 ? (i.push(c), l.slice(0, d) + qo + l.slice(d) + Pt + f) : l + Pt + (d === -2 ? o : f);
+    n += a === hi ? l + vh : d >= 0 ? (i.push(c), l.slice(0, d) + Ko + l.slice(d) + Pt + f) : l + Pt + (d === -2 ? o : f);
   }
-  return [Yo(r, n + (r[t] || "<?>") + (e === 2 ? "</svg>" : e === 3 ? "</math>" : "")), i];
+  return [jo(r, n + (r[t] || "<?>") + (e === 2 ? "</svg>" : e === 3 ? "</math>" : "")), i];
 };
 class wi {
   constructor({ strings: e, _$litType$: t }, i) {
     let s;
     this.parts = [];
     let n = 0, a = 0;
-    const o = e.length - 1, l = this.parts, [c, h] = Th(e, t);
-    if (this.el = wi.createElement(c, i), Wt.currentNode = this.el.content, t === 2 || t === 3) {
+    const o = e.length - 1, l = this.parts, [c, h] = Sh(e, t);
+    if (this.el = wi.createElement(c, i), qt.currentNode = this.el.content, t === 2 || t === 3) {
       const d = this.el.content.firstChild;
       d.replaceWith(...d.childNodes);
     }
-    for (; (s = Wt.nextNode()) !== null && l.length < o; ) {
+    for (; (s = qt.nextNode()) !== null && l.length < o; ) {
       if (s.nodeType === 1) {
-        if (s.hasAttributes()) for (const d of s.getAttributeNames()) if (d.endsWith(qo)) {
+        if (s.hasAttributes()) for (const d of s.getAttributeNames()) if (d.endsWith(Ko)) {
           const u = h[a++], f = s.getAttribute(d).split(Pt), m = /([.?@])?(.*)/.exec(u);
-          l.push({ type: 1, index: n, name: m[2], strings: f, ctor: m[1] === "." ? bh : m[1] === "?" ? xh : m[1] === "@" ? Ah : Us }), s.removeAttribute(d);
+          l.push({ type: 1, index: n, name: m[2], strings: f, ctor: m[1] === "." ? xh : m[1] === "?" ? Ah : m[1] === "@" ? Ih : Us }), s.removeAttribute(d);
         } else d.startsWith(Pt) && (l.push({ type: 6, index: n }), s.removeAttribute(d));
-        if (jo.test(s.tagName)) {
+        if (qo.test(s.tagName)) {
           const d = s.textContent.split(Pt), u = d.length - 1;
           if (u > 0) {
             s.textContent = Ts ? Ts.emptyScript : "";
-            for (let f = 0; f < u; f++) s.append(d[f], Ii()), Wt.nextNode(), l.push({ type: 2, index: ++n });
+            for (let f = 0; f < u; f++) s.append(d[f], Ii()), qt.nextNode(), l.push({ type: 2, index: ++n });
             s.append(d[u], Ii());
           }
         }
@@ -591,7 +591,7 @@ function ri(r, e, t = r, i) {
   const n = Ri(e) ? void 0 : e._$litDirective$;
   return s?.constructor !== n && (s?._$AO?.(!1), n === void 0 ? s = void 0 : (s = new n(r), s._$AT(r, t, i)), i !== void 0 ? (t._$Co ??= [])[i] = s : t._$Cl = s), s !== void 0 && (e = ri(r, s._$AS(r, e.values), s, i)), e;
 }
-class Sh {
+class bh {
   constructor(e, t) {
     this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
   }
@@ -603,16 +603,16 @@ class Sh {
   }
   u(e) {
     const { el: { content: t }, parts: i } = this._$AD, s = (e?.creationScope ?? Yt).importNode(t, !0);
-    Wt.currentNode = s;
-    let n = Wt.nextNode(), a = 0, o = 0, l = i[0];
+    qt.currentNode = s;
+    let n = qt.nextNode(), a = 0, o = 0, l = i[0];
     for (; l !== void 0; ) {
       if (a === l.index) {
         let c;
-        l.type === 2 ? c = new li(n, n.nextSibling, this, e) : l.type === 1 ? c = new l.ctor(n, l.name, l.strings, this, e) : l.type === 6 && (c = new Ih(n, this, e)), this._$AV.push(c), l = i[++o];
+        l.type === 2 ? c = new li(n, n.nextSibling, this, e) : l.type === 1 ? c = new l.ctor(n, l.name, l.strings, this, e) : l.type === 6 && (c = new Rh(n, this, e)), this._$AV.push(c), l = i[++o];
       }
-      a !== l?.index && (n = Wt.nextNode(), a++);
+      a !== l?.index && (n = qt.nextNode(), a++);
     }
-    return Wt.currentNode = Yt, s;
+    return qt.currentNode = Yt, s;
   }
   p(e) {
     let t = 0;
@@ -624,7 +624,7 @@ class li {
     return this._$AM?._$AU ?? this._$Cv;
   }
   constructor(e, t, i, s) {
-    this.type = 2, this._$AH = ne, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = i, this.options = s, this._$Cv = s?.isConnected ?? !0;
+    this.type = 2, this._$AH = ie, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = i, this.options = s, this._$Cv = s?.isConnected ?? !0;
   }
   get parentNode() {
     let e = this._$AA.parentNode;
@@ -638,7 +638,7 @@ class li {
     return this._$AB;
   }
   _$AI(e, t = this) {
-    e = ri(this, e, t), Ri(e) ? e === ne || e == null || e === "" ? (this._$AH !== ne && this._$AR(), this._$AH = ne) : e !== this._$AH && e !== bt && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : vh(e) ? this.k(e) : this._(e);
+    e = ri(this, e, t), Ri(e) ? e === ie || e == null || e === "" ? (this._$AH !== ie && this._$AR(), this._$AH = ie) : e !== this._$AH && e !== bt && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : Eh(e) ? this.k(e) : this._(e);
   }
   O(e) {
     return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -647,22 +647,22 @@ class li {
     this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
   }
   _(e) {
-    this._$AH !== ne && Ri(this._$AH) ? this._$AA.nextSibling.data = e : this.T(Yt.createTextNode(e)), this._$AH = e;
+    this._$AH !== ie && Ri(this._$AH) ? this._$AA.nextSibling.data = e : this.T(Yt.createTextNode(e)), this._$AH = e;
   }
   $(e) {
-    const { values: t, _$litType$: i } = e, s = typeof i == "number" ? this._$AC(e) : (i.el === void 0 && (i.el = wi.createElement(Yo(i.h, i.h[0]), this.options)), i);
+    const { values: t, _$litType$: i } = e, s = typeof i == "number" ? this._$AC(e) : (i.el === void 0 && (i.el = wi.createElement(jo(i.h, i.h[0]), this.options)), i);
     if (this._$AH?._$AD === s) this._$AH.p(t);
     else {
-      const n = new Sh(s, this), a = n.u(this.options);
+      const n = new bh(s, this), a = n.u(this.options);
       n.p(t), this.T(a), this._$AH = n;
     }
   }
   _$AC(e) {
-    let t = Yn.get(e.strings);
-    return t === void 0 && Yn.set(e.strings, t = new wi(e)), t;
+    let t = jn.get(e.strings);
+    return t === void 0 && jn.set(e.strings, t = new wi(e)), t;
   }
   k(e) {
-    sn(this._$AH) || (this._$AH = [], this._$AR());
+    tn(this._$AH) || (this._$AH = [], this._$AR());
     const t = this._$AH;
     let i, s = 0;
     for (const n of e) s === t.length ? t.push(i = new li(this.O(Ii()), this.O(Ii()), this, this.options)) : i = t[s], i._$AI(n), s++;
@@ -670,8 +670,8 @@ class li {
   }
   _$AR(e = this._$AA.nextSibling, t) {
     for (this._$AP?.(!1, !0, t); e !== this._$AB; ) {
-      const i = Hn(e).nextSibling;
-      Hn(e).remove(), e = i;
+      const i = Gn(e).nextSibling;
+      Gn(e).remove(), e = i;
     }
   }
   setConnected(e) {
@@ -686,7 +686,7 @@ class Us {
     return this._$AM._$AU;
   }
   constructor(e, t, i, s, n) {
-    this.type = 1, this._$AH = ne, this._$AN = void 0, this.element = e, this.name = t, this._$AM = s, this.options = n, i.length > 2 || i[0] !== "" || i[1] !== "" ? (this._$AH = Array(i.length - 1).fill(new String()), this.strings = i) : this._$AH = ne;
+    this.type = 1, this._$AH = ie, this._$AN = void 0, this.element = e, this.name = t, this._$AM = s, this.options = n, i.length > 2 || i[0] !== "" || i[1] !== "" ? (this._$AH = Array(i.length - 1).fill(new String()), this.strings = i) : this._$AH = ie;
   }
   _$AI(e, t = this, i, s) {
     const n = this.strings;
@@ -695,44 +695,44 @@ class Us {
     else {
       const o = e;
       let l, c;
-      for (e = n[0], l = 0; l < n.length - 1; l++) c = ri(this, o[i + l], t, l), c === bt && (c = this._$AH[l]), a ||= !Ri(c) || c !== this._$AH[l], c === ne ? e = ne : e !== ne && (e += (c ?? "") + n[l + 1]), this._$AH[l] = c;
+      for (e = n[0], l = 0; l < n.length - 1; l++) c = ri(this, o[i + l], t, l), c === bt && (c = this._$AH[l]), a ||= !Ri(c) || c !== this._$AH[l], c === ie ? e = ie : e !== ie && (e += (c ?? "") + n[l + 1]), this._$AH[l] = c;
     }
     a && !s && this.j(e);
   }
   j(e) {
-    e === ne ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
-  }
-}
-class bh extends Us {
-  constructor() {
-    super(...arguments), this.type = 3;
-  }
-  j(e) {
-    this.element[this.name] = e === ne ? void 0 : e;
+    e === ie ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
   }
 }
 class xh extends Us {
   constructor() {
-    super(...arguments), this.type = 4;
+    super(...arguments), this.type = 3;
   }
   j(e) {
-    this.element.toggleAttribute(this.name, !!e && e !== ne);
+    this.element[this.name] = e === ie ? void 0 : e;
   }
 }
 class Ah extends Us {
+  constructor() {
+    super(...arguments), this.type = 4;
+  }
+  j(e) {
+    this.element.toggleAttribute(this.name, !!e && e !== ie);
+  }
+}
+class Ih extends Us {
   constructor(e, t, i, s, n) {
     super(e, t, i, s, n), this.type = 5;
   }
   _$AI(e, t = this) {
-    if ((e = ri(this, e, t, 0) ?? ne) === bt) return;
-    const i = this._$AH, s = e === ne && i !== ne || e.capture !== i.capture || e.once !== i.once || e.passive !== i.passive, n = e !== ne && (i === ne || s);
+    if ((e = ri(this, e, t, 0) ?? ie) === bt) return;
+    const i = this._$AH, s = e === ie && i !== ie || e.capture !== i.capture || e.once !== i.once || e.passive !== i.passive, n = e !== ie && (i === ie || s);
     s && this.element.removeEventListener(this.name, this, i), n && this.element.addEventListener(this.name, this, e), this._$AH = e;
   }
   handleEvent(e) {
     typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
   }
 }
-class Ih {
+class Rh {
   constructor(e, t, i) {
     this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = i;
   }
@@ -743,9 +743,9 @@ class Ih {
     ri(this, e);
   }
 }
-const Rh = { I: li }, wh = tn.litHtmlPolyfillSupport;
-wh?.(wi, li), (tn.litHtmlVersions ??= []).push("3.3.3");
-const Lh = (r, e, t) => {
+const wh = { I: li }, Lh = en.litHtmlPolyfillSupport;
+Lh?.(wi, li), (en.litHtmlVersions ??= []).push("3.3.3");
+const _h = (r, e, t) => {
   const i = t?.renderBefore ?? e;
   let s = i._$litPart$;
   if (s === void 0) {
@@ -754,7 +754,7 @@ const Lh = (r, e, t) => {
   }
   return s._$AI(r), s;
 };
-const rn = globalThis;
+const sn = globalThis;
 let Mt = class extends ei {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
@@ -765,7 +765,7 @@ let Mt = class extends ei {
   }
   update(e) {
     const t = this.render();
-    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Lh(t, this.renderRoot, this.renderOptions);
+    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = _h(t, this.renderRoot, this.renderOptions);
   }
   connectedCallback() {
     super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -777,16 +777,16 @@ let Mt = class extends ei {
     return bt;
   }
 };
-Mt._$litElement$ = !0, Mt.finalized = !0, rn.litElementHydrateSupport?.({ LitElement: Mt });
-const _h = rn.litElementPolyfillSupport;
-_h?.({ LitElement: Mt });
-(rn.litElementVersions ??= []).push("4.2.2");
+Mt._$litElement$ = !0, Mt.finalized = !0, sn.litElementHydrateSupport?.({ LitElement: Mt });
+const kh = sn.litElementPolyfillSupport;
+kh?.({ LitElement: Mt });
+(sn.litElementVersions ??= []).push("4.2.2");
 const Bs = (r) => (e, t) => {
   t !== void 0 ? t.addInitializer(() => {
     customElements.define(r, e);
   }) : customElements.define(r, e);
 };
-const kh = { attribute: !0, type: String, converter: Es, reflect: !1, hasChanged: en }, Dh = (r = kh, e, t) => {
+const Dh = { attribute: !0, type: String, converter: Es, reflect: !1, hasChanged: Jr }, Ch = (r = Dh, e, t) => {
   const { kind: i, metadata: s } = t;
   let n = globalThis.litPropertyMetadata.get(s);
   if (n === void 0 && globalThis.litPropertyMetadata.set(s, n = /* @__PURE__ */ new Map()), i === "setter" && ((r = Object.create(r)).wrapped = !0), n.set(t.name, r), i === "accessor") {
@@ -808,24 +808,25 @@ const kh = { attribute: !0, type: String, converter: Es, reflect: !1, hasChanged
   throw Error("Unsupported decorator location: " + i);
 };
 function Fe(r) {
-  return (e, t) => typeof t == "object" ? Dh(r, e, t) : ((i, s, n) => {
+  return (e, t) => typeof t == "object" ? Ch(r, e, t) : ((i, s, n) => {
     const a = s.hasOwnProperty(n);
     return s.constructor.createProperty(n, i), a ? Object.getOwnPropertyDescriptor(s, n) : void 0;
   })(r, e, t);
 }
-function ue(r) {
+function de(r) {
   return Fe({ ...r, state: !0, attribute: !1 });
 }
-const Ch = (r, e, t) => (t.configurable = !0, t.enumerable = !0, Reflect.decorate && typeof e != "object" && Object.defineProperty(r, e, t), t);
-function nn(r, e) {
+const Ph = (r, e, t) => (t.configurable = !0, t.enumerable = !0, Reflect.decorate && typeof e != "object" && Object.defineProperty(r, e, t), t);
+function rn(r, e) {
   return (t, i, s) => {
     const n = (a) => a.renderRoot?.querySelector(r) ?? null;
-    return Ch(t, i, { get() {
+    return Ph(t, i, { get() {
       return n(this);
     } });
   };
 }
-class Ph extends EventTarget {
+const Mh = (r) => r ?? ie;
+class Oh extends EventTarget {
   constructor(e, t = Date.now() / 1e3) {
     super(), this.initializationCount = 0, this.revision = 0, this.state = { mode: "live", camera: e, timestamp: t, paused: !1, muted: !0, phase: "idle" };
   }
@@ -882,7 +883,7 @@ class Ph extends EventTarget {
     this.dispatchEvent(new CustomEvent("change", { detail: this.snapshot }));
   }
 }
-class zn {
+class Yn {
   constructor(e = "", t = globalThis.fetch.bind(globalThis)) {
     this.baseUrl = e, this.fetcher = t, this.cache = /* @__PURE__ */ new Map();
   }
@@ -978,7 +979,7 @@ function nt(r, e, t = 15e3) {
     e?.addEventListener("abort", o, { once: !0 }), r.then((c) => a(void 0, c), (c) => a(c)), e?.aborted && o();
   });
 }
-function Mh(r, e) {
+function $h(r, e) {
   return new Promise((t, i) => {
     const s = () => {
       clearTimeout(n), e.removeEventListener("abort", s), i(Gs());
@@ -988,8 +989,8 @@ function Mh(r, e) {
     e.addEventListener("abort", s, { once: !0 }), e.aborted && s();
   });
 }
-const Oh = [5, 15, 60, 360, 1440], Et = (r) => r * 60;
-function Qn(r, e, t, i, s, n = { after: t, before: i }) {
+const Fh = [5, 15, 60, 360, 1440], Et = (r) => r * 60;
+function zn(r, e, t, i, s, n = { after: t, before: i }) {
   if (!e || e.before < t || e.after > i)
     return { after: t, before: i, recordings: [] };
   const a = Math.min(t, Math.max(e.after, n.after - s)), o = Math.max(i, Math.min(e.before, n.before + s)), l = [];
@@ -1018,7 +1019,7 @@ function kt(r, e, t, i) {
     label: l.severity
   }))).sort((l, c) => l.start - c.start || l.end - c.end);
 }
-const $h = 1.25;
+const Nh = 1.25;
 function ii(r) {
   const e = [];
   let t;
@@ -1028,30 +1029,30 @@ function ii(r) {
         e.push(i);
         continue;
       }
-      t && i.start - t.end <= $h ? t.end = Math.max(t.end, i.end) : (t = { ...i }, e.push(t));
+      t && i.start - t.end <= Nh ? t.end = Math.max(t.end, i.end) : (t = { ...i }, e.push(t));
     }
   return e;
 }
-function Xn(r, e, t, i) {
+function Qn(r, e, t, i) {
   const s = r.filter((n) => n.id !== i).sort((n, a) => n.start_time - a.start_time);
   return t > 0 ? s.find((n) => n.start_time > e) : s.reverse().find((n) => n.start_time < e);
 }
-function Zn(r, e, t) {
+function Xn(r, e, t) {
   return t ? r.some((i) => i.kind === "recording" && i.start <= e && i.end >= e) ? "available" : "gap" : "unknown";
 }
-function Fh(r, e, t = 0.75) {
+function Uh(r, e, t = 0.75) {
   return r.some((i) => {
     const s = i.end_time || i.start_time + (i.duration ?? 0);
     return i.start_time <= e + t && s >= e - t;
   });
 }
-function Nh(r, e) {
+function Bh(r, e) {
   const t = /* @__PURE__ */ new Date(`${r}T00:00:00Z`);
   t.setUTCDate(t.getUTCDate() + 1);
   const i = t.toISOString().slice(0, 10);
-  return [Jn(r, e) / 1e3, Jn(i, e) / 1e3];
+  return [Zn(r, e) / 1e3, Zn(i, e) / 1e3];
 }
-function Jn(r, e) {
+function Zn(r, e) {
   const t = Date.UTC(+r.slice(0, 4), +r.slice(5, 7) - 1, +r.slice(8, 10)), i = new Intl.DateTimeFormat("en-US", { timeZone: e, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
   let s = t;
   for (let n = 0; n < 3; n++) {
@@ -1060,7 +1061,7 @@ function Jn(r, e) {
   }
   return s;
 }
-class Uh {
+class Gh {
   constructor(e, t, i = "frigate") {
     this.api = e, this.hass = t, this.instance = i, this.pending = /* @__PURE__ */ new Map();
   }
@@ -1093,21 +1094,21 @@ class Uh {
   }
   async adjacentEvent(e, t, i, s, n) {
     const a = Date.now() / 1e3;
-    if (i < 0) return Xn(await this.reviews(e, 1, t, n), t, -1, s);
+    if (i < 0) return Qn(await this.reviews(e, 1, t, n), t, -1, s);
     let o = t, l = 86400;
     for (let c = 0; o < a && c < 16; c++) {
       const h = Math.min(a, o + l);
       let d = h, u;
       for (let f = 0; f < 20; f++) {
-        const m = await this.reviews(e, o, d, n), p = Xn(m, t, 1, s);
-        if (p && (!u || p.start_time < u.start_time) && (u = p), m.length < 500) {
+        const m = await this.reviews(e, o, d, n), g = Qn(m, t, 1, s);
+        if (g && (!u || g.start_time < u.start_time) && (u = g), m.length < 500) {
           if (u) return u;
           break;
         }
-        const g = Math.min(...m.map((v) => v.start_time));
-        if (g <= o) return u;
-        if (g >= d || f === 19) throw new Error("Review event search was incomplete");
-        d = g;
+        const p = Math.min(...m.map((v) => v.start_time));
+        if (p <= o) return u;
+        if (p >= d || f === 19) throw new Error("Review event search was incomplete");
+        d = p;
       }
       if (h === a) return;
       o = h, l *= 4;
@@ -1117,22 +1118,22 @@ class Uh {
 }
 const U = Number.isFinite || function(r) {
   return typeof r == "number" && isFinite(r);
-}, Bh = Number.isSafeInteger || function(r) {
-  return typeof r == "number" && Math.abs(r) <= Gh;
-}, Gh = Number.MAX_SAFE_INTEGER || 9007199254740991;
+}, Hh = Number.isSafeInteger || function(r) {
+  return typeof r == "number" && Math.abs(r) <= Vh;
+}, Vh = Number.MAX_SAFE_INTEGER || 9007199254740991;
 let Y = /* @__PURE__ */ (function(r) {
   return r.NETWORK_ERROR = "networkError", r.MEDIA_ERROR = "mediaError", r.KEY_SYSTEM_ERROR = "keySystemError", r.MUX_ERROR = "muxError", r.OTHER_ERROR = "otherError", r;
-})({}), R = /* @__PURE__ */ (function(r) {
+})({}), L = /* @__PURE__ */ (function(r) {
   return r.KEY_SYSTEM_NO_KEYS = "keySystemNoKeys", r.KEY_SYSTEM_NO_ACCESS = "keySystemNoAccess", r.KEY_SYSTEM_NO_SESSION = "keySystemNoSession", r.KEY_SYSTEM_NO_CONFIGURED_LICENSE = "keySystemNoConfiguredLicense", r.KEY_SYSTEM_LICENSE_REQUEST_FAILED = "keySystemLicenseRequestFailed", r.KEY_SYSTEM_SERVER_CERTIFICATE_REQUEST_FAILED = "keySystemServerCertificateRequestFailed", r.KEY_SYSTEM_SERVER_CERTIFICATE_UPDATE_FAILED = "keySystemServerCertificateUpdateFailed", r.KEY_SYSTEM_SESSION_UPDATE_FAILED = "keySystemSessionUpdateFailed", r.KEY_SYSTEM_STATUS_OUTPUT_RESTRICTED = "keySystemStatusOutputRestricted", r.KEY_SYSTEM_STATUS_INTERNAL_ERROR = "keySystemStatusInternalError", r.KEY_SYSTEM_DESTROY_MEDIA_KEYS_ERROR = "keySystemDestroyMediaKeysError", r.KEY_SYSTEM_DESTROY_CLOSE_SESSION_ERROR = "keySystemDestroyCloseSessionError", r.KEY_SYSTEM_DESTROY_REMOVE_SESSION_ERROR = "keySystemDestroyRemoveSessionError", r.MANIFEST_LOAD_ERROR = "manifestLoadError", r.MANIFEST_LOAD_TIMEOUT = "manifestLoadTimeOut", r.MANIFEST_PARSING_ERROR = "manifestParsingError", r.MANIFEST_INCOMPATIBLE_CODECS_ERROR = "manifestIncompatibleCodecsError", r.LEVEL_EMPTY_ERROR = "levelEmptyError", r.PLAYLIST_UNCHANGED_ERROR = "playlistUnchangedError", r.LEVEL_LOAD_ERROR = "levelLoadError", r.LEVEL_LOAD_TIMEOUT = "levelLoadTimeOut", r.LEVEL_PARSING_ERROR = "levelParsingError", r.LEVEL_SWITCH_ERROR = "levelSwitchError", r.AUDIO_TRACK_LOAD_ERROR = "audioTrackLoadError", r.AUDIO_TRACK_LOAD_TIMEOUT = "audioTrackLoadTimeOut", r.SUBTITLE_LOAD_ERROR = "subtitleTrackLoadError", r.SUBTITLE_TRACK_LOAD_TIMEOUT = "subtitleTrackLoadTimeOut", r.FRAG_LOAD_ERROR = "fragLoadError", r.FRAG_LOAD_TIMEOUT = "fragLoadTimeOut", r.FRAG_DECRYPT_ERROR = "fragDecryptError", r.FRAG_PARSING_ERROR = "fragParsingError", r.FRAG_GAP = "fragGap", r.REMUX_ALLOC_ERROR = "remuxAllocError", r.KEY_LOAD_ERROR = "keyLoadError", r.KEY_LOAD_TIMEOUT = "keyLoadTimeOut", r.BUFFER_ADD_CODEC_ERROR = "bufferAddCodecError", r.BUFFER_INCOMPATIBLE_CODECS_ERROR = "bufferIncompatibleCodecsError", r.BUFFER_APPEND_ERROR = "bufferAppendError", r.BUFFER_APPENDING_ERROR = "bufferAppendingError", r.BUFFER_APPEND_NO_PROGRESS = "bufferAppendNoProgress", r.BUFFER_STALLED_ERROR = "bufferStalledError", r.BUFFER_FULL_ERROR = "bufferFullError", r.BUFFER_SEEK_OVER_HOLE = "bufferSeekOverHole", r.BUFFER_NUDGE_ON_STALL = "bufferNudgeOnStall", r.ASSET_LIST_LOAD_ERROR = "assetListLoadError", r.ASSET_LIST_LOAD_TIMEOUT = "assetListLoadTimeout", r.ASSET_LIST_PARSING_ERROR = "assetListParsingError", r.INTERSTITIAL_ASSET_ITEM_ERROR = "interstitialAssetItemError", r.INTERNAL_EXCEPTION = "internalException", r.INTERNAL_ABORTED = "aborted", r.ATTACH_MEDIA_ERROR = "attachMediaError", r.MEDIA_SOURCE_REQUIRES_RESET = "mediaSourceRequiresReset", r.UNKNOWN = "unknown", r;
 })({}), y = /* @__PURE__ */ (function(r) {
   return r.MEDIA_ATTACHING = "hlsMediaAttaching", r.MEDIA_ATTACHED = "hlsMediaAttached", r.MEDIA_DETACHING = "hlsMediaDetaching", r.MEDIA_DETACHED = "hlsMediaDetached", r.MEDIA_ENDED = "hlsMediaEnded", r.STALL_RESOLVED = "hlsStallResolved", r.BUFFER_RESET = "hlsBufferReset", r.BUFFER_CODECS = "hlsBufferCodecs", r.BUFFER_CREATED = "hlsBufferCreated", r.BUFFER_APPENDING = "hlsBufferAppending", r.BUFFER_APPENDED = "hlsBufferAppended", r.BUFFER_EOS = "hlsBufferEos", r.BUFFERED_TO_END = "hlsBufferedToEnd", r.BUFFER_FLUSHING = "hlsBufferFlushing", r.BUFFER_FLUSHED = "hlsBufferFlushed", r.MANIFEST_LOADING = "hlsManifestLoading", r.MANIFEST_LOADED = "hlsManifestLoaded", r.MANIFEST_PARSED = "hlsManifestParsed", r.LEVEL_SWITCHING = "hlsLevelSwitching", r.LEVEL_SWITCHED = "hlsLevelSwitched", r.LEVEL_LOADING = "hlsLevelLoading", r.LEVEL_LOADED = "hlsLevelLoaded", r.LEVEL_UPDATED = "hlsLevelUpdated", r.LEVEL_PTS_UPDATED = "hlsLevelPtsUpdated", r.LEVELS_UPDATED = "hlsLevelsUpdated", r.AUDIO_TRACKS_UPDATED = "hlsAudioTracksUpdated", r.AUDIO_TRACK_SWITCHING = "hlsAudioTrackSwitching", r.AUDIO_TRACK_SWITCHED = "hlsAudioTrackSwitched", r.AUDIO_TRACK_LOADING = "hlsAudioTrackLoading", r.AUDIO_TRACK_LOADED = "hlsAudioTrackLoaded", r.AUDIO_TRACK_UPDATED = "hlsAudioTrackUpdated", r.SUBTITLE_TRACKS_UPDATED = "hlsSubtitleTracksUpdated", r.SUBTITLE_TRACKS_CLEARED = "hlsSubtitleTracksCleared", r.SUBTITLE_TRACK_SWITCH = "hlsSubtitleTrackSwitch", r.SUBTITLE_TRACK_LOADING = "hlsSubtitleTrackLoading", r.SUBTITLE_TRACK_LOADED = "hlsSubtitleTrackLoaded", r.SUBTITLE_TRACK_UPDATED = "hlsSubtitleTrackUpdated", r.SUBTITLE_FRAG_PROCESSED = "hlsSubtitleFragProcessed", r.CUES_PARSED = "hlsCuesParsed", r.NON_NATIVE_TEXT_TRACKS_FOUND = "hlsNonNativeTextTracksFound", r.INIT_PTS_FOUND = "hlsInitPtsFound", r.FRAG_LOADING = "hlsFragLoading", r.FRAG_LOAD_EMERGENCY_ABORTED = "hlsFragLoadEmergencyAborted", r.FRAG_LOADED = "hlsFragLoaded", r.FRAG_DECRYPTED = "hlsFragDecrypted", r.FRAG_PARSING_INIT_SEGMENT = "hlsFragParsingInitSegment", r.FRAG_PARSING_USERDATA = "hlsFragParsingUserdata", r.FRAG_PARSING_METADATA = "hlsFragParsingMetadata", r.FRAG_PARSED = "hlsFragParsed", r.FRAG_BUFFERED = "hlsFragBuffered", r.FRAG_CHANGED = "hlsFragChanged", r.FPS_DROP = "hlsFpsDrop", r.FPS_DROP_LEVEL_CAPPING = "hlsFpsDropLevelCapping", r.MAX_AUTO_LEVEL_UPDATED = "hlsMaxAutoLevelUpdated", r.ERROR = "hlsError", r.DESTROYING = "hlsDestroying", r.KEY_LOADING = "hlsKeyLoading", r.KEY_LOADED = "hlsKeyLoaded", r.LIVE_BACK_BUFFER_REACHED = "hlsLiveBackBufferReached", r.BACK_BUFFER_REACHED = "hlsBackBufferReached", r.STEERING_MANIFEST_LOADED = "hlsSteeringManifestLoaded", r.ASSET_LIST_LOADING = "hlsAssetListLoading", r.ASSET_LIST_LOADED = "hlsAssetListLoaded", r.INTERSTITIALS_UPDATED = "hlsInterstitialsUpdated", r.INTERSTITIALS_BUFFERED_TO_BOUNDARY = "hlsInterstitialsBufferedToBoundary", r.INTERSTITIAL_ASSET_PLAYER_CREATED = "hlsInterstitialAssetPlayerCreated", r.INTERSTITIAL_STARTED = "hlsInterstitialStarted", r.INTERSTITIAL_ASSET_STARTED = "hlsInterstitialAssetStarted", r.INTERSTITIAL_ASSET_ENDED = "hlsInterstitialAssetEnded", r.INTERSTITIAL_ASSET_ERROR = "hlsInterstitialAssetError", r.INTERSTITIAL_ENDED = "hlsInterstitialEnded", r.INTERSTITIALS_PRIMARY_RESUMED = "hlsInterstitialsPrimaryResumed", r.PLAYOUT_LIMIT_REACHED = "hlsPlayoutLimitReached", r.EVENT_CUE_ENTER = "hlsEventCueEnter", r;
 })({});
-function Hh(r) {
+function Kh(r) {
   return r && r.__esModule && Object.prototype.hasOwnProperty.call(r, "default") ? r.default : r;
 }
-var js = { exports: {} }, ea;
-function Vh() {
-  return ea || (ea = 1, (function(r, e) {
+var js = { exports: {} }, Jn;
+function Wh() {
+  return Jn || (Jn = 1, (function(r, e) {
     (function(t) {
       var i = /^(?=((?:[a-zA-Z0-9+\-.]+:)?))\1(?=((?:\/\/[^\/?#]*)?))\2(?=((?:(?:[^?#\/]*\/)*[^;?#\/]*)?))\3((?:;[^?#]*)?)(\?[^#]*)?(#[^]*)?$/, s = /^(?=([^\/?#]*))\1([^]*)$/, n = /(?:\/|^)\.(?=\/)/g, a = /(?:\/|^)\.\.\/(?!\.\.\/)[^\/]*(?=\/)/g, o = {
         // If opts.alwaysNormalize is true then the path will always be normalized even when it starts with / or //
@@ -1165,7 +1166,7 @@ function Vh() {
             f.netLoc = m[1], f.path = m[2];
           }
           f.netLoc && !f.path && (f.path = "/");
-          var p = {
+          var g = {
             // 2c) Otherwise, the embedded URL inherits the scheme of
             // the base URL.
             scheme: f.scheme,
@@ -1175,14 +1176,14 @@ function Vh() {
             query: u.query,
             fragment: u.fragment
           };
-          if (!u.netLoc && (p.netLoc = f.netLoc, u.path[0] !== "/"))
+          if (!u.netLoc && (g.netLoc = f.netLoc, u.path[0] !== "/"))
             if (!u.path)
-              p.path = f.path, u.params || (p.params = f.params, u.query || (p.query = f.query));
+              g.path = f.path, u.params || (g.params = f.params, u.query || (g.query = f.query));
             else {
-              var g = f.path, v = g.substring(0, g.lastIndexOf("/") + 1) + u.path;
-              p.path = o.normalizePath(v);
+              var p = f.path, v = p.substring(0, p.lastIndexOf("/") + 1) + u.path;
+              g.path = o.normalizePath(v);
             }
-          return p.path === null && (p.path = h.alwaysNormalize ? o.normalizePath(u.path) : u.path), o.buildURLFromParts(p);
+          return g.path === null && (g.path = h.alwaysNormalize ? o.normalizePath(u.path) : u.path), o.buildURLFromParts(g);
         },
         parseURL: function(l) {
           var c = i.exec(l);
@@ -1208,8 +1209,8 @@ function Vh() {
     })();
   })(js)), js.exports;
 }
-var an = Vh();
-class on {
+var nn = Wh();
+class an {
   constructor() {
     this.aborted = !1, this.loaded = 0, this.retry = 0, this.total = 0, this.chunkCount = 0, this.bwEstimate = 0, this.loading = {
       start: 0,
@@ -1225,9 +1226,9 @@ class on {
     };
   }
 }
-let oe = /* @__PURE__ */ (function(r) {
+let ce = /* @__PURE__ */ (function(r) {
   return r.MANIFEST = "manifest", r.LEVEL = "level", r.AUDIO_TRACK = "audioTrack", r.SUBTITLE_TRACK = "subtitleTrack", r.MEDIA_FRAGMENT = "media-fragment", r.KEY = "key", r.STEERING_MANIFEST = "steering-manifest", r.SERVER_CERTIFICATE = "server-certificate", r.INTERSTITIAL_ASSET_LIST = "interstitial-asset-list", r;
-})({}), q = /* @__PURE__ */ (function(r) {
+})({}), W = /* @__PURE__ */ (function(r) {
   return r.MAIN = "main", r.AUDIO = "audio", r.SUBTITLE = "subtitle", r;
 })({});
 var ve = {
@@ -1235,11 +1236,11 @@ var ve = {
   VIDEO: "video",
   AUDIOVIDEO: "audiovideo"
 };
-class zo {
+class Yo {
   constructor(e) {
     this._byteRange = null, this._url = null, this._stats = null, this._streams = null, this.base = void 0, this.relurl = void 0, typeof e == "string" && (e = {
       url: e
-    }), this.base = e, qh(this, "stats");
+    }), this.base = e, jh(this, "stats");
   }
   // setByteRange converts a EXT-X-BYTERANGE attribute into a two element array
   setByteRange(e, t) {
@@ -1276,13 +1277,13 @@ class zo {
     return this._streams !== null;
   }
   get stats() {
-    return this._stats === null && (this._stats = new on()), this._stats;
+    return this._stats === null && (this._stats = new an()), this._stats;
   }
   set stats(e) {
     this._stats = e;
   }
   get url() {
-    return !this._url && this.relurl && (this._url = an.buildAbsoluteURL(this.baseurl, this.relurl, {
+    return !this._url && this.relurl && (this._url = nn.buildAbsoluteURL(this.baseurl, this.relurl, {
       alwaysNormalize: !0
     })), this._url || "";
   }
@@ -1305,7 +1306,7 @@ function yi(r, e) {
 function Rr(r, e) {
   return r.sn === e?.sn && r.level === e.level && r.cc === e.cc;
 }
-class Hi extends zo {
+class Hi extends Yo {
   constructor(e, t) {
     super(t), this._decryptdata = null, this._programDateTime = null, this._ref = null, this._bitrate = void 0, this.rawProgramDateTime = null, this.tagList = [], this.duration = 0, this.sn = 0, this.levelkeys = void 0, this.type = void 0, this.loader = null, this.keyLoader = null, this.level = -1, this.cc = 0, this.startPTS = void 0, this.endPTS = void 0, this.startDTS = void 0, this.endDTS = void 0, this.start = 0, this.playlistOffset = 0, this.deltaPTS = void 0, this.maxStartPTS = void 0, this.minEndPTS = void 0, this.data = void 0, this.bitrateTest = !1, this.title = null, this.initSegment = null, this.endList = void 0, this.gap = void 0, this.urlId = 0, this.type = e;
   }
@@ -1424,7 +1425,7 @@ class Hi extends zo {
     l.startPTS = Math.min(l.startPTS, t), l.endPTS = Math.max(l.endPTS, i), l.startDTS = Math.min(l.startDTS, s), l.endDTS = Math.max(l.endDTS, n);
   }
 }
-class Kh extends zo {
+class qh extends Yo {
   constructor(e, t, i, s, n) {
     super(i), this.fragOffset = 0, this.duration = 0, this.independent = !1, this.relurl = void 0, this.fragment = void 0, this.index = void 0, this.gap = !1, this.duration = e.decimalFloatingPoint("DURATION"), this.gap = e.bool("GAP"), this.independent = e.bool("INDEPENDENT"), this.relurl = e.enumeratedString("URI"), this.fragment = t, this.index = s;
     const a = e.enumeratedString("BYTERANGE");
@@ -1443,22 +1444,22 @@ class Kh extends zo {
     return !!(e.audio || e.video || e.audiovideo || // Subtitle parts have no elementary streams. A completed request is the
     // loaded marker because a mapped WebVTT part carrying no cues may
     // legitimately transfer zero media bytes.
-    this.fragment.type === q.SUBTITLE && this.stats.loading.end > 0);
+    this.fragment.type === W.SUBTITLE && this.stats.loading.end > 0);
   }
 }
-function Qo(r, e) {
+function zo(r, e) {
   const t = Object.getPrototypeOf(r);
   if (t) {
     const i = Object.getOwnPropertyDescriptor(t, e);
-    return i || Qo(t, e);
+    return i || zo(t, e);
   }
 }
-function qh(r, e) {
-  const t = Qo(r, e);
+function jh(r, e) {
+  const t = zo(r, e);
   t && (t.enumerable = !0, Object.defineProperty(r, e, t));
 }
-function Wh(r, e, t) {
-  return (e = zh(e)) in r ? Object.defineProperty(r, e, {
+function Yh(r, e, t) {
+  return (e = Xh(e)) in r ? Object.defineProperty(r, e, {
     value: t,
     enumerable: !0,
     configurable: !0,
@@ -1474,7 +1475,7 @@ function ye() {
     return r;
   }, ye.apply(null, arguments);
 }
-function ta(r, e) {
+function ea(r, e) {
   var t = Object.keys(r);
   if (Object.getOwnPropertySymbols) {
     var i = Object.getOwnPropertySymbols(r);
@@ -1487,9 +1488,9 @@ function ta(r, e) {
 function j(r) {
   for (var e = 1; e < arguments.length; e++) {
     var t = arguments[e] != null ? arguments[e] : {};
-    e % 2 ? ta(Object(t), !0).forEach(function(i) {
-      Wh(r, i, t[i]);
-    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(r, Object.getOwnPropertyDescriptors(t)) : ta(Object(t)).forEach(function(i) {
+    e % 2 ? ea(Object(t), !0).forEach(function(i) {
+      Yh(r, i, t[i]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(r, Object.getOwnPropertyDescriptors(t)) : ea(Object(t)).forEach(function(i) {
       Object.defineProperty(r, i, Object.getOwnPropertyDescriptor(t, i));
     });
   }
@@ -1497,14 +1498,14 @@ function j(r) {
 }
 function Hs(r, e) {
   if (r == null) return {};
-  var t, i, s = jh(r, e);
+  var t, i, s = zh(r, e);
   if (Object.getOwnPropertySymbols) {
     var n = Object.getOwnPropertySymbols(r);
     for (i = 0; i < n.length; i++) t = n[i], e.indexOf(t) === -1 && {}.propertyIsEnumerable.call(r, t) && (s[t] = r[t]);
   }
   return s;
 }
-function jh(r, e) {
+function zh(r, e) {
   if (r == null) return {};
   var t = {};
   for (var i in r) if ({}.hasOwnProperty.call(r, i)) {
@@ -1513,7 +1514,7 @@ function jh(r, e) {
   }
   return t;
 }
-function Yh(r, e) {
+function Qh(r, e) {
   if (typeof r != "object" || !r) return r;
   var t = r[Symbol.toPrimitive];
   if (t !== void 0) {
@@ -1523,38 +1524,38 @@ function Yh(r, e) {
   }
   return (e === "string" ? String : Number)(r);
 }
-function zh(r) {
-  var e = Yh(r, "string");
+function Xh(r) {
+  var e = Qh(r, "string");
   return typeof e == "symbol" ? e : e + "";
 }
 function Ss(r) {
   switch (r.details) {
-    case R.FRAG_LOAD_TIMEOUT:
-    case R.KEY_LOAD_TIMEOUT:
-    case R.LEVEL_LOAD_TIMEOUT:
-    case R.MANIFEST_LOAD_TIMEOUT:
-    case R.AUDIO_TRACK_LOAD_TIMEOUT:
-    case R.SUBTITLE_TRACK_LOAD_TIMEOUT:
-    case R.ASSET_LIST_LOAD_TIMEOUT:
+    case L.FRAG_LOAD_TIMEOUT:
+    case L.KEY_LOAD_TIMEOUT:
+    case L.LEVEL_LOAD_TIMEOUT:
+    case L.MANIFEST_LOAD_TIMEOUT:
+    case L.AUDIO_TRACK_LOAD_TIMEOUT:
+    case L.SUBTITLE_TRACK_LOAD_TIMEOUT:
+    case L.ASSET_LIST_LOAD_TIMEOUT:
       return !0;
   }
   return !1;
 }
-function Xo(r) {
+function Qo(r) {
   return r.details.startsWith("key");
 }
-function Zo(r) {
-  return Xo(r) && !!r.frag && !r.frag.decryptdata;
+function Xo(r) {
+  return Qo(r) && !!r.frag && !r.frag.decryptdata;
 }
-function ia(r, e) {
+function ta(r, e) {
   const t = Ss(e);
   return r.default[`${t ? "timeout" : "error"}Retry`];
 }
-function ln(r, e) {
+function on(r, e) {
   const t = r.backoff === "linear" ? 1 : Math.pow(2, e);
   return Math.min(t * r.retryDelayMs, r.maxRetryDelayMs);
 }
-function sa(r) {
+function ia(r) {
   return j(j({}, r), {
     errorRetry: null,
     timeoutRetry: null
@@ -1563,16 +1564,16 @@ function sa(r) {
 function Li(r, e, t, i) {
   if (!r)
     return !1;
-  const s = i?.code, n = e < r.maxNumRetry && (Qh(s) || !!t);
+  const s = i?.code, n = e < r.maxNumRetry && (Zh(s) || !!t);
   return r.shouldRetry ? r.shouldRetry(r, e, t, i, n) : n;
 }
-function Qh(r) {
+function Zh(r) {
   return _i(r) || !!r && (r < 400 || r > 499);
 }
 function _i(r) {
   return r === 0 && navigator.onLine === !1;
 }
-function Jo(r, e) {
+function Zo(r, e) {
   return e > 0 && r.loadError > 0 && r.loadErrorTime !== 0 && self.performance.now() - r.loadErrorTime > e;
 }
 class Qt {
@@ -1596,7 +1597,7 @@ class Qt {
     return this.estimate_;
   }
 }
-class Xh {
+class Jh {
   constructor(e, t, i, s = 100) {
     this.defaultEstimate_ = void 0, this.minWeight_ = void 0, this.minDelayMs_ = void 0, this.slow_ = void 0, this.fast_ = void 0, this.defaultTTFB_ = void 0, this.ttfb_ = void 0, this.defaultEstimate_ = i, this.minWeight_ = 1e-3, this.minDelayMs_ = 50, this.slow_ = new Qt(e), this.fast_ = new Qt(t), this.defaultTTFB_ = s, this.ttfb_ = new Qt(e);
   }
@@ -1641,7 +1642,7 @@ class Qe {
   }
 }
 const Dt = function() {
-}, Zh = {
+}, ed = {
   trace: Dt,
   debug: Dt,
   log: Dt,
@@ -1650,17 +1651,17 @@ const Dt = function() {
   error: Dt
 };
 function wr() {
-  return ye({}, Zh);
+  return ye({}, ed);
 }
-function Jh(r, e) {
+function td(r, e) {
   const t = self.console[r];
   return t ? t.bind(self.console, `${e ? "[" + e + "] " : ""}[${r}] >`) : Dt;
 }
-function ra(r, e, t) {
-  return e[r] ? e[r].bind(e) : Jh(r, t);
+function sa(r, e, t) {
+  return e[r] ? e[r].bind(e) : td(r, t);
 }
 const Lr = wr();
-function ed(r, e, t) {
+function id(r, e, t) {
   const i = wr();
   if (typeof console == "object" && r === !0 || typeof r == "object") {
     const s = [
@@ -1673,7 +1674,7 @@ function ed(r, e, t) {
       "error"
     ];
     s.forEach((n) => {
-      i[n] = ra(n, r, t);
+      i[n] = sa(n, r, t);
     });
     try {
       i.log(`Debug logs enabled for "${e}" in hls.js version 1.7.4`);
@@ -1681,7 +1682,7 @@ function ed(r, e, t) {
       return wr();
     }
     s.forEach((n) => {
-      Lr[n] = ra(n, r);
+      Lr[n] = sa(n, r);
     });
   } else
     ye(Lr, i);
@@ -1691,21 +1692,21 @@ const fe = Lr;
 function Ft(r = !0) {
   return typeof self > "u" ? void 0 : (r || !self.MediaSource) && self.ManagedMediaSource || self.MediaSource || self.WebKitMediaSource;
 }
-function td(r) {
+function sd(r) {
   return typeof self < "u" && r === self.ManagedMediaSource;
 }
-function el(r, e) {
+function Jo(r, e) {
   const t = Object.keys(r), i = Object.keys(e), s = t.length, n = i.length;
   return !s || !n || s === n && !t.some((a) => i.indexOf(a) === -1);
 }
-function id(r) {
+function rd(r) {
   return btoa(String.fromCharCode(...r));
 }
 function Vs(r) {
   return r instanceof ArrayBuffer || typeof SharedArrayBuffer < "u" && r instanceof SharedArrayBuffer;
 }
-const sd = "utf-16", Ys = "utf-16be", na = "utf-16le", cs = "utf-8";
-function rd(r, e = {}) {
+const nd = "utf-16", Ys = "utf-16be", ra = "utf-16le", cs = "utf-8";
+function ad(r, e = {}) {
   let t;
   Vs(r) ? t = new DataView(r) : t = new DataView(r.buffer, r.byteOffset, r.byteLength);
   let i = 0, {
@@ -1713,7 +1714,7 @@ function rd(r, e = {}) {
   } = e;
   if (!s) {
     const c = t.getUint8(0), h = t.getUint8(1);
-    c == 239 && h == 187 && t.getUint8(2) == 191 ? (s = cs, i = 3) : c == 254 && h == 255 ? (s = Ys, i = 2) : c == 255 && h == 254 ? (s = na, i = 2) : s = cs;
+    c == 239 && h == 187 && t.getUint8(2) == 191 ? (s = cs, i = 3) : c == 254 && h == 255 ? (s = Ys, i = 2) : c == 255 && h == 254 ? (s = ra, i = 2) : s = cs;
   }
   if (typeof TextDecoder < "u") return new TextDecoder(s).decode(t);
   const {
@@ -1742,8 +1743,8 @@ function rd(r, e = {}) {
         else i++;
         break;
       case Ys:
-      case sd:
-      case na:
+      case nd:
+      case ra:
         l = t.getUint16(i, a), i += 2;
         break;
     }
@@ -1751,19 +1752,19 @@ function rd(r, e = {}) {
   }
   return o;
 }
-function nd(r) {
+function od(r) {
   const e = typeof r == "string" ? new URL(r) : r;
   return e.origin + e.pathname.substring(0, e.pathname.lastIndexOf("/") + 1);
 }
-function tl(r, e) {
-  if (r < 0) return -tl(-r, e);
+function el(r, e) {
+  if (r < 0) return -el(-r, e);
   const t = Math.pow(10, e);
   if (Math.abs(r * t % 1 - 0.5) < Number.EPSILON) {
     const i = Math.floor(r * t);
     return (i % 2 === 0 ? i : i + 1) / t;
   } else return Math.round(r * t) / t;
 }
-function ad(r, e) {
+function ld(r, e) {
   let t;
   try {
     t = new URL(r);
@@ -1779,7 +1780,7 @@ function ad(r, e) {
     n.shift(), s.unshift("..");
   return s.join("/") + t.search + t.hash;
 }
-function il() {
+function tl() {
   try {
     return crypto.randomUUID();
   } catch {
@@ -1795,55 +1796,55 @@ function il() {
     }
   }
 }
-function cn(r, e) {
+function ln(r, e) {
   return e + 10 <= r.length && r[e] === 73 && r[e + 1] === 68 && r[e + 2] === 51 && r[e + 3] < 255 && r[e + 4] < 255 && r[e + 6] < 128 && r[e + 7] < 128 && r[e + 8] < 128 && r[e + 9] < 128;
 }
 function Ks(r, e) {
   let t = 0;
   return t = (r[e] & 127) << 21, t |= (r[e + 1] & 127) << 14, t |= (r[e + 2] & 127) << 7, t |= r[e + 3] & 127, t;
 }
-function od(r, e) {
-  return cn(r, e) && Ks(r, e + 6) + 10 <= r.length - e;
+function cd(r, e) {
+  return ln(r, e) && Ks(r, e + 6) + 10 <= r.length - e;
 }
-function sl(r, e) {
+function il(r, e) {
   return e + 10 <= r.length && r[e] === 51 && r[e + 1] === 68 && r[e + 2] === 73 && r[e + 3] < 255 && r[e + 4] < 255 && r[e + 6] < 128 && r[e + 7] < 128 && r[e + 8] < 128 && r[e + 9] < 128;
 }
 function ki(r, e) {
   const t = e;
   let i = 0;
-  for (; cn(r, e); ) {
+  for (; ln(r, e); ) {
     i += 10;
     const s = Ks(r, e + 6);
-    i += s, sl(r, e + 10) && (i += 10), e += i;
+    i += s, il(r, e + 10) && (i += 10), e += i;
   }
   if (i > 0) return r.subarray(t, t + i);
 }
-function ld(r) {
+function hd(r) {
   return Vs(r) ? r : r.byteOffset == 0 && r.byteLength == r.buffer.byteLength ? r.buffer : new Uint8Array(r).buffer;
 }
 function zs(r, e = 0, t = 1 / 0) {
-  return cd(r, e, t, Uint8Array);
+  return dd(r, e, t, Uint8Array);
 }
-function cd(r, e, t, i) {
-  const s = hd(r);
+function dd(r, e, t, i) {
+  const s = ud(r);
   let n = 1;
   "BYTES_PER_ELEMENT" in i && (n = i.BYTES_PER_ELEMENT);
-  const a = dd(r) ? r.byteOffset : 0, o = (a + r.byteLength) / n, l = (a + e) / n, c = Math.floor(Math.max(0, Math.min(l, o)));
+  const a = fd(r) ? r.byteOffset : 0, o = (a + r.byteLength) / n, l = (a + e) / n, c = Math.floor(Math.max(0, Math.min(l, o)));
   return new i(s, c, Math.floor(Math.min(c + Math.max(t, 0), o)) - c);
 }
-function hd(r) {
+function ud(r) {
   return Vs(r) ? r : r.buffer;
 }
-function dd(r) {
+function fd(r) {
   return r && Vs(r.buffer) && r.byteLength !== void 0 && r.byteOffset !== void 0;
 }
 function ze(r, e = !1) {
-  const t = e ? r.indexOf(0) : r.length, i = rd(new DataView(r.buffer, r.byteOffset, t), {
+  const t = e ? r.indexOf(0) : r.length, i = ad(new DataView(r.buffer, r.byteOffset, t), {
     encoding: cs
   });
   return e ? i : i.replace(/\0/g, "");
 }
-function ud(r) {
+function md(r) {
   const e = {
     key: r.type,
     description: "",
@@ -1862,9 +1863,9 @@ function ud(r) {
   if (a === -1) return;
   const o = ze(zs(r.data, 3 + i, a));
   let l;
-  return s === "-->" ? l = ze(zs(r.data, 4 + i + a)) : l = ld(r.data.subarray(4 + i + a)), e.mimeType = s, e.pictureType = n, e.description = o, e.data = l, e;
+  return s === "-->" ? l = ze(zs(r.data, 4 + i + a)) : l = hd(r.data.subarray(4 + i + a)), e.mimeType = s, e.pictureType = n, e.description = o, e.data = l, e;
 }
-function fd(r) {
+function gd(r) {
   if (r.size < 2) return;
   const e = ze(r.data, !0), t = new Uint8Array(r.data.subarray(e.length + 1));
   return {
@@ -1873,7 +1874,7 @@ function fd(r) {
     data: t.buffer
   };
 }
-function md(r) {
+function pd(r) {
   if (r.size < 2) return;
   if (r.type === "TXXX") {
     let t = 1;
@@ -1895,7 +1896,7 @@ function md(r) {
     data: e
   };
 }
-function gd(r) {
+function yd(r) {
   if (r.type === "WXXX") {
     if (r.size < 2) return;
     let t = 1;
@@ -1915,10 +1916,10 @@ function gd(r) {
     data: e
   };
 }
-function pd(r) {
-  return r.type === "PRIV" ? fd(r) : r.type[0] === "W" ? gd(r) : r.type === "APIC" ? ud(r) : md(r);
+function vd(r) {
+  return r.type === "PRIV" ? gd(r) : r.type[0] === "W" ? yd(r) : r.type === "APIC" ? md(r) : pd(r);
 }
-function yd(r) {
+function Ed(r) {
   const e = String.fromCharCode(r[0], r[1], r[2], r[3]), t = Ks(r, 4), i = 10;
   return {
     type: e,
@@ -1926,35 +1927,35 @@ function yd(r) {
     data: r.subarray(i, i + t)
   };
 }
-const Vi = 10, vd = 10;
-function rl(r) {
+const Vi = 10, Td = 10;
+function sl(r) {
   let e = 0;
   const t = [];
-  for (; cn(r, e); ) {
+  for (; ln(r, e); ) {
     const i = Ks(r, e + 6);
     r[e + 5] >> 6 & 1 && (e += Vi), e += Vi;
     const s = e + i;
-    for (; e + vd < s; ) {
-      const n = yd(r.subarray(e)), a = pd(n);
+    for (; e + Td < s; ) {
+      const n = Ed(r.subarray(e)), a = vd(n);
       a && t.push(a), e += n.size + Vi;
     }
-    sl(r, e) && (e += Vi);
+    il(r, e) && (e += Vi);
   }
   return t;
 }
-function nl(r) {
+function rl(r) {
   return r && r.key === "PRIV" && r.info === "com.apple.streaming.transportStreamTimestamp";
 }
-function Ed(r) {
+function Sd(r) {
   if (r.data.byteLength === 8) {
     const e = new Uint8Array(r.data), t = e[3] & 1;
     let i = (e[4] << 23) + (e[5] << 15) + (e[6] << 7) + e[7];
     return i /= 45, t && (i += 4772185884e-2), Math.round(i);
   }
 }
-function hn(r) {
-  const e = rl(r);
-  for (const t of e) if (nl(t)) return Ed(t);
+function cn(r) {
+  const e = sl(r);
+  for (const t of e) if (rl(t)) return Sd(t);
 }
 function _e(r) {
   let e = "";
@@ -1964,10 +1965,10 @@ function _e(r) {
   }
   return e;
 }
-function al(r) {
+function nl(r) {
   return Uint8Array.from(r.replace(/^0x/, "").replace(/([\da-fA-F]{2}) ?/g, "0x$1 ").replace(/ +$/, "").split(" ")).buffer;
 }
-function dn(r) {
+function hn(r) {
   return Uint8Array.from(atob(r), (e) => e.charCodeAt(0));
 }
 function at(r) {
@@ -2015,13 +2016,13 @@ const ct = Math.pow(2, 32) - 1, Z = {
   tkhd: 1953196132,
   vmhd: 1986881636,
   smhd: 1936549988
-}, ol = {
+}, al = {
   video: 1,
   audio: 2,
   id3: 3,
   text: 4
 };
-function ll(r, e) {
+function ol(r, e) {
   const t = r[e] << 8 | r[e + 1];
   return t < 0 ? 65536 + t : t;
 }
@@ -2029,7 +2030,7 @@ function K(r, e) {
   const t = r[e] << 24 | r[e + 1] << 16 | r[e + 2] << 8 | r[e + 3];
   return t < 0 ? 4294967296 + t : t;
 }
-function aa(r, e) {
+function na(r, e) {
   let t = K(r, e);
   return t *= Math.pow(2, 32), t += K(r, e + 4), t;
 }
@@ -2046,14 +2047,14 @@ function _r(r, e) {
 function Ie(r, e, t) {
   r[e] = t >> 24, r[e + 1] = t >> 16 & 255, r[e + 2] = t >> 8 & 255, r[e + 3] = t & 255;
 }
-function oa(r, e, t) {
+function aa(r, e, t) {
   const i = e.byteOffset - r.byteOffset - 8, s = 8 + t, n = e.byteLength + 8 - s;
   n < 8 || (Ie(r, i, s), Ie(r, i + s, n), Ie(r, i + s + 4, Z.free));
 }
 function kr(r, e) {
   return [r.byteOffset - e - 8, r.byteOffset - e + r.byteLength];
 }
-function cl(r, e) {
+function ll(r, e) {
   e.sort((o, l) => o[0] - l[0]);
   const t = e.reduce((o, [l, c]) => o + c - l, 0), i = new Uint8Array(r.byteLength - t);
   let s = 0, n = 0;
@@ -2067,7 +2068,7 @@ function cl(r, e) {
     droppedBefore: (o) => e.reduce((l, [c, h]) => h <= o ? l + h - c : l, 0)
   };
 }
-function Td(r) {
+function bd(r) {
   const e = J(r, ["moov"]);
   if (e.length !== 1 || J(r, ["moof"]).length)
     return null;
@@ -2075,8 +2076,8 @@ function Td(r) {
   let n = !1;
   const a = J(e[0], ["trak"]);
   for (let f = 0; f < a.length; f++) {
-    const m = a[f], p = J(m, ["mdia", "hdlr"])[0];
-    if ((p ? at(p.subarray(8, 12)) : "") === "vide") {
+    const m = a[f], g = J(m, ["mdia", "hdlr"])[0];
+    if ((g ? at(g.subarray(8, 12)) : "") === "vide") {
       n = !0;
       continue;
     }
@@ -2093,22 +2094,22 @@ function Td(r) {
   if (o) {
     const f = J(o, ["trex"]);
     for (let m = 0; m < f.length; m++) {
-      const p = f[m];
-      s.indexOf(K(p, 4)) !== -1 && (i.push(kr(p, t)), l += p.byteLength + 8);
+      const g = f[m];
+      s.indexOf(K(g, 4)) !== -1 && (i.push(kr(g, t)), l += g.byteLength + 8);
     }
   }
   const {
     result: c,
     dropped: h,
     droppedBefore: d
-  } = cl(r, i), u = e[0].byteOffset - t - 8;
+  } = ll(r, i), u = e[0].byteOffset - t - 8;
   if (Ie(c, u, e[0].byteLength + 8 - h), o && l) {
     const f = o.byteOffset - t - 8;
     Ie(c, f - d(f), o.byteLength + 8 - l);
   }
   return c;
 }
-function Sd(r, e, t, i, s) {
+function xd(r, e, t, i, s) {
   if (t < 1)
     return null;
   const n = J(r, ["moof"]);
@@ -2116,44 +2117,44 @@ function Sd(r, e, t, i, s) {
     return null;
   const a = n[0], o = r.byteOffset, l = [], c = [], h = J(a, ["traf"]);
   let d = !0;
-  for (let p = 0; p < h.length; p++) {
-    const g = h[p], v = J(g, ["tfhd"])[0];
+  for (let g = 0; g < h.length; g++) {
+    const p = h[g], v = J(p, ["tfhd"])[0];
     if (!v)
       return null;
-    K(v, 4) === e ? (l.push(g), K(v, 0) & 131072 || (d = !1)) : c.push(kr(g, o));
+    K(v, 4) === e ? (l.push(p), K(v, 0) & 131072 || (d = !1)) : c.push(kr(p, o));
   }
   if (!l.length || c.length && !d)
     return null;
   if (i !== void 0) {
-    let p = t;
+    let g = t;
     for (let v = 0; v < l.length; v++) {
       const T = l[v];
       let E = 0;
       const S = J(T, ["trun"]);
-      for (let x = 0; x < S.length; x++) {
-        const w = S[x], L = Math.min(p, K(w, 4));
-        if (L) {
-          Ie(r, w.byteOffset - o + 4, L);
-          const I = K(w, 0) & 16777215, _ = (I & 256 ? 4 : 0) + (I & 512 ? 4 : 0) + (I & 1024 ? 4 : 0) + (I & 2048 ? 4 : 0);
-          oa(r, w, 8 + (I & 1 ? 4 : 0) + (I & 4 ? 4 : 0) + L * _);
+      for (let A = 0; A < S.length; A++) {
+        const R = S[A], w = Math.min(g, K(R, 4));
+        if (w) {
+          Ie(r, R.byteOffset - o + 4, w);
+          const I = K(R, 0) & 16777215, _ = (I & 256 ? 4 : 0) + (I & 512 ? 4 : 0) + (I & 1024 ? 4 : 0) + (I & 2048 ? 4 : 0);
+          aa(r, R, 8 + (I & 1 ? 4 : 0) + (I & 4 ? 4 : 0) + w * _);
         } else
-          Ie(r, w.byteOffset - o - 4, Z.free);
-        p -= L, E += L;
+          Ie(r, R.byteOffset - o - 4, Z.free);
+        g -= w, E += w;
       }
       const b = J(T, ["senc"])[0];
       b && Ie(r, b.byteOffset - o + 4, E);
-      const A = J(T, ["saiz"])[0];
-      if (A) {
-        const x = A[1] << 16 | A[2] << 8 | A[3];
-        let w = 4;
-        x & 1 && (w += 8);
-        const L = A[w];
-        w += 1, Ie(r, A.byteOffset - o + w, E), oa(r, A, w + 4 + (L === 0 ? E : 0));
+      const x = J(T, ["saiz"])[0];
+      if (x) {
+        const A = x[1] << 16 | x[2] << 8 | x[3];
+        let R = 4;
+        A & 1 && (R += 8);
+        const w = x[R];
+        R += 1, Ie(r, x.byteOffset - o + R, E), aa(r, x, R + 4 + (w === 0 ? E : 0));
       }
     }
-    const g = J(r, ["mdat"]);
-    if (g.length === 1) {
-      const v = g[0].byteOffset - o - 8;
+    const p = J(r, ["mdat"]);
+    if (p.length === 1) {
+      const v = p[0].byteOffset - o - 8;
       Ie(r, v, i - v);
     }
   }
@@ -2163,21 +2164,21 @@ function Sd(r, e, t, i, s) {
       result: u,
       dropped: f,
       droppedBefore: m
-    } = cl(r, c)), Ie(u, a.byteOffset - o - 8, a.byteLength + 8 - f);
-    for (let p = 0; p < l.length; p++) {
-      const g = l[p], v = m(g.byteOffset - o), T = J(g, ["trun"]);
+    } = ll(r, c)), Ie(u, a.byteOffset - o - 8, a.byteLength + 8 - f);
+    for (let g = 0; g < l.length; g++) {
+      const p = l[g], v = m(p.byteOffset - o), T = J(p, ["trun"]);
       for (let E = 0; E < T.length; E++) {
         const S = T[E];
         K(S, 0) & 1 && Ie(u, S.byteOffset - o - v + 8, K(S, 8) - f);
       }
       if (v) {
-        const E = J(g, ["saio"]);
+        const E = J(p, ["saio"]);
         for (let S = 0; S < E.length; S++) {
-          const b = E[S], A = b[0] === 0 ? 4 : 8;
-          let x = K(b, 0) & 1 ? 12 : 4, w = K(b, x);
-          for (x += 4; w--; x += A) {
-            const L = x + A - 4;
-            Ie(u, b.byteOffset - o - v + L, K(b, L) - v);
+          const b = E[S], x = b[0] === 0 ? 4 : 8;
+          let A = K(b, 0) & 1 ? 12 : 4, R = K(b, A);
+          for (A += 4; R--; A += x) {
+            const w = A + x - 4;
+            Ie(u, b.byteOffset - o - v + w, K(b, w) - v);
           }
         }
       }
@@ -2185,14 +2186,14 @@ function Sd(r, e, t, i, s) {
   }
   if (s) {
     const {
-      durationOffset: p,
-      value: g
+      durationOffset: g,
+      value: p
     } = s;
-    Ie(u, p - m(p), g);
+    Ie(u, g - m(g), p);
   }
   return i !== void 0 ? u.subarray(0, i - f) : u;
 }
-function bd(r, e) {
+function Ad(r, e) {
   const t = r.byteLength;
   for (let i = 0; i < t; ) {
     const s = K(r, i);
@@ -2204,31 +2205,31 @@ function bd(r, e) {
 }
 function J(r, e) {
   const t = [];
-  return e.length && hl(r, e, 0, 0, r.byteLength, t), t;
+  return e.length && cl(r, e, 0, 0, r.byteLength, t), t;
 }
-function hl(r, e, t, i, s, n) {
+function cl(r, e, t, i, s, n) {
   const a = e[t];
   if (a?.length !== 4)
     return;
   const o = a.charCodeAt(0), l = a.charCodeAt(1), c = a.charCodeAt(2), h = a.charCodeAt(3), d = e.length - 1;
   for (let u = i; u < s; ) {
-    const f = u + 8 <= s, m = u + 4 <= s ? r[u] * 16777216 + (r[u + 1] << 16 | r[u + 2] << 8 | r[u + 3]) : K(r, u), p = m > 1 ? u + m : s;
+    const f = u + 8 <= s, m = u + 4 <= s ? r[u] * 16777216 + (r[u + 1] << 16 | r[u + 2] << 8 | r[u + 3]) : K(r, u), g = m > 1 ? u + m : s;
     if (f && r[u + 4] === o && r[u + 5] === l && r[u + 6] === c && r[u + 7] === h) {
-      const g = Math.min(p, s);
-      t === d ? n.push(r.subarray(u + 8, g)) : hl(r, e, t + 1, u + 8, g, n);
+      const p = Math.min(g, s);
+      t === d ? n.push(r.subarray(u + 8, p)) : cl(r, e, t + 1, u + 8, p, n);
     }
-    u = p;
+    u = g;
   }
 }
-function xd(r) {
+function Id(r) {
   const e = [], t = r[0];
   let i = 8;
   const s = K(r, i);
   i += 4;
   let n = 0, a = 0;
-  t === 0 ? (n = K(r, i), a = K(r, i + 4), i += 8) : (n = aa(r, i), a = aa(r, i + 8), i += 16), i += 2;
+  t === 0 ? (n = K(r, i), a = K(r, i + 4), i += 8) : (n = na(r, i), a = na(r, i + 8), i += 16), i += 2;
   let o = r.length + a;
-  const l = ll(r, i);
+  const l = ol(r, i);
   i += 2;
   for (let c = 0; c < l; c++) {
     let h = i;
@@ -2257,7 +2258,7 @@ function xd(r) {
     references: e
   };
 }
-function dl(r) {
+function hl(r) {
   const e = [], t = J(r, ["moov", "trak"]);
   for (let s = 0; s < t.length; s++) {
     const n = t[s], a = J(n, ["tkhd"])[0];
@@ -2271,18 +2272,18 @@ function dl(r) {
           const u = at(d.subarray(8, 12)), f = {
             soun: ve.AUDIO,
             vide: ve.VIDEO
-          }[u], m = J(n, ["mdia", "minf", "stbl", "stsd"])[0], p = Ad(m);
+          }[u], m = J(n, ["mdia", "minf", "stbl", "stsd"])[0], g = Rd(m);
           f ? (e[l] = {
             timescale: h,
             type: f,
-            stsd: p
+            stsd: g
           }, e[f] = j({
             timescale: h,
             id: l
-          }, p)) : e[l] = {
+          }, g)) : e[l] = {
             timescale: h,
             type: u,
-            stsd: p
+            stsd: g
           };
         }
       }
@@ -2297,7 +2298,7 @@ function dl(r) {
     });
   }), e;
 }
-function Ad(r) {
+function Rd(r) {
   const e = r.subarray(8), t = e.subarray(86), i = at(e.subarray(4, 8));
   let s = i, n;
   const a = i === "enca" || i === "encv";
@@ -2321,7 +2322,7 @@ function Ad(r) {
     case "avc3":
     case "avc4": {
       const l = J(t, ["avcC"])[0];
-      l && l.length > 3 && (s += "." + Wi(l[1]) + Wi(l[2]) + Wi(l[3]), n = qi(o === "avc1" ? "dva1" : "dvav", t));
+      l && l.length > 3 && (s += "." + qi(l[1]) + qi(l[2]) + qi(l[3]), n = Wi(o === "avc1" ? "dva1" : "dvav", t));
       break;
     }
     case "mp4a": {
@@ -2337,7 +2338,7 @@ function Ad(r) {
         h = Qs(c, h);
         const u = c[h++];
         if (u === 64)
-          s += "." + Wi(u);
+          s += "." + qi(u);
         else
           break;
         if (h += 12, c[h++] !== 5)
@@ -2353,16 +2354,16 @@ function Ad(r) {
     case "hev1": {
       const l = J(t, ["hvcC"])[0];
       if (l && l.length > 12) {
-        const c = l[1], h = ["", "A", "B", "C"][c >> 6], d = c & 31, u = K(l, 2), f = (c & 32) >> 5 ? "H" : "L", m = l[12], p = l.subarray(6, 12);
-        s += "." + h + d, s += "." + Id(u).toString(16).toUpperCase(), s += "." + f + m;
-        let g = "";
-        for (let v = p.length; v--; ) {
-          const T = p[v];
-          (T || g) && (g = "." + T.toString(16).toUpperCase() + g);
+        const c = l[1], h = ["", "A", "B", "C"][c >> 6], d = c & 31, u = K(l, 2), f = (c & 32) >> 5 ? "H" : "L", m = l[12], g = l.subarray(6, 12);
+        s += "." + h + d, s += "." + wd(u).toString(16).toUpperCase(), s += "." + f + m;
+        let p = "";
+        for (let v = g.length; v--; ) {
+          const T = g[v];
+          (T || p) && (p = "." + T.toString(16).toUpperCase() + p);
         }
-        s += g;
+        s += p;
       }
-      n = qi(o == "hev1" ? "dvhe" : "dvh1", t);
+      n = Wi(o == "hev1" ? "dvhe" : "dvh1", t);
       break;
     }
     case "dvh1":
@@ -2370,7 +2371,7 @@ function Ad(r) {
     case "dvav":
     case "dva1":
     case "dav1": {
-      s = qi(s, t) || s;
+      s = Wi(s, t) || s;
       break;
     }
     case "vp09": {
@@ -2384,8 +2385,8 @@ function Ad(r) {
     case "av01": {
       const l = J(t, ["av1C"])[0];
       if (l && l.length > 2) {
-        const c = l[1] >>> 5, h = l[1] & 31, d = l[2] >>> 7 ? "H" : "M", u = (l[2] & 64) >> 6, f = (l[2] & 32) >> 5, m = c === 2 && u ? f ? 12 : 10 : u ? 10 : 8, p = (l[2] & 16) >> 4, g = (l[2] & 8) >> 3, v = (l[2] & 4) >> 2, T = l[2] & 3;
-        s += "." + c + "." + ht(h) + d + "." + ht(m) + "." + p + "." + g + v + T + "." + ht(1) + "." + ht(1) + "." + ht(1) + "." + 0, n = qi("dav1", t);
+        const c = l[1] >>> 5, h = l[1] & 31, d = l[2] >>> 7 ? "H" : "M", u = (l[2] & 64) >> 6, f = (l[2] & 32) >> 5, m = c === 2 && u ? f ? 12 : 10 : u ? 10 : 8, g = (l[2] & 16) >> 4, p = (l[2] & 8) >> 3, v = (l[2] & 4) >> 2, T = l[2] & 3;
+        s += "." + c + "." + ht(h) + d + "." + ht(m) + "." + g + "." + p + v + T + "." + ht(1) + "." + ht(1) + "." + ht(1) + "." + 0, n = Wi("dav1", t);
       }
       break;
     }
@@ -2396,14 +2397,14 @@ function Ad(r) {
     supplemental: n
   };
 }
-function qi(r, e) {
+function Wi(r, e) {
   const t = J(e, ["dvvC"]), i = t.length ? t[0] : J(e, ["dvcC"])[0];
   if (i) {
     const s = i[2] >> 1 & 127, n = i[2] << 5 & 32 | i[3] >> 3 & 31;
     return r + "." + ht(s) + "." + ht(n);
   }
 }
-function Id(r) {
+function wd(r) {
   let e = 0;
   for (let t = 0; t < 32; t++)
     e |= (r >> t & 1) << 31 - t;
@@ -2415,26 +2416,26 @@ function Qs(r, e) {
     ;
   return e;
 }
-function Wi(r) {
+function qi(r) {
   return ("0" + r.toString(16).toUpperCase()).slice(-2);
 }
 function ht(r) {
   return (r < 10 ? "0" : "") + r;
 }
-function Rd(r, e) {
+function Ld(r, e) {
   if (!r || !e)
     return;
   const t = e.keyId;
-  t?.byteLength === 16 && e.isCommonEncryption && ul(r, (i, s) => {
+  t?.byteLength === 16 && e.isCommonEncryption && dl(r, (i, s) => {
     const n = i.subarray(8, 24);
     n.some((a) => a !== 0) || (fe.log(`[eme] Patching keyId in 'enc${s ? "a" : "v"}>sinf>>tenc' box: ${_e(n)} -> ${_e(t)}`), i.set(t, 8));
   });
 }
-function wd(r) {
+function _d(r) {
   const e = [];
-  return ul(r, (t) => e.push(t.subarray(8, 24))), e;
+  return dl(r, (t) => e.push(t.subarray(8, 24))), e;
 }
-function ul(r, e) {
+function dl(r, e) {
   J(r, ["moov", "trak"]).forEach((i) => {
     const s = J(i, ["mdia", "minf", "stbl", "stsd"])[0];
     if (!s) return;
@@ -2444,13 +2445,13 @@ function ul(r, e) {
     o || (a = J(n, ["encv"])), a.forEach((l) => {
       const c = o ? l.subarray(28) : l.subarray(78);
       J(c, ["sinf"]).forEach((d) => {
-        const u = fl(d);
+        const u = ul(d);
         u && e(u, o);
       });
     });
   });
 }
-function fl(r) {
+function ul(r) {
   const e = J(r, ["schm"])[0];
   if (e) {
     const t = at(e.subarray(4, 8));
@@ -2461,11 +2462,11 @@ function fl(r) {
     }
   }
 }
-let la;
-function Ld(r) {
-  return typeof TextDecoder > "u" ? ze(r) : (la || (la = new TextDecoder("utf-8"))).decode(r).replace(/\0/g, "");
+let oa;
+function kd(r) {
+  return typeof TextDecoder > "u" ? ze(r) : (oa || (oa = new TextDecoder("utf-8"))).decode(r).replace(/\0/g, "");
 }
-function _d(r) {
+function Dd(r) {
   const e = r.byteLength, t = [];
   for (let i = 0; i < e; ) {
     const s = i + 8 <= e, n = i + 4 <= e ? r[i] * 16777216 + (r[i + 1] << 16 | r[i + 2] << 8 | r[i + 3]) : K(r, i), a = n > 1 ? i + n : e;
@@ -2476,20 +2477,20 @@ function _d(r) {
         if (c && r[l + 4] === 116 && r[l + 5] === 114 && r[l + 6] === 97 && r[l + 7] === 102) {
           const u = Math.min(d, o);
           let f, m;
-          const p = [];
-          for (let g = l + 8; g < u; ) {
-            const v = g + 8 <= u, T = g + 4 <= u ? r[g] * 16777216 + (r[g + 1] << 16 | r[g + 2] << 8 | r[g + 3]) : K(r, g), E = T > 1 ? g + T : u;
-            if (v && r[g + 4] === 116) {
+          const g = [];
+          for (let p = l + 8; p < u; ) {
+            const v = p + 8 <= u, T = p + 4 <= u ? r[p] * 16777216 + (r[p + 1] << 16 | r[p + 2] << 8 | r[p + 3]) : K(r, p), E = T > 1 ? p + T : u;
+            if (v && r[p + 4] === 116) {
               const S = Math.min(E, u);
-              r[g + 5] === 102 && r[g + 6] === 104 && r[g + 7] === 100 ? m || (m = r.subarray(g + 8, S)) : r[g + 5] === 102 && r[g + 6] === 100 && r[g + 7] === 116 ? f || (f = r.subarray(g + 8, S)) : r[g + 5] === 114 && r[g + 6] === 117 && r[g + 7] === 110 && p.push(r.subarray(g + 8, S));
+              r[p + 5] === 102 && r[p + 6] === 104 && r[p + 7] === 100 ? m || (m = r.subarray(p + 8, S)) : r[p + 5] === 102 && r[p + 6] === 100 && r[p + 7] === 116 ? f || (f = r.subarray(p + 8, S)) : r[p + 5] === 114 && r[p + 6] === 117 && r[p + 7] === 110 && g.push(r.subarray(p + 8, S));
             }
-            g = E;
+            p = E;
           }
           t.push({
             moofOffset: r.byteOffset + i,
             tfdt: f,
             tfhd: m,
-            truns: p
+            truns: g
           });
         }
         l = d;
@@ -2499,11 +2500,11 @@ function _d(r) {
   }
   return t;
 }
-function kd(r, e, t, i, s = !0) {
-  return ml(r, e, i, s);
+function Cd(r, e, t, i, s = !0) {
+  return fl(r, e, i, s);
 }
-function Dd(r, e, t, i, s = !1) {
-  const n = [], a = e.samples, o = ml(a, t, i, s, {
+function Pd(r, e, t, i, s = !1) {
+  const n = [], a = e.samples, o = fl(a, t, i, s, {
     isHEVCFlavor: Gi(e.codec),
     samples: n,
     timeOffset: r,
@@ -2518,20 +2519,20 @@ function Dd(r, e, t, i, s = !1) {
     }
   };
 }
-function ml(r, e, t, i, s) {
+function fl(r, e, t, i, s) {
   const n = {};
   let a = !1;
-  const o = _d(r), l = r.byteLength;
+  const o = Dd(r), l = r.byteLength;
   for (let d = 0; d < o.length; d++) {
     const {
       moofOffset: u,
       tfdt: f,
       tfhd: m,
-      truns: p
-    } = o[d], g = K(m, 4), v = e[g];
+      truns: g
+    } = o[d], p = K(m, 4), v = e[p];
     if (!v)
       continue;
-    const T = n[g] || (n[g] = {
+    const T = n[p] || (n[p] = {
       start: NaN,
       duration: 0,
       sampleCount: 0,
@@ -2544,34 +2545,34 @@ function ml(r, e, t, i, s) {
       const M = f[0];
       E = K(f, 4), M === 1 && (E === ct ? t.warn("[mp4-demuxer]: Ignoring assumed invalid signed 64-bit track fragment decode time") : (E *= ct + 1, E += K(f, 8))), U(E) && (!U(T.start) || E < T.start) && (T.start = E), s && U(E) && (s.timeOffset = E / s.timescale);
     }
-    const S = s?.trackId === g && v.type === ve.VIDEO, b = v.default, A = K(m, 0) & 16777215;
-    let x = b?.duration || 0, w, L = b?.sampleSize || 0, I = 8;
-    A & 1 && (I += 8), A & 2 && (I += 4), A & 8 && (x = K(m, I), w = m.byteOffset - r.byteOffset + I, I += 4), A & 16 && (L = K(m, I));
+    const S = s?.trackId === p && v.type === ve.VIDEO, b = v.default, x = K(m, 0) & 16777215;
+    let A = b?.duration || 0, R, w = b?.sampleSize || 0, I = 8;
+    x & 1 && (I += 8), x & 2 && (I += 4), x & 8 && (A = K(m, I), R = m.byteOffset - r.byteOffset + I, I += 4), x & 16 && (w = K(m, I));
     let _ = 0;
-    const D = (A & 1) !== 0, $ = !D && (A & 131072) !== 0;
+    const D = (x & 1) !== 0, $ = !D && (x & 131072) !== 0;
     D ? (_ = K(m, 8), _ *= Math.pow(2, 32), _ += K(m, 12)) : $ && (_ = u);
-    let H = E || 0, B = 0, C = x;
-    for (let M = 0; M < p.length; M++) {
-      const P = p[M], F = K(P, 4), V = T.sampleCount;
+    let H = E || 0, B = 0, C = A;
+    for (let M = 0; M < g.length; M++) {
+      const P = g[M], F = K(P, 4), V = T.sampleCount;
       T.sampleCount += F;
       const O = P[3] & 1;
       let N = 0;
-      const z = P[3] & 4, W = P[2] & 1, ie = P[2] & 2, Q = P[2] & 4, he = P[2] & 8;
-      let se = 8;
-      O && (N = _r(P, se), se += 4), z && (!(P[se + 1] & 1) && T.keyFrameIndex === void 0 && (T.keyFrameIndex = V), se += 4);
-      let de = _ + N;
+      const z = P[3] & 4, q = P[2] & 1, se = P[2] & 2, Q = P[2] & 4, he = P[2] & 8;
+      let ne = 8;
+      O && (N = _r(P, ne), ne += 4), z && (!(P[ne + 1] & 1) && T.keyFrameIndex === void 0 && (T.keyFrameIndex = V), ne += 4);
+      let ue = _ + N;
       if (!i && P[1] === 0 && P[2] === 6 && P[3] === 1) {
         var c, h;
-        const Ce = H, Re = de, It = se;
-        let te = -1, ee = 0, re = 0, we = (c = s?.timeOffset) != null ? c : 0;
-        const Ae = x / ((h = s?.timescale) != null ? h : 1), Ne = s?.isHEVCFlavor === !0, He = Ne ? 2 : 1;
+        const Ce = H, Re = ue, It = ne;
+        let te = -1, ee = 0, ae = 0, we = (c = s?.timeOffset) != null ? c : 0;
+        const Ae = A / ((h = s?.timescale) != null ? h : 1), Ne = s?.isHEVCFlavor === !0, He = Ne ? 2 : 1;
         for (let $e = 0; $e < F; $e++) {
-          const Ue = P[se] === 0 ? P[se + 1] << 16 | P[se + 2] << 8 | P[se + 3] : K(P, se), Ve = te === -1 && T.keyFrameIndex === void 0 && (P[se + 5] & 1) === 0;
-          se += 8;
-          const Rt = de + Ue;
+          const Ue = P[ne] === 0 ? P[ne + 1] << 16 | P[ne + 2] << 8 | P[ne + 3] : K(P, ne), Ve = te === -1 && T.keyFrameIndex === void 0 && (P[ne + 5] & 1) === 0;
+          ne += 8;
+          const Rt = ue + Ue;
           if (S) {
             if (Ue > 0) {
-              let ke = de;
+              let ke = ue;
               do {
                 const wt = r[ke] === 0 ? r[ke + 1] << 16 | r[ke + 2] << 8 | r[ke + 3] : K(r, ke);
                 ke += 4;
@@ -2581,56 +2582,56 @@ function ml(r, e, t, i, s) {
             }
             we += Ae;
           }
-          de = Rt, Ve && (te = $e, ee = de);
+          ue = Rt, Ve && (te = $e, ee = ue);
         }
-        if (de <= l)
-          re = F;
+        if (ue <= l)
+          ae = F;
         else {
           let $e = Re, Ue = It;
           for (let Ve = 0; Ve < F; Ve++) {
             const Rt = P[Ue] === 0 ? P[Ue + 1] << 16 | P[Ue + 2] << 8 | P[Ue + 3] : K(P, Ue);
             if ($e += Rt, $e > l)
               break;
-            re = Ve + 1, Ue += 8;
+            ae = Ve + 1, Ue += 8;
           }
         }
-        if (S && (s.timeOffset = we), te !== -1 && ee <= l && T.keyFrameIndex === void 0 && (T.keyFrameIndex = te, T.keyFrameStart = Ce + te * x), re) {
+        if (S && (s.timeOffset = we), te !== -1 && ee <= l && T.keyFrameIndex === void 0 && (T.keyFrameIndex = te, T.keyFrameStart = Ce + te * A), ae) {
           (!U(T.ptsMin) || Ce < T.ptsMin) && (T.ptsMin = Ce);
-          const $e = Ce + re * x;
+          const $e = Ce + ae * A;
           (!U(T.ptsMax) || $e > T.ptsMax) && (T.ptsMax = $e);
         }
-        const Ut = x * F;
+        const Ut = A * F;
         H = Ce + Ut, B += Ut;
         continue;
       }
       let pe, Ge;
       i && (pe = [], Ge = {
-        sampleOffset: de,
+        sampleOffset: ue,
         samples: pe,
-        defaultSampleDurationOffset: w
-      }, de <= l && T.trun.push(Ge));
+        defaultSampleDurationOffset: R
+      }, ue <= l && T.trun.push(Ge));
       let pt;
       for (let Ce = 0; Ce < F; Ce++) {
         let Re;
-        W ? (i && (Re = P.byteOffset - r.byteOffset + se), C = K(P, se), se += 4) : C = x, ie ? (pt = K(P, se), se += 4) : pt = L;
+        q ? (i && (Re = P.byteOffset - r.byteOffset + ne), C = K(P, ne), ne += 4) : C = A, se ? (pt = K(P, ne), ne += 4) : pt = w;
         let It, te;
-        Q && (te = P[se + 1] & 1 ? 1 : 0, i && (It = {
+        Q && (te = P[ne + 1] & 1 ? 1 : 0, i && (It = {
           isNonSync: te,
-          dependsOn: (P[se] & 3) === 1 ? 1 : 2
-        }), se += 4);
+          dependsOn: (P[ne] & 3) === 1 ? 1 : 2
+        }), ne += 4);
         let ee = 0;
-        if (he && (ee = P[0] === 0 ? K(P, se) : _r(P, se), se += 4), S) {
-          let re = de, we = 0;
+        if (he && (ee = P[0] === 0 ? K(P, ne) : _r(P, ne), ne += 4), S) {
+          let ae = ue, we = 0;
           for (; we < pt; ) {
-            const Ae = K(r, re);
-            re += 4, gl(s.isHEVCFlavor, r[re]) && Di(r.subarray(re, re + Ae), s.isHEVCFlavor ? 2 : 1, s.timeOffset + ee / s.timescale, s.samples), re += Ae, we += Ae + 4;
+            const Ae = K(r, ae);
+            ae += 4, ml(s.isHEVCFlavor, r[ae]) && Di(r.subarray(ae, ae + Ae), s.isHEVCFlavor ? 2 : 1, s.timeOffset + ee / s.timescale, s.samples), ae += Ae, we += Ae + 4;
           }
           s.timeOffset += C / s.timescale;
         }
-        if (de += pt, de <= l) {
+        if (ue += pt, ue <= l) {
           Ge && Re !== void 0 && (Ge.lastSampleDurationOffset = Re), te === 0 && T.keyFrameIndex === void 0 && (T.keyFrameIndex = Ce, T.keyFrameStart = H);
-          const re = H + ee;
-          (!U(T.ptsMin) || re < T.ptsMin) && (T.ptsMin = re), (!U(T.ptsMax) || re + C > T.ptsMax) && (T.ptsMax = re + C), pe && (pe[Ce] = {
+          const ae = H + ee;
+          (!U(T.ptsMin) || ae < T.ptsMin) && (T.ptsMin = ae), (!U(T.ptsMax) || ae + C > T.ptsMax) && (T.ptsMax = ae + C), pe && (pe[Ce] = {
             cts: ee,
             duration: C,
             flags: It,
@@ -2639,7 +2640,7 @@ function ml(r, e, t, i, s) {
         }
         H += C, B += C;
       }
-      !B && x && (B += x * F);
+      !B && A && (B += A * F);
     }
     T.duration += B, T.duration && (a = !0);
   }
@@ -2647,11 +2648,11 @@ function ml(r, e, t, i, s) {
     let d = 1 / 0, u = 0;
     const f = J(r, ["sidx"]);
     for (let m = 0; m < f.length; m++) {
-      const p = xd(f[m]);
-      if (p != null && p.references) {
-        d = Math.min(d, p.earliestPresentationTime / p.timescale);
-        const g = p.references.reduce((v, T) => v + T.info.duration || 0, 0);
-        u = Math.max(u, g + p.earliestPresentationTime / p.timescale);
+      const g = Id(f[m]);
+      if (g != null && g.references) {
+        d = Math.min(d, g.earliestPresentationTime / g.timescale);
+        const p = g.references.reduce((v, T) => v + T.info.duration || 0, 0);
+        u = Math.max(u, p + g.earliestPresentationTime / g.timescale);
       }
     }
     u && U(u) && Object.keys(n).forEach((m) => {
@@ -2660,7 +2661,7 @@ function ml(r, e, t, i, s) {
   }
   return n;
 }
-function Cd(r) {
+function Md(r) {
   const e = {
     valid: null,
     remainder: null
@@ -2674,7 +2675,7 @@ function Xe(r, e) {
   const t = new Uint8Array(r.length + e.length);
   return t.set(r), t.set(e, r.length), t;
 }
-function Pd(r, e) {
+function Od(r, e) {
   const t = [], i = e.samples, s = e.timescale, n = e.id;
   let a = !1;
   return J(i, ["moof"]).map((l) => {
@@ -2682,19 +2683,19 @@ function Pd(r, e) {
     J(l, ["traf"]).map((d) => {
       const u = J(d, ["tfdt"]).map((f) => {
         const m = f[0];
-        let p = K(f, 4);
-        return m === 1 && (p *= Math.pow(2, 32), p += K(f, 8)), p / s;
+        let g = K(f, 4);
+        return m === 1 && (g *= Math.pow(2, 32), g += K(f, 8)), g / s;
       })[0];
       return u !== void 0 && (r = u), J(d, ["tfhd"]).map((f) => {
-        const m = K(f, 4), p = K(f, 0) & 16777215, g = (p & 1) !== 0;
+        const m = K(f, 4), g = K(f, 0) & 16777215, p = (g & 1) !== 0;
         let v = 0;
-        const T = (p & 2) !== 0, E = (p & 8) !== 0;
+        const T = (g & 2) !== 0, E = (g & 8) !== 0;
         let S = 0;
-        const b = (p & 16) !== 0;
-        let A = 0;
-        const x = (p & 32) !== 0, w = !g && (p & 131072) !== 0;
-        let L = 8;
-        m === n && (g ? (v = K(f, L), L += 4, v *= Math.pow(2, 32), v += K(f, L), L += 4) : w && (v = c), T && (L += 4), E && (S = K(f, L), L += 4), b && (A = K(f, L), L += 4), x && (L += 4), e.type === "video" && (a = Gi(e.codec)), J(d, ["trun"]).map((I) => {
+        const b = (g & 16) !== 0;
+        let x = 0;
+        const A = (g & 32) !== 0, R = !p && (g & 131072) !== 0;
+        let w = 8;
+        m === n && (p ? (v = K(f, w), w += 4, v *= Math.pow(2, 32), v += K(f, w), w += 4) : R && (v = c), T && (w += 4), E && (S = K(f, w), w += 4), b && (x = K(f, w), w += 4), A && (w += 4), e.type === "video" && (a = Gi(e.codec)), J(d, ["trun"]).map((I) => {
           const _ = I[0], D = K(I, 0) & 16777215, $ = (D & 1) !== 0;
           let H = 0;
           const B = (D & 4) !== 0, C = (D & 256) !== 0;
@@ -2704,19 +2705,19 @@ function Pd(r, e) {
           const V = (D & 1024) !== 0, O = (D & 2048) !== 0;
           let N = 0;
           const z = K(I, 4);
-          let W = 8;
-          $ && (H = K(I, W), W += 4), B && (W += 4);
-          let ie = v + H;
+          let q = 8;
+          $ && (H = K(I, q), q += 4), B && (q += 4);
+          let se = v + H;
           for (let Q = 0; Q < z; Q++) {
-            if (C ? (M = K(I, W), W += 4) : M = S, P ? (F = K(I, W), W += 4) : F = A, V && (W += 4), O && (_ === 0 ? N = K(I, W) : N = _r(I, W), W += 4), e.type === ve.VIDEO) {
+            if (C ? (M = K(I, q), q += 4) : M = S, P ? (F = K(I, q), q += 4) : F = x, V && (q += 4), O && (_ === 0 ? N = K(I, q) : N = _r(I, q), q += 4), e.type === ve.VIDEO) {
               let he = 0;
               for (; he < F; ) {
-                const se = K(i, ie);
-                if (ie += 4, gl(a, i[ie])) {
-                  const de = i.subarray(ie, ie + se);
-                  Di(de, a ? 2 : 1, r + N / s, t);
+                const ne = K(i, se);
+                if (se += 4, ml(a, i[se])) {
+                  const ue = i.subarray(se, se + ne);
+                  Di(ue, a ? 2 : 1, r + N / s, t);
                 }
-                ie += se, he += se + 4;
+                se += ne, he += ne + 4;
               }
             }
             r += M / s;
@@ -2733,7 +2734,7 @@ function Gi(r) {
   return e === "hvc1" || e === "hev1" || // Dolby Vision
   e === "dvh1" || e === "dvhe";
 }
-function gl(r, e) {
+function ml(r, e) {
   if (r) {
     const t = e >> 1 & 63;
     return t === 39 || t === 40;
@@ -2741,7 +2742,7 @@ function gl(r, e) {
     return (e & 31) === 6;
 }
 function Di(r, e, t, i) {
-  const s = pl(r);
+  const s = gl(r);
   let n = 0;
   n += e;
   let a = 0, o = 0, l = 0;
@@ -2768,15 +2769,15 @@ function Di(r, e, t, i) {
     }
     if (a === 4) {
       if (s[h++] === 181) {
-        const u = ll(s, h);
+        const u = ol(s, h);
         if (h += 2, u === 49) {
           const f = K(s, h);
           if (h += 4, f === 1195456820) {
             const m = s[h++];
             if (m === 3) {
-              const p = s[h++], g = 31 & p, v = 64 & p, T = v ? 2 + g * 3 : 0, E = new Uint8Array(T);
+              const g = s[h++], p = 31 & g, v = 64 & g, T = v ? 2 + p * 3 : 0, E = new Uint8Array(T);
               if (v) {
-                E[0] = p;
+                E[0] = g;
                 for (let S = 1; S < T; S++)
                   E[S] = s[h++];
               }
@@ -2793,8 +2794,8 @@ function Di(r, e, t, i) {
     } else if (a === 5 && o > 16) {
       const d = [];
       for (let m = 0; m < 16; m++) {
-        const p = s[h++].toString(16);
-        d.push(p.length == 1 ? "0" + p : p), (m === 3 || m === 5 || m === 7 || m === 9) && d.push("-");
+        const g = s[h++].toString(16);
+        d.push(g.length == 1 ? "0" + g : g), (m === 3 || m === 5 || m === 7 || m === 9) && d.push("-");
       }
       const u = o - 16, f = new Uint8Array(u);
       for (let m = 0; m < u; m++)
@@ -2803,13 +2804,13 @@ function Di(r, e, t, i) {
         payloadType: a,
         pts: t,
         uuid: d.join(""),
-        userData: Ld(f),
+        userData: kd(f),
         userDataBytes: f
       });
     }
   }
 }
-function pl(r) {
+function gl(r) {
   const e = r.byteLength;
   let t, i = r.indexOf(3, 3);
   for (; i !== -1; )
@@ -2822,7 +2823,7 @@ function pl(r) {
     o === t[a] && (o++, a++), n[l] = r[o];
   return n;
 }
-function Md(r) {
+function $d(r) {
   const e = r[0];
   let t = "", i = "", s = 0, n = 0, a, o = 0, l = 0, c = 4;
   if (e === 0) {
@@ -2833,7 +2834,7 @@ function Md(r) {
     const d = K(r, c);
     c += 4;
     const u = K(r, c);
-    c += 4, a = 2 ** 32 * d + u, Bh(a) || (a = Number.MAX_SAFE_INTEGER, fe.warn("Presentation time exceeds safe integer limit and wrapped to max safe integer in parsing emsg box")), o = K(r, c), c += 4, l = K(r, c), c += 4;
+    c += 4, a = 2 ** 32 * d + u, Hh(a) || (a = Number.MAX_SAFE_INTEGER, fe.warn("Presentation time exceeds safe integer limit and wrapped to max safe integer in parsing emsg box")), o = K(r, c), c += 4, l = K(r, c), c += 4;
     const f = Ki(r, c), m = f !== null ? Ki(r, c + f.length) : null;
     f !== null && (t = f, c += f.length), m !== null ? (i = m, c += m.length) : (fe.warn(`Unterminated ${f === null ? "scheme_id_uri" : "value"} in parsing emsg box: version 1 box ends inside a string, dropping its ${f === null ? "strings and payload" : "value and payload"}`), c = r.length);
   }
@@ -2849,7 +2850,7 @@ function Md(r) {
     payload: h
   };
 }
-function Od(r, ...e) {
+function Fd(r, ...e) {
   const t = e.length;
   let i = 8, s = t;
   for (; s--; )
@@ -2859,7 +2860,7 @@ function Od(r, ...e) {
     n.set(e[s], i), i += e[s].byteLength;
   return n;
 }
-function $d(r, e, t) {
+function Nd(r, e, t) {
   if (r.byteLength !== 16)
     throw new RangeError("Invalid system id");
   let i, s;
@@ -2867,7 +2868,7 @@ function $d(r, e, t) {
   let n;
   i > 0 ? (n = new Uint8Array(4), e.length > 0 && new DataView(n.buffer).setUint32(0, e.length, !1)) : n = new Uint8Array();
   const a = new Uint8Array(4);
-  return t.byteLength > 0 && new DataView(a.buffer).setUint32(0, t.byteLength, !1), Od(
+  return t.byteLength > 0 && new DataView(a.buffer).setUint32(0, t.byteLength, !1), Fd(
     [112, 115, 115, 104],
     new Uint8Array([
       i,
@@ -2884,19 +2885,19 @@ function $d(r, e, t) {
     t
   );
 }
-function yl(r) {
+function pl(r) {
   const e = [];
   if (r instanceof ArrayBuffer) {
     const t = r.byteLength;
     let i = 0;
     for (; i + 32 < t; ) {
-      const s = new DataView(r, i), n = Nd(s);
+      const s = new DataView(r, i), n = Bd(s);
       e.push(n), i += n.size;
     }
   }
   return e;
 }
-function Fd(r) {
+function Ud(r) {
   const e = [];
   for (let t = 0; t < r.length; ) {
     const i = r[t++], s = i & 7;
@@ -2923,7 +2924,7 @@ function Fd(r) {
   }
   return e;
 }
-function Nd(r) {
+function Bd(r) {
   const e = r.getUint32(0), t = r.byteOffset, i = r.byteLength;
   if (i < e)
     return {
@@ -2966,7 +2967,7 @@ function Nd(r) {
   return e - 32 < d ? {
     offset: t,
     size: e
-  } : (c = new Uint8Array(a, t + h + 4, d), n === 0 && (l = Fd(c)), {
+  } : (c = new Uint8Array(a, t + h + 4, d), n === 0 && (l = Ud(c)), {
     version: n,
     systemId: o,
     kids: l,
@@ -2975,16 +2976,16 @@ function Nd(r) {
     size: e
   });
 }
-const ci = vl("userAgent"), Ud = vl("vendor");
+const ci = yl("userAgent"), Gd = yl("vendor");
 let Xs, Zs, Js;
-function vl(r) {
+function yl(r) {
   try {
     return navigator[r] || "";
   } catch {
   }
   return "";
 }
-function Bd() {
+function Hd() {
   if (Js === void 0) {
     const r = ci.match(/Safari\/(\d+)/i);
     Js = r ? parseInt(r[1]) : 0;
@@ -2998,20 +2999,20 @@ function Ti() {
   }
   return Xs;
 }
-function Gd() {
+function Vd() {
   if (Zs === void 0) {
     const r = ci.match(/Firefox\/(\d+)/i);
     Zs = r ? parseInt(r[1]) : 0;
   }
   return Zs;
 }
-function El() {
+function vl() {
   return /\(Windows.+Firefox\//i.test(ci);
 }
-function Hd() {
-  return Ud.indexOf("Apple") > -1 || /iPhone|iPad|iPod/.test(ci);
+function Kd() {
+  return Gd.indexOf("Apple") > -1 || /iPhone|iPad|iPod/.test(ci);
 }
-function Vd() {
+function Wd() {
   return /Android/.test(ci);
 }
 const ni = {
@@ -3096,14 +3097,14 @@ const ni = {
     mjpg: 1
   }
 };
-function un(r, e) {
+function dn(r, e) {
   const t = ni[e];
   return !!t && !!t[r.slice(0, 4)];
 }
 function Ci(r, e, t = !0) {
-  return !r.split(",").some((i) => !fn(i, e, t));
+  return !r.split(",").some((i) => !un(i, e, t));
 }
-function fn(r, e, t = !0) {
+function un(r, e, t = !0) {
   var i;
   const s = Ft(t);
   return (i = s?.isTypeSupported(Pi(r, e))) != null ? i : !1;
@@ -3111,7 +3112,7 @@ function fn(r, e, t = !0) {
 function Pi(r, e) {
   return `${e}/mp4;codecs=${r}`;
 }
-function ca(r) {
+function la(r) {
   if (r) {
     const e = r.substring(0, 4);
     return ni.video[e];
@@ -3119,14 +3120,14 @@ function ca(r) {
   return 2;
 }
 function bs(r) {
-  const e = El();
+  const e = vl();
   return r.split(",").reduce((t, i) => {
     const n = e && Gi(i) ? 9 : ni.video[i];
     return n ? (n * 2 + t) / (t ? 3 : 2) : (ni.audio[i] + t) / (t ? 2 : 1);
   }, 0);
 }
 const er = {};
-function Kd(r, e = !0) {
+function qd(r, e = !0) {
   if (er[r])
     return er[r];
   const t = {
@@ -3141,28 +3142,28 @@ function Kd(r, e = !0) {
   }[r];
   for (let s = 0; s < t.length; s++) {
     var i;
-    if (fn(t[s], "audio", e))
+    if (un(t[s], "audio", e))
       return er[r] = t[s], t[s];
     if (t[s] === "mp3" && (i = Ft(e)) != null && i.isTypeSupported("audio/mpeg"))
       return "";
   }
   return r;
 }
-const qd = /flac|opus|mp4a\.40\.34/i;
+const jd = /flac|opus|mp4a\.40\.34/i;
 function xs(r, e = !0) {
-  return r.replace(qd, (t) => Kd(t.toLowerCase(), e));
+  return r.replace(jd, (t) => qd(t.toLowerCase(), e));
 }
-function Wd(r, e) {
+function Yd(r, e) {
   const t = [];
   if (r) {
     const i = r.split(",");
     for (let s = 0; s < i.length; s++)
-      un(i[s], "video") || t.push(i[s]);
+      dn(i[s], "video") || t.push(i[s]);
   }
   return e && t.push(e), t.join(",");
 }
 function hs(r, e) {
-  if (r && (r.length > 4 || ["ac-3", "ec-3", "alac", "fLaC", "Opus"].indexOf(r) !== -1) && (ha(r, "audio") || ha(r, "video")))
+  if (r && (r.length > 4 || ["ac-3", "ec-3", "alac", "fLaC", "Opus"].indexOf(r) !== -1) && (ca(r, "audio") || ca(r, "video")))
     return r;
   if (e) {
     const t = e.split(",");
@@ -3177,10 +3178,10 @@ function hs(r, e) {
   }
   return e || r;
 }
-function ha(r, e) {
-  return un(r, e) && fn(r, e);
+function ca(r, e) {
+  return dn(r, e) && un(r, e);
 }
-function jd(r) {
+function zd(r) {
   const e = r.split(",");
   for (let t = 0; t < e.length; t++) {
     const i = e[t].split(".");
@@ -3188,7 +3189,7 @@ function jd(r) {
   }
   return e.join(",");
 }
-function Yd(r) {
+function Qd(r) {
   if (r.startsWith("av01.")) {
     const e = r.split("."), t = ["0", "111", "01", "01", "01", "0"];
     for (let i = e.length; i > 4 && i < 10; i++)
@@ -3197,7 +3198,7 @@ function Yd(r) {
   }
   return r;
 }
-function da(r) {
+function ha(r) {
   const e = Ft(r) || {
     isTypeSupported: () => !1
   };
@@ -3210,30 +3211,30 @@ function da(r) {
 function Dr(r) {
   return r.replace(/^.+codecs=["']?([^"']+).*$/, "$1");
 }
-const zd = {
+const Xd = {
   supported: !0,
   powerEfficient: !0,
   smooth: !0
   // keySystemAccess: null,
-}, Qd = {
+}, Zd = {
   supported: !1,
   smooth: !1,
   powerEfficient: !1
   // keySystemAccess: null,
-}, Tl = {
+}, El = {
   supported: !0,
   configurations: [],
-  decodingInfoResults: [zd]
+  decodingInfoResults: [Xd]
 };
-function Sl(r, e) {
+function Tl(r, e) {
   return {
     supported: !1,
     configurations: e,
-    decodingInfoResults: [Qd],
+    decodingInfoResults: [Zd],
     error: r
   };
 }
-function Xd(r, e, t, i, s, n) {
+function Jd(r, e, t, i, s, n) {
   const a = r.videoCodec, o = r.audioCodec ? r.audioGroups : null, l = n?.audioCodec, c = n?.channels, h = c ? parseInt(c) : l ? 1 / 0 : 2;
   let d = null;
   if (o != null && o.length)
@@ -3243,8 +3244,8 @@ function Xd(r, e, t, i, s, n) {
           const m = e.groups[f];
           if (!m)
             throw new Error(`Audio track group ${f} not found`);
-          Object.keys(m.channels).forEach((p) => {
-            u[p] = (u[p] || 0) + m.channels[p];
+          Object.keys(m.channels).forEach((g) => {
+            u[g] = (u[g] || 0) + m.channels[g];
           });
         }
         return u;
@@ -3257,11 +3258,11 @@ function Xd(r, e, t, i, s, n) {
   return a !== void 0 && // Force media capabilities check for HEVC to avoid failure on Windows
   (a.split(",").some((u) => Gi(u)) || r.width > 1920 && r.height > 1088 || r.height > 1920 && r.width > 1088 || r.frameRate > Math.max(i, 30) || r.videoRange !== "SDR" && r.videoRange !== t || r.bitrate > Math.max(s, 8e6)) || !!d && U(h) && Object.keys(d).some((u) => parseInt(u) > h);
 }
-function bl(r, e, t, i = {}) {
+function Sl(r, e, t, i = {}) {
   const s = r.videoCodec;
   if (!s && !r.audioCodec || !t)
-    return Promise.resolve(Tl);
-  const n = [], a = Zd(r), o = a.length, l = Jd(r, e, o > 0), c = l.length;
+    return Promise.resolve(El);
+  const n = [], a = eu(r), o = a.length, l = tu(r, e, o > 0), c = l.length;
   for (let h = o || 1 * c || 1; h--; ) {
     const d = {
       type: "media-source"
@@ -3275,11 +3276,11 @@ function bl(r, e, t, i = {}) {
   }
   if (s) {
     const h = navigator.userAgent;
-    if (s.split(",").some((d) => Gi(d)) && El())
-      return Promise.resolve(Sl(new Error(`Overriding Windows Firefox HEVC MediaCapabilities result based on user-agent string: (${h})`), n));
+    if (s.split(",").some((d) => Gi(d)) && vl())
+      return Promise.resolve(Tl(new Error(`Overriding Windows Firefox HEVC MediaCapabilities result based on user-agent string: (${h})`), n));
   }
   return Promise.all(n.map((h) => {
-    const d = eu(h);
+    const d = iu(h);
     return i[d] || (i[d] = t.decodingInfo(h));
   })).then((h) => ({
     supported: !h.some((d) => !d.supported),
@@ -3292,12 +3293,12 @@ function bl(r, e, t, i = {}) {
     error: h
   }));
 }
-function Zd(r) {
+function eu(r) {
   var e;
-  const t = (e = r.videoCodec) == null ? void 0 : e.split(","), i = Al(r), s = r.width || 640, n = r.height || 480, a = r.frameRate || 30, o = r.videoRange.toLowerCase();
+  const t = (e = r.videoCodec) == null ? void 0 : e.split(","), i = xl(r), s = r.width || 640, n = r.height || 480, a = r.frameRate || 30, o = r.videoRange.toLowerCase();
   return t ? t.map((l) => {
     const c = {
-      contentType: Pi(Yd(l), "video"),
+      contentType: Pi(Qd(l), "video"),
       width: s,
       height: n,
       bitrate: i,
@@ -3306,9 +3307,9 @@ function Zd(r) {
     return o !== "sdr" && (c.transferFunction = o), c;
   }) : [];
 }
-function Jd(r, e, t) {
+function tu(r, e, t) {
   var i;
-  const s = (i = r.audioCodec) == null ? void 0 : i.split(","), n = Al(r);
+  const s = (i = r.audioCodec) == null ? void 0 : i.split(","), n = xl(r);
   return s && r.audioGroups ? r.audioGroups.reduce((a, o) => {
     var l;
     const c = o ? (l = e.groups[o]) == null ? void 0 : l.tracks : null;
@@ -3318,7 +3319,7 @@ function Jd(r, e, t) {
         s.forEach((f) => {
           const m = {
             contentType: Pi(f, "audio"),
-            bitrate: t ? xl(f, n) : n
+            bitrate: t ? bl(f, n) : n
           };
           u && (m.channels = "" + u), h.push(m);
         });
@@ -3327,16 +3328,16 @@ function Jd(r, e, t) {
     }, a) : a;
   }, []) : [];
 }
-function xl(r, e) {
+function bl(r, e) {
   if (e <= 1)
     return 1;
   let t = 128e3;
   return r === "ec-3" ? t = 768e3 : r === "ac-3" && (t = 64e4), Math.min(e / 2, t);
 }
-function Al(r) {
+function xl(r) {
   return Math.ceil(Math.max(r.bitrate * 0.9, r.averageBitrate) / 1e3) * 1e3 || 1;
 }
-function eu(r) {
+function iu(r) {
   let e = "";
   const {
     audio: t,
@@ -3361,11 +3362,11 @@ function Ot(r, e, t) {
   }), n || a.push(s), r.search = a.join("&");
 }
 const Cr = ["NONE", "TYPE-0", "TYPE-1", null];
-function tu(r) {
+function su(r) {
   return Cr.indexOf(r) > -1;
 }
 const As = ["SDR", "PQ", "HLG"];
-function iu(r) {
+function ru(r) {
   return !!r && As.indexOf(r) > -1;
 }
 var ds = {
@@ -3373,7 +3374,7 @@ var ds = {
   Yes: "YES",
   v2: "v2"
 };
-function ua(r) {
+function da(r) {
   const {
     canSkipUntil: e,
     canSkipDateRanges: t,
@@ -3381,7 +3382,7 @@ function ua(r) {
   } = r, s = i < e / 2;
   return e && s ? t ? ds.v2 : ds.Yes : ds.No;
 }
-class fa {
+class ua {
   constructor(e, t, i) {
     this.msn = void 0, this.part = void 0, this.skip = void 0, this.msn = e, this.part = t, this.skip = i;
   }
@@ -3425,10 +3426,10 @@ class Mi {
     return this.url[0] || "";
   }
   hasAudioGroup(e) {
-    return ma(this._audioGroups, e);
+    return fa(this._audioGroups, e);
   }
   hasSubtitleGroup(e) {
-    return ma(this._subtitleGroups, e);
+    return fa(this._subtitleGroups, e);
   }
   get audioGroups() {
     return this._audioGroups;
@@ -3470,10 +3471,10 @@ class Mi {
   addFallback() {
   }
 }
-function ma(r, e) {
+function fa(r, e) {
   return !e || !r ? !1 : r.indexOf(e) !== -1;
 }
-function su() {
+function nu() {
   if (typeof matchMedia == "function") {
     const r = matchMedia("(dynamic-range: high)"), e = matchMedia("bad query");
     if (r.media !== e.media)
@@ -3481,19 +3482,19 @@ function su() {
   }
   return !1;
 }
-function ru(r, e) {
+function au(r, e) {
   let t = !1, i = [];
   if (r && (t = r !== "SDR", i = [r]), e) {
     i = e.allowedVideoRanges || As.slice(0);
     const s = i.join("") !== "SDR" && !e.videoCodec;
-    t = e.preferHDR !== void 0 ? e.preferHDR : s && su(), t || (i = ["SDR"]);
+    t = e.preferHDR !== void 0 ? e.preferHDR : s && nu(), t || (i = ["SDR"]);
   }
   return {
     preferHDR: t,
     allowedVideoRanges: i
   };
 }
-const nu = (r) => {
+const ou = (r) => {
   const e = /* @__PURE__ */ new WeakSet();
   return (t, i) => {
     if (r && (i = r(t, i)), typeof i == "object" && i !== null) {
@@ -3503,63 +3504,63 @@ const nu = (r) => {
     }
     return i;
   };
-}, Ee = (r, e) => JSON.stringify(r, nu(e));
-function au(r, e, t, i, s) {
+}, Ee = (r, e) => JSON.stringify(r, ou(e));
+function lu(r, e, t, i, s) {
   const n = Object.keys(r), a = i?.channels, o = i?.audioCodec, l = s?.videoCodec, c = a && parseInt(a) === 2;
-  let h = !1, d = !1, u = 1 / 0, f = 1 / 0, m = 1 / 0, p = 1 / 0, g = 0, v = [];
+  let h = !1, d = !1, u = 1 / 0, f = 1 / 0, m = 1 / 0, g = 1 / 0, p = 0, v = [];
   const {
     preferHDR: T,
     allowedVideoRanges: E
-  } = ru(e, s);
-  for (let w = n.length; w--; ) {
-    const L = r[n[w]];
-    h || (h = L.channels[2] > 0), u = Math.min(u, L.minHeight), f = Math.min(f, L.minFramerate), m = Math.min(m, L.minBitrate), E.filter((_) => L.videoRanges[_] > 0).length > 0 && (d = !0);
+  } = au(e, s);
+  for (let R = n.length; R--; ) {
+    const w = r[n[R]];
+    h || (h = w.channels[2] > 0), u = Math.min(u, w.minHeight), f = Math.min(f, w.minFramerate), m = Math.min(m, w.minBitrate), E.filter((_) => w.videoRanges[_] > 0).length > 0 && (d = !0);
   }
   u = U(u) ? u : 0, f = U(f) ? f : 0;
   const S = Math.max(1080, u), b = Math.max(30, f);
   m = U(m) ? m : t, t = Math.max(m, t), d || (e = void 0);
-  const A = n.length > 1;
+  const x = n.length > 1;
   return {
-    codecSet: n.reduce((w, L) => {
-      const I = r[L];
-      if (L === w)
-        return w;
-      if (v = d ? E.filter((_) => I.videoRanges[_] > 0) : [], A) {
+    codecSet: n.reduce((R, w) => {
+      const I = r[w];
+      if (w === R)
+        return R;
+      if (v = d ? E.filter((_) => I.videoRanges[_] > 0) : [], x) {
         if (I.minBitrate > t)
-          return lt(L, `min bitrate of ${I.minBitrate} > current estimate of ${t}`), w;
+          return lt(w, `min bitrate of ${I.minBitrate} > current estimate of ${t}`), R;
         if (!I.hasDefaultAudio)
-          return lt(L, "no renditions with default or auto-select sound found"), w;
-        if (o && L.indexOf(o.substring(0, 4)) % 5 !== 0)
-          return lt(L, `audio codec preference "${o}" not found`), w;
+          return lt(w, "no renditions with default or auto-select sound found"), R;
+        if (o && w.indexOf(o.substring(0, 4)) % 5 !== 0)
+          return lt(w, `audio codec preference "${o}" not found`), R;
         if (a && !c) {
           if (!I.channels[a])
-            return lt(L, `no renditions with ${a} channel sound found (channels options: ${Object.keys(I.channels)})`), w;
+            return lt(w, `no renditions with ${a} channel sound found (channels options: ${Object.keys(I.channels)})`), R;
         } else if ((!o || c) && h && I.channels[2] === 0)
-          return lt(L, "no renditions with stereo sound found"), w;
+          return lt(w, "no renditions with stereo sound found"), R;
         if (I.minHeight > S)
-          return lt(L, `min resolution of ${I.minHeight} > maximum of ${S}`), w;
+          return lt(w, `min resolution of ${I.minHeight} > maximum of ${S}`), R;
         if (I.minFramerate > b)
-          return lt(L, `min framerate of ${I.minFramerate} > maximum of ${b}`), w;
+          return lt(w, `min framerate of ${I.minFramerate} > maximum of ${b}`), R;
         if (!v.some((_) => I.videoRanges[_] > 0))
-          return lt(L, `no variants with VIDEO-RANGE of ${Ee(v)} found`), w;
-        if (l && L.indexOf(l.substring(0, 4)) % 5 !== 0)
-          return lt(L, `video codec preference "${l}" not found`), w;
-        if (I.maxScore < g)
-          return lt(L, `max score of ${I.maxScore} < selected max of ${g}`), w;
+          return lt(w, `no variants with VIDEO-RANGE of ${Ee(v)} found`), R;
+        if (l && w.indexOf(l.substring(0, 4)) % 5 !== 0)
+          return lt(w, `video codec preference "${l}" not found`), R;
+        if (I.maxScore < p)
+          return lt(w, `max score of ${I.maxScore} < selected max of ${p}`), R;
       }
-      return w && (bs(L) >= bs(w) || I.fragmentError > r[w].fragmentError) ? w : (p = I.minIndex, g = I.maxScore, L);
+      return R && (bs(w) >= bs(R) || I.fragmentError > r[R].fragmentError) ? R : (g = I.minIndex, p = I.maxScore, w);
     }, void 0),
     videoRanges: v,
     preferHDR: T,
     minFramerate: f,
     minBitrate: m,
-    minIndex: p
+    minIndex: g
   };
 }
 function lt(r, e) {
   fe.log(`[abr] start candidates with "${r}" ignored because ${e}`);
 }
-function Il(r) {
+function Al(r) {
   return r.reduce((e, t) => {
     let i = e.groups[t.groupId];
     i || (i = e.groups[t.groupId] = {
@@ -3578,7 +3579,7 @@ function Il(r) {
     groups: {}
   });
 }
-function ou(r, e, t, i) {
+function cu(r, e, t, i) {
   return r.slice(t, i + 1).reduce((s, n, a) => {
     if (!n.codecSet)
       return s;
@@ -3610,7 +3611,7 @@ function ou(r, e, t, i) {
     }), s;
   }, {});
 }
-function ga(r) {
+function ma(r) {
   if (!r)
     return r;
   const {
@@ -3649,40 +3650,40 @@ function jt(r, e, t) {
     assocLang: a,
     default: o
   } = r, l = r.forced;
-  return (i === void 0 || e.groupId === i) && (s === void 0 || e.name === s) && (n === void 0 || lu(n, e.lang)) && (a === void 0 || e.assocLang === a) && (o === void 0 || e.default === o) && (l === void 0 || e.forced === l) && (!("characteristics" in r) || cu(r.characteristics || "", e.characteristics)) && (t === void 0 || t(r, e));
+  return (i === void 0 || e.groupId === i) && (s === void 0 || e.name === s) && (n === void 0 || hu(n, e.lang)) && (a === void 0 || e.assocLang === a) && (o === void 0 || e.default === o) && (l === void 0 || e.forced === l) && (!("characteristics" in r) || du(r.characteristics || "", e.characteristics)) && (t === void 0 || t(r, e));
 }
-function lu(r, e = "--") {
+function hu(r, e = "--") {
   return r.length === e.length ? r === e : r.startsWith(e) || e.startsWith(r);
 }
-function cu(r, e = "") {
+function du(r, e = "") {
   const t = r.split(","), i = e.split(",");
   return t.length === i.length && !t.some((s) => i.indexOf(s) === -1);
 }
-function qt(r, e) {
+function Wt(r, e) {
   const {
     audioCodec: t,
     channels: i
   } = r;
   return (t === void 0 || (e.audioCodec || "").substring(0, 4) === t.substring(0, 4)) && (i === void 0 || i === (e.channels || "2"));
 }
-function hu(r, e, t, i, s) {
+function uu(r, e, t, i, s) {
   const n = e[i], o = e.reduce((u, f, m) => {
-    const p = f.uri;
-    return (u[p] || (u[p] = [])).push(m), u;
+    const g = f.uri;
+    return (u[g] || (u[g] = [])).push(m), u;
   }, {})[n.uri];
   o.length > 1 && (i = Math.max.apply(Math, o));
-  const l = n.videoRange, c = n.frameRate, h = n.codecSet.substring(0, 4), d = pa(e, i, (u) => {
+  const l = n.videoRange, c = n.frameRate, h = n.codecSet.substring(0, 4), d = ga(e, i, (u) => {
     if (u.videoRange !== l || u.frameRate !== c || u.codecSet.substring(0, 4) !== h)
       return !1;
-    const f = u.audioGroups, m = t.filter((p) => Oi(p.groupId, f));
+    const f = u.audioGroups, m = t.filter((g) => Oi(g.groupId, f));
     return ft(r, m, s) > -1;
   });
-  return d > -1 ? d : pa(e, i, (u) => {
-    const f = u.audioGroups, m = t.filter((p) => Oi(p.groupId, f));
+  return d > -1 ? d : ga(e, i, (u) => {
+    const f = u.audioGroups, m = t.filter((g) => Oi(g.groupId, f));
     return ft(r, m, s) > -1;
   });
 }
-function pa(r, e, t) {
+function ga(r, e, t) {
   for (let i = e; i > -1; i--)
     if (t(r[i]))
       return i;
@@ -3698,13 +3699,13 @@ function Is(r, e) {
 function Oi(r, e) {
   return e ? e.indexOf(r) !== -1 : !0;
 }
-function Rl(r, e) {
+function Il(r, e) {
   if (e || r) {
     const t = ye({}, e);
     return r && (r.videoCodec && (t.videoCodec = r.videoCodec), r.videoRange && (t.allowedVideoRanges = [r.videoRange])), t;
   }
 }
-class du extends Qe {
+class fu extends Qe {
   constructor(e) {
     super("abr", e.logger), this.hls = void 0, this.lastLevelLoadSec = 0, this.lastLoadedFragLevel = -1, this.firstSelection = -1, this.firstAutoFloor = -1, this._nextAutoLevel = -1, this.nextAutoLevelKey = "", this.audioTracksByGroup = null, this.codecTiers = null, this.timer = -1, this.fragCurrent = null, this.partCurrent = null, this.bitrateTestDelay = 0, this.rebufferNotice = -1, this.supportedCache = {}, this.bwEstimator = void 0, this._abandonRulesCheck = (t) => {
       var i;
@@ -3721,14 +3722,14 @@ class du extends Qe {
       } = a;
       if (!s || !l)
         return;
-      const c = performance.now(), h = n ? n.stats : s.stats, d = n ? n.duration : s.duration, u = c - h.loading.start, f = a.minAutoLevel, m = s.level, p = this._nextAutoLevel;
+      const c = performance.now(), h = n ? n.stats : s.stats, d = n ? n.duration : s.duration, u = c - h.loading.start, f = a.minAutoLevel, m = s.level, g = this._nextAutoLevel;
       if (h.aborted || h.loaded && h.loaded === h.total || m <= f) {
         this.clearTimer(), this._nextAutoLevel = -1;
         return;
       }
       if (!o)
         return;
-      const g = p > -1 && p !== m, v = !!t || g;
+      const p = g > -1 && g !== m, v = !!t || p;
       if (!v && (l.paused || !l.playbackRate || !l.readyState))
         return;
       const T = a.mainForwardBufferInfo;
@@ -3737,23 +3738,23 @@ class du extends Qe {
       const E = this.bwEstimator.getEstimateTTFB(), S = Math.abs(l.playbackRate);
       if (u <= Math.max(E, 1e3 * (d / (S * 2))))
         return;
-      const b = T ? T.len / S : 0, A = h.loading.first ? h.loading.first - h.loading.start : -1, x = h.loaded && A > -1, w = this.getBwEstimate(), L = a.levels, I = L[m], _ = Math.max(h.loaded, Math.round(d * (s.bitrate || I.averageBitrate) / 8));
-      let D = x ? u - A : u;
-      D < 1 && x && (D = Math.min(u, h.loaded * 8 / w));
-      const $ = x ? h.loaded * 1e3 / D : 0, H = E / 1e3, B = $ ? (_ - h.loaded) / $ : _ * 8 / w + H;
+      const b = T ? T.len / S : 0, x = h.loading.first ? h.loading.first - h.loading.start : -1, A = h.loaded && x > -1, R = this.getBwEstimate(), w = a.levels, I = w[m], _ = Math.max(h.loaded, Math.round(d * (s.bitrate || I.averageBitrate) / 8));
+      let D = A ? u - x : u;
+      D < 1 && A && (D = Math.min(u, h.loaded * 8 / R));
+      const $ = A ? h.loaded * 1e3 / D : 0, H = E / 1e3, B = $ ? (_ - h.loaded) / $ : _ * 8 / R + H;
       if (B <= b)
         return;
-      const C = $ ? $ * 8 : w, M = ((i = t?.details || a.latestLevelDetails) == null ? void 0 : i.live) === !0, P = a.config.abrBandWidthUpFactor;
+      const C = $ ? $ * 8 : R, M = ((i = t?.details || a.latestLevelDetails) == null ? void 0 : i.live) === !0, P = a.config.abrBandWidthUpFactor;
       let F = Number.POSITIVE_INFINITY, V;
       for (V = m - 1; V > f; V--) {
-        const W = L[V].maxBitrate, ie = !L[V].details || M;
-        if (F = this.getTimeToLoadFrag(H, C, d * W, ie), F < Math.min(b, d + H))
+        const q = w[V].maxBitrate, se = !w[V].details || M;
+        if (F = this.getTimeToLoadFrag(H, C, d * q, se), F < Math.min(b, d + H))
           break;
       }
       if (F >= B || F > d * 10)
         return;
-      x ? this.bwEstimator.sample(u - Math.min(E, A), h.loaded) : this.bwEstimator.sampleTTFB(u);
-      const O = L[V].maxBitrate;
+      A ? this.bwEstimator.sample(u - Math.min(E, x), h.loaded) : this.bwEstimator.sampleTTFB(u);
+      const O = w[V].maxBitrate;
       this.getBwEstimate() * P > O && (this.firstAutoFloor = Math.min(V, a.firstLevel), this.resetEstimator(O));
       const N = this.findBestLevel(O, f, V, 0, b, 1, 1);
       N > -1 && (V = N), this.warn(`Fragment ${s.sn}${n ? " part " + n.index : ""} of level ${m} is loading too slowly;
@@ -3761,24 +3762,24 @@ class du extends Qe {
       Time to underbuffer: ${b.toFixed(3)} s
       Estimated load time for current fragment: ${B.toFixed(3)} s
       Estimated load time for down switch fragment: ${F.toFixed(3)} s
-      TTFB estimate: ${A | 0} ms
-      Current BW estimate: ${U(w) ? w | 0 : "Unknown"} bps
+      TTFB estimate: ${x | 0} ms
+      Current BW estimate: ${U(R) ? R | 0 : "Unknown"} bps
       New BW estimate: ${this.getBwEstimate() | 0} bps
       Switching to level ${V} @ ${O | 0} bps`), a.nextLoadLevel = a.nextAutoLevel = V, this.clearTimer();
       const z = () => {
         this.clearTimer();
-        const W = this.hls;
-        if (this.fragCurrent === s && W.loadLevel === V && V > 0) {
-          const ie = this.getStarvationDelay();
+        const q = this.hls;
+        if (this.fragCurrent === s && q.loadLevel === V && V > 0) {
+          const se = this.getStarvationDelay();
           if (this.warn(`Aborting inflight request ${V > 0 ? "and switching down" : ""}
       Fragment duration: ${s.duration.toFixed(3)} s
-      Time to underbuffer: ${ie.toFixed(3)} s`), s.abortRequests(), this.fragCurrent = this.partCurrent = null, V > f) {
-            let Q = this.findBestLevel(W.levels[f].bitrate, f, V, 0, ie, 1, 1);
-            Q === -1 && (Q = f), W.nextLoadLevel = W.nextAutoLevel = Q, this.firstAutoFloor = Math.min(Q, W.firstLevel), this.resetEstimator(W.levels[Q].bitrate);
+      Time to underbuffer: ${se.toFixed(3)} s`), s.abortRequests(), this.fragCurrent = this.partCurrent = null, V > f) {
+            let Q = this.findBestLevel(q.levels[f].bitrate, f, V, 0, se, 1, 1);
+            Q === -1 && (Q = f), q.nextLoadLevel = q.nextAutoLevel = Q, this.firstAutoFloor = Math.min(Q, q.firstLevel), this.resetEstimator(q.levels[Q].bitrate);
           }
         }
       };
-      g || B > F * 2 ? z() : this.timer = self.setInterval(z, F * 1e3), a.trigger(y.FRAG_LOAD_EMERGENCY_ABORTED, {
+      p || B > F * 2 ? z() : this.timer = self.setInterval(z, F * 1e3), a.trigger(y.FRAG_LOAD_EMERGENCY_ABORTED, {
         frag: s,
         part: n,
         stats: h
@@ -3790,7 +3791,7 @@ class du extends Qe {
   }
   initEstimator() {
     const e = this.hls.config;
-    return new Xh(e.abrEwmaSlowVoD, e.abrEwmaFastVoD, e.abrEwmaDefaultEstimate);
+    return new Jh(e.abrEwmaSlowVoD, e.abrEwmaFastVoD, e.abrEwmaDefaultEstimate);
   }
   registerListeners() {
     const e = this.hls;
@@ -3830,11 +3831,11 @@ class du extends Qe {
   onError(e, t) {
     if (!t.fatal)
       switch (t.details) {
-        case R.BUFFER_ADD_CODEC_ERROR:
-        case R.BUFFER_APPEND_ERROR:
+        case L.BUFFER_ADD_CODEC_ERROR:
+        case L.BUFFER_APPEND_ERROR:
           this.lastLoadedFragLevel = -1, this.firstSelection = -1;
           break;
-        case R.FRAG_LOAD_TIMEOUT: {
+        case L.FRAG_LOAD_TIMEOUT: {
           const i = t.frag, {
             fragCurrent: s,
             partCurrent: n
@@ -3867,7 +3868,7 @@ class du extends Qe {
       frag: s,
       part: n
     } = t, a = n ? n.stats : s.stats;
-    if (s.type === q.MAIN && this.bwEstimator.sampleTTFB(a.loading.first - a.loading.start), !this.ignoreFragment(s)) {
+    if (s.type === W.MAIN && this.bwEstimator.sampleTTFB(a.loading.first - a.loading.start), !this.ignoreFragment(s)) {
       if (this.clearTimer(), s.level === this._nextAutoLevel && (this._nextAutoLevel = -1), this.firstSelection = -1, (i = this.hls) != null && i.config.abrMaxWithRealBitrate) {
         const o = n ? n.duration : s.duration, l = this.hls.levels[s.level], c = (l.loaded ? l.loaded.bytes : 0) + a.loaded, h = (l.loaded ? l.loaded.duration : 0) + o;
         l.loaded = {
@@ -3898,7 +3899,7 @@ class du extends Qe {
     this.bwEstimator.sample(o, n.loaded), n.bwEstimate = this.getBwEstimate(), i.bitrateTest ? this.bitrateTestDelay = o / 1e3 : (this.bitrateTestDelay = 0, this.firstAutoFloor > -1 && this.bwEstimator.canEstimate() && (this.firstAutoFloor = -1));
   }
   ignoreFragment(e) {
-    return e.type !== q.MAIN || e.sn === "initSegment";
+    return e.type !== W.MAIN || e.sn === "initSegment";
   }
   clearTimer() {
     this.timer > -1 && (self.clearInterval(this.timer), this.timer = -1);
@@ -3956,20 +3957,20 @@ class du extends Qe {
     } = i, o = t ? t.duration : e ? e.duration : 0, l = this.getBwEstimate(), c = this.getStarvationDelay();
     let h = n.abrBandWidthFactor, d = n.abrBandWidthUpFactor;
     if (c) {
-      const g = this.findBestLevel(l, a, s, c, 0, h, d);
-      if (g >= 0)
-        return this.rebufferNotice = -1, g;
+      const p = this.findBestLevel(l, a, s, c, 0, h, d);
+      if (p >= 0)
+        return this.rebufferNotice = -1, p;
     }
     let u = o ? Math.min(o, n.maxStarvationDelay) : n.maxStarvationDelay;
     if (!c) {
-      const g = this.bitrateTestDelay;
-      g && (u = (o ? Math.min(o, n.maxLoadingDelay) : n.maxLoadingDelay) - g, this.info(`bitrate test took ${Math.round(1e3 * g)}ms, set first fragment max fetchDuration to ${Math.round(1e3 * u)} ms`), h = d = 1);
+      const p = this.bitrateTestDelay;
+      p && (u = (o ? Math.min(o, n.maxLoadingDelay) : n.maxLoadingDelay) - p, this.info(`bitrate test took ${Math.round(1e3 * p)}ms, set first fragment max fetchDuration to ${Math.round(1e3 * u)} ms`), h = d = 1);
     }
     const f = this.findBestLevel(l, a, s, c, u, h, d);
     if (this.rebufferNotice !== f && (this.rebufferNotice = f, this.info(`${c ? "rebuffering expected" : "buffer is empty"}, optimal quality level ${f}`)), f > -1)
       return f;
-    const m = i.levels[a], p = i.loadLevelObj;
-    return p && m?.bitrate < p.bitrate ? a : i.loadLevel;
+    const m = i.levels[a], g = i.loadLevelObj;
+    return g && m?.bitrate < g.bitrate ? a : i.loadLevel;
   }
   getStarvationDelay() {
     const e = this.hls, t = e?.media;
@@ -3992,34 +3993,34 @@ class du extends Qe {
       return -1;
     const u = s + n, f = c === -1 ? l.firstLevel : c, {
       levels: m,
-      allAudioTracks: p,
-      loadLevel: g,
+      allAudioTracks: g,
+      loadLevel: p,
       latestLevelDetails: v,
       config: T
     } = l;
     if (m.length === 1)
       return 0;
-    const E = m[f], S = !!(v != null && v.live), b = g === -1 || c === -1;
-    let A, x = "SDR", w = E?.frameRate || 0;
+    const E = m[f], S = !!(v != null && v.live), b = p === -1 || c === -1;
+    let x, A = "SDR", R = E?.frameRate || 0;
     const {
-      audioPreference: L,
+      audioPreference: w,
       videoPreference: I
-    } = T, _ = this.audioTracksByGroup || (this.audioTracksByGroup = Il(p));
+    } = T, _ = this.audioTracksByGroup || (this.audioTracksByGroup = Al(g));
     let D = -1;
     if (b) {
       if (this.firstSelection !== -1)
         return this.firstSelection;
-      const M = this.codecTiers || (this.codecTiers = ou(m, _, t, i)), P = au(M, x, e, L, I), {
+      const M = this.codecTiers || (this.codecTiers = cu(m, _, t, i)), P = lu(M, A, e, w, I), {
         codecSet: F,
         videoRanges: V,
         minFramerate: O,
         minBitrate: N,
         minIndex: z,
-        preferHDR: W
+        preferHDR: q
       } = P;
-      D = z, A = F, x = W ? V[V.length - 1] : V[0], w = O, e = Math.max(e, N), this.log(`picked start tier ${Ee(P)}`);
+      D = z, x = F, A = q ? V[V.length - 1] : V[0], R = O, e = Math.max(e, N), this.log(`picked start tier ${Ee(P)}`);
     } else
-      A = E?.codecSet, x = E?.videoRange;
+      x = E?.codecSet, A = E?.videoRange;
     const $ = d ? d.duration : h ? h.duration : 0, H = this.bwEstimator.getEstimateTTFB() / 1e3, B = [];
     for (let M = i; M >= t; M--) {
       var C;
@@ -4028,34 +4029,34 @@ class du extends Qe {
         continue;
       if (T.useMediaCapabilities && !P.supportedResult && !P.supportedPromise) {
         const Q = navigator.mediaCapabilities;
-        typeof Q?.decodingInfo == "function" && Xd(P, _, x, w, e, L) ? (P.supportedPromise = bl(P, _, Q, this.supportedCache), P.supportedPromise.then((he) => {
+        typeof Q?.decodingInfo == "function" && Jd(P, _, A, R, e, w) ? (P.supportedPromise = Sl(P, _, Q, this.supportedCache), P.supportedPromise.then((he) => {
           if (!this.hls)
             return;
           P.supportedResult = he;
-          const se = this.hls.levels, de = se.indexOf(P);
-          he.error ? this.warn(`MediaCapabilities decodingInfo error: "${he.error}" for level ${de} ${Ee(he)}`) : he.supported ? he.decodingInfoResults.some((pe) => pe.smooth === !1 || pe.powerEfficient === !1) && this.log(`MediaCapabilities decodingInfo for level ${de} not smooth or powerEfficient: ${Ee(he)}`) : (this.warn(`Unsupported MediaCapabilities decodingInfo result for level ${de} ${Ee(he)}`), de > -1 && se.length > 1 && (this.log(`Removing unsupported level ${de}`), this.hls.removeLevel(de), this.hls.loadLevel === -1 && (this.hls.nextLoadLevel = 0)));
+          const ne = this.hls.levels, ue = ne.indexOf(P);
+          he.error ? this.warn(`MediaCapabilities decodingInfo error: "${he.error}" for level ${ue} ${Ee(he)}`) : he.supported ? he.decodingInfoResults.some((pe) => pe.smooth === !1 || pe.powerEfficient === !1) && this.log(`MediaCapabilities decodingInfo for level ${ue} not smooth or powerEfficient: ${Ee(he)}`) : (this.warn(`Unsupported MediaCapabilities decodingInfo result for level ${ue} ${Ee(he)}`), ue > -1 && ne.length > 1 && (this.log(`Removing unsupported level ${ue}`), this.hls.removeLevel(ue), this.hls.loadLevel === -1 && (this.hls.nextLoadLevel = 0)));
         }).catch((he) => {
           this.warn(`Error handling MediaCapabilities decodingInfo: ${he}`);
-        })) : P.supportedResult = Tl;
+        })) : P.supportedResult = El;
       }
-      if ((A && P.codecSet !== A || x && P.videoRange !== x || F && w > P.frameRate || !F && w > 0 && w < P.frameRate || (C = P.supportedResult) != null && (C = C.decodingInfoResults) != null && C.some((Q) => Q.smooth === !1)) && (!b || M !== D)) {
+      if ((x && P.codecSet !== x || A && P.videoRange !== A || F && R > P.frameRate || !F && R > 0 && R < P.frameRate || (C = P.supportedResult) != null && (C = C.decodingInfoResults) != null && C.some((Q) => Q.smooth === !1)) && (!b || M !== D)) {
         B.push(M);
         continue;
       }
       const V = P.details, O = (d ? V?.partTarget : V?.averagetargetduration) || $ || 1;
       let N;
       F ? N = o * e : N = a * e;
-      const z = $ && s >= $ * 2 && n === 0 ? P.averageBitrate : P.maxBitrate, W = this.getTimeToLoadFrag(H, N, z * O, !V || V.live);
+      const z = $ && s >= $ * 2 && n === 0 ? P.averageBitrate : P.maxBitrate, q = this.getTimeToLoadFrag(H, N, z * O, !V || V.live);
       if (
         // if adjusted bw is greater than level bitrate AND
         N >= z && // no level change, new level has no error history or penalty expired because error happened a while ago
-        (M === c || P.loadError === 0 && P.fragmentError === 0 || Jo(P, T.errorPenaltyExpireMs)) && // fragment fetchDuration unknown OR live stream OR fragment fetchDuration less than max allowed fetch duration, then this level matches
+        (M === c || P.loadError === 0 && P.fragmentError === 0 || Zo(P, T.errorPenaltyExpireMs)) && // fragment fetchDuration unknown OR live stream OR fragment fetchDuration less than max allowed fetch duration, then this level matches
         // we don't account for max Fetch Duration for live streams, this is to avoid switching down when near the edge of live sliding window ...
         // special case to support startLevel = -1 (bitrateTest) on live streams : in that case we should not exit loop so that findBestLevel will return -1
-        (W <= H || !U(W) || S && !this.bitrateTestDelay || W < u)
+        (q <= H || !U(q) || S && !this.bitrateTestDelay || q < u)
       ) {
         const Q = this.forcedAutoLevel;
-        return M !== g && (Q === -1 || Q !== g) && (B.length && this.trace(`Skipped level(s) ${B.join(",")} of ${i} max with CODECS and VIDEO-RANGE:"${m[B[0]].codecs}" ${m[B[0]].videoRange}; not compatible with "${A}" ${x}`), this.info(`switch candidate:${f}->${M} adjustedbw(${Math.round(N)})-bitrate=${Math.round(N - z)} ttfb:${H.toFixed(1)} avgDuration:${O.toFixed(1)} maxFetchDuration:${u.toFixed(1)} fetchDuration:${W.toFixed(1)} firstSelection:${b} codecSet:${P.codecSet} videoRange:${P.videoRange} hls.loadLevel:${g}`)), b && (this.firstSelection = M), M;
+        return M !== p && (Q === -1 || Q !== p) && (B.length && this.trace(`Skipped level(s) ${B.join(",")} of ${i} max with CODECS and VIDEO-RANGE:"${m[B[0]].codecs}" ${m[B[0]].videoRange}; not compatible with "${x}" ${A}`), this.info(`switch candidate:${f}->${M} adjustedbw(${Math.round(N)})-bitrate=${Math.round(N - z)} ttfb:${H.toFixed(1)} avgDuration:${O.toFixed(1)} maxFetchDuration:${u.toFixed(1)} fetchDuration:${q.toFixed(1)} firstSelection:${b} codecSet:${P.codecSet} videoRange:${P.videoRange} hls.loadLevel:${p}`)), b && (this.firstSelection = M), M;
       }
     }
     return -1;
@@ -4074,7 +4075,7 @@ class du extends Qe {
     return Math.min(Math.max(e, i), t);
   }
 }
-class uu {
+class mu {
   constructor(e) {
     this.tracks = void 0, this.queues = {
       video: [],
@@ -4188,7 +4189,7 @@ ${this.list("audiovideo")}}`;
     return ((t = this.queues) == null ? void 0 : t[e].map((i) => i.label).join(", ")) || "";
   }
 }
-const wl = {
+const Rl = {
   /**
    * Searches for an item in an array which matches a certain condition.
    * This requires the condition to only match one item in the array,
@@ -4219,7 +4220,7 @@ const wl = {
     return null;
   }
 };
-function fu(r, e, t) {
+function gu(r, e, t) {
   if (e === null || !Array.isArray(r) || !r.length || !U(e))
     return null;
   const i = r[0].programDateTime;
@@ -4230,7 +4231,7 @@ function fu(r, e, t) {
     return null;
   for (let n = 0; n < r.length; ++n) {
     const a = r[n];
-    if (gu(e, t, a))
+    if (yu(e, t, a))
       return a;
   }
   return null;
@@ -4242,29 +4243,29 @@ function ai(r, e, t = 0, i = 0, s = 5e-3) {
     const o = r.endDTS - t;
     o > 0 && o < 15e-7 && (t += 15e-7), n && r.level !== n.level && n.end <= r.end && (n = e[2 + r.sn - e[0].sn] || null);
   } else t === 0 && e[0].start === 0 && (n = e[0]);
-  if (n && ((!r || r.level === n.level) && ya(t, i, n) === 0 || mu(n, r, Math.min(s, i))))
+  if (n && ((!r || r.level === n.level) && pa(t, i, n) === 0 || pu(n, r, Math.min(s, i))))
     return n;
-  const a = wl.search(e, ya.bind(null, t, i));
+  const a = Rl.search(e, pa.bind(null, t, i));
   return a && (a !== r || !n) ? a : n;
 }
-function mu(r, e, t) {
+function pu(r, e, t) {
   if (e?.start === 0 && e.level < r.level && (e.endPTS || 0) > 0) {
     const i = e.tagList.reduce((s, n) => (n[0] === "INF" && (s += parseFloat(n[1])), s), t);
     return r.start <= i;
   }
   return !1;
 }
-function ya(r = 0, e = 0, t) {
+function pa(r = 0, e = 0, t) {
   if (t.start <= r && t.start + t.duration > r)
     return 0;
   const i = Math.min(e, t.duration + (t.deltaPTS ? t.deltaPTS : 0));
   return t.start + t.duration - i <= r ? 1 : t.start - i > r && t.start ? -1 : 0;
 }
-function gu(r, e, t) {
+function yu(r, e, t) {
   const i = Math.min(e, t.duration + (t.deltaPTS ? t.deltaPTS : 0)) * 1e3;
   return (t.endProgramDateTime || 0) - i > r;
 }
-function Ll(r, e, t) {
+function wl(r, e, t) {
   if (r && r.startCC <= e && r.endCC >= e) {
     let i = r.fragments;
     const {
@@ -4272,11 +4273,11 @@ function Ll(r, e, t) {
     } = r;
     s && (i = i.concat(s));
     let n;
-    return wl.search(i, (a) => a.cc < e ? 1 : a.cc > e ? -1 : (n = a, a.end <= t ? 1 : a.start > t ? -1 : 0)), n || null;
+    return Rl.search(i, (a) => a.cc < e ? 1 : a.cc > e ? -1 : (n = a, a.end <= t ? 1 : a.start > t ? -1 : 0)), n || null;
   }
   return null;
 }
-function _l(r, e) {
+function Ll(r, e) {
   return e === r.endSN && r.fragmentHint ? r.fragmentHint : r.fragments[1 + e - r.startSN] || null;
 }
 var Me = {
@@ -4292,7 +4293,7 @@ var Me = {
   SwitchToSDR: 8,
   ResetMediaSource: 16
 };
-class pu extends Qe {
+class vu extends Qe {
   constructor(e) {
     super("error-controller", e.logger), this.hls = void 0, this.playlistError = 0, this.hls = e, this.registerListeners();
   }
@@ -4313,7 +4314,7 @@ class pu extends Qe {
     this.playlistError = 0;
   }
   getVariantLevelIndex(e) {
-    return e?.type === q.MAIN ? e.level : this.getVariantIndex();
+    return e?.type === W.MAIN ? e.level : this.getVariantIndex();
   }
   getVariantIndex() {
     var e;
@@ -4346,85 +4347,85 @@ class pu extends Qe {
       return;
     const s = this.hls, n = t.context;
     switch (t.details) {
-      case R.FRAG_LOAD_ERROR:
-      case R.FRAG_LOAD_TIMEOUT:
-      case R.KEY_LOAD_ERROR:
-      case R.KEY_LOAD_TIMEOUT:
+      case L.FRAG_LOAD_ERROR:
+      case L.FRAG_LOAD_TIMEOUT:
+      case L.KEY_LOAD_ERROR:
+      case L.KEY_LOAD_TIMEOUT:
         t.errorAction = this.getFragRetryOrSwitchAction(t);
         return;
-      case R.FRAG_PARSING_ERROR:
+      case L.FRAG_PARSING_ERROR:
         if ((i = t.frag) != null && i.gap) {
           t.errorAction = Si();
           return;
         }
       // falls through
-      case R.FRAG_GAP:
-      case R.FRAG_DECRYPT_ERROR: {
+      case L.FRAG_GAP:
+      case L.FRAG_DECRYPT_ERROR: {
         t.errorAction = this.getFragRetryOrSwitchAction(t), t.errorAction.action = Me.SendAlternateToPenaltyBox;
         return;
       }
-      case R.PLAYLIST_UNCHANGED_ERROR:
-      case R.LEVEL_EMPTY_ERROR:
-      case R.LEVEL_PARSING_ERROR:
+      case L.PLAYLIST_UNCHANGED_ERROR:
+      case L.LEVEL_EMPTY_ERROR:
+      case L.LEVEL_PARSING_ERROR:
         {
           var a;
-          const o = t.parent === q.MAIN ? t.level : s.loadLevel;
-          t.details === R.LEVEL_EMPTY_ERROR && ((a = t.context) != null && (a = a.levelDetails) != null && a.live) ? t.errorAction = this.getPlaylistRetryOrSwitchAction(t, o) : (t.levelRetry = !1, t.errorAction = this.getLevelSwitchAction(t, o));
+          const o = t.parent === W.MAIN ? t.level : s.loadLevel;
+          t.details === L.LEVEL_EMPTY_ERROR && ((a = t.context) != null && (a = a.levelDetails) != null && a.live) ? t.errorAction = this.getPlaylistRetryOrSwitchAction(t, o) : (t.levelRetry = !1, t.errorAction = this.getLevelSwitchAction(t, o));
         }
         return;
-      case R.LEVEL_LOAD_ERROR:
-      case R.LEVEL_LOAD_TIMEOUT:
+      case L.LEVEL_LOAD_ERROR:
+      case L.LEVEL_LOAD_TIMEOUT:
         typeof n?.level == "number" && (t.errorAction = this.getPlaylistRetryOrSwitchAction(t, n.level));
         return;
-      case R.AUDIO_TRACK_LOAD_ERROR:
-      case R.AUDIO_TRACK_LOAD_TIMEOUT:
-      case R.SUBTITLE_LOAD_ERROR:
-      case R.SUBTITLE_TRACK_LOAD_TIMEOUT:
+      case L.AUDIO_TRACK_LOAD_ERROR:
+      case L.AUDIO_TRACK_LOAD_TIMEOUT:
+      case L.SUBTITLE_LOAD_ERROR:
+      case L.SUBTITLE_TRACK_LOAD_TIMEOUT:
         if (n) {
           const o = s.loadLevelObj;
-          if (o && (n.type === oe.AUDIO_TRACK && o.hasAudioGroup(n.groupId) || n.type === oe.SUBTITLE_TRACK && o.hasSubtitleGroup(n.groupId))) {
+          if (o && (n.type === ce.AUDIO_TRACK && o.hasAudioGroup(n.groupId) || n.type === ce.SUBTITLE_TRACK && o.hasSubtitleGroup(n.groupId))) {
             t.errorAction = this.getPlaylistRetryOrSwitchAction(t, s.loadLevel), t.errorAction.action = Me.SendAlternateToPenaltyBox, t.errorAction.flags = De.MoveAllAlternatesMatchingHost;
             return;
           }
         }
         return;
-      case R.KEY_SYSTEM_STATUS_OUTPUT_RESTRICTED:
+      case L.KEY_SYSTEM_STATUS_OUTPUT_RESTRICTED:
         t.errorAction = {
           action: Me.SendAlternateToPenaltyBox,
           flags: De.MoveAllAlternatesMatchingHDCP
         };
         return;
-      case R.KEY_SYSTEM_SESSION_UPDATE_FAILED:
-      case R.KEY_SYSTEM_STATUS_INTERNAL_ERROR:
-      case R.KEY_SYSTEM_NO_SESSION:
+      case L.KEY_SYSTEM_SESSION_UPDATE_FAILED:
+      case L.KEY_SYSTEM_STATUS_INTERNAL_ERROR:
+      case L.KEY_SYSTEM_NO_SESSION:
         t.errorAction = {
           action: Me.SendAlternateToPenaltyBox,
           flags: De.MoveAllAlternatesMatchingKey
         };
         return;
-      case R.BUFFER_ADD_CODEC_ERROR:
-      case R.REMUX_ALLOC_ERROR:
-      case R.BUFFER_APPEND_ERROR:
+      case L.BUFFER_ADD_CODEC_ERROR:
+      case L.REMUX_ALLOC_ERROR:
+      case L.BUFFER_APPEND_ERROR:
         t.errorAction || (t.errorAction = this.getLevelSwitchAction(t, t.level));
         return;
-      case R.MEDIA_SOURCE_REQUIRES_RESET:
+      case L.MEDIA_SOURCE_REQUIRES_RESET:
         t.errorAction || (t.errorAction = this.getLevelSwitchAction(t, t.level)), t.errorAction.flags |= De.ResetMediaSource | De.SwitchToSDR;
         return;
-      case R.INTERNAL_EXCEPTION:
-      case R.BUFFER_APPENDING_ERROR:
-      case R.BUFFER_APPEND_NO_PROGRESS:
-      case R.BUFFER_FULL_ERROR:
-      case R.LEVEL_SWITCH_ERROR:
-      case R.BUFFER_STALLED_ERROR:
-      case R.BUFFER_SEEK_OVER_HOLE:
-      case R.BUFFER_NUDGE_ON_STALL:
+      case L.INTERNAL_EXCEPTION:
+      case L.BUFFER_APPENDING_ERROR:
+      case L.BUFFER_APPEND_NO_PROGRESS:
+      case L.BUFFER_FULL_ERROR:
+      case L.LEVEL_SWITCH_ERROR:
+      case L.BUFFER_STALLED_ERROR:
+      case L.BUFFER_SEEK_OVER_HOLE:
+      case L.BUFFER_NUDGE_ON_STALL:
         t.errorAction = Si();
         return;
     }
     t.type === Y.KEY_SYSTEM_ERROR && (t.levelRetry = !1, t.errorAction = Si());
   }
   getPlaylistRetryOrSwitchAction(e, t) {
-    const i = this.hls, s = ia(i.config.playlistLoadPolicy, e), n = this.playlistError++;
+    const i = this.hls, s = ta(i.config.playlistLoadPolicy, e), n = this.playlistError++;
     if (Li(s, n, Ss(e), e.response))
       return {
         action: Me.RetryRequest,
@@ -4439,8 +4440,8 @@ class pu extends Qe {
     const t = this.hls, i = this.getVariantLevelIndex(e.frag), s = t.levels[i], {
       fragLoadPolicy: n,
       keyLoadPolicy: a
-    } = t.config, o = ia(Xo(e) ? a : n, e), l = t.levels.reduce((h, d) => h + d.fragmentError, 0);
-    if (s && (e.details !== R.FRAG_GAP && s.fragmentError++, !Zo(e) && Li(o, l, Ss(e), e.response)))
+    } = t.config, o = ta(Qo(e) ? a : n, e), l = t.levels.reduce((h, d) => h + d.fragmentError, 0);
+    if (s && (e.details !== L.FRAG_GAP && s.fragmentError++, !Xo(e) && Li(o, l, Ss(e), e.response)))
       return {
         action: Me.RetryRequest,
         flags: De.None,
@@ -4457,7 +4458,7 @@ class pu extends Qe {
     if (s) {
       var n, a;
       const c = e.details;
-      s.loadError++, s.loadErrorTime = self.performance.now(), c === R.BUFFER_APPEND_ERROR && s.fragmentError++;
+      s.loadError++, s.loadErrorTime = self.performance.now(), c === L.BUFFER_APPEND_ERROR && s.fragmentError++;
       let h = -1;
       const {
         levels: d,
@@ -4466,34 +4467,34 @@ class pu extends Qe {
         maxAutoLevel: m
       } = i;
       !i.autoLevelEnabled && !i.config.preserveManualLevelOnError && (i.loadLevel = -1);
-      const p = (n = e.frag) == null ? void 0 : n.type, v = (p === q.AUDIO && c === R.FRAG_PARSING_ERROR || e.sourceBufferName === "audio" && va(e)) && d.some(({
-        audioCodec: A
-      }) => s.audioCodec !== A), E = e.sourceBufferName === "video" && va(e) && d.some(({
-        codecSet: A,
+      const g = (n = e.frag) == null ? void 0 : n.type, v = (g === W.AUDIO && c === L.FRAG_PARSING_ERROR || e.sourceBufferName === "audio" && ya(e)) && d.some(({
         audioCodec: x
-      }) => s.codecSet !== A && s.audioCodec === x), {
+      }) => s.audioCodec !== x), E = e.sourceBufferName === "video" && ya(e) && d.some(({
+        codecSet: x,
+        audioCodec: A
+      }) => s.codecSet !== x && s.audioCodec === A), {
         type: S,
         groupId: b
       } = (a = e.context) != null ? a : {};
-      for (let A = d.length; A--; ) {
-        const x = (A + u) % d.length;
-        if (x !== u && x >= f && x <= m && (d[x].loadError === 0 || Jo(d[x], i.config.errorPenaltyExpireMs))) {
+      for (let x = d.length; x--; ) {
+        const A = (x + u) % d.length;
+        if (A !== u && A >= f && A <= m && (d[A].loadError === 0 || Zo(d[A], i.config.errorPenaltyExpireMs))) {
           var o, l;
-          const w = d[x];
-          if (c === R.FRAG_GAP && p === q.MAIN && e.frag) {
-            const L = d[x].details;
-            if (L) {
-              const I = ai(e.frag, L.fragments, e.frag.start);
+          const R = d[A];
+          if (c === L.FRAG_GAP && g === W.MAIN && e.frag) {
+            const w = d[A].details;
+            if (w) {
+              const I = ai(e.frag, w.fragments, e.frag.start);
               if (I != null && I.gap)
                 continue;
             }
           } else {
-            if (S === oe.AUDIO_TRACK && w.hasAudioGroup(b) || S === oe.SUBTITLE_TRACK && w.hasSubtitleGroup(b))
+            if (S === ce.AUDIO_TRACK && R.hasAudioGroup(b) || S === ce.SUBTITLE_TRACK && R.hasSubtitleGroup(b))
               continue;
-            if (p === q.AUDIO && (o = s.audioGroups) != null && o.some((L) => w.hasAudioGroup(L)) || p === q.SUBTITLE && (l = s.subtitleGroups) != null && l.some((L) => w.hasSubtitleGroup(L)) || v && s.audioCodec === w.audioCodec || E && s.codecSet === w.codecSet || !v && s.audioCodec !== w.audioCodec)
+            if (g === W.AUDIO && (o = s.audioGroups) != null && o.some((w) => R.hasAudioGroup(w)) || g === W.SUBTITLE && (l = s.subtitleGroups) != null && l.some((w) => R.hasSubtitleGroup(w)) || v && s.audioCodec === R.audioCodec || E && s.codecSet === R.codecSet || !v && s.audioCodec !== R.audioCodec)
               continue;
           }
-          h = x;
+          h = A;
           break;
         }
       }
@@ -4515,7 +4516,7 @@ class pu extends Qe {
       case Me.DoNothing:
         break;
       case Me.SendAlternateToPenaltyBox:
-        this.sendAlternateToPenaltyBox(t), !t.errorAction.resolved && t.details !== R.FRAG_GAP && t.details !== R.PLAYLIST_UNCHANGED_ERROR && !kl(t) && (t.fatal = !0);
+        this.sendAlternateToPenaltyBox(t), !t.errorAction.resolved && t.details !== L.FRAG_GAP && t.details !== L.PLAYLIST_UNCHANGED_ERROR && !_l(t) && (t.fatal = !0);
         break;
     }
     if ((((s = t.errorAction) == null ? void 0 : s.flags) || 0) & De.ResetMediaSource && this.hls.recoverMediaError(), t.fatal) {
@@ -4552,7 +4553,7 @@ class pu extends Qe {
         const h = e.frag;
         if (this.hls.levels.length < c)
           i.resolved = !0;
-        else if (h && h.type !== q.MAIN) {
+        else if (h && h.type !== W.MAIN) {
           const d = h.decryptdata;
           d && !o.matches(d) && (i.resolved = !0);
         }
@@ -4561,19 +4562,19 @@ class pu extends Qe {
     i.resolved || this.switchLevel(e, s);
   }
   switchLevel(e, t) {
-    if (t !== void 0 && e.errorAction && (this.warn(`switching to level ${t} after ${e.details}`), this.hls.nextAutoLevel = t, e.errorAction.resolved = !0, this.hls.nextLoadLevel = this.hls.nextAutoLevel, e.details === R.BUFFER_ADD_CODEC_ERROR && e.mimeType && e.sourceBufferName !== "audiovideo")) {
+    if (t !== void 0 && e.errorAction && (this.warn(`switching to level ${t} after ${e.details}`), this.hls.nextAutoLevel = t, e.errorAction.resolved = !0, this.hls.nextLoadLevel = this.hls.nextAutoLevel, e.details === L.BUFFER_ADD_CODEC_ERROR && e.mimeType && e.sourceBufferName !== "audiovideo")) {
       const i = Dr(e.mimeType), s = this.hls.levels;
       for (let n = s.length; n--; )
         s[n][`${e.sourceBufferName}Codec`] === i && (this.log(`Removing level ${n} for ${e.details} ("${i}" not supported)`), this.hls.removeLevel(n));
     }
   }
 }
-function va(r) {
+function ya(r) {
   const e = r.details;
-  return e === R.BUFFER_ADD_CODEC_ERROR || e === R.MEDIA_SOURCE_REQUIRES_RESET || e === R.BUFFER_APPEND_ERROR && !kl(r);
+  return e === L.BUFFER_ADD_CODEC_ERROR || e === L.MEDIA_SOURCE_REQUIRES_RESET || e === L.BUFFER_APPEND_ERROR && !_l(r);
 }
-function kl(r) {
-  return r.details === R.BUFFER_APPEND_ERROR && (r.error.name === "QuotaExceededError" || r.error.name === "InvalidStateError");
+function _l(r) {
+  return r.details === L.BUFFER_APPEND_ERROR && (r.error.name === "QuotaExceededError" || r.error.name === "InvalidStateError");
 }
 function Si(r) {
   const e = {
@@ -4582,8 +4583,8 @@ function Si(r) {
   };
   return r && (e.resolved = !0), e;
 }
-const Dl = 10;
-class yu {
+const kl = 10;
+class Eu {
   constructor(e) {
     this.PTSKnown = !1, this.alignedSliding = !1, this.averagetargetduration = void 0, this.endCC = 0, this.endSN = 0, this.fragments = void 0, this.fragmentHint = void 0, this.partList = null, this.dateRanges = void 0, this.dateRangeTagCount = 0, this.live = !0, this.iframesOnly = !1, this.requestScheduled = -1, this.ageHeader = 0, this.advancedDateTime = void 0, this.updated = !0, this.advanced = !0, this.misses = 0, this.startCC = 0, this.startSN = 0, this.startTimeOffset = null, this.targetduration = 0, this.totalduration = 0, this.type = null, this.url = void 0, this.m3u8 = "", this.version = null, this.canBlockReload = !1, this.canSkipUntil = 0, this.canSkipDateRanges = !1, this.skippedSegments = 0, this.recentlyRemovedDateranges = void 0, this.partHoldBack = 0, this.holdBack = 0, this.partTarget = 0, this.preloadHint = void 0, this.renditionReports = void 0, this.tuneInGoal = 0, this.deltaUpdateFailed = void 0, this.driftStartTime = 0, this.driftEndTime = 0, this.driftStart = 0, this.driftEnd = 0, this.encryptedFragments = void 0, this.playlistParsingError = null, this.variableList = null, this.hasVariableRefs = !1, this.appliedTimelineOffset = void 0, this.fragments = [], this.encryptedFragments = [], this.dateRanges = {}, this.url = e;
   }
@@ -4605,7 +4606,7 @@ class yu {
     return this.fragments.length ? U(this.fragments[this.fragments.length - 1].programDateTime) : !1;
   }
   get levelTargetDuration() {
-    return this.averagetargetduration || this.targetduration || Dl;
+    return this.averagetargetduration || this.targetduration || kl;
   }
   get drift() {
     const e = this.driftEndTime - this.driftStartTime;
@@ -4659,7 +4660,7 @@ class yu {
     return this.live && this.partTarget && this.advancedDateTime !== void 0 && this.misses < 3 ? this.age > (this.partHoldBack || this.partTarget * 3) * 1.5 : !1;
   }
 }
-const Ea = {
+const va = {
   length: 0,
   start: () => 0,
   end: () => 0
@@ -4746,9 +4747,9 @@ class X {
    */
   static getBuffered(e) {
     try {
-      return e.buffered || Ea;
+      return e.buffered || va;
     } catch (t) {
-      return fe.log("failed to get media.buffered", t), Ea;
+      return fe.log("failed to get media.buffered", t), va;
     }
   }
 }
@@ -4765,13 +4766,13 @@ function Rs(r) {
     e += `[${r.start(i).toFixed(3)}-${r.end(i).toFixed(3)}]`;
   return e;
 }
-const Ta = /(avc[1234]|hvc1|hev1|dvh[1e]|vp09|av01)(?:\.[^.,]+)+/, Cl = "HlsJsTrackRemovedError", Pl = "HlsJsSourceBufferError", vu = 0.25, Eu = 1e-3;
-class Tu extends Error {
+const Ea = /(avc[1234]|hvc1|hev1|dvh[1e]|vp09|av01)(?:\.[^.,]+)+/, Dl = "HlsJsTrackRemovedError", Cl = "HlsJsSourceBufferError", Tu = 0.25, Su = 1e-3;
+class bu extends Error {
   constructor(e) {
-    super(e), this.name = Cl;
+    super(e), this.name = Dl;
   }
 }
-class Su extends Qe {
+class xu extends Qe {
   constructor(e, t) {
     super("buffer-controller", e.logger), this.hls = void 0, this.fragmentTracker = void 0, this.fragmentAppendProgress = /* @__PURE__ */ Object.create(null), this.appendsWithoutProgress = /* @__PURE__ */ Object.create(null), this.details = null, this._objectUrl = null, this.operationQueue = null, this.bufferCodecEventsTotal = 0, this.media = null, this.mediaSource = null, this.lastMpegAudioChunk = null, this.lastVideoAppendEnd = 0, this.appendSource = void 0, this.transferData = void 0, this.overrides = void 0, this.appendErrors = {
       audio: 0,
@@ -4806,12 +4807,12 @@ class Su extends Qe {
         } = this;
         let a = !1;
         !s && i && (a = Math.max(++n.audio, ++n.video, ++n.audiovideo) >= this.hls.config.appendErrorMaxRetry);
-        const o = new Error(`MediaSource closed while media attached${ba(a, i)}`);
+        const o = new Error(`MediaSource closed while media attached${Sa(a, i)}`);
         this.warn(o), this.hls.trigger(y.ERROR, ye({
           fatal: a
         }, s, {
           type: Y.MEDIA_ERROR,
-          details: R.MEDIA_SOURCE_REQUIRES_RESET,
+          details: L.MEDIA_SOURCE_REQUIRES_RESET,
           error: o
         }));
       }
@@ -4831,7 +4832,7 @@ class Su extends Qe {
         var s, n;
         this.log(`Media error (code: ${(s = i.error) == null ? void 0 : s.code}): ${(n = i.error) == null ? void 0 : n.message}`);
       }
-    }, this.hls = e, this.fragmentTracker = t, this.appendSource = td(Ft(e.config.preferManagedMediaSource)), this.initTracks(), this.registerListeners();
+    }, this.hls = e, this.fragmentTracker = t, this.appendSource = sd(Ft(e.config.preferManagedMediaSource)), this.initTracks(), this.registerListeners();
   }
   hasSourceTypes() {
     return Object.keys(this.tracks).length > 0;
@@ -4913,7 +4914,7 @@ class Su extends Qe {
       try {
         e.removeAttribute("src");
         const s = self.ManagedMediaSource;
-        e.disableRemotePlayback = e.disableRemotePlayback || s && t instanceof s, Sa(e), bu(e, i), e.load();
+        e.disableRemotePlayback = e.disableRemotePlayback || s && t instanceof s, Ta(e), Au(e, i), e.load();
       } catch {
         e.src = i;
       }
@@ -4940,7 +4941,7 @@ class Su extends Qe {
       }
       if (this.log(`attachTransferred: (bufferCodecEventsTotal ${this.bufferCodecEventsTotal})
 required tracks: ${Ee(i, (l, c) => l === "initSegment" ? void 0 : c)};
-transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s, i)) {
+transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !Jo(s, i)) {
         t.mediaSource = null, t.tracks = void 0;
         const l = e.currentTime, c = this.details, h = Math.max(l, c?.fragments[0].start || 0);
         if (h - l > 1) {
@@ -4957,11 +4958,11 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
           if (d) {
             const u = this.fragmentTracker, f = h.id;
             if (u.hasFragments(f) || u.hasParts(f)) {
-              const g = X.getBuffered(d);
-              u.detectEvictedFragments(c, g, f, null, null, !0);
+              const p = X.getBuffered(d);
+              u.detectEvictedFragments(c, p, f, null, null, !0);
             }
-            const m = tr(c), p = [c, d];
-            this.sourceBuffers[m] = p, d.updating && this.operationQueue && this.operationQueue.prependBlocker(c), this.trackSourceBuffer(c, h);
+            const m = tr(c), g = [c, d];
+            this.sourceBuffers[m] = g, d.updating && this.operationQueue && this.operationQueue.prependBlocker(c), this.trackSourceBuffer(c, h);
           }
         }
       }), o(), this.bufferCreated();
@@ -5002,7 +5003,7 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
       }
       me(n, "sourceopen", this._onMediaSourceOpen), me(n, "sourceended", this._onMediaSourceEnded), me(n, "sourceclose", this._onMediaSourceClose), this.appendSource && (me(n, "startstreaming", this._onStartStreaming), me(n, "endstreaming", this._onEndStreaming)), this.mediaSource = null, this._objectUrl = null;
     }
-    s && (me(s, "emptied", this._onMediaEmptied), me(s, "error", this._onMediaError), me(s, "seeking", this._onStartStreaming), i || (a && self.URL.revokeObjectURL(a), this.mediaSrc === a && !this.isMediaSourceReplaced(a) ? (s.removeAttribute("src"), this.appendSource && Sa(s), s.load()) : this.warn("media|source.src was changed by a third party - skip cleanup")), this.media = null);
+    s && (me(s, "emptied", this._onMediaEmptied), me(s, "error", this._onMediaError), me(s, "seeking", this._onStartStreaming), i || (a && self.URL.revokeObjectURL(a), this.mediaSrc === a && !this.isMediaSourceReplaced(a) ? (s.removeAttribute("src"), this.appendSource && Ta(s), s.load()) : this.warn("media|source.src was changed by a third party - skip cleanup")), this.media = null);
   }
   onBufferReset() {
     this.sourceBuffers.forEach(([e]) => {
@@ -5027,7 +5028,7 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
     t && (this.clearBufferAppendTimeoutId(t), t.buffer = void 0);
   }
   resetQueue() {
-    this.operationQueue && this.operationQueue.destroy(), this.operationQueue = new uu(this.tracks);
+    this.operationQueue && this.operationQueue.destroy(), this.operationQueue = new mu(this.tracks);
   }
   onBufferCodecs(e, t) {
     var i;
@@ -5044,26 +5045,26 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
         id: u,
         codec: f,
         levelCodec: m,
-        container: p,
-        metadata: g,
+        container: g,
+        metadata: p,
         supplemental: v
       } = d;
       let T = s[l];
-      const E = (c = this.transferData) == null || (c = c.tracks) == null ? void 0 : c[l], S = E != null && E.buffer ? E : T, b = S?.pendingCodec || S?.codec, A = S?.levelCodec;
+      const E = (c = this.transferData) == null || (c = c.tracks) == null ? void 0 : c[l], S = E != null && E.buffer ? E : T, b = S?.pendingCodec || S?.codec, x = S?.levelCodec;
       T || (T = s[l] = {
         buffer: void 0,
         listeners: [],
         codec: f,
         supplemental: v,
-        container: p,
+        container: g,
         levelCodec: m,
-        metadata: g,
+        metadata: p,
         id: u
       });
-      const x = hs(b, A), w = x?.replace(Ta, "$1");
-      let L = hs(f, m);
-      const I = (h = L) == null ? void 0 : h.replace(Ta, "$1");
-      L && x && w !== I && (l.slice(0, 5) === "audio" && (L = xs(L, this.appendSource)), this.log(`switching codec ${b} to ${L}`), L !== (T.pendingCodec || T.codec) && (T.pendingCodec = L), T.container = p, this.appendChangeType(l, p, L));
+      const A = hs(b, x), R = A?.replace(Ea, "$1");
+      let w = hs(f, m);
+      const I = (h = w) == null ? void 0 : h.replace(Ea, "$1");
+      w && A && R !== I && (l.slice(0, 5) === "audio" && (w = xs(w, this.appendSource)), this.log(`switching codec ${b} to ${w}`), w !== (T.pendingCodec || T.codec) && (T.pendingCodec = w), T.container = g, this.appendChangeType(l, g, w));
     }), (this.tracksReady || this.sourceBufferCount) && (t.tracks = this.sourceBufferTracks), !this.sourceBufferCount && (this.bufferCodecEventsTotal > 1 && !this.tracks.video && !t.video && ((i = t.audio) == null ? void 0 : i.id) === "main" && (this.log("Main audio-only"), this.bufferCodecEventsTotal = 1), this.mediaSourceOpenOrEnded && this.checkPendingTracks());
   }
   get sourceBufferTracks() {
@@ -5101,13 +5102,13 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
   blockAudio(e) {
     var t;
     const i = e.start, s = i + e.duration * 0.05;
-    if (((t = this.fragmentTracker.getAppendedFrag(i, q.MAIN)) == null ? void 0 : t.gap) === !0)
+    if (((t = this.fragmentTracker.getAppendedFrag(i, W.MAIN)) == null ? void 0 : t.gap) === !0)
       return;
     const a = {
       label: "block-audio",
       execute: () => {
         var o, l;
-        (this.lastVideoAppendEnd > s || X.isBuffered((o = this.tracks.video) == null ? void 0 : o.buffer, s) || ((l = this.fragmentTracker.getAppendedFrag(s, q.MAIN)) == null ? void 0 : l.gap) === !0) && this.unblockAudio();
+        (this.lastVideoAppendEnd > s || X.isBuffered((o = this.tracks.video) == null ? void 0 : o.buffer, s) || ((l = this.fragmentTracker.getAppendedFrag(s, W.MAIN)) == null ? void 0 : l.gap) === !0) && this.unblockAudio();
       },
       onStart: () => {
       },
@@ -5136,8 +5137,8 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
     } = t, d = c.buffering[n], u = xe(o) && !l && !o.gap && !c.partial && !c.iframe;
     let f = null, m = !1;
     const {
-      sn: p,
-      cc: g
+      sn: g,
+      cc: p
     } = o, v = self.performance.now();
     d.start = v;
     const T = o.stats.buffering, E = l ? l.stats.buffering : null;
@@ -5145,24 +5146,24 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
     const S = i.audio;
     let b = !1;
     n === "audio" && S?.container === "audio/mpeg" && (b = !this.lastMpegAudioChunk || c.id === 1 || this.lastMpegAudioChunk.sn !== c.sn, this.lastMpegAudioChunk = c);
-    const A = i.video, x = A?.buffer;
-    if (x && p !== "initSegment" && h !== void 0) {
+    const x = i.video, A = x?.buffer;
+    if (A && g !== "initSegment" && h !== void 0) {
       const I = S?.buffer, _ = l || o;
-      if (n === "audio" && a !== "main" && !(A.ending || A.ended) && I && X.getBuffered(I).length) {
-        const $ = _.start + _.duration * 0.05, H = X.getBuffered(x), B = this.currentOp("video");
-        !H.length && !B ? this.blockAudio(_) : !X.isBuffered(x, $) && this.lastVideoAppendEnd < $ && this.blockAudio(_);
+      if (n === "audio" && a !== "main" && !(x.ending || x.ended) && I && X.getBuffered(I).length) {
+        const $ = _.start + _.duration * 0.05, H = X.getBuffered(A), B = this.currentOp("video");
+        !H.length && !B ? this.blockAudio(_) : !X.isBuffered(A, $) && this.lastVideoAppendEnd < $ && this.blockAudio(_);
       } else if (n === "video") {
         const D = _.end, $ = this.lastVideoAppendEnd - D;
         this.lastVideoAppendEnd = D, $ < 0 || $ > _.duration ? this.unblockAudio() : this.isAudioBlocked() && this.executeNext("audio");
       }
     }
-    const w = (l || o).start, L = {
+    const R = (l || o).start, w = {
       label: `append-${n}`,
       execute: () => {
         var I;
         d.executeStart = self.performance.now();
         const _ = (I = this.tracks[n]) == null ? void 0 : I.buffer;
-        _ && (u && (f = X.timeRangesToArray(X.getBuffered(_)), m = Aa(ir(f, o), o)), b ? this.updateTimestampOffset(_, w, 0.1, n, p, g) : h !== void 0 && U(h) && this.updateTimestampOffset(_, h, 1e-6, n, p, g)), this.appendExecutor(s, n);
+        _ && (u && (f = X.timeRangesToArray(X.getBuffered(_)), m = xa(ir(f, o), o)), b ? this.updateTimestampOffset(_, R, 0.1, n, g, p) : h !== void 0 && U(h) && this.updateTimestampOffset(_, h, 1e-6, n, g, p)), this.appendExecutor(s, n);
       },
       onStart: () => {
       },
@@ -5177,8 +5178,8 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
           const D = this.getFragmentAppendProgress(o), $ = _[n];
           if ($ && f) {
             const H = X.timeRangesToArray($), B = ir(H, o);
-            D.progressed || (D.progressed = B - ir(f, o) > Eu);
-            const C = m && Aa(B, o);
+            D.progressed || (D.progressed = B - ir(f, o) > Su);
+            const C = m && xa(B, o);
             D.fullyBuffered[n] = (D.fullyBuffered[n] === void 0 || D.fullyBuffered[n]) && C;
           }
         }
@@ -5198,18 +5199,18 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
         if (D && !this._quotaEvictionPending[n]) {
           const C = this.getBackBufferEvictionTarget(n, s.byteLength, o.type);
           if (C > 0) {
-            this._quotaEvictionPending[n] = !0, this.log(`QuotaExceededError on "${n}" append sn: ${p} - evicting back buffer to ${C.toFixed(3)}s and retrying`);
+            this._quotaEvictionPending[n] = !0, this.log(`QuotaExceededError on "${n}" append sn: ${g} - evicting back buffer to ${C.toFixed(3)}s and retrying`);
             const M = this.getFlushOp(n, 0, C), P = this.getClearEvictionPendingOp(n);
-            this.insertNext([M, L, P], n);
+            this.insertNext([M, w, P], n);
             return;
           }
-          this.warn(`QuotaExceededError on "${n}" sn: ${p} - no back buffer available to evict`);
+          this.warn(`QuotaExceededError on "${n}" sn: ${g} - no back buffer available to evict`);
         }
         u && (this.getFragmentAppendProgress(o).errored = !0);
         const $ = {
           type: Y.MEDIA_ERROR,
           parent: a,
-          details: R.BUFFER_APPEND_ERROR,
+          details: L.BUFFER_APPEND_ERROR,
           sourceBufferName: n,
           frag: o,
           part: l,
@@ -5218,21 +5219,21 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
           err: I,
           fatal: !1
         }, H = (_ = this.media) == null ? void 0 : _.error;
-        if (I.name === Cl && this.sourceBufferCount === 0 && (!this.media || this.pendingTrackCount === 0))
+        if (I.name === Dl && this.sourceBufferCount === 0 && (!this.media || this.pendingTrackCount === 0))
           $.errorAction = Si(!0);
         else {
           var B;
-          D && ($.details = R.BUFFER_FULL_ERROR);
+          D && ($.details = L.BUFFER_FULL_ERROR);
           const C = ++this.appendErrors[n], M = this.hls.config.appendErrorMaxRetry;
           this.warn(`Failed ${C}/${M + 1} times to append segment in "${n}" sourceBuffer with error: ${I.message}`), C >= M && ($.fatal = !D);
           const P = (B = this.mediaSource) == null ? void 0 : B.readyState;
           (P === "ended" || P === "closed" || H) && // Do not reset over a source the media element switched to (see `_onMediaSourceClose`)
-          !this.isMediaSourceReplaced() && (this.warn(`MediaSource readyState "${P}" during SourceBuffer${ba($.fatal, H)}`), $.details = R.MEDIA_SOURCE_REQUIRES_RESET);
+          !this.isMediaSourceReplaced() && (this.warn(`MediaSource readyState "${P}" during SourceBuffer${Sa($.fatal, H)}`), $.details = L.MEDIA_SOURCE_REQUIRES_RESET);
         }
         this.appendError = $, this.hls.trigger(y.ERROR, $), D && this.hls && this.trimBuffers(o.start, 1);
       }
     };
-    this.log(`queuing "${n}" append sn: ${p}${l ? " p: " + l.index : ""} of ${a} playlist ${o.level} cc: ${g} offset: ${h} bytes: ${s.byteLength}`), this.append(L, n, this.isPending(this.tracks[n]));
+    this.log(`queuing "${n}" append sn: ${g}${l ? " p: " + l.index : ""} of ${a} playlist ${o.level} cc: ${p} offset: ${h} bytes: ${s.byteLength}`), this.append(w, n, this.isPending(this.tracks[n]));
   }
   getClearEvictionPendingOp(e) {
     return {
@@ -5387,7 +5388,7 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
     });
   }
   onError(e, t) {
-    if (t.details === R.BUFFER_APPEND_ERROR && t.frag) {
+    if (t.details === L.BUFFER_APPEND_ERROR && t.frag) {
       var i;
       const s = (i = t.errorAction) == null ? void 0 : i.nextAutoLevel;
       U(s) && s !== t.frag.level && this.resetAppendErrors();
@@ -5406,7 +5407,7 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
   // LoadStats identifies one load across live Fragment replacements.
   getFragmentAppendProgress(e) {
     var t;
-    const i = xa(e);
+    const i = ba(e);
     let s = this.fragmentAppendProgress[i];
     return ((t = s) == null ? void 0 : t.stats) !== e.stats && (s = {
       stats: e.stats,
@@ -5420,7 +5421,7 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
   checkAppendProgress(e, t, i, s) {
     if (t || !xe(e) || e.gap || i.iframe || i.partial)
       return;
-    const n = xa(e), a = this.fragmentAppendProgress[n];
+    const n = ba(e), a = this.fragmentAppendProgress[n];
     delete this.fragmentAppendProgress[n];
     const o = e.stats.buffering;
     if (o.start && !o.first)
@@ -5438,7 +5439,7 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
     const h = (this.appendsWithoutProgress[n] || 0) + 1, d = this.hls;
     h >= d.config.appendErrorMaxRetry ? delete this.appendsWithoutProgress[n] : this.appendsWithoutProgress[n] = h, this.warn(`Fragment ${e.sn} of ${e.type} playlist ${e.level} appended ${h} time${h > 1 ? "s" : ""} without buffered range growth`), d.trigger(y.ERROR, {
       type: Y.MEDIA_ERROR,
-      details: R.BUFFER_APPEND_NO_PROGRESS,
+      details: L.BUFFER_APPEND_NO_PROGRESS,
       fatal: !1,
       frag: e,
       chunkMeta: i,
@@ -5498,7 +5499,7 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
     } = e.elementaryStreams;
     if (n != null && n.partial || a != null && a.partial)
       return 0;
-    const o = this.getEarliestElementaryStreamStart(e) - vu;
+    const o = this.getEarliestElementaryStreamStart(e) - Tu;
     return o <= 0 ? 0 : (this.log(`Flushing lower quality back buffer for loop: level ${e.level}, range [0-${o.toFixed(3)}]`), o);
   }
   getEarliestElementaryStreamStart(e) {
@@ -5640,7 +5641,7 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
       const e = new Error("could not create source buffer for media codec(s)");
       this.hls.trigger(y.ERROR, {
         type: Y.MEDIA_ERROR,
-        details: R.BUFFER_INCOMPATIBLE_CODECS_ERROR,
+        details: L.BUFFER_INCOMPATIBLE_CODECS_ERROR,
         fatal: !0,
         error: e,
         reason: e.message
@@ -5667,7 +5668,7 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
           var s;
           this.error(`error while trying to add sourceBuffer: ${h.message}`), this.shiftAndExecuteNext(a), (s = this.operationQueue) == null || s.removeBlockers(), delete this.tracks[a], this.hls.trigger(y.ERROR, {
             type: Y.MEDIA_ERROR,
-            details: R.BUFFER_ADD_CODEC_ERROR,
+            details: L.BUFFER_ADD_CODEC_ERROR,
             fatal: !1,
             error: h,
             sourceBufferName: a,
@@ -5687,7 +5688,7 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
   getTrackCodec(e, t) {
     const i = e.supplemental;
     let s = e.codec;
-    i && (t === "video" || t === "audiovideo") && Ci(i, "video") && (s = Wd(s, i));
+    i && (t === "video" || t === "audiovideo") && Ci(i, "video") && (s = Yd(s, i));
     const n = hs(s, e.levelCodec);
     return n ? t.slice(0, 5) === "audio" ? xs(n, this.appendSource) : n : "";
   }
@@ -5759,9 +5760,9 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
   onSBUpdateError(e, t) {
     var i;
     const s = (i = this.mediaSource) == null ? void 0 : i.readyState, n = new Error(`${e} SourceBuffer error. MediaSource readyState: ${s}`);
-    n.name = Pl, this.error(`${n.message}`, t), this.hls.trigger(y.ERROR, {
+    n.name = Cl, this.error(`${n.message}`, t), this.hls.trigger(y.ERROR, {
       type: Y.MEDIA_ERROR,
-      details: R.BUFFER_APPENDING_ERROR,
+      details: L.BUFFER_APPENDING_ERROR,
       sourceBufferName: e,
       error: n,
       fatal: !1
@@ -5797,7 +5798,7 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
   appendExecutor(e, t) {
     const i = this.tracks[t], s = i?.buffer;
     if (!s)
-      throw new Tu(`Attempting to append to the ${t} SourceBuffer, but it does not exist`);
+      throw new bu(`Attempting to append to the ${t} SourceBuffer, but it does not exist`);
     if (i.ending = !1, i.ended = !1, this.hls.config.appendTimeout !== 1 / 0) {
       const n = this.calculateAppendTimeoutTime(s);
       i.bufferAppendTimeoutId = self.setTimeout(() => this.appendTimeoutHandler(t, s, n), n);
@@ -5815,7 +5816,7 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
     s && s.onError(new Error(`${e}-append-timeout`));
   }
   calculateAppendTimeoutTime(e) {
-    let t = Dl;
+    let t = kl;
     this.details && (t = this.details.levelTargetDuration);
     let i = 2 * t * 1e3;
     if (this.media === null)
@@ -5922,23 +5923,23 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !el(s,
     }), t.listeners.length = 0);
   }
 }
-function Sa(r) {
+function Ta(r) {
   const e = r.querySelectorAll("source");
   [].slice.call(e).forEach((t) => {
     r.removeChild(t);
   });
 }
-function bu(r, e) {
+function Au(r, e) {
   const t = self.document.createElement("source");
   t.type = "video/mp4", t.src = e, r.appendChild(t);
 }
 function tr(r) {
   return r === "audio" ? 1 : 0;
 }
-function ba(r, e) {
+function Sa(r, e) {
   return `${r ? "" : " - triggering recovery"}${e ? " with HTMLMediaElement Error: " + e.message : ""}`;
 }
-function xa(r) {
+function ba(r) {
   return `${r.type}_${r.sn}_${r.level}`;
 }
 function ir(r, e) {
@@ -5956,7 +5957,7 @@ function ir(r, e) {
   }
   return s;
 }
-function Aa(r, e) {
+function xa(r, e) {
   return e.duration - r <= 0.05;
 }
 var Te = {
@@ -5965,7 +5966,7 @@ var Te = {
   PARTIAL: "PARTIAL",
   OK: "OK"
 };
-class xu {
+class Iu {
   constructor(e) {
     this.activePartLists = /* @__PURE__ */ Object.create(null), this.endListFragments = /* @__PURE__ */ Object.create(null), this.fragments = /* @__PURE__ */ Object.create(null), this.timeRanges = /* @__PURE__ */ Object.create(null), this.bufferPadding = 0.2, this.hls = void 0, this.hasGaps = !1, this.hls = e, this._registerListeners();
   }
@@ -6112,7 +6113,7 @@ class xu {
   }
   removeParts(e, t) {
     const i = this.activePartLists[t];
-    i && (this.activePartLists[t] = Ia(i, (s) => s.fragment.sn >= e));
+    i && (this.activePartLists[t] = Aa(i, (s) => s.fragment.sn >= e));
   }
   fragBuffered(e, t) {
     const i = Xt(e);
@@ -6275,7 +6276,7 @@ class xu {
     const i = this.activePartLists[e.type];
     if (i) {
       const s = e.sn;
-      this.activePartLists[e.type] = Ia(i, (n) => n.fragment.sn !== s);
+      this.activePartLists[e.type] = Aa(i, (n) => n.fragment.sn !== s);
     }
     delete this.fragments[t], e.endList && delete this.endListFragments[e.type];
   }
@@ -6300,7 +6301,7 @@ function ji(r) {
 function Xt(r) {
   return `${r.type}_${r.level}_${r.sn}`;
 }
-function Ia(r, e) {
+function Aa(r, e) {
   return r.filter((t) => {
     const i = e(t);
     return i || t.clearElementaryStreamInfo(), i;
@@ -6310,7 +6311,7 @@ var Nt = {
   cbc: 0,
   ctr: 1
 };
-class Au {
+class Ru {
   constructor(e, t, i) {
     this.subtle = void 0, this.aesIV = void 0, this.aesMode = void 0, this.subtle = e, this.aesIV = t, this.aesMode = i;
   }
@@ -6337,11 +6338,11 @@ class Au {
     }
   }
 }
-function Iu(r) {
+function wu(r) {
   const e = r.byteLength, t = e && new DataView(r.buffer).getUint8(e - 1);
   return t ? r.slice(0, e - t) : r;
 }
-class Ru {
+class Lu {
   constructor() {
     this.rcon = [0, 1, 2, 4, 8, 16, 32, 64, 128, 27, 54], this.subMix = [new Uint32Array(256), new Uint32Array(256), new Uint32Array(256), new Uint32Array(256)], this.invSubMix = [new Uint32Array(256), new Uint32Array(256), new Uint32Array(256), new Uint32Array(256)], this.sBox = new Uint32Array(256), this.invSBox = new Uint32Array(256), this.key = new Uint32Array(0), this.ksRows = 0, this.keySize = 0, this.keySchedule = void 0, this.invKeySchedule = void 0, this.initTable();
   }
@@ -6354,15 +6355,15 @@ class Ru {
   }
   initTable() {
     const e = this.sBox, t = this.invSBox, i = this.subMix, s = i[0], n = i[1], a = i[2], o = i[3], l = this.invSubMix, c = l[0], h = l[1], d = l[2], u = l[3], f = new Uint32Array(256);
-    let m = 0, p = 0, g = 0;
-    for (g = 0; g < 256; g++)
-      g < 128 ? f[g] = g << 1 : f[g] = g << 1 ^ 283;
-    for (g = 0; g < 256; g++) {
-      let v = p ^ p << 1 ^ p << 2 ^ p << 3 ^ p << 4;
+    let m = 0, g = 0, p = 0;
+    for (p = 0; p < 256; p++)
+      p < 128 ? f[p] = p << 1 : f[p] = p << 1 ^ 283;
+    for (p = 0; p < 256; p++) {
+      let v = g ^ g << 1 ^ g << 2 ^ g << 3 ^ g << 4;
       v = v >>> 8 ^ v & 255 ^ 99, e[m] = v, t[v] = m;
       const T = f[m], E = f[T], S = f[E];
       let b = f[v] * 257 ^ v * 16843008;
-      s[m] = b << 24 | b >>> 8, n[m] = b << 16 | b >>> 16, a[m] = b << 8 | b >>> 24, o[m] = b, b = S * 16843009 ^ E * 65537 ^ T * 257 ^ m * 16843008, c[v] = b << 24 | b >>> 8, h[v] = b << 16 | b >>> 16, d[v] = b << 8 | b >>> 24, u[v] = b, m ? (m = T ^ f[f[f[S ^ T]]], p ^= f[f[p]]) : m = p = 1;
+      s[m] = b << 24 | b >>> 8, n[m] = b << 16 | b >>> 16, a[m] = b << 8 | b >>> 24, o[m] = b, b = S * 16843009 ^ E * 65537 ^ T * 257 ^ m * 16843008, c[v] = b << 24 | b >>> 8, h[v] = b << 16 | b >>> 16, d[v] = b << 8 | b >>> 24, u[v] = b, m ? (m = T ^ f[f[f[S ^ T]]], g ^= f[f[g]]) : m = g = 1;
     }
   }
   expandKey(e) {
@@ -6378,7 +6379,7 @@ class Ru {
       throw new Error("Invalid aes key size=" + n);
     const a = this.ksRows = (n + 6 + 1) * 4;
     let o, l;
-    const c = this.keySchedule = new Uint32Array(a), h = this.invKeySchedule = new Uint32Array(a), d = this.sBox, u = this.rcon, f = this.invSubMix, m = f[0], p = f[1], g = f[2], v = f[3];
+    const c = this.keySchedule = new Uint32Array(a), h = this.invKeySchedule = new Uint32Array(a), d = this.sBox, u = this.rcon, f = this.invSubMix, m = f[0], g = f[1], p = f[2], v = f[3];
     let T, E;
     for (o = 0; o < a; o++) {
       if (o < n) {
@@ -6388,7 +6389,7 @@ class Ru {
       E = T, o % n === 0 ? (E = E << 8 | E >>> 24, E = d[E >>> 24] << 24 | d[E >>> 16 & 255] << 16 | d[E >>> 8 & 255] << 8 | d[E & 255], E ^= u[o / n | 0] << 24) : n > 6 && o % n === 4 && (E = d[E >>> 24] << 24 | d[E >>> 16 & 255] << 16 | d[E >>> 8 & 255] << 8 | d[E & 255]), c[o] = T = (c[o - n] ^ E) >>> 0;
     }
     for (l = 0; l < a; l++)
-      o = a - l, l & 3 ? E = c[o] : E = c[o - 4], l < 4 || o <= 4 ? h[l] = E : h[l] = m[d[E >>> 24]] ^ p[d[E >>> 16 & 255]] ^ g[d[E >>> 8 & 255]] ^ v[d[E & 255]], h[l] = h[l] >>> 0;
+      o = a - l, l & 3 ? E = c[o] : E = c[o - 4], l < 4 || o <= 4 ? h[l] = E : h[l] = m[d[E >>> 24]] ^ g[d[E >>> 16 & 255]] ^ p[d[E >>> 8 & 255]] ^ v[d[E & 255]], h[l] = h[l] >>> 0;
   }
   // Adding this as a method greatly improves performance.
   networkToHostOrderSwap(e) {
@@ -6396,30 +6397,30 @@ class Ru {
   }
   decrypt(e, t, i) {
     const s = this.keySize + 6, n = this.invKeySchedule, a = this.invSBox, o = this.invSubMix, l = o[0], c = o[1], h = o[2], d = o[3], u = this.uint8ArrayToUint32Array_(i);
-    let f = u[0], m = u[1], p = u[2], g = u[3];
+    let f = u[0], m = u[1], g = u[2], p = u[3];
     const v = new Int32Array(e), T = new Int32Array(v.length);
-    let E, S, b, A, x, w, L, I, _, D, $, H, B, C;
+    let E, S, b, x, A, R, w, I, _, D, $, H, B, C;
     const M = this.networkToHostOrderSwap;
     for (; t < v.length; ) {
-      for (_ = M(v[t]), D = M(v[t + 1]), $ = M(v[t + 2]), H = M(v[t + 3]), x = _ ^ n[0], w = H ^ n[1], L = $ ^ n[2], I = D ^ n[3], B = 4, C = 1; C < s; C++)
-        E = l[x >>> 24] ^ c[w >> 16 & 255] ^ h[L >> 8 & 255] ^ d[I & 255] ^ n[B], S = l[w >>> 24] ^ c[L >> 16 & 255] ^ h[I >> 8 & 255] ^ d[x & 255] ^ n[B + 1], b = l[L >>> 24] ^ c[I >> 16 & 255] ^ h[x >> 8 & 255] ^ d[w & 255] ^ n[B + 2], A = l[I >>> 24] ^ c[x >> 16 & 255] ^ h[w >> 8 & 255] ^ d[L & 255] ^ n[B + 3], x = E, w = S, L = b, I = A, B = B + 4;
-      E = a[x >>> 24] << 24 ^ a[w >> 16 & 255] << 16 ^ a[L >> 8 & 255] << 8 ^ a[I & 255] ^ n[B], S = a[w >>> 24] << 24 ^ a[L >> 16 & 255] << 16 ^ a[I >> 8 & 255] << 8 ^ a[x & 255] ^ n[B + 1], b = a[L >>> 24] << 24 ^ a[I >> 16 & 255] << 16 ^ a[x >> 8 & 255] << 8 ^ a[w & 255] ^ n[B + 2], A = a[I >>> 24] << 24 ^ a[x >> 16 & 255] << 16 ^ a[w >> 8 & 255] << 8 ^ a[L & 255] ^ n[B + 3], T[t] = M(E ^ f), T[t + 1] = M(A ^ m), T[t + 2] = M(b ^ p), T[t + 3] = M(S ^ g), f = _, m = D, p = $, g = H, t = t + 4;
+      for (_ = M(v[t]), D = M(v[t + 1]), $ = M(v[t + 2]), H = M(v[t + 3]), A = _ ^ n[0], R = H ^ n[1], w = $ ^ n[2], I = D ^ n[3], B = 4, C = 1; C < s; C++)
+        E = l[A >>> 24] ^ c[R >> 16 & 255] ^ h[w >> 8 & 255] ^ d[I & 255] ^ n[B], S = l[R >>> 24] ^ c[w >> 16 & 255] ^ h[I >> 8 & 255] ^ d[A & 255] ^ n[B + 1], b = l[w >>> 24] ^ c[I >> 16 & 255] ^ h[A >> 8 & 255] ^ d[R & 255] ^ n[B + 2], x = l[I >>> 24] ^ c[A >> 16 & 255] ^ h[R >> 8 & 255] ^ d[w & 255] ^ n[B + 3], A = E, R = S, w = b, I = x, B = B + 4;
+      E = a[A >>> 24] << 24 ^ a[R >> 16 & 255] << 16 ^ a[w >> 8 & 255] << 8 ^ a[I & 255] ^ n[B], S = a[R >>> 24] << 24 ^ a[w >> 16 & 255] << 16 ^ a[I >> 8 & 255] << 8 ^ a[A & 255] ^ n[B + 1], b = a[w >>> 24] << 24 ^ a[I >> 16 & 255] << 16 ^ a[A >> 8 & 255] << 8 ^ a[R & 255] ^ n[B + 2], x = a[I >>> 24] << 24 ^ a[A >> 16 & 255] << 16 ^ a[R >> 8 & 255] << 8 ^ a[w & 255] ^ n[B + 3], T[t] = M(E ^ f), T[t + 1] = M(x ^ m), T[t + 2] = M(b ^ g), T[t + 3] = M(S ^ p), f = _, m = D, g = $, p = H, t = t + 4;
     }
     return T.buffer;
   }
 }
-class wu {
+class _u {
   constructor(e, t, i) {
     this.subtle = void 0, this.key = void 0, this.aesMode = void 0, this.subtle = e, this.key = t, this.aesMode = i;
   }
   expandKey() {
-    const e = Lu(this.aesMode);
+    const e = ku(this.aesMode);
     return this.subtle.importKey("raw", this.key, {
       name: e
     }, !1, ["encrypt", "decrypt"]);
   }
 }
-function Lu(r) {
+function ku(r) {
   switch (r) {
     case Nt.cbc:
       return "AES-CBC";
@@ -6429,8 +6430,8 @@ function Lu(r) {
       throw new Error(`[FastAESKey] invalid aes mode ${r}`);
   }
 }
-const _u = 16;
-class mn {
+const Du = 16;
+class fn {
   constructor(e, t) {
     if (this.logEnabled = !0, this.decryptRange = void 0, this.subtle = null, this.softwareDecrypter = null, this.key = null, this.fastAesKey = null, this.remainderData = null, this.currentIV = null, this.currentResult = null, this.useSoftware = void 0, this.enableSoftwareAES = void 0, this.enableSoftwareAES = e.enableSoftwareAES, t !== !0)
       try {
@@ -6456,7 +6457,7 @@ class mn {
     const i = new Uint8Array(e);
     this.reset();
     const s = this.decryptRange;
-    return s ? s.start === 0 && s.end >= i.length ? i : i.slice(s.start, s.end) : Iu(i);
+    return s ? s.start === 0 && s.end >= i.length ? i : i.slice(s.start, s.end) : wu(i);
   }
   reset() {
     this.currentResult = null, this.currentIV = null, this.remainderData = null, this.softwareDecrypter && (this.softwareDecrypter = null);
@@ -6485,7 +6486,7 @@ class mn {
       return null;
     n && (i = n);
     let c = this.softwareDecrypter;
-    c || (c = this.softwareDecrypter = new Ru()), c.expandKey(t);
+    c || (c = this.softwareDecrypter = new Lu()), c.expandKey(t);
     const h = a;
     return this.currentResult = c.decrypt(l.buffer, 0, i), this.currentIV = l.slice(-16).buffer, h || null;
   }
@@ -6493,9 +6494,9 @@ class mn {
     if (this.key !== t || !this.fastAesKey) {
       if (!this.subtle)
         return Promise.resolve(this.onWebCryptoError(e, t, i, s));
-      this.key = t, this.fastAesKey = new wu(this.subtle, t, s);
+      this.key = t, this.fastAesKey = new _u(this.subtle, t, s);
     }
-    return this.fastAesKey.expandKey().then((n) => this.subtle ? (this.logOnce("WebCrypto AES decrypt"), new Au(this.subtle, new Uint8Array(i), s).decrypt(e.buffer, n)) : Promise.reject(new Error("web crypto not initialized"))).catch((n) => (fe.warn(`[decrypter]: WebCrypto Error, disable WebCrypto API, ${n.name}: ${n.message}`), this.onWebCryptoError(e, t, i, s)));
+    return this.fastAesKey.expandKey().then((n) => this.subtle ? (this.logOnce("WebCrypto AES decrypt"), new Ru(this.subtle, new Uint8Array(i), s).decrypt(e.buffer, n)) : Promise.reject(new Error("web crypto not initialized"))).catch((n) => (fe.warn(`[decrypter]: WebCrypto Error, disable WebCrypto API, ${n.name}: ${n.message}`), this.onWebCryptoError(e, t, i, s)));
   }
   onWebCryptoError(e, t, i, s) {
     const n = this.enableSoftwareAES;
@@ -6509,15 +6510,15 @@ class mn {
   }
   getValidChunk(e) {
     let t = e;
-    const i = e.length - e.length % _u;
+    const i = e.length - e.length % Du;
     return i !== e.length && (t = e.slice(0, i), this.remainderData = e.slice(i)), t;
   }
   logOnce(e) {
     this.logEnabled && (fe.log(`[decrypter]: ${e}`), this.logEnabled = !1);
   }
 }
-const Ra = Math.pow(2, 17);
-class wa {
+const Ia = Math.pow(2, 17);
+class Ra {
   constructor(e) {
     this.config = void 0, this.loader = null, this.partLoadTimeout = -1, this.config = e;
   }
@@ -6532,7 +6533,7 @@ class wa {
     if (!n)
       return Promise.reject(new dt({
         type: Y.NETWORK_ERROR,
-        details: R.FRAG_LOAD_ERROR,
+        details: L.FRAG_LOAD_ERROR,
         fatal: !1,
         frag: e,
         error: new Error(`Fragment does not have a ${n ? "part list" : "url"}`),
@@ -6542,26 +6543,26 @@ class wa {
     const a = this.config, o = a.fLoader, l = a.loader;
     return new Promise((c, h) => {
       if (this.loader && this.loader.destroy(), e.gap)
-        if (e.tagList.some((g) => g[0] === "GAP")) {
-          h(_a(e));
+        if (e.tagList.some((p) => p[0] === "GAP")) {
+          h(La(e));
           return;
         } else
           e.gap = !1;
-      const d = this.loader = o ? new o(a) : new l(a), u = La(e, null, t);
+      const d = this.loader = o ? new o(a) : new l(a), u = wa(e, null, t);
       e.loader = d;
-      const f = sa(a.fragLoadPolicy.default), m = {
+      const f = ia(a.fragLoadPolicy.default), m = {
         loadPolicy: f,
         timeout: f.maxLoadTimeMs,
         maxRetry: 0,
         retryDelay: 0,
         maxRetryDelay: 0,
-        highWaterMark: e.sn === "initSegment" ? 1 / 0 : Ra
+        highWaterMark: e.sn === "initSegment" ? 1 / 0 : Ia
       };
       d.stats.retry = e.stats.retry, e.stats = d.stats;
-      const p = {
-        onSuccess: (g, v, T, E) => {
+      const g = {
+        onSuccess: (p, v, T, E) => {
           this.resetLoader(e, d);
-          let S = g.data;
+          let S = p.data;
           T.resetIV && e.decryptdata && (e.decryptdata.iv = new Uint8Array(S.slice(0, 16)), S = S.slice(16)), c({
             frag: e,
             part: null,
@@ -6569,54 +6570,54 @@ class wa {
             networkDetails: E
           });
         },
-        onError: (g, v, T, E) => {
+        onError: (p, v, T, E) => {
           this.resetLoader(e, d), h(new dt({
             type: Y.NETWORK_ERROR,
-            details: R.FRAG_LOAD_ERROR,
+            details: L.FRAG_LOAD_ERROR,
             fatal: !1,
             frag: e,
             response: j({
               url: n,
               data: void 0
-            }, g),
-            error: new Error(`HTTP Error ${g.code} ${g.text}`),
+            }, p),
+            error: new Error(`HTTP Error ${p.code} ${p.text}`),
             networkDetails: T,
             stats: E
           }));
         },
-        onAbort: (g, v, T) => {
+        onAbort: (p, v, T) => {
           this.resetLoader(e, d), h(new dt({
             type: Y.NETWORK_ERROR,
-            details: R.INTERNAL_ABORTED,
+            details: L.INTERNAL_ABORTED,
             fatal: !1,
             frag: e,
             error: new Error("Aborted"),
             networkDetails: T,
-            stats: g
+            stats: p
           }));
         },
-        onTimeout: (g, v, T) => {
+        onTimeout: (p, v, T) => {
           this.resetLoader(e, d), h(new dt({
             type: Y.NETWORK_ERROR,
-            details: R.FRAG_LOAD_TIMEOUT,
+            details: L.FRAG_LOAD_TIMEOUT,
             fatal: !1,
             frag: e,
             error: new Error(`Timeout after ${m.timeout}ms`),
             networkDetails: T,
-            stats: g
+            stats: p
           }));
         }
       };
       if (i) {
-        const g = this.gateProgress(i, s);
-        p.onProgress = (v, T, E, S) => g({
+        const p = this.gateProgress(i, s);
+        g.onProgress = (v, T, E, S) => p({
           frag: e,
           part: null,
           payload: E,
           networkDetails: S
         });
       }
-      d.load(u, m, p);
+      d.load(u, m, g);
     });
   }
   /*
@@ -6644,34 +6645,34 @@ class wa {
     const s = this.config, n = s.fLoader, a = s.loader;
     return new Promise((o, l) => {
       if (this.loader && this.loader.destroy(), e.gap || t.gap) {
-        l(_a(e, t));
+        l(La(e, t));
         return;
       }
-      const c = this.loader = n ? new n(s) : new a(s), h = La(e, t);
+      const c = this.loader = n ? new n(s) : new a(s), h = wa(e, t);
       e.loader = c;
-      const d = sa(s.fragLoadPolicy.default), u = {
+      const d = ia(s.fragLoadPolicy.default), u = {
         loadPolicy: d,
         timeout: d.maxLoadTimeMs,
         maxRetry: 0,
         retryDelay: 0,
         maxRetryDelay: 0,
-        highWaterMark: Ra
+        highWaterMark: Ia
       };
       t.stats = c.stats, c.load(h, u, {
-        onSuccess: (f, m, p, g) => {
+        onSuccess: (f, m, g, p) => {
           this.resetLoader(e, c), this.updateStatsFromPart(e, t);
           const v = {
             frag: e,
             part: t,
             payload: f.data,
-            networkDetails: g
+            networkDetails: p
           };
           i(v), o(v);
         },
-        onError: (f, m, p, g) => {
+        onError: (f, m, g, p) => {
           this.resetLoader(e, c), l(new dt({
             type: Y.NETWORK_ERROR,
-            details: R.FRAG_LOAD_ERROR,
+            details: L.FRAG_LOAD_ERROR,
             fatal: !1,
             frag: e,
             part: t,
@@ -6680,31 +6681,31 @@ class wa {
               data: void 0
             }, f),
             error: new Error(`HTTP Error ${f.code} ${f.text}`),
-            networkDetails: p,
-            stats: g
+            networkDetails: g,
+            stats: p
           }));
         },
-        onAbort: (f, m, p) => {
+        onAbort: (f, m, g) => {
           e.stats.aborted = t.stats.aborted, this.resetLoader(e, c), l(new dt({
             type: Y.NETWORK_ERROR,
-            details: R.INTERNAL_ABORTED,
+            details: L.INTERNAL_ABORTED,
             fatal: !1,
             frag: e,
             part: t,
             error: new Error("Aborted"),
-            networkDetails: p,
+            networkDetails: g,
             stats: f
           }));
         },
-        onTimeout: (f, m, p) => {
+        onTimeout: (f, m, g) => {
           this.resetLoader(e, c), l(new dt({
             type: Y.NETWORK_ERROR,
-            details: R.FRAG_LOAD_TIMEOUT,
+            details: L.FRAG_LOAD_TIMEOUT,
             fatal: !1,
             frag: e,
             part: t,
             error: new Error(`Timeout after ${u.timeout}ms`),
-            networkDetails: p,
+            networkDetails: g,
             stats: f
           }));
         }
@@ -6725,9 +6726,9 @@ class wa {
     e.loader = null, e.url = null, this.loader === t && (self.clearTimeout(this.partLoadTimeout), this.loader = null), t.destroy();
   }
 }
-function La(r, e = null, t) {
+function wa(r, e = null, t) {
   const i = e || r, s = {
-    type: oe.MEDIA_FRAGMENT,
+    type: ce.MEDIA_FRAGMENT,
     frag: r,
     part: e,
     responseType: "arraybuffer",
@@ -6742,7 +6743,7 @@ function ws(r, e = null, t) {
   const i = {}, s = e || r, n = s.byteRangeStartOffset, a = s.byteRangeEndOffset;
   if (U(n) && U(a)) {
     var o;
-    if ((r.sn === "initSegment" || t) && ku((o = r.decryptdata) == null ? void 0 : o.method)) {
+    if ((r.sn === "initSegment" || t) && Cu((o = r.decryptdata) == null ? void 0 : o.method)) {
       let l = Math.floor(n / 16) * 16;
       const c = Math.ceil(a / 16) * 16;
       i.decryptRange = {
@@ -6760,10 +6761,10 @@ function ws(r, e = null, t) {
   }
   return i;
 }
-function _a(r, e) {
+function La(r, e) {
   const t = new Error(`GAP ${r.gap ? "tag" : "attribute"} found`), i = {
     type: Y.MEDIA_ERROR,
-    details: R.FRAG_GAP,
+    details: L.FRAG_GAP,
     fatal: !1,
     frag: r,
     error: t,
@@ -6771,7 +6772,7 @@ function _a(r, e) {
   };
   return e && (i.part = e), (e || r).stats.aborted = !0, new dt(i);
 }
-function ku(r) {
+function Cu(r) {
   return r === "AES-128" || r === "AES-256";
 }
 class dt extends Error {
@@ -6779,7 +6780,7 @@ class dt extends Error {
     super(e.error.message), this.data = void 0, this.data = e;
   }
 }
-class Ml extends Qe {
+class Pl extends Qe {
   constructor(e, t) {
     super(e, t), this._boundTick = void 0, this._tickTimer = null, this._tickInterval = null, this._tickCallCount = 0, this._boundTick = this.tick.bind(this);
   }
@@ -6834,7 +6835,7 @@ class Ml extends Qe {
   doTick() {
   }
 }
-class gn {
+class mn {
   constructor(e, t, i, s = 0, n = -1, a = !1, o, l, c) {
     this.level = void 0, this.sn = void 0, this.part = void 0, this.id = void 0, this.size = void 0, this.partial = void 0, this.iframe = void 0, this.duration = void 0, this.decryptRange = void 0, this.transmuxing = Yi(), this.buffering = {
       audio: Yi(),
@@ -6852,10 +6853,10 @@ function Yi() {
   };
 }
 const Pr = /\{\$([a-zA-Z0-9-_]+)\}/g;
-function ka(r) {
+function _a(r) {
   return Pr.lastIndex = 0, Pr.test(r);
 }
-function pn(r, e) {
+function gn(r, e) {
   if (r.variableList !== null || r.hasVariableRefs) {
     const t = r.variableList;
     return e.replace(Pr, (i) => {
@@ -6865,7 +6866,7 @@ function pn(r, e) {
   }
   return e;
 }
-function Da(r, e, t) {
+function ka(r, e, t) {
   let i = r.variableList;
   i || (r.variableList = i = {});
   let s, n;
@@ -6884,7 +6885,7 @@ function Da(r, e, t) {
     s = e.NAME, n = e.VALUE;
   s in i ? r.playlistParsingError || (r.playlistParsingError = new Error(`EXT-X-DEFINE duplicate Variable Name declarations: "${s}"`)) : i[s] = n || "";
 }
-function Du(r, e, t) {
+function Pu(r, e, t) {
   const i = e.IMPORT;
   if (t && i in t) {
     let s = r.variableList;
@@ -6892,7 +6893,7 @@ function Du(r, e, t) {
   } else
     r.playlistParsingError || (r.playlistParsingError = new Error(`EXT-X-DEFINE IMPORT attribute not found in Multivariant Playlist: "${i}"`));
 }
-const Cu = /^(\d+)x(\d+)$/, Ca = /(.+?)=(".*?"|.*?)(?:,|$)/g;
+const Mu = /^(\d+)x(\d+)$/, Da = /(.+?)=(".*?"|.*?)(?:,|$)/g;
 class be {
   constructor(e, t) {
     typeof e == "string" && (e = be.parseAttrList(e, t)), ye(this, e);
@@ -6937,7 +6938,7 @@ class be {
     return this[e] === "YES";
   }
   decimalResolution(e) {
-    const t = Cu.exec(this[e]);
+    const t = Mu.exec(this[e]);
     if (t !== null)
       return {
         width: parseInt(t[1], 10),
@@ -6947,7 +6948,7 @@ class be {
   static parseAttrList(e, t) {
     let i;
     const s = {};
-    for (Ca.lastIndex = 0; (i = Ca.exec(e)) !== null; ) {
+    for (Da.lastIndex = 0; (i = Da.exec(e)) !== null; ) {
       const a = i[1].trim();
       let o = i[2];
       const l = o.indexOf('"') === 0 && o.lastIndexOf('"') === o.length - 1;
@@ -6963,7 +6964,7 @@ class be {
             c = !0;
         }
       if (t && (l || c))
-        o = pn(t, o);
+        o = gn(t, o);
       else if (!c && !l)
         switch (a) {
           case "CLOSED-CAPTIONS":
@@ -7009,14 +7010,14 @@ class be {
     return s;
   }
 }
-const Pu = "com.apple.hls.interstitial";
-function Mu(r) {
+const Ou = "com.apple.hls.interstitial";
+function $u(r) {
   return r !== "ID" && r !== "CLASS" && r !== "CUE" && r !== "START-DATE" && r !== "DURATION" && r !== "END-DATE" && r !== "END-ON-NEXT";
 }
-function Ou(r) {
+function Fu(r) {
   return r === "SCTE35-OUT" || r === "SCTE35-IN" || r === "SCTE35-CMD";
 }
-class Ol {
+class Ml {
   constructor(e, t, i = 0) {
     var s;
     if (this.attr = void 0, this.tagAnchor = void 0, this.tagOrder = void 0, this._startDate = void 0, this._endDate = void 0, this._dateAtEnd = void 0, this._cue = void 0, this._badValueForSameId = void 0, this.tagAnchor = t?.tagAnchor || null, this.tagOrder = (s = t?.tagOrder) != null ? s : i, t) {
@@ -7079,7 +7080,7 @@ class Ol {
     return this.attr.bool("END-ON-NEXT");
   }
   get isInterstitial() {
-    return this.class === Pu;
+    return this.class === Ou;
   }
   get isValid() {
     return !!this.id && !this._badValueForSameId && U(this.startDate.getTime()) && (this.duration === null || this.duration >= 0) && (!this.endOnNext || !!this.class) && (!this.attr.CUE || !this.cue.pre && !this.cue.post || this.cue.pre !== this.cue.post) && (!this.isInterstitial || "X-ASSET-URI" in this.attr || "X-ASSET-LIST" in this.attr);
@@ -7091,13 +7092,13 @@ class Ol {
 function Ls(r, e) {
   return r.length === e.length ? !r.some((t, i) => t !== e[i]) : !1;
 }
-function Pa(r, e) {
+function Ca(r, e) {
   return !r && !e ? !0 : !r || !e ? !1 : Ls(r, e);
 }
 function si(r) {
   return r === "AES-128" || r === "AES-256" || r === "AES-256-CTR";
 }
-function yn(r) {
+function pn(r) {
   switch (r) {
     case "AES-128":
     case "AES-256":
@@ -7111,25 +7112,25 @@ function yn(r) {
 function Mr(r) {
   return Uint8Array.from(unescape(encodeURIComponent(r)), (e) => e.charCodeAt(0));
 }
-function $u(r) {
+function Nu(r) {
   const e = Mr(r).subarray(0, 16), t = new Uint8Array(16);
   return t.set(e, 16 - e.length), t;
 }
-function $l(r) {
+function Ol(r) {
   const e = function(i, s, n) {
     const a = i[s];
     i[s] = i[n], i[n] = a;
   };
   e(r, 0, 3), e(r, 1, 2), e(r, 4, 5), e(r, 6, 7);
 }
-function Fl(r) {
+function $l(r) {
   const e = r.split(":");
   let t = null;
   if (e[0] === "data" && e.length === 2) {
     const i = e[1].split(";"), s = i[i.length - 1].split(",");
     if (s.length === 2) {
       const n = s[0] === "base64", a = s[1];
-      n ? (i.splice(-1, 1), t = dn(a)) : t = $u(a);
+      n ? (i.splice(-1, 1), t = hn(a)) : t = Nu(a);
     }
   }
   return t;
@@ -7158,7 +7159,7 @@ function zi(r) {
       return Se.CLEARKEY;
   }
 }
-var Nl = {
+var Fl = {
   WIDEVINE: "edef8ba979d64acea3c827dcd51d21ed"
 };
 function sr(r) {
@@ -7180,10 +7181,10 @@ function di(r) {
   } = r, i = e ? [Se.FAIRPLAY, Se.WIDEVINE, Se.PLAYREADY, Se.CLEARKEY].filter((s) => !!e[s]) : [];
   return !i[Se.WIDEVINE] && t && i.push(Se.WIDEVINE), i;
 }
-const Ul = (function(r) {
+const Nl = (function(r) {
   return _s != null && (r = _s.navigator) != null && r.requestMediaKeySystemAccess ? self.navigator.requestMediaKeySystemAccess.bind(self.navigator) : null;
 })();
-function Fu(r, e, t, i) {
+function Uu(r, e, t, i) {
   let s;
   switch (r) {
     case Se.FAIRPLAY:
@@ -7199,9 +7200,9 @@ function Fu(r, e, t, i) {
     default:
       throw new Error(`Unknown key-system: ${r}`);
   }
-  return Nu(s, e, t, i);
+  return Bu(s, e, t, i);
 }
-function Nu(r, e, t, i) {
+function Bu(r, e, t, i) {
   return [{
     initDataTypes: r,
     persistentState: i.persistentState || "optional",
@@ -7219,17 +7220,17 @@ function Nu(r, e, t, i) {
     }))
   }];
 }
-function Uu(r) {
+function Gu(r) {
   var e;
   return !!r && (r.sessionType === "persistent-license" || !!((e = r.sessionTypes) != null && e.some((t) => t === "persistent-license")));
 }
-function vn(r) {
+function yn(r) {
   const e = new Uint16Array(r.buffer, r.byteOffset, r.byteLength / 2), t = at(e), i = t.substring(t.indexOf("<"), t.length), a = new DOMParser().parseFromString(i, "text/xml").getElementsByTagName("KID")[0];
   if (a) {
     const o = a.childNodes[0] ? a.childNodes[0].nodeValue : a.getAttribute("VALUE");
     if (o) {
-      const l = dn(o).subarray(0, 16);
-      return $l(l), l;
+      const l = hn(o).subarray(0, 16);
+      return Ol(l), l;
     }
   }
   return null;
@@ -7247,10 +7248,10 @@ class St {
     return new DataView(i.buffer, 12, 4).setUint32(0, t), Zt[e] = i, i;
   }
   constructor(e, t, i, s = [1], n = null, a) {
-    this.uri = void 0, this.method = void 0, this.keyFormat = void 0, this.keyFormatVersions = void 0, this.encrypted = void 0, this.isCommonEncryption = void 0, this.iv = null, this.key = null, this.keyId = null, this.pssh = null, this.scheme = void 0, this.method = e, this.uri = t, this.keyFormat = i, this.keyFormatVersions = s, this.iv = n, this.encrypted = e ? e !== "NONE" : !1, this.isCommonEncryption = this.encrypted && !si(e), a != null && a.startsWith("0x") && (this.keyId = new Uint8Array(al(a)));
+    this.uri = void 0, this.method = void 0, this.keyFormat = void 0, this.keyFormatVersions = void 0, this.encrypted = void 0, this.isCommonEncryption = void 0, this.iv = null, this.key = null, this.keyId = null, this.pssh = null, this.scheme = void 0, this.method = e, this.uri = t, this.keyFormat = i, this.keyFormatVersions = s, this.iv = n, this.encrypted = e ? e !== "NONE" : !1, this.isCommonEncryption = this.encrypted && !si(e), a != null && a.startsWith("0x") && (this.keyId = new Uint8Array(nl(a)));
   }
   matches(e) {
-    return e.uri === this.uri && e.method === this.method && e.encrypted === this.encrypted && e.keyFormat === this.keyFormat && Ls(e.keyFormatVersions, this.keyFormatVersions) && Pa(e.iv, this.iv) && Pa(e.keyId, this.keyId);
+    return e.uri === this.uri && e.method === this.method && e.encrypted === this.encrypted && e.keyFormat === this.keyFormat && Ls(e.keyFormatVersions, this.keyFormatVersions) && Ca(e.iv, this.iv) && Ca(e.keyId, this.keyId);
   }
   isSupported() {
     if (this.method) {
@@ -7274,30 +7275,30 @@ class St {
       return null;
     if (si(this.method)) {
       let a = this.iv;
-      return a || (typeof e != "number" && (fe.warn(`missing IV for initialization segment with method="${this.method}" - compliance issue`), e = 0), a = Gu(e)), new St(this.method, this.uri, "identity", this.keyFormatVersions, a);
+      return a || (typeof e != "number" && (fe.warn(`missing IV for initialization segment with method="${this.method}" - compliance issue`), e = 0), a = Vu(e)), new St(this.method, this.uri, "identity", this.keyFormatVersions, a);
     }
     if (this.keyId) {
       const a = Zt[this.uri];
       if (a && !Ls(this.keyId, a) && St.setKeyIdForUri(this.uri, this.keyId), this.pssh)
         return this;
     }
-    const s = Fl(this.uri);
+    const s = $l(this.uri);
     if (s)
       switch (this.keyFormat) {
         case Oe.WIDEVINE:
           if (this.pssh = s, !this.keyId) {
-            const a = yl(s.buffer).filter((o) => o.systemId === Nl.WIDEVINE);
+            const a = pl(s.buffer).filter((o) => o.systemId === Fl.WIDEVINE);
             if (a.length) {
               var n;
               const o = a[0];
               this.keyId = (n = o.kids) != null && n.length ? o.kids[0] : null;
             }
           }
-          this.keyId || (this.keyId = Ma(t));
+          this.keyId || (this.keyId = Pa(t));
           break;
         case Oe.PLAYREADY: {
           const a = new Uint8Array([154, 4, 240, 121, 152, 64, 66, 134, 171, 146, 230, 91, 224, 136, 95, 149]);
-          this.pssh = $d(a, null, s), this.keyId = vn(s);
+          this.pssh = Nd(a, null, s), this.keyId = yn(s);
           break;
         }
         default: {
@@ -7312,38 +7313,38 @@ class St {
       }
     if (((i = this.keyId) == null ? void 0 : i.byteLength) !== 16) {
       let a;
-      a = Bu(t), a || (a = Ma(t), a || (a = Zt[this.uri])), a && (this.keyId = a, St.setKeyIdForUri(this.uri, a));
+      a = Hu(t), a || (a = Pa(t), a || (a = Zt[this.uri])), a && (this.keyId = a, St.setKeyIdForUri(this.uri, a));
     }
     return this;
   }
 }
-function Bu(r) {
+function Hu(r) {
   const e = r?.[Oe.WIDEVINE];
   return e ? e.keyId : null;
 }
-function Ma(r) {
+function Pa(r) {
   const e = r?.[Oe.PLAYREADY];
   if (e) {
-    const t = Fl(e.uri);
+    const t = $l(e.uri);
     if (t)
-      return vn(t);
+      return yn(t);
   }
   return null;
 }
-function Gu(r) {
+function Vu(r) {
   const e = new Uint8Array(16);
   for (let t = 12; t < 16; t++)
     e[t] = r >> 8 * (15 - t) & 255;
   return e;
 }
-const Oa = /#EXT-X-STREAM-INF:([^\r\n]*)(?:[\r\n](?:#[^\r\n]*)?)*([^\r\n]+)|#EXT-X-(I-FRAME-STREAM-INF|SESSION-DATA|SESSION-KEY|DEFINE|CONTENT-STEERING|START):([^\r\n]*)(?:[\r\n]+|$)/g, $a = /#EXT-X-MEDIA:(.*)/g, Hu = /^#EXT(?:INF|-X-TARGETDURATION):/m, rr = new RegExp([
+const Ma = /#EXT-X-STREAM-INF:([^\r\n]*)(?:[\r\n](?:#[^\r\n]*)?)*([^\r\n]+)|#EXT-X-(I-FRAME-STREAM-INF|SESSION-DATA|SESSION-KEY|DEFINE|CONTENT-STEERING|START):([^\r\n]*)(?:[\r\n]+|$)/g, Oa = /#EXT-X-MEDIA:(.*)/g, Ku = /^#EXT(?:INF|-X-TARGETDURATION):/m, rr = new RegExp([
   /#EXTINF:\s*(\d+(?:\.\d*)?|\.\d+)?(?:,(.*)\s+)?/.source,
   // duration (#EXTINF:<duration>,<title>), group 1 => duration, group 2 => title
   /(?!#) *(\S[^\r\n]*)/.source,
   // segment URI, group 3 => the URI (note newline is not eaten)
   /#.*/.source
   // All other non-segment oriented tags will match with all groups empty
-].join("|"), "g"), Vu = new RegExp([/#EXT-X-(PROGRAM-DATE-TIME|BYTERANGE|DATERANGE|DEFINE|KEY|MAP|PART|PART-INF|PLAYLIST-TYPE|PRELOAD-HINT|RENDITION-REPORT|SERVER-CONTROL|SKIP|START):(.+)/.source, /#EXT-X-(BITRATE|DISCONTINUITY-SEQUENCE|MEDIA-SEQUENCE|TARGETDURATION|VERSION): *(\d+)/.source, /#EXT-X-(DISCONTINUITY|ENDLIST|GAP|INDEPENDENT-SEGMENTS|I-FRAMES-ONLY)/.source, /(#)([^:]*):(.*)/.source, /(#)(.*)(?:.*)\r?\n?/.source].join("|"));
+].join("|"), "g"), Wu = new RegExp([/#EXT-X-(PROGRAM-DATE-TIME|BYTERANGE|DATERANGE|DEFINE|KEY|MAP|PART|PART-INF|PLAYLIST-TYPE|PRELOAD-HINT|RENDITION-REPORT|SERVER-CONTROL|SKIP|START):(.+)/.source, /#EXT-X-(BITRATE|DISCONTINUITY-SEQUENCE|MEDIA-SEQUENCE|TARGETDURATION|VERSION): *(\d+)/.source, /#EXT-X-(DISCONTINUITY|ENDLIST|GAP|INDEPENDENT-SEGMENTS|I-FRAMES-ONLY)/.source, /(#)([^:]*):(.*)/.source, /(#)(.*)(?:.*)\r?\n?/.source].join("|"));
 class mt {
   static findGroup(e, t) {
     for (let i = 0; i < e.length; i++) {
@@ -7353,15 +7354,15 @@ class mt {
     }
   }
   static resolve(e, t) {
-    return an.buildAbsoluteURL(t, e, {
+    return nn.buildAbsoluteURL(t, e, {
       alwaysNormalize: !0
     });
   }
   static isMediaPlaylist(e) {
-    return Hu.test(e);
+    return Ku.test(e);
   }
   static parseMasterPlaylist(e, t) {
-    const i = ka(e), s = {
+    const i = _a(e), s = {
       contentSteering: null,
       levels: [],
       iframeVariants: [],
@@ -7372,19 +7373,19 @@ class mt {
       variableList: null,
       hasVariableRefs: i
     }, n = [];
-    if (Oa.lastIndex = 0, !e.startsWith("#EXTM3U"))
+    if (Ma.lastIndex = 0, !e.startsWith("#EXTM3U"))
       return s.playlistParsingError = new Error("no EXTM3U delimiter"), s;
     let a;
-    for (; (a = Oa.exec(e)) != null; )
+    for (; (a = Ma.exec(e)) != null; )
       if (a[1]) {
-        const l = new be(a[1], s), c = Fa(l, a[2], t, s, n);
+        const l = new be(a[1], s), c = $a(l, a[2], t, s, n);
         c && s.levels.push(c);
       } else if (a[3]) {
         const l = a[3], c = a[4];
         switch (l) {
           case "I-FRAME-STREAM-INF":
             {
-              const h = new be(c, s), d = Fa(h, h.URI, t, s, n, !0);
+              const h = new be(c, s), d = $a(h, h.URI, t, s, n, !0);
               d && s.iframeVariants.push(d);
             }
             break;
@@ -7394,14 +7395,14 @@ class mt {
             break;
           }
           case "SESSION-KEY": {
-            const h = Na(c, t, s);
+            const h = Fa(c, t, s);
             h.encrypted && h.isSupported() ? (s.sessionKeys === null && (s.sessionKeys = []), s.sessionKeys.push(h)) : fe.warn(`[Keys] Ignoring invalid EXT-X-SESSION-KEY tag: "${c}"`);
             break;
           }
           case "DEFINE": {
             {
               const h = new be(c, s);
-              Da(s, h, t);
+              ka(s, h, t);
             }
             break;
           }
@@ -7414,7 +7415,7 @@ class mt {
             break;
           }
           case "START": {
-            s.startTimeOffset = Ua(c);
+            s.startTimeOffset = Na(c);
             break;
           }
         }
@@ -7436,12 +7437,12 @@ class mt {
       "CLOSED-CAPTIONS": []
     };
     let l = 0;
-    for ($a.lastIndex = 0; (s = $a.exec(e)) !== null; ) {
+    for (Oa.lastIndex = 0; (s = Oa.exec(e)) !== null; ) {
       const c = new be(s[1], i), h = c.TYPE;
       if (h) {
         const d = o[h], u = n[h] || [];
         n[h] = u;
-        const f = c.LANGUAGE, m = c["ASSOC-LANGUAGE"], p = c.CHANNELS, g = c.CHARACTERISTICS, v = c["INSTREAM-ID"], T = {
+        const f = c.LANGUAGE, m = c["ASSOC-LANGUAGE"], g = c.CHANNELS, p = c.CHARACTERISTICS, v = c["INSTREAM-ID"], T = {
           attrs: c,
           bitrate: 0,
           id: l++,
@@ -7454,9 +7455,9 @@ class mt {
           lang: f,
           url: c.URI ? mt.resolve(c.URI, t) : ""
         };
-        if (m && (T.assocLang = m), p && (T.channels = p), g && (T.characteristics = g), v && (T.instreamId = v), d != null && d.length) {
+        if (m && (T.assocLang = m), g && (T.channels = g), p && (T.characteristics = p), v && (T.instreamId = v), d != null && d.length) {
           const E = mt.findGroup(d, T.groupId) || d[0];
-          Ga(T, E, "audioCodec"), Ga(T, E, "textCodec");
+          Ba(T, E, "audioCodec"), Ba(T, E, "textCodec");
         }
         u.push(T);
       }
@@ -7467,12 +7468,12 @@ class mt {
     var o;
     const l = {
       url: t
-    }, c = new yu(t), h = c.fragments, d = [];
-    let u = null, f = 0, m = 0, p = 0, g = 0, v = 0, T = null, E = new Hi(s, l), S, b, A, x = -1, w = !1, L = null, I;
-    if (rr.lastIndex = 0, c.m3u8 = e, c.hasVariableRefs = ka(e), ((o = rr.exec(e)) == null ? void 0 : o[0]) !== "#EXTM3U")
+    }, c = new Eu(t), h = c.fragments, d = [];
+    let u = null, f = 0, m = 0, g = 0, p = 0, v = 0, T = null, E = new Hi(s, l), S, b, x, A = -1, R = !1, w = null, I;
+    if (rr.lastIndex = 0, c.m3u8 = e, c.hasVariableRefs = _a(e), ((o = rr.exec(e)) == null ? void 0 : o[0]) !== "#EXTM3U")
       return c.playlistParsingError = new Error("Missing format identifier #EXTM3U"), c;
     for (; (S = rr.exec(e)) !== null; ) {
-      w && (w = !1, E = new Hi(s, l), E.playlistOffset = p, E.setStart(p), E.sn = f, E.cc = g, v && (E.bitrate = v), E.level = i, u && (E.initSegment = u, u.rawProgramDateTime && (E.rawProgramDateTime = u.rawProgramDateTime, u.rawProgramDateTime = null), L && (E.setByteRange(L), L = null)));
+      R && (R = !1, E = new Hi(s, l), E.playlistOffset = g, E.setStart(g), E.sn = f, E.cc = p, v && (E.bitrate = v), E.level = i, u && (E.initSegment = u, u.rawProgramDateTime && (E.rawProgramDateTime = u.rawProgramDateTime, u.rawProgramDateTime = null), w && (E.setByteRange(w), w = null)));
       const B = S[1];
       if (B) {
         E.duration = parseFloat(B);
@@ -7481,18 +7482,18 @@ class mt {
       } else if (S[3]) {
         if (U(E.duration)) {
           var _;
-          E.playlistOffset = p, E.setStart(p), A && Va(E, A, c), E.sn = f, E.level = i, E.cc = g;
+          E.playlistOffset = g, E.setStart(g), x && Ha(E, x, c), E.sn = f, E.level = i, E.cc = p;
           const C = (" " + S[3]).slice(1);
-          E.relurl = pn(c, C), Or(E, T, d), T = E, p += E.duration, f++, m = 0;
+          E.relurl = gn(c, C), Or(E, T, d), T = E, g += E.duration, f++, m = 0;
           const M = E.byteRange;
-          if (M.length === 2 && (E.bitrate = (M[1] - M[0]) * 8 / E.duration | 0), c.iframesOnly && M[0] && ((_ = u) == null ? void 0 : _.cc) !== g) {
+          if (M.length === 2 && (E.bitrate = (M[1] - M[0]) * 8 / E.duration | 0), c.iframesOnly && M[0] && ((_ = u) == null ? void 0 : _.cc) !== p) {
             const P = new Hi(s, l);
-            P.relurl = E.relurl, P.setByteRange(`${Math.min(M[0], 1316)}@0`), P.level = i, P.sn = "initSegment", A && (P.levelkeys = A, A.identity && (P._decryptdata = A.identity.getDecryptData(0))), u = P, E.initSegment = u;
+            P.relurl = E.relurl, P.setByteRange(`${Math.min(M[0], 1316)}@0`), P.level = i, P.sn = "initSegment", x && (P.levelkeys = x, x.identity && (P._decryptdata = x.identity.getDecryptData(0))), u = P, E.initSegment = u;
           }
-          h.push(E), w = !0;
+          h.push(E), R = !0;
         }
       } else {
-        if (S = S[0].match(Vu), !S) {
+        if (S = S[0].match(Wu), !S) {
           fe.warn("No matches on slow regex match for level playlist!");
           continue;
         }
@@ -7504,13 +7505,13 @@ class mt {
             T ? E.setByteRange(M, T) : E.setByteRange(M);
             break;
           case "PROGRAM-DATE-TIME":
-            E.rawProgramDateTime = M, E.tagList.push(["PROGRAM-DATE-TIME", M]), x === -1 && (x = h.length);
+            E.rawProgramDateTime = M, E.tagList.push(["PROGRAM-DATE-TIME", M]), A === -1 && (A = h.length);
             break;
           case "PLAYLIST-TYPE":
             c.type && yt(c, C, S), c.type = M.toUpperCase();
             break;
           case "MEDIA-SEQUENCE":
-            c.startSN !== 0 ? yt(c, C, S) : T !== null && Wu(c, C, S), c.startSN = parseInt(M), f = c.startSN + c.skippedSegments;
+            c.startSN !== 0 ? yt(c, C, S) : T !== null && Yu(c, C, S), c.startSN = parseInt(M), f = c.startSN + c.skippedSegments;
             break;
           case "SKIP": {
             c.skippedSegments && yt(c, C, S);
@@ -7543,7 +7544,7 @@ class mt {
             (M || P) && E.tagList.push(P ? [M, P] : [M]);
             break;
           case "DISCONTINUITY":
-            g++, E.tagList.push(["DIS"]);
+            p++, E.tagList.push(["DIS"]);
             break;
           case "GAP":
             E.gap = !0, E.tagList.push([C]);
@@ -7552,52 +7553,52 @@ class mt {
             E.tagList.push([C, M]), v = parseInt(M) * 1e3, U(v) ? E.bitrate = v : v = 0;
             break;
           case "DATERANGE": {
-            const F = new be(M, c), V = new Ol(F, c.dateRanges[F.ID], c.dateRangeTagCount);
+            const F = new be(M, c), V = new Ml(F, c.dateRanges[F.ID], c.dateRangeTagCount);
             c.dateRangeTagCount++, V.isValid || c.skippedSegments ? c.dateRanges[V.id] = V : fe.log(`Ignoring invalid DATERANGE tag: ${V.invalidReason}: ${M}`), E.tagList.push(["EXT-X-DATERANGE", M]);
             break;
           }
           case "DEFINE": {
             {
               const F = new be(M, c);
-              "IMPORT" in F ? Du(c, F, a) : Da(c, F, t);
+              "IMPORT" in F ? Pu(c, F, a) : ka(c, F, t);
             }
             break;
           }
           case "DISCONTINUITY-SEQUENCE":
-            c.startCC !== 0 && yt(c, C, S), c.startCC = g = parseInt(M), h.forEach((F) => F && (F.cc = g));
+            c.startCC !== 0 && yt(c, C, S), c.startCC = p = parseInt(M), h.forEach((F) => F && (F.cc = p));
             break;
           case "KEY": {
-            const F = Na(M, t, c);
+            const F = Fa(M, t, c);
             if (F.isSupported()) {
               if (F.method === "NONE") {
-                A = void 0;
+                x = void 0;
                 break;
               }
-              A || (A = {});
-              const V = A[F.keyFormat];
-              V != null && V.matches(F) || (V && (A = ye({}, A)), A[F.keyFormat] = F);
+              x || (x = {});
+              const V = x[F.keyFormat];
+              V != null && V.matches(F) || (V && (x = ye({}, x)), x[F.keyFormat] = F);
             } else
               fe.warn(`[Keys] Ignoring unsupported EXT-X-KEY tag: "${M}"`);
             break;
           }
           case "START":
-            c.startTimeOffset = Ua(M);
+            c.startTimeOffset = Na(M);
             break;
           case "MAP": {
             const F = new be(M, c);
             if (E.duration) {
               const V = new Hi(s, l);
-              Ha(V, F, i, A), u = V, E.initSegment = u, u.rawProgramDateTime && !E.rawProgramDateTime && (E.rawProgramDateTime = u.rawProgramDateTime);
+              Ga(V, F, i, x), u = V, E.initSegment = u, u.rawProgramDateTime && !E.rawProgramDateTime && (E.rawProgramDateTime = u.rawProgramDateTime);
             } else {
               const V = E.byteRangeEndOffset;
               if (V) {
                 const O = E.byteRangeStartOffset;
-                L = `${V - O}@${O}`;
+                w = `${V - O}@${O}`;
               } else
-                L = null;
-              Ha(E, F, i, A), u = E, w = !0;
+                w = null;
+              Ga(E, F, i, x), u = E, R = !0;
             }
-            u.cc = g;
+            u.cc = p;
             break;
           }
           case "SERVER-CONTROL": {
@@ -7613,7 +7614,7 @@ class mt {
           case "PART": {
             let F = c.partList;
             F || (F = c.partList = []);
-            const V = m > 0 ? F[F.length - 1] : void 0, O = m++, N = new be(M, c), z = new Kh(N, E, l, O, V);
+            const V = m > 0 ? F[F.length - 1] : void 0, O = m++, N = new be(M, c), z = new qh(N, E, l, O, V);
             F.push(z), E.duration += z.duration;
             break;
           }
@@ -7633,31 +7634,31 @@ class mt {
         }
       }
     }
-    T && !T.relurl ? (h.pop(), p -= T.duration, c.partList && (c.fragmentHint = T)) : c.partList && (Or(E, T, d), E.cc = g, c.fragmentHint = E, A && Va(E, A, c)), c.targetduration || (c.playlistParsingError = new Error("Missing Target Duration"));
+    T && !T.relurl ? (h.pop(), g -= T.duration, c.partList && (c.fragmentHint = T)) : c.partList && (Or(E, T, d), E.cc = p, c.fragmentHint = E, x && Ha(E, x, c)), c.targetduration || (c.playlistParsingError = new Error("Missing Target Duration"));
     const D = h.length, $ = h[0], H = h[D - 1];
-    if (p += c.skippedSegments * c.targetduration, p > 0 && D && H) {
-      c.averagetargetduration = p / D;
+    if (g += c.skippedSegments * c.targetduration, g > 0 && D && H) {
+      c.averagetargetduration = g / D;
       const B = H.sn;
-      c.endSN = B !== "initSegment" ? B : 0, c.live || (H.endList = !0), x > 0 && (qu(h, x, x > D - 1 ? E : null), $ && d.unshift($));
+      c.endSN = B !== "initSegment" ? B : 0, c.live || (H.endList = !0), A > 0 && (ju(h, A, A > D - 1 ? E : null), $ && d.unshift($));
     }
-    return c.fragmentHint && (p += c.fragmentHint.duration), c.totalduration = p, d.length && c.dateRangeTagCount && $ && Bl(d, c), c.endCC = g, c;
+    return c.fragmentHint && (g += c.fragmentHint.duration), c.totalduration = g, d.length && c.dateRangeTagCount && $ && Ul(d, c), c.endCC = p, c;
   }
 }
-function Fa(r, e, t, i, s, n) {
+function $a(r, e, t, i, s, n) {
   var a;
   if (e === void 0)
     return null;
-  const o = pn(i, e), l = {
+  const o = gn(i, e), l = {
     attrs: r,
     bitrate: r.decimalInteger("BANDWIDTH") || r.decimalInteger("AVERAGE-BANDWIDTH"),
     name: r.NAME,
     url: mt.resolve(o, t)
   }, c = r.decimalResolution("RESOLUTION");
-  c && (l.width = c.width, l.height = c.height), Ba(r.CODECS, l);
+  c && (l.width = c.width, l.height = c.height), Ua(r.CODECS, l);
   const h = r["SUPPLEMENTAL-CODECS"];
-  return h && (l.supplemental = {}, Ba(h, l.supplemental)), (a = l.unknownCodecs) != null && a.length || s.push(l), n && (l.iframes = !0), l;
+  return h && (l.supplemental = {}, Ua(h, l.supplemental)), (a = l.unknownCodecs) != null && a.length || s.push(l), n && (l.iframes = !0), l;
 }
-function Bl(r, e) {
+function Ul(r, e) {
   let t = r.length;
   if (!t)
     if (e.hasProgramDateTime) {
@@ -7673,7 +7674,7 @@ function Bl(r, e) {
       var a;
       if (((a = r[h]) == null ? void 0 : a.sn) < e.startSN)
         break;
-      const d = Ku(e, c, r, h, s);
+      const d = qu(e, c, r, h, s);
       if (d) {
         l.tagAnchor = d.ref;
         break;
@@ -7681,7 +7682,7 @@ function Bl(r, e) {
     }
   }
 }
-function Ku(r, e, t, i, s) {
+function qu(r, e, t, i, s) {
   const n = t[i];
   if (n) {
     const o = n.programDateTime;
@@ -7706,29 +7707,29 @@ function Ku(r, e, t, i, s) {
   }
   return null;
 }
-function Na(r, e, t) {
+function Fa(r, e, t) {
   var i, s;
   const n = new be(r, t), a = (i = n.METHOD) != null ? i : "", o = n.URI, l = n.hexadecimalInteger("IV"), c = n.KEYFORMATVERSIONS, h = (s = n.KEYFORMAT) != null ? s : "identity";
   o && n.IV && !l && fe.error(`Invalid IV: ${n.IV}`);
   const d = o ? mt.resolve(o, e) : "", u = (c || "1").split("/").map(Number).filter(Number.isFinite);
   return new St(a, d, h, u, l, n.KEYID);
 }
-function Ua(r) {
+function Na(r) {
   const t = new be(r).decimalFloatingPoint("TIME-OFFSET");
   return U(t) ? t : null;
 }
-function Ba(r, e) {
+function Ua(r, e) {
   let t = (r || "").split(/[ ,]+/).filter((i) => i);
   ["video", "audio", "text", "image"].forEach((i) => {
-    const s = t.filter((n) => un(n, i));
+    const s = t.filter((n) => dn(n, i));
     s.length && (e[`${i}Codec`] = s.map((n) => n.split("/")[0]).join(","), t = t.filter((n) => s.indexOf(n) === -1));
   }), e.unknownCodecs = t;
 }
-function Ga(r, e, t) {
+function Ba(r, e, t) {
   const i = e[t];
   i && (r[t] = i);
 }
-function qu(r, e, t) {
+function ju(r, e, t) {
   if (t || (t = r[e]), !!t)
     for (let i = e; i--; ) {
       const s = r[i];
@@ -7740,10 +7741,10 @@ function qu(r, e, t) {
 function Or(r, e, t) {
   r.rawProgramDateTime ? t.push(r) : e != null && e.programDateTime && (r.programDateTime = e.endProgramDateTime);
 }
-function Ha(r, e, t, i) {
+function Ga(r, e, t, i) {
   r.relurl = e.URI, e.BYTERANGE && r.setByteRange(e.BYTERANGE), r.level = t, r.sn = "initSegment", i && (r.levelkeys = i), r.initSegment = null;
 }
-function Va(r, e, t) {
+function Ha(r, e, t) {
   r.levelkeys = e;
   const {
     encryptedFragments: i
@@ -7753,7 +7754,7 @@ function Va(r, e, t) {
 function yt(r, e, t) {
   r.playlistParsingError = new Error(`#EXT-X-${e} must not appear more than once (${t[0]})`);
 }
-function Wu(r, e, t) {
+function Yu(r, e, t) {
   r.playlistParsingError = new Error(`#EXT-X-${e} must appear before the first Media Segment (${t[0]})`);
 }
 function nr(r, e) {
@@ -7763,7 +7764,7 @@ function nr(r, e) {
     e.sn > r.sn ? (i = t - r.start, s = r) : (i = r.start - t, s = e), s.duration !== i && s.setDuration(i);
   } else e.sn > r.sn ? r.cc === e.cc && r.minEndPTS ? e.setStart(r.start + (r.minEndPTS - r.start)) : e.setStart(r.start + r.duration) : e.setStart(Math.max(r.start - e.duration, 0));
 }
-function Gl(r, e, t, i, s, n, a, o) {
+function Bl(r, e, t, i, s, n, a, o) {
   i - t <= 0 && (o.warn("Fragment should have a positive duration", e), i = t + e.duration, n = s + e.duration);
   let c = t, h = i;
   const d = e.startPTS, u = e.endPTS;
@@ -7772,9 +7773,9 @@ function Gl(r, e, t, i, s, n, a, o) {
     r && m > r.totalduration ? o.warn(`media timestamps and playlist times differ by ${m}s for level ${e.level} ${r.url}`) : U(e.deltaPTS) ? e.deltaPTS = Math.max(m, e.deltaPTS) : e.deltaPTS = m, c = Math.max(t, d), t = Math.min(t, d), s = e.startDTS !== void 0 ? Math.min(s, e.startDTS) : s, h = Math.min(i, u), i = Math.max(i, u), n = e.endDTS !== void 0 ? Math.max(n, e.endDTS) : n;
   }
   const f = t - e.start;
-  return e.start !== 0 && e.setStart(t), e.setDuration(i - e.start), e.startPTS = t, e.maxStartPTS = c, e.startDTS = s, e.endPTS = i, e.minEndPTS = h, e.endDTS = n, Hl(r, e, f);
+  return e.start !== 0 && e.setStart(t), e.setDuration(i - e.start), e.startPTS = t, e.maxStartPTS = c, e.startDTS = s, e.endPTS = i, e.minEndPTS = h, e.endDTS = n, Gl(r, e, f);
 }
-function Hl(r, e, t) {
+function Gl(r, e, t) {
   var i;
   const s = e.sn;
   if (!r || s < r.startSN || s > (((i = r.fragmentHint) == null ? void 0 : i.sn) || r.endSN))
@@ -7787,7 +7788,7 @@ function Hl(r, e, t) {
     nr(o[n], o[n + 1]);
   return r.fragmentHint && nr(o[o.length - 1], r.fragmentHint), r.PTSKnown = r.alignedSliding = !0, t;
 }
-function ju(r, e, t) {
+function zu(r, e, t) {
   if (r === e)
     return;
   let i = null;
@@ -7801,11 +7802,11 @@ function ju(r, e, t) {
   }
   r.fragmentHint && delete r.fragmentHint.endPTS;
   let n;
-  Qu(r, e, (h, d, u, f) => {
+  Zu(r, e, (h, d, u, f) => {
     if (d.cc !== h.cc && (h.cc > d.cc || e.skippedSegments)) {
       const m = h.cc - d.cc;
-      for (let p = u; p < f.length; p++)
-        f[p].cc += m;
+      for (let g = u; g < f.length; g++)
+        f[g].cc += m;
       e.endCC = f[f.length - 1].cc;
     }
     U(h.startPTS) && U(h.endPTS) && (d.setStart(d.startPTS = h.startPTS), d.startDTS = h.startDTS, d.maxStartPTS = h.maxStartPTS, d.endPTS = h.endPTS, d.endDTS = h.endDTS, d.minEndPTS = h.minEndPTS, d.setDuration(h.endPTS - h.startPTS), d.duration && (n = d), e.PTSKnown = e.alignedSliding = !0), h.hasStreams && (d.elementaryStreams = h.elementaryStreams), d.loader = h.loader, d.gap = h.gap || d.gap, h.hasStats && (d.stats = h.stats), h.initSegment && (d.initSegment = h.initSegment, i = h.initSegment);
@@ -7821,12 +7822,12 @@ function ju(r, e, t) {
         a.shift();
       e.startSN = a[0].sn;
     } else {
-      e.canSkipDateRanges && (e.dateRanges = Yu(r.dateRanges, e, t));
+      e.canSkipDateRanges && (e.dateRanges = Qu(r.dateRanges, e, t));
       const h = r.fragments.filter((d) => d.rawProgramDateTime);
       if (r.hasProgramDateTime && !e.hasProgramDateTime)
         for (let d = 1; d < o.length; d++)
           o[d].programDateTime === null && Or(o[d], o[d - 1], h);
-      Bl(h, e);
+      Ul(h, e);
     }
     e.endCC = a[a.length - 1].cc;
   } else if (e.startSN > r.endSN && a[0].cc < r.endCC) {
@@ -7840,13 +7841,13 @@ function ju(r, e, t) {
     const h = us(r, e.startSN - 1);
     e.startCC = (l = h?.cc) != null ? l : a[0].cc;
   }
-  if (zu(r.partList, e.partList, (h, d) => {
+  if (Xu(r.partList, e.partList, (h, d) => {
     d.elementaryStreams = h.elementaryStreams, d.stats = h.stats, d.gap = h.gap || d.gap;
   }), n) {
-    const h = e.iframesOnly && n.type === q.MAIN;
-    Gl(e, n, n.startPTS, n.endPTS, n.startDTS, n.endDTS, h, t);
+    const h = e.iframesOnly && n.type === W.MAIN;
+    Bl(e, n, n.startPTS, n.endPTS, n.startDTS, n.endDTS, h, t);
   } else
-    Vl(r, e);
+    Hl(r, e);
   a.length && (e.totalduration = e.edge - a[0].start), e.driftStartTime = r.driftStartTime, e.driftStart = r.driftStart;
   const c = e.advancedDateTime;
   if (e.advanced && c) {
@@ -7856,7 +7857,7 @@ function ju(r, e, t) {
     e.driftEndTime = r.driftEndTime, e.driftEnd = r.driftEnd, e.advancedDateTime = r.advancedDateTime;
   e.requestScheduled === -1 && (e.requestScheduled = r.requestScheduled);
 }
-function Yu(r, e, t) {
+function Qu(r, e, t) {
   const {
     dateRanges: i,
     recentlyRemovedDateranges: s
@@ -7866,11 +7867,11 @@ function Yu(r, e, t) {
   });
   const o = Object.keys(n).length;
   return o ? (Object.keys(i).forEach((l) => {
-    const c = n[l], h = new Ol(i[l].attr, c);
+    const c = n[l], h = new Ml(i[l].attr, c);
     h.isValid ? (n[l] = h, c || (h.tagOrder += o)) : t.warn(`Ignoring invalid Playlist Delta Update DATERANGE tag: "${Ee(i[l].attr)}"`);
   }), n) : i;
 }
-function zu(r, e, t) {
+function Xu(r, e, t) {
   if (r && e) {
     let i = 0;
     for (let s = 0, n = r.length; s < n; s++) {
@@ -7879,7 +7880,7 @@ function zu(r, e, t) {
     }
   }
 }
-function Qu(r, e, t) {
+function Zu(r, e, t) {
   var i;
   const s = e.skippedSegments, n = Math.max(r.startSN, e.startSN) - e.startSN, a = (r.fragmentHint ? 1 : 0) + (s ? e.endSN : Math.min(r.endSN, e.endSN)) - e.startSN, o = e.startSN - r.startSN, l = e.fragmentHint ? e.fragments.concat(e.fragmentHint) : e.fragments, c = (i = r.fragmentHint) != null && i.duration ? r.fragments.concat(r.fragmentHint) : r.fragments;
   for (let h = n; h <= a; h++) {
@@ -7888,17 +7889,17 @@ function Qu(r, e, t) {
     if (s && !u && d && (u = e.fragments[h] = d), d && u) {
       t(d, u, h, l);
       const f = d.relurl, m = u.relurl;
-      if (f && Zu(f, m)) {
-        e.playlistParsingError = Ka(`media sequence mismatch ${u.sn}:`, r, e, d, u);
+      if (f && ef(f, m)) {
+        e.playlistParsingError = Va(`media sequence mismatch ${u.sn}:`, r, e, d, u);
         return;
       } else if (d.cc !== u.cc) {
-        e.playlistParsingError = Ka(`discontinuity sequence mismatch (${d.cc}!=${u.cc})`, r, e, d, u);
+        e.playlistParsingError = Va(`discontinuity sequence mismatch (${d.cc}!=${u.cc})`, r, e, d, u);
         return;
       }
     }
   }
 }
-function Ka(r, e, t, i, s) {
+function Va(r, e, t, i, s) {
   return new Error(`${r} ${s.url}
 Playlist starting @${e.startSN}
 ${e.m3u8}
@@ -7906,7 +7907,7 @@ ${e.m3u8}
 Playlist starting @${t.startSN}
 ${t.m3u8}`);
 }
-function Vl(r, e, t = !0, i) {
+function Hl(r, e, t = !0, i) {
   const s = e.startSN + e.skippedSegments - r.startSN, n = r.fragments, a = s >= 0;
   let o = 0;
   if (a && s < n.length)
@@ -7919,9 +7920,9 @@ function Vl(r, e, t = !0, i) {
     o = r.fragmentStart, i?.log(`Aligning playlists based on first SN ${e.startSN} (diff: ${o})`);
   else
     return o;
-  return Xu(e, o), o;
+  return Ju(e, o), o;
 }
-function Xu(r, e) {
+function Ju(r, e) {
   if (e) {
     const t = r.fragments;
     for (let i = r.skippedSegments; i < t.length; i++)
@@ -7929,7 +7930,7 @@ function Xu(r, e) {
     r.fragmentHint && r.fragmentHint.addStart(e);
   }
 }
-function Kl(r, e = 1 / 0) {
+function Vl(r, e = 1 / 0) {
   let t = 1e3 * r.targetduration;
   if (r.updated) {
     const i = r.fragments;
@@ -7948,10 +7949,10 @@ function us(r, e, t) {
   let s = r.fragments[e - r.startSN];
   return s || (s = r.fragmentHint, ((i = s) == null ? void 0 : i.sn) === e) ? s : t && e < r.startSN && t.sn === e ? t : null;
 }
-function qa(r, e, t) {
-  return r ? ql(r.partList, e, t) : null;
+function Ka(r, e, t) {
+  return r ? Kl(r.partList, e, t) : null;
 }
-function ql(r, e, t) {
+function Kl(r, e, t) {
   if (r)
     for (let i = r.length; i--; ) {
       const s = r[i];
@@ -7968,7 +7969,7 @@ function Wl(r) {
     });
   });
 }
-function Zu(r, e) {
+function ef(r, e) {
   return r !== e && e ? Wa(r) !== Wa(e) : !1;
 }
 function Wa(r) {
@@ -7982,32 +7983,32 @@ function bi(r, e) {
   }
   return null;
 }
-function Ju(r, e) {
+function tf(r, e) {
   return !!(r && e.startCC < r.endCC && e.endCC > r.startCC);
 }
-function ja(r, e) {
+function qa(r, e) {
   const t = r.start + e;
   r.setStart(t);
 }
-function jl(r, e) {
+function ql(r, e) {
   const t = e.fragments;
   for (let i = 0, s = t.length; i < s; i++)
-    ja(t[i], r);
-  e.fragmentHint && ja(e.fragmentHint, r), e.alignedSliding = !0;
+    qa(t[i], r);
+  e.fragmentHint && qa(e.fragmentHint, r), e.alignedSliding = !0;
 }
 function ks(r, e, t) {
-  r && (ef(e, r, t), e.alignedSliding || tf(e, r, t), !e.alignedSliding && !e.skippedSegments && Vl(r, e, !1, t));
+  r && (sf(e, r, t), e.alignedSliding || rf(e, r, t), !e.alignedSliding && !e.skippedSegments && Hl(r, e, !1, t));
 }
-function ef(r, e, t) {
-  if (!Ju(e, r))
+function sf(r, e, t) {
+  if (!tf(e, r))
     return;
   const i = Math.min(e.endCC, r.endCC), s = bi(e.fragments, i), n = bi(r.fragments, i);
   if (!s || !n)
     return;
   const a = s.start - n.start;
-  t.log(`Aligning playlists using dicontinuity sequence ${i} (diff: ${a})`), jl(a, r);
+  t.log(`Aligning playlists using dicontinuity sequence ${i} (diff: ${a})`), ql(a, r);
 }
-function tf(r, e, t) {
+function rf(r, e, t) {
   if (!r.hasProgramDateTime || !e.hasProgramDateTime)
     return;
   const i = r.fragments, s = e.fragments;
@@ -8025,7 +8026,7 @@ function tf(r, e, t) {
     return;
   }
   const d = h - (a.start - n.start);
-  t.log(`Aligning playlists using PDT (diff: ${d})`), jl(d, r);
+  t.log(`Aligning playlists using PDT (diff: ${d})`), ql(d, r);
 }
 const k = {
   STOPPED: "STOPPED",
@@ -8041,7 +8042,7 @@ const k = {
   WAITING_INIT_PTS: "WAITING_INIT_PTS",
   WAITING_LEVEL: "WAITING_LEVEL"
 };
-class En extends Ml {
+class vn extends Pl {
   constructor(e, t, i, s, n) {
     super(s, e.logger), this.hls = void 0, this.fragPrevious = null, this.fragCurrent = null, this.fragPlaying = null, this.fragmentTracker = void 0, this.transmuxer = null, this._state = k.STOPPED, this.playlistType = void 0, this.media = null, this.mediaBuffer = null, this.config = void 0, this.bitrateTest = !1, this.lastCurrentTime = 0, this.nextLoadPosition = 0, this.startPosition = -1, this.startTimeOffset = null, this.retryDate = 0, this.levels = null, this.fragmentLoader = void 0, this.initFragmentLoader = void 0, this.keyLoader = void 0, this.levelLastLoaded = null, this.startFragRequested = !1, this.decrypter = void 0, this.initPTS = [], this.buffering = !0, this.loadingParts = !1, this.loopSn = void 0, this.onMediaSeeking = () => {
       const {
@@ -8054,7 +8055,7 @@ class En extends Ml {
       if (this.log(`Media seeking to ${d}, state: ${h}, ${f ? "in" : "out of"} buffer`), this.state === k.ENDED)
         this.resetLoadingState();
       else if (o) {
-        const g = a.maxFragLookUpTolerance, v = o.start - g, T = o.start + o.duration + g;
+        const p = a.maxFragLookUpTolerance, v = o.start - p, T = o.start + o.duration + p;
         if (!f || T < u.start || v > u.end) {
           const E = d < v, S = d > T;
           (E || S) && (o.loader && (S || !this.isFragmentNearlyDownloaded(o)) ? (this.log(`Cancelling fragment load for seek (sn: ${o.sn}) - ${E ? "backward" : "forward"} seek`), o.abortRequests(), this.resetLoadingState()) : this.fragPrevious = null);
@@ -8063,17 +8064,17 @@ class En extends Ml {
       if (l) {
         var m;
         (m = this.hls) != null && m.hasEnoughToStart && !f && d !== this.startPosition && this.fragmentTracker.removeFragmentsInRange(d, 1 / 0, this.playlistType, !0);
-        const g = this.lastCurrentTime;
-        if (d > g && (this.lastCurrentTime = d), !this.loadingParts) {
+        const p = this.lastCurrentTime;
+        if (d > p && (this.lastCurrentTime = d), !this.loadingParts) {
           const v = Math.max(u.end, d), T = this.shouldLoadParts(this.getLevelDetails(), v);
           T && (this.log(`LL-Part loading ON after seeking to ${d} with buffer @${v}`), this.loadingParts = T);
         }
       }
-      const p = !X.isBuffered(l, d);
-      (!this.hls.hasEnoughToStart || p) && (this.log(`Setting ${p ? "startPosition" : "nextLoadPosition"} to ${d} for seek without enough to start`), this.nextLoadPosition = d, p ? this.startPosition = d : this.lastCurrentTime = d), f < 1 && this.state === k.IDLE && this.tickImmediate();
+      const g = !X.isBuffered(l, d);
+      (!this.hls.hasEnoughToStart || g) && (this.log(`Setting ${g ? "startPosition" : "nextLoadPosition"} to ${d} for seek without enough to start`), this.nextLoadPosition = d, g ? this.startPosition = d : this.lastCurrentTime = d), f < 1 && this.state === k.IDLE && this.tickImmediate();
     }, this.onMediaEnded = () => {
       this.log("setting startPosition to 0 because media ended"), this.startPosition = this.nextLoadPosition = this.lastCurrentTime = 0;
-    }, this.playlistType = n, this.hls = e, this.fragmentLoader = new wa(e.config), this.initFragmentLoader = new wa(e.config), this.keyLoader = i, this.fragmentTracker = t, this.config = e.config, this.decrypter = new mn(e.config);
+    }, this.playlistType = n, this.hls = e, this.fragmentLoader = new Ra(e.config), this.initFragmentLoader = new Ra(e.config), this.keyLoader = i, this.fragmentTracker = t, this.config = e.config, this.decrypter = new fn(e.config);
   }
   registerListeners() {
     const {
@@ -8307,7 +8308,7 @@ class En extends Ml {
       if (!this.levels || !Rr(n, (s = this.fragCurrent) == null ? void 0 : s.initSegment))
         throw new dt({
           type: Y.NETWORK_ERROR,
-          details: R.INTERNAL_ABORTED,
+          details: L.INTERNAL_ABORTED,
           error: new Error("init load aborted"),
           fatal: !1,
           frag: n,
@@ -8323,10 +8324,10 @@ class En extends Ml {
         const o = self.performance.now(), {
           decryptRange: l
         } = ws(s, null, this.iframesOnly);
-        return this.decrypter.decrypt(new Uint8Array(n), a.key.buffer, a.iv.buffer, yn(a.method), l).catch((c) => {
+        return this.decrypter.decrypt(new Uint8Array(n), a.key.buffer, a.iv.buffer, pn(a.method), l).catch((c) => {
           throw t.trigger(y.ERROR, {
             type: Y.MEDIA_ERROR,
-            details: R.FRAG_DECRYPT_ERROR,
+            details: L.FRAG_DECRYPT_ERROR,
             fatal: !1,
             error: c,
             reason: c.message,
@@ -8370,7 +8371,7 @@ class En extends Ml {
       const a = this.media, o = new Error(`Encrypted track with no key in ${this.fragInfo(t)} (media ${a ? "attached mediaKeys: " + a.mediaKeys : "detached"})`);
       return this.warn(o.message), !a || a.mediaKeys ? !1 : (this.hls.trigger(y.ERROR, {
         type: Y.KEY_SYSTEM_ERROR,
-        details: R.KEY_SYSTEM_NO_KEYS,
+        details: L.KEY_SYSTEM_NO_KEYS,
         fatal: !1,
         error: o,
         frag: t
@@ -8388,7 +8389,7 @@ class En extends Ml {
     const i = this.mediaBuffer ? this.mediaBuffer : this.media;
     if (this.log(`Buffered ${e.type} sn: ${e.sn}${t ? " part: " + t.index : ""} of ${this.fragInfo(e, !1, t)} > buffer:${i ? Rs(X.getBuffered(i)) : "(detached)"})`), xe(e)) {
       var s;
-      if (e.type !== q.SUBTITLE) {
+      if (e.type !== W.SUBTITLE) {
         const a = e.elementaryStreams;
         if (!Object.keys(a).some((o) => !!a[o])) {
           this.state = k.IDLE;
@@ -8411,7 +8412,7 @@ class En extends Ml {
       partsLoaded: n
     } = e, a = !n || n.length === 0 || n.some((c) => !c), {
       decryptRange: o
-    } = ws(i, s), l = new gn(i.level, i.sn, i.stats.chunkCount + 1, 0, s ? s.index : -1, !a, i.duration, this.iframesOnly, o);
+    } = ws(i, s), l = new mn(i.level, i.sn, i.stats.chunkCount + 1, 0, s ? s.index : -1, !a, i.duration, this.iframesOnly, o);
     this.log(`load complete ${i.type} sn: ${i.sn}${s ? " part: " + s.index : ""} of ${this.fragInfo(i, !1, s)}`), t.flush(l);
   }
   _handleFragmentLoadProgress(e) {
@@ -8442,25 +8443,25 @@ class En extends Ml {
         i > n.fragmentEnd && n.fragmentHint && (e = n.fragmentHint);
         const m = this.getNextPart(f, e, i);
         if (m > -1) {
-          const p = f[m];
-          if (e = this.fragCurrent = p.fragment, !yi(e, a) && !this.shouldLoadParts(t.details, e.end))
-            return this.log(`LL-Part loading OFF @${this.playhead} next part: ${this.fragInfo(e, !1, p)}`), this.loadingParts = !1, Promise.resolve(null);
-          if (!this.filterReplacedPrimary(p, t.details))
+          const g = f[m];
+          if (e = this.fragCurrent = g.fragment, !yi(e, a) && !this.shouldLoadParts(t.details, e.end))
+            return this.log(`LL-Part loading OFF @${this.playhead} next part: ${this.fragInfo(e, !1, g)}`), this.loadingParts = !1, Promise.resolve(null);
+          if (!this.filterReplacedPrimary(g, t.details))
             return Promise.resolve(null);
-          const g = this.loadKeyFor(e, n);
+          const p = this.loadKeyFor(e, n);
           if (this.fragContextChanged(e))
             return Promise.resolve(null);
-          this.log(`Loading ${e.type} sn: ${e.sn} part: ${p.index} (${m}/${f.length - 1}) of ${this.fragInfo(e, !1, p)} cc: ${e.cc} [${n.startSN}-${n.endSN}], target: ${i}${p.byteRange.length ? ` range:${p.byteRange.join("-")}` : ""}`), this.nextLoadPosition = p.start + p.duration, this.state = k.FRAG_LOADING;
+          this.log(`Loading ${e.type} sn: ${e.sn} part: ${g.index} (${m}/${f.length - 1}) of ${this.fragInfo(e, !1, g)} cc: ${e.cc} [${n.startSN}-${n.endSN}], target: ${i}${g.byteRange.length ? ` range:${g.byteRange.join("-")}` : ""}`), this.nextLoadPosition = g.start + g.duration, this.state = k.FRAG_LOADING;
           let v;
           const T = this.loadInitSegmentIfNeeded(e);
-          if (g || T) {
-            const E = !!g;
-            v = Promise.all([g, T]).then(([S]) => E && (!S || this.fragContextChanged(S.frag)) ? null : this.doFragPartsLoad(e, p, t, s)).catch((S) => this.handleFragLoadError(S, e));
+          if (p || T) {
+            const E = !!p;
+            v = Promise.all([p, T]).then(([S]) => E && (!S || this.fragContextChanged(S.frag)) ? null : this.doFragPartsLoad(e, g, t, s)).catch((S) => this.handleFragLoadError(S, e));
           } else
-            v = this.doFragPartsLoad(e, p, t, s).catch((E) => this.handleFragLoadError(E, e));
+            v = this.doFragPartsLoad(e, g, t, s).catch((E) => this.handleFragLoadError(E, e));
           return this.hls.trigger(y.FRAG_LOADING, {
             frag: e,
-            part: p,
+            part: g,
             targetBufferTime: i
           }), this.fragCurrent === null ? Promise.reject(new Error("frag load aborted, context changed in FRAG_LOADING parts")) : v;
         } else if (!e.url || this.loadedEndOfParts(f, i))
@@ -8480,7 +8481,7 @@ class En extends Ml {
       return this.log(`Context changed in KEY_LOADING sn: ${e.sn} ${e.relurl} > ${(h = this.fragCurrent) == null ? void 0 : h.relurl}`), l?.catch(() => null), c?.catch(() => null), Promise.resolve(null);
     }
     this.log(`Loading ${e.type} sn: ${e.sn} of ${this.fragInfo(e, !1)} cc: ${e.cc} ${"[" + n.startSN + "-" + n.endSN + "]"}, target: ${i}${e.byteRange.length ? ` range:${e.byteRange.join("-")}` : ""}`), U(e.sn) && !this.bitrateTest && (this.nextLoadPosition = e.start + e.duration), this.state = k.FRAG_LOADING;
-    const d = this.config.progressive && e.type !== q.SUBTITLE;
+    const d = this.config.progressive && e.type !== W.SUBTITLE;
     let u;
     return d && c ? u = c.then((f) => !f || this.fragContextChanged(f.frag) ? null : this.fragmentLoader.load(e, this.iframesOnly, s, l)).catch((f) => this.handleFragLoadError(f, e)) : u = Promise.all([this.fragmentLoader.load(e, this.iframesOnly, d ? s : void 0, d ? l : void 0), c, l]).then(([f]) => (!d && s && s(f), f)).catch((f) => this.handleFragLoadError(f, e)), this.hls.trigger(y.FRAG_LOADING, {
       frag: e,
@@ -8495,7 +8496,7 @@ class En extends Ml {
           l[d.index] = u;
           const f = u.part;
           this.hls.trigger(y.FRAG_LOADED, u);
-          const m = qa(i.details, e.sn, d.index + 1) || ql(c, e.sn, d.index + 1);
+          const m = Ka(i.details, e.sn, d.index + 1) || Kl(c, e.sn, d.index + 1);
           if (m)
             h(m);
           else
@@ -8512,13 +8513,13 @@ class En extends Ml {
   handleFragLoadError(e, t) {
     if ("data" in e) {
       const i = e.data;
-      i.details === R.INTERNAL_ABORTED ? this.handleFragLoadAborted(t, i.part) : i.type === Y.KEY_SYSTEM_ERROR && !i.fatal && (t.abortRequests(), this.resetStartWhenNotLoaded(), this.resetFragmentLoading(t)), i.frag !== t ? (i.frag && this.warn(`${i.details} error cascading from ${this.fragInfo(i.frag, !1, i.part)} to ${this.fragInfo(t, !1)}`), this.hls.trigger(y.ERROR, j(j({}, i), {}, {
+      i.details === L.INTERNAL_ABORTED ? this.handleFragLoadAborted(t, i.part) : i.type === Y.KEY_SYSTEM_ERROR && !i.fatal && (t.abortRequests(), this.resetStartWhenNotLoaded(), this.resetFragmentLoading(t)), i.frag !== t ? (i.frag && this.warn(`${i.details} error cascading from ${this.fragInfo(i.frag, !1, i.part)} to ${this.fragInfo(t, !1)}`), this.hls.trigger(y.ERROR, j(j({}, i), {}, {
         frag: t
       }))) : this.hls.trigger(y.ERROR, i);
     } else
       this.hls.trigger(y.ERROR, {
         type: Y.OTHER_ERROR,
-        details: R.INTERNAL_EXCEPTION,
+        details: L.INTERNAL_EXCEPTION,
         err: e,
         error: e,
         fatal: !0
@@ -8564,7 +8565,7 @@ class En extends Ml {
     } = e;
     if (!(t != null && t[s]))
       return this.warn(`Levels object was unset while buffering fragment ${n} of ${this.playlistLabel()} ${s}. The current chunk will not be buffered.`), null;
-    const o = t[s], l = o.details, c = a > -1 ? qa(l, n, a) : null, h = c ? c.fragment : us(l, n, i);
+    const o = t[s], l = o.details, c = a > -1 ? Ka(l, n, a) : null, h = c ? c.fragment : us(l, n, i);
     return h ? (i && i !== h && (h.stats = i.stats), {
       frag: h,
       part: c,
@@ -8668,11 +8669,11 @@ class En extends Ml {
       if (!this.startFragRequested && o && !this.loadingParts && (this.log("LL-Part loading ON for initial live fragment"), this.loadingParts = !0), !t.PTSKnown && !this.startFragRequested && this.startPosition === -1 || e < a) {
         var c;
         l = this.getInitialLiveFragment(t);
-        const u = this.config.startPosition, f = this.hls.startPosition, m = this.hls.liveSyncPosition, p = ((c = l) == null ? void 0 : c.start) || 0;
-        let g, v;
-        if (f !== -1 && f >= a ? (g = f, v = f === u ? "config" : "next load start") : m ? (g = m, v = "live edge") : (g = e, v = "buffer pos"), g < p && (g = p, v = "live frag start"), g < a && (g = a, v = "playlist start"), this.startPosition != g || this.nextLoadPosition != g) {
-          const E = t.live && !this.filterReplacedPrimary(l, t) ? -1 : g;
-          this.log(`Setting startPosition to ${E} next load ${g} ${f === -1 ? "" : `(from ${u}) `}based on ${v}. live edge: ${m} live frag start: ${p} playlist start: ${a} buffer pos: ${e}`), this.startPosition = E, this.nextLoadPosition = g;
+        const u = this.config.startPosition, f = this.hls.startPosition, m = this.hls.liveSyncPosition, g = ((c = l) == null ? void 0 : c.start) || 0;
+        let p, v;
+        if (f !== -1 && f >= a ? (p = f, v = f === u ? "config" : "next load start") : m ? (p = m, v = "live edge") : (p = e, v = "buffer pos"), p < g && (p = g, v = "live frag start"), p < a && (p = a, v = "playlist start"), this.startPosition != p || this.nextLoadPosition != p) {
+          const E = t.live && !this.filterReplacedPrimary(l, t) ? -1 : p;
+          this.log(`Setting startPosition to ${E} next load ${p} ${f === -1 ? "" : `(from ${u}) `}based on ${v}. live edge: ${m} live frag start: ${g} playlist start: ${a} buffer pos: ${e}`), this.startPosition = E, this.nextLoadPosition = p;
         }
       }
     } else e <= a && (l = i[0]);
@@ -8681,7 +8682,7 @@ class En extends Ml {
       l = this.getFragmentAtPosition(e, d, t);
     }
     let h = this.filterReplacedPrimary(l, t);
-    return !h && l && (h = _l(t, l.sn), h && (this.nextLoadPosition = h.start)), h;
+    return !h && l && (h = Ll(t, l.sn), h && (this.nextLoadPosition = h.start)), h;
   }
   isLoopLoading(e, t) {
     if (this.nextLoadPosition <= t)
@@ -8711,7 +8712,7 @@ class En extends Ml {
   filterReplacedPrimary(e, t) {
     if (!e)
       return e;
-    if (Ds(this.config) && ("type" in e ? e : e.fragment).type !== q.SUBTITLE) {
+    if (Ds(this.config) && ("type" in e ? e : e.fragment).type !== W.SUBTITLE) {
       const i = this.hls.interstitialsManager, s = i?.bufferingItem;
       if (s) {
         const n = s.event;
@@ -8721,7 +8722,7 @@ class En extends Ml {
         } else if (e.end <= s.start && t?.live === !1 || e.start >= s.end && s.nextEvent && (s.nextEvent.appendInPlace && !s.nextEvent.hasPlayed || e.start - s.end > 1))
           return null;
       }
-      if (Yl(e, i?.playerQueue, this.playhead))
+      if (jl(e, i?.playerQueue, this.playhead))
         return null;
     }
     return e;
@@ -8757,13 +8758,13 @@ class En extends Ml {
     const t = e.fragments, i = this.fragPrevious;
     let s = null;
     if (i) {
-      if (e.hasProgramDateTime && (s = fu(t, i.endProgramDateTime, this.config.maxFragLookUpTolerance), s && this.log(`Live playlist, switching playlist, load frag with same PDT: ${i.programDateTime}`)), !s) {
+      if (e.hasProgramDateTime && (s = gu(t, i.endProgramDateTime, this.config.maxFragLookUpTolerance), s && this.log(`Live playlist, switching playlist, load frag with same PDT: ${i.programDateTime}`)), !s) {
         const n = i.sn + 1;
         if (n >= e.startSN && n <= e.endSN) {
           const a = t[n - e.startSN];
           i.cc === a.cc && (s = a, this.log(`Live playlist, switching playlist, load frag with next SN: ${s.sn}`));
         }
-        s || (s = Ll(e, i.cc, i.end), s && this.log(`Live playlist, switching playlist, load frag with same CC: ${s.sn}`));
+        s || (s = wl(e, i.cc, i.end), s && this.log(`Live playlist, switching playlist, load frag with same CC: ${s.sn}`));
       }
     } else {
       const n = this.hls.liveSyncPosition;
@@ -8793,14 +8794,14 @@ class En extends Ml {
     let u;
     if (e < t) {
       var f;
-      const p = e < this.lastCurrentTime || e > t - c || (f = this.media) != null && f.paused || this.loadingParts || !this.startFragRequested ? 0 : c;
-      u = ai(n, a, e, p);
+      const g = e < this.lastCurrentTime || e > t - c || (f = this.media) != null && f.paused || this.loadingParts || !this.startFragRequested ? 0 : c;
+      u = ai(n, a, e, g);
     } else
       u = a[a.length - 1];
     if (u) {
-      const m = u.sn, p = m - i.startSN, g = this.fragmentTracker.getState(u);
-      if ((g === Te.OK || g === Te.PARTIAL && u.gap) && (n = u), yi(u, n) && (!d || h[0].fragment.sn > m || !i.live || !h.some((v) => v.fragment.sn === m && !v.loaded && !v.gap))) {
-        const v = a[p + 1];
+      const m = u.sn, g = m - i.startSN, p = this.fragmentTracker.getState(u);
+      if ((p === Te.OK || p === Te.PARTIAL && u.gap) && (n = u), yi(u, n) && (!d || h[0].fragment.sn > m || !i.live || !h.some((v) => v.fragment.sn === m && !v.loaded && !v.gap))) {
+        const v = a[g + 1];
         u.sn < o && this.fragmentTracker.getState(v) !== Te.OK ? u = v : u = null;
       }
     }
@@ -8857,7 +8858,7 @@ class En extends Ml {
   }
   get iframesOnly() {
     var e;
-    if (this.playlistType !== q.MAIN)
+    if (this.playlistType !== W.MAIN)
       return !1;
     const t = this.getLevelDetails();
     return t ? t.iframesOnly : (e = this.levelLastLoaded) == null ? void 0 : e.iframes;
@@ -8884,7 +8885,7 @@ class En extends Ml {
       this.warn(`Frag load error must match current frag to retry ${i.relurl} > ${(n = this.fragCurrent) == null ? void 0 : n.relurl}`);
       return;
     }
-    const a = t.details === R.FRAG_GAP;
+    const a = t.details === L.FRAG_GAP;
     a && this.fragmentTracker.addAsGap(i);
     const o = t.errorAction;
     if (!o) {
@@ -8896,12 +8897,12 @@ class En extends Ml {
       flags: c,
       retryCount: h = 0,
       retryConfig: d
-    } = o, u = !!d, f = u && l === Me.RetryRequest, m = u && !o.resolved && c & De.MoveAllAlternatesMatchingHost, p = this.hls.latestLevelDetails, g = p?.live;
-    if (!f && m && xe(i) && g && i.sn < p.endSN && !Zo(t))
+    } = o, u = !!d, f = u && l === Me.RetryRequest, m = u && !o.resolved && c & De.MoveAllAlternatesMatchingHost, g = this.hls.latestLevelDetails, p = g?.live;
+    if (!f && m && xe(i) && p && i.sn < g.endSN && !Xo(t))
       this.resetFragmentErrors(e), s ? s.gap = !0 : this.treatAsGap(i), o.resolved = !0;
     else if ((f || m) && h < d.maxNumRetry) {
       var v;
-      const T = _i((v = t.response) == null ? void 0 : v.code), E = ln(d, h);
+      const T = _i((v = t.response) == null ? void 0 : v.code), E = on(d, h);
       if (this.resetStartWhenNotLoaded(), this.retryDate = self.performance.now() + E, this.state = k.FRAG_LOADING_WAITING_RETRY, o.resolved = !0, T) {
         this.log("Waiting for connection (offline)"), this.retryDate = 1 / 0, t.reason = "offline";
         return;
@@ -8924,7 +8925,7 @@ class En extends Ml {
       part: a,
       sourceBufferName: o
     } = t, l = n && ((i = this.levels) == null || (i = i[n.level]) == null ? void 0 : i.details);
-    if (t.error.name !== Pl || n?.type !== e || !xe(n) || !(l != null && l.live))
+    if (t.error.name !== Cl || n?.type !== e || !xe(n) || !(l != null && l.live))
       return;
     const c = a ? a.index === 0 ? a : null : n, h = c && o ? (s = c.elementaryStreams[o]) == null ? void 0 : s.startPTS : void 0;
     if (this.markSourceBufferErrorGap(us(l, n.sn) || n), h === void 0)
@@ -8944,12 +8945,12 @@ class En extends Ml {
       const t = e.frag, i = e.parent, s = this.getFwdBufferInfo(this.mediaBuffer, i), n = s && s.len > 0.5;
       n && this.reduceMaxBufferLength(s.len, t?.duration || 10);
       const a = !n;
-      return a ? this.warn(`Buffer full error while media.currentTime (${this.playhead}) is not buffered, flush ${i} buffer`) : s.nextStart && t && s.nextStart > t.start && this.flushMainBuffer(s.nextStart, Number.POSITIVE_INFINITY, i === q.AUDIO ? i : void 0), t && (this.fragmentTracker.removeFragment(t), this.nextLoadPosition = t.start), this.resetLoadingState(), a;
+      return a ? this.warn(`Buffer full error while media.currentTime (${this.playhead}) is not buffered, flush ${i} buffer`) : s.nextStart && t && s.nextStart > t.start && this.flushMainBuffer(s.nextStart, Number.POSITIVE_INFINITY, i === W.AUDIO ? i : void 0), t && (this.fragmentTracker.removeFragment(t), this.nextLoadPosition = t.start), this.resetLoadingState(), a;
     }
     return !1;
   }
   resetFragmentErrors(e) {
-    e === q.AUDIO && (this.fragCurrent = null), this.hls.hasEnoughToStart || (this.startFragRequested = !1), this.state !== k.STOPPED && (this.state = k.IDLE);
+    e === W.AUDIO && (this.fragCurrent = null), this.hls.hasEnoughToStart || (this.startFragRequested = !1), this.state !== k.STOPPED && (this.state = k.IDLE);
   }
   afterBufferFlushed(e, t) {
     if (!e)
@@ -8985,11 +8986,11 @@ class En extends Ml {
         const m = f.endPTS - f.startPTS;
         if (m <= 0)
           return this.warn(`Could not parse fragment ${e.sn} ${u} duration reliably (${m})`), d || !1;
-        let p = 0;
-        return s.partial ? t && s.part === 0 && (p = t.start - f.startPTS, e.startPTS = e.maxStartPTS = f.startPTS, e.startDTS = f.startDTS, e.start !== 0 && e.setStart(f.startPTS), Hl(n, e, p)) : p = Gl(n, e, f.startPTS, f.endPTS, f.startDTS, f.endDTS, this.iframesOnly, this), this.hls.trigger(y.LEVEL_PTS_UPDATED, {
+        let g = 0;
+        return s.partial ? t && s.part === 0 && (g = t.start - f.startPTS, e.startPTS = e.maxStartPTS = f.startPTS, e.startDTS = f.startDTS, e.start !== 0 && e.setStart(f.startPTS), Gl(n, e, g)) : g = Bl(n, e, f.startPTS, f.endPTS, f.startDTS, f.endDTS, this.iframesOnly, this), this.hls.trigger(y.LEVEL_PTS_UPDATED, {
           details: n,
           level: i,
-          drift: p,
+          drift: g,
           type: u,
           frag: e,
           part: t,
@@ -9005,7 +9006,7 @@ class En extends Ml {
         const m = new Error(`Found no media in ${this.playlistLabel()} ${e.level} ${t ? `part: ${t.index} of ` : ""}sn: ${e.sn} at playlist time: ${e.start}. Resetting transmuxer to fallback to playlist timing`);
         if (this.warn(m.message), this.hls.trigger(y.ERROR, {
           type: Y.MEDIA_ERROR,
-          details: R.FRAG_PARSING_ERROR,
+          details: L.FRAG_PARSING_ERROR,
           fatal: !1,
           error: m,
           frag: e,
@@ -9068,8 +9069,8 @@ class En extends Ml {
     } = this, c = this.getLevelDetails();
     if (n && !n.paused && o) {
       var h;
-      const f = l === q.AUDIO ? xl(e.audioCodec, 128e3) : e.maxBitrate, m = 1 + s.ttfbEstimate / 1e3, p = s.bandwidthEstimate * a.abrBandWidthUpFactor, g = c && (this.loadingParts ? c.partTarget : c.averagetargetduration) || ((h = this.fragCurrent) == null ? void 0 : h.duration) || 6;
-      i = m + f * g / p, e.details || (i += m);
+      const f = l === W.AUDIO ? bl(e.audioCodec, 128e3) : e.maxBitrate, m = 1 + s.ttfbEstimate / 1e3, g = s.bandwidthEstimate * a.abrBandWidthUpFactor, p = c && (this.loadingParts ? c.partTarget : c.averagetargetduration) || ((h = this.fragCurrent) == null ? void 0 : h.duration) || 6;
+      i = m + f * p / g, e.details || (i += m);
     }
     const d = this.playhead, u = !(c != null && c.live) || t.end - d > i * 1.5;
     return {
@@ -9098,7 +9099,7 @@ class En extends Ml {
         const c = l.maxStartPTS ? l.maxStartPTS : l.start, h = l.duration, d = Math.max(a.end, c + Math.min(Math.max(h - this.config.maxFragLookUpTolerance, h * (this.couldBacktrack ? 0.5 : 0.125)), h * (this.couldBacktrack ? 0.75 : 0.25)));
         if ((((o = this.getLevelDetails()) == null ? void 0 : o.fragmentStart) || 0) > d)
           return;
-        const f = n === q.MAIN ? null : "audio";
+        const f = n === W.MAIN ? null : "audio";
         this.flushMainBuffer(d, Number.POSITIVE_INFINITY, f), this.cleanupBackBuffer();
       }
     }
@@ -9115,7 +9116,7 @@ class En extends Ml {
       return;
     const i = this.getAppendedFrag(this.playhead);
     if (i && i.start > 1) {
-      const s = t === q.AUDIO;
+      const s = t === W.AUDIO;
       this.flushMainBuffer(0, i.start - (s ? 0 : 1), s ? "audio" : null);
     }
   }
@@ -9180,7 +9181,7 @@ class En extends Ml {
       const a = this.getBufferOutput(), o = this.getFwdBufferInfo(a, n);
       if (!o)
         return;
-      const l = n === q.AUDIO ? i.nextAudioTrack : i.nextLoadLevel, c = e[l], {
+      const l = n === W.AUDIO ? i.nextAudioTrack : i.nextLoadLevel, c = e[l], {
         fetchdelay: h,
         okToFlushForwardBuffer: d
       } = this.calculateOptimalSwitchPoint(c, o);
@@ -9189,7 +9190,7 @@ class En extends Ml {
     this.tickImmediate();
   }
 }
-function Yl(r, e, t) {
+function jl(r, e, t) {
   if (e)
     for (let i = e.length; i--; ) {
       const s = e[i].interstitial, n = s.startTime, a = Math.min(n + s.duration, s.resumeTime);
@@ -9201,7 +9202,7 @@ function Yl(r, e, t) {
 function Ds(r) {
   return !!r.interstitialsController && r.enableInterstitialPlayback !== !1;
 }
-class zl {
+class Yl {
   constructor() {
     this.chunks = [], this.dataLength = 0;
   }
@@ -9215,7 +9216,7 @@ class zl {
     } = this;
     let i;
     if (e.length)
-      e.length === 1 ? i = e[0] : i = sf(e, t);
+      e.length === 1 ? i = e[0] : i = nf(e, t);
     else return new Uint8Array(0);
     return this.reset(), i;
   }
@@ -9223,7 +9224,7 @@ class zl {
     this.chunks.length = 0, this.dataLength = 0;
   }
 }
-function sf(r, e) {
+function nf(r, e) {
   const t = new Uint8Array(e);
   let i = 0;
   for (let s = 0; s < r.length; s++) {
@@ -9232,9 +9233,9 @@ function sf(r, e) {
   }
   return t;
 }
-var ar = { exports: {} }, Ya;
-function rf() {
-  return Ya || (Ya = 1, (function(r) {
+var ar = { exports: {} }, ja;
+function af() {
+  return ja || (ja = 1, (function(r) {
     var e = Object.prototype.hasOwnProperty, t = "~";
     function i() {
     }
@@ -9271,47 +9272,47 @@ function rf() {
       var h = t ? t + c : c, d = this._events[h];
       return d ? d.fn ? 1 : d.length : 0;
     }, o.prototype.emit = function(c, h, d, u, f, m) {
-      var p = t ? t + c : c;
-      if (!this._events[p]) return !1;
-      var g = this._events[p], v = arguments.length, T, E;
-      if (g.fn) {
-        switch (g.once && this.removeListener(c, g.fn, void 0, !0), v) {
+      var g = t ? t + c : c;
+      if (!this._events[g]) return !1;
+      var p = this._events[g], v = arguments.length, T, E;
+      if (p.fn) {
+        switch (p.once && this.removeListener(c, p.fn, void 0, !0), v) {
           case 1:
-            return g.fn.call(g.context), !0;
+            return p.fn.call(p.context), !0;
           case 2:
-            return g.fn.call(g.context, h), !0;
+            return p.fn.call(p.context, h), !0;
           case 3:
-            return g.fn.call(g.context, h, d), !0;
+            return p.fn.call(p.context, h, d), !0;
           case 4:
-            return g.fn.call(g.context, h, d, u), !0;
+            return p.fn.call(p.context, h, d, u), !0;
           case 5:
-            return g.fn.call(g.context, h, d, u, f), !0;
+            return p.fn.call(p.context, h, d, u, f), !0;
           case 6:
-            return g.fn.call(g.context, h, d, u, f, m), !0;
+            return p.fn.call(p.context, h, d, u, f, m), !0;
         }
         for (E = 1, T = new Array(v - 1); E < v; E++)
           T[E - 1] = arguments[E];
-        g.fn.apply(g.context, T);
+        p.fn.apply(p.context, T);
       } else {
-        var S = g.length, b;
+        var S = p.length, b;
         for (E = 0; E < S; E++)
-          switch (g[E].once && this.removeListener(c, g[E].fn, void 0, !0), v) {
+          switch (p[E].once && this.removeListener(c, p[E].fn, void 0, !0), v) {
             case 1:
-              g[E].fn.call(g[E].context);
+              p[E].fn.call(p[E].context);
               break;
             case 2:
-              g[E].fn.call(g[E].context, h);
+              p[E].fn.call(p[E].context, h);
               break;
             case 3:
-              g[E].fn.call(g[E].context, h, d);
+              p[E].fn.call(p[E].context, h, d);
               break;
             case 4:
-              g[E].fn.call(g[E].context, h, d, u);
+              p[E].fn.call(p[E].context, h, d, u);
               break;
             default:
               if (!T) for (b = 1, T = new Array(v - 1); b < v; b++)
                 T[b - 1] = arguments[b];
-              g[E].fn.apply(g[E].context, T);
+              p[E].fn.apply(p[E].context, T);
           }
       }
       return !0;
@@ -9328,9 +9329,9 @@ function rf() {
       if (m.fn)
         m.fn === h && (!u || m.once) && (!d || m.context === d) && a(this, f);
       else {
-        for (var p = 0, g = [], v = m.length; p < v; p++)
-          (m[p].fn !== h || u && !m[p].once || d && m[p].context !== d) && g.push(m[p]);
-        g.length ? this._events[f] = g.length === 1 ? g[0] : g : a(this, f);
+        for (var g = 0, p = [], v = m.length; g < v; g++)
+          (m[g].fn !== h || u && !m[g].once || d && m[g].context !== d) && p.push(m[g]);
+        p.length ? this._events[f] = p.length === 1 ? p[0] : p : a(this, f);
       }
       return this;
     }, o.prototype.removeAllListeners = function(c) {
@@ -9339,12 +9340,12 @@ function rf() {
     }, o.prototype.off = o.prototype.removeListener, o.prototype.addListener = o.prototype.on, o.prefixed = t, o.EventEmitter = o, r.exports = o;
   })(ar)), ar.exports;
 }
-var nf = rf(), Tn = /* @__PURE__ */ Hh(nf);
+var of = af(), En = /* @__PURE__ */ Kh(of);
 const $i = "1.7.4", oi = {};
-function af() {
+function lf() {
   return typeof __HLS_WORKER_BUNDLE__ == "function";
 }
-function of() {
+function cf() {
   const r = oi[$i];
   if (r)
     return r.clientCount++, r;
@@ -9357,7 +9358,7 @@ function of() {
   };
   return oi[$i] = s, s;
 }
-function lf(r) {
+function hf(r) {
   const e = oi[r];
   if (e)
     return e.clientCount++, e;
@@ -9368,7 +9369,7 @@ function lf(r) {
   };
   return oi[r] = s, s;
 }
-function cf(r) {
+function df(r) {
   const e = oi[r || $i];
   if (e && e.clientCount-- === 1) {
     const {
@@ -9378,16 +9379,16 @@ function cf(r) {
     delete oi[r || $i], s && self.URL.revokeObjectURL(s), i.terminate();
   }
 }
-function hf(r, e, t, i) {
+function uf(r, e, t, i) {
   const s = [96e3, 88200, 64e3, 48e3, 44100, 32e3, 24e3, 22050, 16e3, 12e3, 11025, 8e3, 7350], n = e[t + 2], a = n >> 2 & 15;
   if (a > 12) {
-    const g = new Error(`invalid ADTS sampling index:${a}`);
+    const p = new Error(`invalid ADTS sampling index:${a}`);
     r.emit(y.ERROR, y.ERROR, {
       type: Y.MEDIA_ERROR,
-      details: R.FRAG_PARSING_ERROR,
+      details: L.FRAG_PARSING_ERROR,
       fatal: !0,
-      error: g,
-      reason: g.message
+      error: p,
+      reason: p.message
     });
     return;
   }
@@ -9399,44 +9400,44 @@ function hf(r, e, t, i) {
   let m = 0;
   if (o === 1 && a >= 6) {
     m = 5;
-    const g = a - 3;
-    d = [m << 3 | u, f | (g & 14) >> 1, (g & 1) << 7 | 8, 0];
+    const p = a - 3;
+    d = [m << 3 | u, f | (p & 14) >> 1, (p & 1) << 7 | 8, 0];
   } else
     d = [o << 3 | u, f];
-  const p = "mp4a.40." + (m || o);
-  return fe.log(`manifest codec:${i}, parsed codec:${p}, channels:${l}, rate:${c} (ADTS object type:${o} sampling index:${a} esds config:[${d.join(",")}])`), {
+  const g = "mp4a.40." + (m || o);
+  return fe.log(`manifest codec:${i}, parsed codec:${g}, channels:${l}, rate:${c} (ADTS object type:${o} sampling index:${a} esds config:[${d.join(",")}])`), {
     config: d,
     samplerate: c,
     channelCount: l,
-    codec: p,
-    parsedCodec: p,
+    codec: g,
+    parsedCodec: g,
     manifestCodec: i
   };
 }
-function Ql(r, e) {
+function zl(r, e) {
   return r[e] === 255 && (r[e + 1] & 246) === 240;
 }
-function Xl(r, e) {
+function Ql(r, e) {
   return r[e + 1] & 1 ? 7 : 9;
 }
-function Sn(r, e) {
+function Tn(r, e) {
   return (r[e + 3] & 3) << 11 | r[e + 4] << 3 | (r[e + 5] & 224) >>> 5;
 }
-function df(r, e) {
+function ff(r, e) {
   return e + 5 < r.length;
 }
 function Cs(r, e) {
-  return e + 1 < r.length && Ql(r, e);
+  return e + 1 < r.length && zl(r, e);
 }
-function uf(r, e) {
-  return df(r, e) && Ql(r, e) && Sn(r, e) <= r.length - e;
+function mf(r, e) {
+  return ff(r, e) && zl(r, e) && Tn(r, e) <= r.length - e;
 }
-function ff(r, e) {
+function gf(r, e) {
   if (Cs(r, e)) {
-    const t = Xl(r, e);
+    const t = Ql(r, e);
     if (e + t >= r.length)
       return !1;
-    const i = Sn(r, e);
+    const i = Tn(r, e);
     if (i <= t)
       return !1;
     const s = e + i;
@@ -9444,21 +9445,21 @@ function ff(r, e) {
   }
   return !1;
 }
-function Zl(r, e, t, i, s) {
+function Xl(r, e, t, i, s) {
   if (!r.samplerate) {
-    const n = hf(e, t, i, s);
+    const n = uf(e, t, i, s);
     if (!n)
       return;
     ye(r, n);
   }
 }
-function Jl(r) {
+function Zl(r) {
   return 1024 * 9e4 / r;
 }
-function mf(r, e) {
-  const t = Xl(r, e);
+function pf(r, e) {
+  const t = Ql(r, e);
   if (e + t <= r.length) {
-    const i = Sn(r, e) - t;
+    const i = Tn(r, e) - t;
     if (i > 0)
       return {
         headerLength: t,
@@ -9466,8 +9467,8 @@ function mf(r, e) {
       };
   }
 }
-function ec(r, e, t, i, s) {
-  const n = Jl(r.samplerate), a = i + s * n, o = mf(e, t);
+function Jl(r, e, t, i, s) {
+  const n = Zl(r.samplerate), a = i + s * n, o = pf(e, t);
   let l;
   if (o) {
     const {
@@ -9475,12 +9476,12 @@ function ec(r, e, t, i, s) {
       headerLength: u
     } = o, f = u + d, m = Math.max(0, t + f - e.length);
     m ? (l = new Uint8Array(f - u), l.set(e.subarray(t + u, e.length), 0)) : l = e.subarray(t + u, t + f);
-    const p = {
+    const g = {
       unit: l,
       pts: a
     };
-    return m || r.samples.push(p), {
-      sample: p,
+    return m || r.samples.push(g), {
+      sample: g,
       length: f,
       missing: m
     };
@@ -9509,7 +9510,7 @@ function ut(r = "", e = 9e4) {
     dropped: 0
   };
 }
-class bn {
+class Sn {
   constructor() {
     this._audioTrack = void 0, this._id3Track = void 0, this.frameIndex = 0, this.cachedData = null, this.basePTS = null, this.initPTS = null, this.lastPTS = null;
   }
@@ -9539,8 +9540,8 @@ class bn {
   demux(e, t) {
     this.cachedData && (e = Xe(this.cachedData, e), this.cachedData = null);
     let i = ki(e, 0), s = i ? i.length : 0, n;
-    const a = this._audioTrack, o = this._id3Track, l = i ? hn(i) : void 0, c = e.length;
-    for ((this.basePTS === null || this.frameIndex === 0 && U(l)) && (this.basePTS = gf(l, t, this.initPTS), this.lastPTS = this.basePTS), this.lastPTS === null && (this.lastPTS = this.basePTS), i && i.length > 0 && o.samples.push({
+    const a = this._audioTrack, o = this._id3Track, l = i ? cn(i) : void 0, c = e.length;
+    for ((this.basePTS === null || this.frameIndex === 0 && U(l)) && (this.basePTS = yf(l, t, this.initPTS), this.lastPTS = this.basePTS), this.lastPTS === null && (this.lastPTS = this.basePTS), i && i.length > 0 && o.samples.push({
       pts: this.lastPTS,
       dts: this.lastPTS,
       data: i,
@@ -9550,7 +9551,7 @@ class bn {
       if (this.canParse(e, s)) {
         const h = this.appendFrame(a, e, s);
         h ? (this.frameIndex++, this.lastPTS = h.sample.pts, s += h.length, n = s) : s = c;
-      } else od(e, s) ? (i = ki(e, s), o.samples.push({
+      } else cd(e, s) ? (i = ki(e, s), o.samples.push({
         pts: this.lastPTS,
         dts: this.lastPTS,
         data: i,
@@ -9585,12 +9586,12 @@ class bn {
     this.cachedData = null, this._audioTrack = this._id3Track = void 0;
   }
 }
-const gf = (r, e, t) => {
+const yf = (r, e, t) => {
   if (U(r))
     return r * 90;
   const i = t ? t.baseTime * 9e4 / t.timescale : 0;
   return e * 9e4 + i;
-}, pf = [32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384, 416, 448, 32, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 32, 48, 56, 64, 80, 96, 112, 128, 144, 160, 176, 192, 224, 256, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160], yf = [44100, 48e3, 32e3, 22050, 24e3, 16e3, 11025, 12e3, 8e3], vf = [
+}, vf = [32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384, 416, 448, 32, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 32, 48, 56, 64, 80, 96, 112, 128, 144, 160, 176, 192, 224, 256, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160], Ef = [44100, 48e3, 32e3, 22050, 24e3, 16e3, 11025, 12e3, 8e3], Tf = [
   // MPEG 2.5
   [
     0,
@@ -9635,7 +9636,7 @@ const gf = (r, e, t) => {
     12
     // Layer1
   ]
-], Ef = [
+], Sf = [
   0,
   // Reserved
   1,
@@ -9645,10 +9646,10 @@ const gf = (r, e, t) => {
   4
   // Layer1
 ];
-function tc(r, e, t, i, s) {
+function ec(r, e, t, i, s) {
   if (t + 24 > e.length)
     return;
-  const n = ic(e, t);
+  const n = tc(e, t);
   if (n && t + n.frameLength <= e.length) {
     const a = n.samplesPerFrame * 9e4 / n.sampleRate, o = i + s * a, l = {
       unit: e.subarray(t, t + n.frameLength),
@@ -9662,40 +9663,40 @@ function tc(r, e, t, i, s) {
     };
   }
 }
-function ic(r, e) {
+function tc(r, e) {
   const t = r[e + 1] >> 3 & 3, i = r[e + 1] >> 1 & 3, s = r[e + 2] >> 4 & 15, n = r[e + 2] >> 2 & 3;
   if (t !== 1 && s !== 0 && s !== 15 && n !== 3) {
-    const a = r[e + 2] >> 1 & 1, o = r[e + 3] >> 6, l = t === 3 ? 3 - i : i === 3 ? 3 : 4, c = pf[l * 14 + s - 1] * 1e3, d = yf[(t === 3 ? 0 : t === 2 ? 1 : 2) * 3 + n], u = o === 3 ? 1 : 2, f = vf[t][i], m = Ef[i], p = f * 8 * m, g = Math.floor(f * c / d + a) * m, v = Ti();
+    const a = r[e + 2] >> 1 & 1, o = r[e + 3] >> 6, l = t === 3 ? 3 - i : i === 3 ? 3 : 4, c = vf[l * 14 + s - 1] * 1e3, d = Ef[(t === 3 ? 0 : t === 2 ? 1 : 2) * 3 + n], u = o === 3 ? 1 : 2, f = Tf[t][i], m = Sf[i], g = f * 8 * m, p = Math.floor(f * c / d + a) * m, v = Ti();
     return v && v <= 87 && i === 2 && c >= 224e3 && o === 0 && (r[e + 3] = r[e + 3] | 128), {
       sampleRate: d,
       channelCount: u,
-      frameLength: g,
-      samplesPerFrame: p
+      frameLength: p,
+      samplesPerFrame: g
     };
   }
 }
-function xn(r, e) {
+function bn(r, e) {
   return r[e] === 255 && (r[e + 1] & 224) === 224 && (r[e + 1] & 6) !== 0;
 }
+function ic(r, e) {
+  return e + 1 < r.length && bn(r, e);
+}
+function bf(r, e) {
+  return bn(r, e) && 4 <= r.length - e;
+}
 function sc(r, e) {
-  return e + 1 < r.length && xn(r, e);
-}
-function Tf(r, e) {
-  return xn(r, e) && 4 <= r.length - e;
-}
-function rc(r, e) {
-  if (e + 1 < r.length && xn(r, e)) {
-    const i = ic(r, e);
+  if (e + 1 < r.length && bn(r, e)) {
+    const i = tc(r, e);
     let s = 4;
     i != null && i.frameLength && (s = i.frameLength);
     const n = e + s;
-    return n === r.length || sc(r, n);
+    return n === r.length || ic(r, n);
   }
   return !1;
 }
-class nc {
+class rc {
   constructor(e, t, i) {
-    this.keyData = void 0, this.decrypter = void 0, this.keyData = i, this.decrypter = new mn(t, !0);
+    this.keyData = void 0, this.decrypter = void 0, this.keyData = i, this.decrypter = new fn(t, !0);
   }
   decryptBuffer(e) {
     return this.decrypter.decrypt(
@@ -9747,7 +9748,7 @@ class nc {
     return e;
   }
   decryptAvcSample(e, t, i, s, n) {
-    const a = pl(n.data), o = this.getAvcEncryptedData(a);
+    const a = gl(n.data), o = this.getAvcEncryptedData(a);
     this.decryptBuffer(o.buffer).then((l) => {
       n.data = this.getAvcDecryptedUnit(a, l), this.decrypter.isSync() || this.decryptAvcSamples(e, t, i + 1, s);
     }).catch(s);
@@ -9769,7 +9770,7 @@ class nc {
     }
   }
 }
-class Sf extends bn {
+class xf extends Sn {
   constructor(e, t) {
     super(), this.observer = void 0, this.config = void 0, this.sampleAes = null, this.observer = e, this.config = t;
   }
@@ -9794,24 +9795,24 @@ class Sf extends bn {
       return !1;
     const i = ki(e, 0);
     let s = i?.length || 0;
-    if (rc(e, s))
+    if (sc(e, s))
       return !1;
     for (let n = e.length; s < n; s++)
-      if (ff(e, s))
+      if (gf(e, s))
         return t.log("ADTS sync word found !"), !0;
     return !1;
   }
   canParse(e, t) {
-    return uf(e, t);
+    return mf(e, t);
   }
   appendFrame(e, t, i) {
-    Zl(e, this.observer, t, i, e.manifestCodec);
-    const s = ec(e, t, i, this.basePTS, this.frameIndex);
+    Xl(e, this.observer, t, i, e.manifestCodec);
+    const s = Jl(e, t, i, this.basePTS, this.frameIndex);
     if (s?.missing === 0)
       return s;
   }
   demuxSampleAes(e, t, i) {
-    const s = this.demux(e, i), n = this.sampleAes = new nc(this.observer, this.config, t);
+    const s = this.demux(e, i), n = this.sampleAes = new rc(this.observer, this.config, t);
     return new Promise((a) => {
       n.decryptAacSamples(s.audioTrack.samples, 0, () => {
         a(s);
@@ -9819,7 +9820,7 @@ class Sf extends bn {
     });
   }
 }
-const ac = (r, e) => {
+const nc = (r, e) => {
   let t = 0, i = 5;
   e += i;
   const s = new Uint32Array(1), n = new Uint32Array(1), a = new Uint8Array(1);
@@ -9830,7 +9831,7 @@ const ac = (r, e) => {
   }
   return t;
 };
-class bf extends bn {
+class Af extends Sn {
   constructor(e) {
     super(), this.observer = void 0, this.observer = e;
   }
@@ -9853,7 +9854,7 @@ class bf extends bn {
     return t + 64 < e.length;
   }
   appendFrame(e, t, i) {
-    const s = oc(e, t, i, this.basePTS, this.frameIndex);
+    const s = ac(e, t, i, this.basePTS, this.frameIndex);
     if (s !== -1)
       return {
         sample: e.samples[e.samples.length - 1],
@@ -9868,15 +9869,15 @@ class bf extends bn {
     if (!t)
       return !1;
     const i = t.length;
-    if (e[i] === 11 && e[i + 1] === 119 && hn(t) !== void 0) {
-      if (ac(e, i) < 16)
+    if (e[i] === 11 && e[i + 1] === 119 && cn(t) !== void 0) {
+      if (nc(e, i) < 16)
         return !0;
       throw new Error("Containerless ec-3 is not supported");
     }
     return !1;
   }
 }
-function oc(r, e, t, i, s) {
+function ac(r, e, t, i, s) {
   if (t + 8 > e.length || e[t] !== 11 || e[t + 1] !== 119)
     return -1;
   const n = e[t + 4] >> 6;
@@ -9888,13 +9889,13 @@ function oc(r, e, t, i, s) {
   const d = e[t + 6] >> 5;
   let u = 0;
   d === 2 ? u += 2 : (d & 1 && d !== 1 && (u += 2), d & 4 && (u += 2));
-  const f = (e[t + 6] << 8 | e[t + 7]) >> 12 - u & 1, p = [2, 1, 2, 3, 3, 4, 4, 5][d] + f, g = e[t + 5] >> 3, v = e[t + 5] & 7, T = new Uint8Array([n << 6 | g << 1 | v >> 2, (v & 3) << 6 | d << 3 | f << 2 | l >> 4, l << 4 & 224]), E = 1536 / o * 9e4, S = i + s * E, b = e.subarray(t, t + h);
-  return r.config = T, r.channelCount = p, r.samplerate = o, r.samples.push({
+  const f = (e[t + 6] << 8 | e[t + 7]) >> 12 - u & 1, g = [2, 1, 2, 3, 3, 4, 4, 5][d] + f, p = e[t + 5] >> 3, v = e[t + 5] & 7, T = new Uint8Array([n << 6 | p << 1 | v >> 2, (v & 3) << 6 | d << 3 | f << 2 | l >> 4, l << 4 & 224]), E = 1536 / o * 9e4, S = i + s * E, b = e.subarray(t, t + h);
+  return r.config = T, r.channelCount = g, r.samplerate = o, r.samples.push({
     unit: b,
     pts: S
   }), h;
 }
-class xf extends bn {
+class If extends Sn {
   resetInitSegment(e, t, i, s) {
     super.resetInitSegment(e, t, i, s), this._audioTrack = {
       container: "audio/mpeg",
@@ -9915,24 +9916,24 @@ class xf extends bn {
       return !1;
     const t = ki(e, 0);
     let i = t?.length || 0;
-    if (t && e[i] === 11 && e[i + 1] === 119 && hn(t) !== void 0 && // check the bsid to confirm ac-3 or ec-3 (not mp3)
-    ac(e, i) <= 16)
+    if (t && e[i] === 11 && e[i + 1] === 119 && cn(t) !== void 0 && // check the bsid to confirm ac-3 or ec-3 (not mp3)
+    nc(e, i) <= 16)
       return !1;
     for (let s = e.length; i < s; i++)
-      if (rc(e, i))
+      if (sc(e, i))
         return fe.log("MPEG Audio sync word found !"), !0;
     return !1;
   }
   canParse(e, t) {
-    return Tf(e, t);
+    return bf(e, t);
   }
   appendFrame(e, t, i) {
     if (this.basePTS !== null)
-      return tc(e, t, i, this.basePTS, this.frameIndex);
+      return ec(e, t, i, this.basePTS, this.frameIndex);
   }
 }
-const Af = /\/emsg[-/]ID3/i;
-class If {
+const Rf = /\/emsg[-/]ID3/i;
+class wf {
   constructor(e, t, i, s = fe) {
     this.remainderData = null, this.timeOffset = 0, this.config = void 0, this.videoTrack = void 0, this.audioTrack = void 0, this.id3Track = void 0, this.txtTrack = void 0, this.initData = void 0, this.logger = void 0, this.config = t, this.logger = s;
   }
@@ -9942,7 +9943,7 @@ class If {
     const n = this.videoTrack = ut("video", 1), a = this.audioTrack = ut("audio", 1), o = this.txtTrack = ut("text", 1);
     if (this.id3Track = ut("id3", 1), this.initData = void 0, this.timeOffset = 0, !(e != null && e.byteLength))
       return;
-    const l = this.initData = dl(e);
+    const l = this.initData = hl(e);
     if (l.video) {
       const {
         id: c,
@@ -9960,13 +9961,13 @@ class If {
       } = l.audio;
       a.id = c, a.timescale = h, a.codec = d;
     }
-    o.id = ol.text, n.sampleDuration = 0, n.duration = a.duration = s;
+    o.id = al.text, n.sampleDuration = 0, n.duration = a.duration = s;
   }
   resetContiguity() {
     this.remainderData = null;
   }
   static probe(e) {
-    return bd(e, "moof");
+    return Ad(e, "moof");
   }
   demux(e, t, i) {
     this.timeOffset = t;
@@ -9974,7 +9975,7 @@ class If {
     const n = this.videoTrack, a = this.txtTrack;
     if (this.config.progressive) {
       this.remainderData && (s = Xe(this.remainderData, e));
-      const c = Cd(s);
+      const c = Md(s);
       this.remainderData = c.remainder, n.samples = c.valid || new Uint8Array();
     } else
       n.samples = s;
@@ -10007,19 +10008,19 @@ class If {
       const {
         samples: a,
         sampleData: o
-      } = Dd(i, e, n, this.logger, s.iframe);
+      } = Pd(i, e, n, this.logger, s.iframe);
       return t.samples = a, o;
     }
-    t.samples = Pd(i, e);
+    t.samples = Od(i, e);
   }
   extractID3Track(e, t) {
     const i = this.id3Track;
     if (e.samples.length) {
       const s = J(e.samples, ["emsg"]);
       s && s.forEach((n) => {
-        const a = Md(n);
-        if (Af.test(a.schemeIdUri)) {
-          const o = za(a, t);
+        const a = $d(n);
+        if (Rf.test(a.schemeIdUri)) {
+          const o = Ya(a, t);
           let l = a.eventDuration === 4294967295 ? Number.POSITIVE_INFINITY : a.eventDuration / a.timeScale;
           l <= 1e-3 && (l = Number.POSITIVE_INFINITY);
           const c = a.payload;
@@ -10034,7 +10035,7 @@ class If {
         } else if (this.config.enableEmsgKLVMetadata) {
           const o = this.config.emsgKLVSchemaUri || Be.misbklv;
           if (a.schemeIdUri.startsWith(o)) {
-            const l = za(a, t);
+            const l = Ya(a, t);
             i.samples.push({
               data: a.payload,
               len: a.payload.byteLength,
@@ -10056,11 +10057,11 @@ class If {
     this.config = null, this.remainderData = null, this.videoTrack = this.audioTrack = this.id3Track = this.txtTrack = void 0, this.initData = void 0;
   }
 }
-function za(r, e) {
+function Ya(r, e) {
   return U(r.presentationTime) ? r.presentationTime / r.timeScale : e + r.presentationTimeDelta / r.timeScale;
 }
-const Rf = 1, wf = 2, Lf = 3, ui = -1;
-class lc {
+const Lf = 1, _f = 2, kf = 3, ui = -1;
+class oc {
   constructor() {
     this.VideoSample = null;
   }
@@ -10105,7 +10106,7 @@ class lc {
     const n = e.naluState || 0, a = n === ui ? 0 : n, o = [];
     let l = 0, c = 0, h = -1, d = 0;
     for (n === ui && (h = 0, d = this.getNALuType(t, 0), c = 1); c < s; ) {
-      const u = t.indexOf(Rf, c);
+      const u = t.indexOf(Lf, c);
       if (u === -1)
         break;
       c = u + 1;
@@ -10113,10 +10114,10 @@ class lc {
       for (; f > 0 && t[f - 1] === 0; )
         f--;
       const m = u - f + (f === 0 ? a : 0);
-      if (m < wf)
+      if (m < _f)
         continue;
-      const p = Math.min(m, Lf), g = Math.min(u - f, p), v = p - g;
-      if (f = u - g, h >= 0)
+      const g = Math.min(m, kf), p = Math.min(u - f, g), v = g - p;
+      if (f = u - p, h >= 0)
         o.push({
           data: t.subarray(h, f),
           type: d
@@ -10215,7 +10216,7 @@ class xi {
     return this.readBits(8);
   }
 }
-class _f extends lc {
+class Df extends oc {
   parsePES(e, t, i, s, n) {
     const a = n.iframe, o = this.parseNALu(e, i.data, s);
     let l = this.VideoSample, c, h = !1;
@@ -10252,16 +10253,16 @@ class _f extends lc {
           break;
         }
         case 7: {
-          var p, g;
+          var g, p;
           c = !0, h = !0;
           const v = d.data, T = this.readSPS(v);
-          if (!e.sps || e.width !== T.width || e.height !== T.height || ((p = e.pixelRatio) == null ? void 0 : p[0]) !== T.pixelRatio[0] || ((g = e.pixelRatio) == null ? void 0 : g[1]) !== T.pixelRatio[1]) {
+          if (!e.sps || e.width !== T.width || e.height !== T.height || ((g = e.pixelRatio) == null ? void 0 : g[0]) !== T.pixelRatio[0] || ((p = e.pixelRatio) == null ? void 0 : p[1]) !== T.pixelRatio[1]) {
             e.width = T.width, e.height = T.height, e.pixelRatio = T.pixelRatio, e.sps = [v];
             const E = v.subarray(1, 4);
             let S = "avc1.";
             for (let b = 0; b < 3; b++) {
-              let A = E[b].toString(16);
-              A.length < 2 && (A = "0" + A), S += A;
+              let x = E[b].toString(16);
+              x.length < 2 && (x = "0" + x), S += x;
             }
             e.codec = S;
           }
@@ -10315,89 +10316,89 @@ class _f extends lc {
   readSPS(e) {
     const t = new xi(e);
     let i = 0, s = 0, n = 0, a = 0, o, l, c;
-    const h = t.readUByte.bind(t), d = t.readBits.bind(t), u = t.readUEG.bind(t), f = t.readBoolean.bind(t), m = t.skipBits.bind(t), p = t.skipEG.bind(t), g = t.skipUEG.bind(t), v = this.skipScalingList.bind(this);
+    const h = t.readUByte.bind(t), d = t.readBits.bind(t), u = t.readUEG.bind(t), f = t.readBoolean.bind(t), m = t.skipBits.bind(t), g = t.skipEG.bind(t), p = t.skipUEG.bind(t), v = this.skipScalingList.bind(this);
     h();
     const T = h();
-    if (d(5), m(3), h(), g(), T === 100 || T === 110 || T === 122 || T === 244 || T === 44 || T === 83 || T === 86 || T === 118 || T === 128) {
-      const w = u();
-      if (w === 3 && m(1), g(), g(), m(1), f())
-        for (l = w !== 3 ? 8 : 12, c = 0; c < l; c++)
+    if (d(5), m(3), h(), p(), T === 100 || T === 110 || T === 122 || T === 244 || T === 44 || T === 83 || T === 86 || T === 118 || T === 128) {
+      const R = u();
+      if (R === 3 && m(1), p(), p(), m(1), f())
+        for (l = R !== 3 ? 8 : 12, c = 0; c < l; c++)
           f() && (c < 6 ? v(16, t) : v(64, t));
     }
-    g();
+    p();
     const E = u();
     if (E === 0)
       u();
     else if (E === 1)
-      for (m(1), p(), p(), o = u(), c = 0; c < o; c++)
-        p();
-    g(), m(1);
-    const S = u(), b = u(), A = d(1);
-    A === 0 && m(1), m(1), f() && (i = u(), s = u(), n = u(), a = u());
-    let x = [1, 1];
+      for (m(1), g(), g(), o = u(), c = 0; c < o; c++)
+        g();
+    p(), m(1);
+    const S = u(), b = u(), x = d(1);
+    x === 0 && m(1), m(1), f() && (i = u(), s = u(), n = u(), a = u());
+    let A = [1, 1];
     if (f() && f())
       switch (h()) {
         case 1:
-          x = [1, 1];
+          A = [1, 1];
           break;
         case 2:
-          x = [12, 11];
+          A = [12, 11];
           break;
         case 3:
-          x = [10, 11];
+          A = [10, 11];
           break;
         case 4:
-          x = [16, 11];
+          A = [16, 11];
           break;
         case 5:
-          x = [40, 33];
+          A = [40, 33];
           break;
         case 6:
-          x = [24, 11];
+          A = [24, 11];
           break;
         case 7:
-          x = [20, 11];
+          A = [20, 11];
           break;
         case 8:
-          x = [32, 11];
+          A = [32, 11];
           break;
         case 9:
-          x = [80, 33];
+          A = [80, 33];
           break;
         case 10:
-          x = [18, 11];
+          A = [18, 11];
           break;
         case 11:
-          x = [15, 11];
+          A = [15, 11];
           break;
         case 12:
-          x = [64, 33];
+          A = [64, 33];
           break;
         case 13:
-          x = [160, 99];
+          A = [160, 99];
           break;
         case 14:
-          x = [4, 3];
+          A = [4, 3];
           break;
         case 15:
-          x = [3, 2];
+          A = [3, 2];
           break;
         case 16:
-          x = [2, 1];
+          A = [2, 1];
           break;
         case 255: {
-          x = [h() << 8 | h(), h() << 8 | h()];
+          A = [h() << 8 | h(), h() << 8 | h()];
           break;
         }
       }
     return {
       width: Math.ceil((S + 1) * 16 - i * 2 - s * 2),
-      height: (2 - A) * (b + 1) * 16 - (A ? 2 : 4) * (n + a),
-      pixelRatio: x
+      height: (2 - x) * (b + 1) * 16 - (x ? 2 : 4) * (n + a),
+      pixelRatio: A
     };
   }
 }
-class kf extends lc {
+class Cf extends oc {
   constructor(...e) {
     super(...e), this.initVPS = null;
   }
@@ -10410,8 +10411,8 @@ class kf extends lc {
       var u, f;
       if (this.startsNewAccessUnit(a, e, h, d)) {
         this.pushAccessUnit(a, e);
-        const p = h.type >= 16 && h.type <= 23;
-        a = c(p), l = !1;
+        const g = h.type >= 16 && h.type <= 23;
+        a = c(g), l = !1;
       }
       switch (h.type) {
         // NON-IDR, NON RANDOM ACCESS SLICE
@@ -10462,10 +10463,10 @@ class kf extends lc {
         // SPS
         case 33:
           if (o = !0, l = !0, e.vps !== void 0 && e.vps[0] !== this.initVPS && e.sps !== void 0 && !this.matchSPS(e.sps[0], h.data) && (this.initVPS = e.vps[0], e.sps = e.pps = void 0), !e.sps) {
-            const p = this.readSPS(h.data);
-            e.width = p.width, e.height = p.height, e.pixelRatio = p.pixelRatio, e.codec = p.codecString, e.sps = [], typeof e.params != "object" && (e.params = {});
-            for (const g in p.params)
-              e.params[g] = p.params[g];
+            const g = this.readSPS(h.data);
+            e.width = g.width, e.height = g.height, e.pixelRatio = g.pixelRatio, e.codec = g.codecString, e.sps = [], typeof e.params != "object" && (e.params = {});
+            for (const p in g.params)
+              e.params[p] = g.params[p];
           }
           this.pushParameterSet(e.sps, h.data, e.vps), a || (a = c(!1));
           break;
@@ -10474,9 +10475,9 @@ class kf extends lc {
           if (o = !0, typeof e.params == "object") {
             if (!e.pps) {
               e.pps = [];
-              const p = this.readPPS(h.data);
-              for (const g in p)
-                e.params[g] = p[g];
+              const g = this.readPPS(h.data);
+              for (const p in g)
+                e.params[p] = g[p];
             }
             this.pushParameterSet(e.pps, h.data, e.vps);
           }
@@ -10535,7 +10536,7 @@ class kf extends lc {
     t.readUByte(), t.readUByte(), t.readBits(4);
     const i = t.readBits(3);
     t.readBoolean();
-    const s = t.readBits(2), n = t.readBoolean(), a = t.readBits(5), o = t.readUByte(), l = t.readUByte(), c = t.readUByte(), h = t.readUByte(), d = t.readUByte(), u = t.readUByte(), f = t.readUByte(), m = t.readUByte(), p = t.readUByte(), g = t.readUByte(), v = t.readUByte(), T = [], E = [];
+    const s = t.readBits(2), n = t.readBoolean(), a = t.readBits(5), o = t.readUByte(), l = t.readUByte(), c = t.readUByte(), h = t.readUByte(), d = t.readUByte(), u = t.readUByte(), f = t.readUByte(), m = t.readUByte(), g = t.readUByte(), p = t.readUByte(), v = t.readUByte(), T = [], E = [];
     for (let te = 0; te < i; te++)
       T.push(t.readBoolean()), E.push(t.readBoolean());
     if (i > 0)
@@ -10546,15 +10547,15 @@ class kf extends lc {
     t.readUEG();
     const S = t.readUEG();
     S == 3 && t.skipBits(1);
-    const b = t.readUEG(), A = t.readUEG(), x = t.readBoolean();
-    let w = 0, L = 0, I = 0, _ = 0;
-    x && (w += t.readUEG(), L += t.readUEG(), I += t.readUEG(), _ += t.readUEG());
+    const b = t.readUEG(), x = t.readUEG(), A = t.readBoolean();
+    let R = 0, w = 0, I = 0, _ = 0;
+    A && (R += t.readUEG(), w += t.readUEG(), I += t.readUEG(), _ += t.readUEG());
     const D = t.readUEG(), $ = t.readUEG(), H = t.readUEG(), B = t.readBoolean();
     for (let te = B ? 0 : i; te <= i; te++)
       t.skipUEG(), t.skipUEG(), t.skipUEG();
     if (t.skipUEG(), t.skipUEG(), t.skipUEG(), t.skipUEG(), t.skipUEG(), t.skipUEG(), t.readBoolean() && t.readBoolean())
       for (let ee = 0; ee < 4; ee++)
-        for (let re = 0; re < (ee === 3 ? 2 : 6); re++)
+        for (let ae = 0; ae < (ee === 3 ? 2 : 6); ae++)
           if (!t.readBoolean())
             t.readUEG();
           else {
@@ -10570,17 +10571,17 @@ class kf extends lc {
       let ee = !1;
       if (te !== 0 && (ee = t.readBoolean()), ee) {
         te === P && t.readUEG(), t.readBoolean(), t.readUEG();
-        let re = 0;
+        let ae = 0;
         for (let we = 0; we <= F; we++) {
           const Ae = t.readBoolean();
           let Ne = !1;
-          Ae || (Ne = t.readBoolean()), (Ae || Ne) && re++;
+          Ae || (Ne = t.readBoolean()), (Ae || Ne) && ae++;
         }
-        F = re;
+        F = ae;
       } else {
-        const re = t.readUEG(), we = t.readUEG();
-        F = re + we;
-        for (let Ae = 0; Ae < re; Ae++)
+        const ae = t.readUEG(), we = t.readUEG();
+        F = ae + we;
+        for (let Ae = 0; Ae < ae; Ae++)
           t.readUEG(), t.readBoolean();
         for (let Ae = 0; Ae < we; Ae++)
           t.readUEG(), t.readBoolean();
@@ -10589,12 +10590,12 @@ class kf extends lc {
     if (t.readBoolean()) {
       const te = t.readUEG();
       for (let ee = 0; ee < te; ee++) {
-        for (let re = 0; re < H + 4; re++)
+        for (let ae = 0; ae < H + 4; ae++)
           t.readBits(1);
         t.readBits(1);
       }
     }
-    let O = 0, N = 1, z = 1, W = !0, ie = 1, Q = 0;
+    let O = 0, N = 1, z = 1, q = !0, se = 1, Q = 0;
     t.readBoolean(), t.readBoolean();
     let he = !1;
     if (t.readBoolean()) {
@@ -10602,13 +10603,13 @@ class kf extends lc {
         const He = t.readUByte(), Ut = [1, 12, 10, 16, 40, 24, 20, 32, 80, 18, 15, 64, 160, 4, 3, 2], $e = [1, 11, 11, 11, 33, 11, 11, 11, 33, 11, 11, 33, 99, 3, 2, 1];
         He > 0 && He < 16 ? (N = Ut[He - 1], z = $e[He - 1]) : He === 255 && (N = t.readBits(16), z = t.readBits(16));
       }
-      if (t.readBoolean() && t.readBoolean(), t.readBoolean() && (t.readBits(3), t.readBoolean(), t.readBoolean() && (t.readUByte(), t.readUByte(), t.readUByte())), t.readBoolean() && (t.readUEG(), t.readUEG()), t.readBoolean(), t.readBoolean(), t.readBoolean(), he = t.readBoolean(), he && (t.skipUEG(), t.skipUEG(), t.skipUEG(), t.skipUEG()), t.readBoolean() && (ie = t.readBits(32), Q = t.readBits(32), t.readBoolean() && t.readUEG(), t.readBoolean())) {
+      if (t.readBoolean() && t.readBoolean(), t.readBoolean() && (t.readBits(3), t.readBoolean(), t.readBoolean() && (t.readUByte(), t.readUByte(), t.readUByte())), t.readBoolean() && (t.readUEG(), t.readUEG()), t.readBoolean(), t.readBoolean(), t.readBoolean(), he = t.readBoolean(), he && (t.skipUEG(), t.skipUEG(), t.skipUEG(), t.skipUEG()), t.readBoolean() && (se = t.readBits(32), Q = t.readBits(32), t.readBoolean() && t.readUEG(), t.readBoolean())) {
         const $e = t.readBoolean(), Ue = t.readBoolean();
         let Ve = !1;
         ($e || Ue) && (Ve = t.readBoolean(), Ve && (t.readUByte(), t.readBits(5), t.readBoolean(), t.readBits(5)), t.readBits(4), t.readBits(4), Ve && t.readBits(4), t.readBits(5), t.readBits(5), t.readBits(5));
         for (let Rt = 0; Rt <= i; Rt++) {
-          W = t.readBoolean();
-          const ke = W || t.readBoolean();
+          q = t.readBoolean();
+          const ke = q || t.readBoolean();
           let wt = !1;
           ke ? t.readEG() : wt = t.readBoolean();
           const Lt = wt ? 1 : t.readUEG() + 1;
@@ -10622,10 +10623,10 @@ class kf extends lc {
       }
       t.readBoolean() && (t.readBoolean(), t.readBoolean(), t.readBoolean(), O = t.readUEG());
     }
-    let de = b, pe = A;
-    if (x) {
+    let ue = b, pe = x;
+    if (A) {
       let te = 1, ee = 1;
-      S === 1 ? te = ee = 2 : S == 2 && (te = 2), de = b - te * L - te * w, pe = A - ee * _ - ee * I;
+      S === 1 ? te = ee = 2 : S == 2 && (te = 2), ue = b - te * w - te * R, pe = x - ee * _ - ee * I;
     }
     const Ge = s ? ["A", "B", "C"][s] : "", pt = o << 24 | l << 16 | c << 8 | h;
     let Ce = 0;
@@ -10639,7 +10640,7 @@ class kf extends lc {
         general_profile_idc: a,
         general_profile_space: s,
         general_profile_compatibility_flags: [o, l, c, h],
-        general_constraint_indicator_flags: [d, u, f, m, p, g],
+        general_constraint_indicator_flags: [d, u, f, m, g, p],
         general_level_idc: v,
         bit_depth: D + 8,
         bit_depth_luma_minus8: D,
@@ -10647,11 +10648,11 @@ class kf extends lc {
         min_spatial_segmentation_idc: O,
         chroma_format_idc: S,
         frame_rate: {
-          fixed: W,
-          fps: Q / ie
+          fixed: q,
+          fps: Q / se
         }
       },
-      width: de,
+      width: ue,
       height: pe,
       pixelRatio: [N, z]
     };
@@ -10703,7 +10704,7 @@ class Tt {
     return {
       container: e === "video" || e === "audio" ? "video/mp2t" : void 0,
       type: e,
-      id: ol[e],
+      id: al[e],
       pid: -1,
       inputTimeScale: 9e4,
       sequenceNumber: 0,
@@ -10717,7 +10718,7 @@ class Tt {
    * Resets all internal track instances of the demuxer.
    */
   resetInitSegment(e, t, i, s, n, a) {
-    this.pmtParsed = !1, this._pmtId = -1, this._videoTrack = Tt.createTrack("video"), this._videoTrack.duration = s, this.videoIntegrityChecker = this.config.handleMpegTsVideoIntegrityErrors === "skip" ? new Pf(this.logger) : null, this._audioTrack = Tt.createTrack("audio", s), this._id3Track = Tt.createTrack("id3"), this._txtTrack = Tt.createTrack("text"), this._audioTrack.segmentCodec = "aac", this.videoParser = null, this.aacOverFlow = null, this.remainderData = null, this.audioCodec = t, this.videoCodec = i, e && this.demux(e, 0, a, n?.method === "SAMPLE-AES");
+    this.pmtParsed = !1, this._pmtId = -1, this._videoTrack = Tt.createTrack("video"), this._videoTrack.duration = s, this.videoIntegrityChecker = this.config.handleMpegTsVideoIntegrityErrors === "skip" ? new Of(this.logger) : null, this._audioTrack = Tt.createTrack("audio", s), this._id3Track = Tt.createTrack("id3"), this._txtTrack = Tt.createTrack("text"), this._audioTrack.segmentCodec = "aac", this.videoParser = null, this.aacOverFlow = null, this.remainderData = null, this.audioCodec = t, this.videoCodec = i, e && this.demux(e, 0, a, n?.method === "SAMPLE-AES");
   }
   resetTimeStamp() {
   }
@@ -10733,18 +10734,18 @@ class Tt {
     s || (this.sampleAes = null);
     let a;
     const o = this._videoTrack, l = this.videoIntegrityChecker, c = this._audioTrack, h = this._id3Track, d = this._txtTrack, u = i.iframe;
-    let f = o.pid, m = o.pesData, p = c.pid, g = h.pid, v = this._klvPid, T = c.pesData, E = h.pesData, S = null, b = null, A = this.pmtParsed, x = this._pmtId, w = e.length;
-    if (this.remainderData && (e = Xe(this.remainderData, e), w = e.length, this.remainderData = null), w < Le && !n)
+    let f = o.pid, m = o.pesData, g = c.pid, p = h.pid, v = this._klvPid, T = c.pesData, E = h.pesData, S = null, b = null, x = this.pmtParsed, A = this._pmtId, R = e.length;
+    if (this.remainderData && (e = Xe(this.remainderData, e), R = e.length, this.remainderData = null), R < Le && !n)
       return this.remainderData = e, {
         audioTrack: c,
         videoTrack: o,
         id3Track: h,
         textTrack: d
       };
-    const L = Math.max(0, Tt.syncOffset(e));
-    w -= (w - L) % Le, w < e.byteLength && !n && (this.remainderData = new Uint8Array(e.buffer, w, e.buffer.byteLength - w));
+    const w = Math.max(0, Tt.syncOffset(e));
+    R -= (R - w) % Le, R < e.byteLength && !n && (this.remainderData = new Uint8Array(e.buffer, R, e.buffer.byteLength - R));
     let I = 0;
-    for (let D = L; D < w; D += Le)
+    for (let D = w; D < R; D += Le)
       if (e[D] === 71) {
         const $ = !!(e[D + 1] & 64), H = Ps(e, D), B = (e[D + 3] & 48) >> 4;
         let C;
@@ -10760,7 +10761,7 @@ class Tt {
               size: 0
             }, l?.reset(f)), l?.handlePacket(e.subarray(D)), m && (m.data.push(e.subarray(C, D + Le)), m.size += D + Le - C);
             break;
-          case p:
+          case g:
             if (u)
               break;
             if ($) {
@@ -10783,7 +10784,7 @@ class Tt {
             }
             T && (T.data.push(e.subarray(C, D + Le)), T.size += D + Le - C);
             break;
-          case g:
+          case p:
             if (u)
               break;
             $ && (E && (a = Gt(E, this.logger)) && this.parseID3PES(h, a), E = {
@@ -10800,12 +10801,12 @@ class Tt {
             }), S && (S.data.push(e.subarray(C, D + Le)), S.size += D + Le - C);
             break;
           case 0:
-            $ && (C += e[C] + 1), x = this._pmtId = Df(e, C);
+            $ && (C += e[C] + 1), A = this._pmtId = Pf(e, C);
             break;
-          case x: {
+          case A: {
             $ && (C += e[C] + 1);
-            const M = Cf(e, C, this.typeSupported, s, this.observer, this.logger, this.config, i);
-            f = M.videoPid, f > 0 && (o.pid = f, o.segmentCodec = M.segmentVideoCodec), p = M.audioPid, p > 0 && (c.pid = p, c.segmentCodec = M.segmentAudioCodec), g = M.id3Pid, g > 0 && (h.pid = g), v = M.klvPid, v > 0 && (this._klvPid = v), b !== null && !A && (this.logger.warn(`MPEG-TS PMT found at ${D} after unknown PID '${b}'. Backtracking to sync byte @${L} to parse all TS packets.`), b = null, D = L - 188), A = this.pmtParsed = !0;
+            const M = Mf(e, C, this.typeSupported, s, this.observer, this.logger, this.config, i);
+            f = M.videoPid, f > 0 && (o.pid = f, o.segmentCodec = M.segmentVideoCodec), g = M.audioPid, g > 0 && (c.pid = g, c.segmentCodec = M.segmentAudioCodec), p = M.id3Pid, p > 0 && (h.pid = p), v = M.klvPid, v > 0 && (this._klvPid = v), b !== null && !x && (this.logger.warn(`MPEG-TS PMT found at ${D} after unknown PID '${b}'. Backtracking to sync byte @${w} to parse all TS packets.`), b = null, D = w - 188), x = this.pmtParsed = !0;
             break;
           }
           case 17:
@@ -10865,11 +10866,11 @@ class Tt {
     c && (d = Gt(c, this.logger)) ? (this.parseID3PES(n, d), n.pesData = null) : n.pesData = c;
   }
   demuxSampleAes(e, t, i, s) {
-    const n = this.demux(e, i, s, !0, !this.config.progressive), a = this.sampleAes = new nc(this.observer, this.config, t);
+    const n = this.demux(e, i, s, !0, !this.config.progressive), a = this.sampleAes = new rc(this.observer, this.config, t);
     return this.decrypt(n, a);
   }
   readyVideoParser(e) {
-    this.videoParser === null && (e === "avc" ? this.videoParser = new _f() : e === "hevc" && (this.videoParser = new kf()));
+    this.videoParser === null && (e === "avc" ? this.videoParser = new Df() : e === "hevc" && (this.videoParser = new Cf()));
   }
   decrypt(e, t) {
     return new Promise((i) => {
@@ -10912,12 +10913,12 @@ class Tt {
       if (f ? u = `AAC PES did not start with ADTS header,offset:${o}` : u = "No ADTS header found in AAC PES", $r(this.observer, new Error(u), i, f, this.logger), !f)
         return;
     }
-    Zl(e, this.observer, a, o, this.audioCodec);
+    Xl(e, this.observer, a, o, this.audioCodec);
     let c;
     if (t.pts !== void 0)
       c = t.pts;
     else if (n) {
-      const u = Jl(e.samplerate);
+      const u = Zl(e.samplerate);
       c = n.sample.pts + u;
     } else {
       this.logger.warn("[tsdemuxer]: AAC PES unknown PTS");
@@ -10925,7 +10926,7 @@ class Tt {
     }
     let h = 0, d;
     for (; o < l; )
-      if (d = ec(e, a, o, c, h), o += d.length, d.missing) {
+      if (d = Jl(e, a, o, c, h), o += d.length, d.missing) {
         this.aacOverFlow = d;
         break;
       } else
@@ -10941,8 +10942,8 @@ class Tt {
       return;
     }
     for (; a < s; )
-      if (sc(i, a)) {
-        const l = tc(e, i, a, o, n);
+      if (ic(i, a)) {
+        const l = ec(e, i, a, o, n);
         if (l)
           a += l.length, n++;
         else
@@ -10959,7 +10960,7 @@ class Tt {
       }
       const n = i.length;
       let a = 0, o = 0, l;
-      for (; o < n && (l = oc(e, i, o, s, a++)) > 0; )
+      for (; o < n && (l = ac(e, i, o, s, a++)) > 0; )
         o += l;
     }
   }
@@ -11003,8 +11004,8 @@ class Tt {
           this.logger.warn("[tsdemuxer]: Invalid KLV length encoding");
           break;
         }
-        for (let p = 0; p < m; p++)
-          h = h << 8 | n[a + p];
+        for (let g = 0; g < m; g++)
+          h = h << 8 | n[a + g];
         a += m;
       } else
         h = c;
@@ -11027,10 +11028,10 @@ class Tt {
 function Ps(r, e) {
   return ((r[e + 1] & 31) << 8) + r[e + 2];
 }
-function Df(r, e) {
+function Pf(r, e) {
   return (r[e + 10] & 31) << 8 | r[e + 11];
 }
-function Cf(r, e, t, i, s, n, a, o) {
+function Mf(r, e, t, i, s, n, a, o) {
   const l = {
     audioPid: -1,
     videoPid: -1,
@@ -11081,8 +11082,8 @@ function Cf(r, e, t, i, s, n, a, o) {
         break;
       case 6:
         if (f > 0) {
-          let m = e + 5, p = f;
-          for (; p > 2; ) {
+          let m = e + 5, g = f;
+          for (; g > 2; ) {
             switch (r[m]) {
               case 106:
                 l.audioPid === -1 && (t.ac3 !== !0 ? n.log("AC-3 audio found, not supported in this browser for now") : (l.audioPid = u, l.segmentAudioCodec = "ac3"));
@@ -11092,7 +11093,7 @@ function Cf(r, e, t, i, s, n, a, o) {
                 break;
             }
             const v = r[m + 1] + 2;
-            m += v, p -= v;
+            m += v, g -= v;
           }
         }
         break;
@@ -11112,7 +11113,7 @@ function Cf(r, e, t, i, s, n, a, o) {
 function $r(r, e, t, i, s) {
   s.warn(`parsing error: ${e.message}`), r.emit(y.ERROR, y.ERROR, {
     type: Y.MEDIA_ERROR,
-    details: R.FRAG_PARSING_ERROR,
+    details: L.FRAG_PARSING_ERROR,
     fatal: !1,
     levelRetry: i,
     chunkMeta: t,
@@ -11150,14 +11151,14 @@ function Gt(r, e) {
     const u = new Uint8Array(r.size);
     for (let f = 0, m = l.length; f < m; f++) {
       i = l[f];
-      let p = i.byteLength;
+      let g = i.byteLength;
       if (d)
-        if (d > p) {
-          d -= p;
+        if (d > g) {
+          d -= g;
           continue;
         } else
-          i = i.subarray(d), p -= d, d = 0;
-      u.set(i, t), t += p;
+          i = i.subarray(d), g -= d, d = 0;
+      u.set(i, t), t += g;
     }
     return s && (s -= n + 3), {
       data: u,
@@ -11168,7 +11169,7 @@ function Gt(r, e) {
   }
   return null;
 }
-class Pf {
+class Of {
   constructor(e) {
     this.logger = void 0, this.pid = 0, this.lastContinuityCounter = -1, this.integrityState = "ok", this.logger = e;
   }
@@ -11205,7 +11206,7 @@ class Pf {
     }
   }
 }
-class Mf {
+class $f {
   static getSilentFrame(e, t) {
     switch (e) {
       case "mp4a.40.2":
@@ -11235,7 +11236,7 @@ class Mf {
   }
 }
 var Ms;
-const Of = {
+const Ff = {
   video: new Uint8Array([
     0,
     // version 0
@@ -11342,7 +11343,7 @@ const Of = {
   0,
   0
   // entry_count
-]), $f = new Uint8Array([
+]), Nf = new Uint8Array([
   0,
   // version
   0,
@@ -11359,7 +11360,7 @@ const Of = {
   0,
   0
   // sample_count
-]), Ff = new Uint8Array([
+]), Uf = new Uint8Array([
   0,
   // version
   0,
@@ -11376,7 +11377,7 @@ const Of = {
   0,
   0
   // opcolor
-]), Nf = new Uint8Array([
+]), Bf = new Uint8Array([
   0,
   // version
   0,
@@ -11400,7 +11401,7 @@ const Of = {
   0,
   0,
   1
-]), Qa = new Uint8Array([105, 115, 111, 109]), Uf = new Uint8Array([97, 118, 99, 49]), Bf = new Uint8Array([0, 0, 0, 1]);
+]), za = new Uint8Array([105, 115, 111, 109]), Gf = new Uint8Array([97, 118, 99, 49]), Hf = new Uint8Array([0, 0, 0, 1]);
 class G {
   static box(e, ...t) {
     let i = 8, s = t.length;
@@ -11413,7 +11414,7 @@ class G {
     return a;
   }
   static hdlr(e) {
-    return G.box(Z.hdlr, Of[e]);
+    return G.box(Z.hdlr, Ff[e]);
   }
   static mdat(e) {
     return G.box(Z.mdat, e);
@@ -11484,7 +11485,7 @@ class G {
     ]));
   }
   static minf(e) {
-    return e.type === "audio" ? G.box(Z.minf, G.box(Z.smhd, Nf), G.DINF, G.stbl(e)) : G.box(Z.minf, G.box(Z.vmhd, Ff), G.DINF, G.stbl(e));
+    return e.type === "audio" ? G.box(Z.minf, G.box(Z.smhd, Bf), G.DINF, G.stbl(e)) : G.box(Z.minf, G.box(Z.vmhd, Uf), G.DINF, G.stbl(e));
   }
   static moof(e, t, i) {
     return G.box(Z.moof, G.mfhd(e), G.traf(i, t));
@@ -11642,7 +11643,7 @@ class G {
     return G.box(Z.sdtp, i);
   }
   static stbl(e) {
-    return G.box(Z.stbl, G.stsd(e), G.box(Z.stts, lr), G.box(Z.stsc, lr), G.box(Z.stsz, $f), G.box(Z.stco, lr));
+    return G.box(Z.stbl, G.stsd(e), G.box(Z.stts, lr), G.box(Z.stsc, lr), G.box(Z.stsz, Nf), G.box(Z.stco, lr));
   }
   static avc1(e) {
     let t = [], i = [], s, n, a;
@@ -12173,16 +12174,16 @@ class G {
     let a = n.length;
     for (let m = 0; m < i.length; m += 1) {
       a += 3;
-      for (let p = 0; p < i[m].length; p += 1)
-        a += 2 + i[m][p].length;
+      for (let g = 0; g < i[m].length; g += 1)
+        a += 2 + i[m][g].length;
     }
     const o = new Uint8Array(a);
     o.set(n, 0), a = n.length;
     const l = i.length - 1;
     for (let m = 0; m < i.length; m += 1) {
       o.set(new Uint8Array([32 + m | (m === l ? 128 : 0), 0, i[m].length]), a), a += 3;
-      for (let p = 0; p < i[m].length; p += 1)
-        o.set(new Uint8Array([i[m][p].length >> 8, i[m][p].length & 255]), a), a += 2, o.set(i[m][p], a), a += i[m][p].length;
+      for (let g = 0; g < i[m].length; g += 1)
+        o.set(new Uint8Array([i[m][g].length >> 8, i[m][g].length & 255]), a), a += 2, o.set(i[m][g], a), a += i[m][g].length;
     }
     const c = G.box(Z.hvcC, o), h = e.width, d = e.height, u = e.pixelRatio[0], f = e.pixelRatio[1];
     return G.box(
@@ -12317,7 +12318,7 @@ class G {
   }
 }
 Ms = G;
-G.FTYP = Ms.box(Z.ftyp, Qa, Bf, Qa, Uf);
+G.FTYP = Ms.box(Z.ftyp, za, Hf, za, Gf);
 G.DINF = Ms.box(Z.dinf, Ms.box(Z.dref, new Uint8Array([
   0,
   // version 0
@@ -12347,21 +12348,21 @@ G.DINF = Ms.box(Z.dinf, Ms.box(Z.dref, new Uint8Array([
   1
   // entry_flags
 ])));
-const cc = 9e4;
-function An(r, e, t = 1, i = !1) {
+const lc = 9e4;
+function xn(r, e, t = 1, i = !1) {
   const s = r * e * t;
   return i ? Math.round(s) : s;
 }
-function Gf(r, e, t = 1, i = !1) {
-  return An(r, e, 1 / t, i);
+function Vf(r, e, t = 1, i = !1) {
+  return xn(r, e, 1 / t, i);
 }
 function mi(r, e = !1) {
-  return An(r, 1e3, 1 / cc, e);
+  return xn(r, 1e3, 1 / lc, e);
 }
-function Hf(r, e = 1) {
-  return An(r, cc, 1 / e);
+function Kf(r, e = 1) {
+  return xn(r, lc, 1 / e);
 }
-function Xa(r) {
+function Qa(r) {
   const {
     baseTime: e,
     timescale: t,
@@ -12369,8 +12370,8 @@ function Xa(r) {
   } = r;
   return `${e / t} (${e}/${t}) trackId: ${i}`;
 }
-const Vf = 10 * 1e3, Kf = 1024, qf = 1152, Wf = 1536, Fr = 8589934592;
-function Za(r, e, t, i) {
+const Wf = 10 * 1e3, qf = 1024, jf = 1152, Yf = 1536, Fr = 8589934592;
+function Xa(r, e, t, i) {
   return {
     duration: e,
     size: t,
@@ -12396,7 +12397,7 @@ class fs extends Qe {
   resetTimeStamp(e) {
     const t = this._initPTS;
     (!t || // eslint-disable-next-line @typescript-eslint/prefer-optional-chain
-    !e || e.trackId !== t.trackId || e.baseTime !== t.baseTime || e.timescale !== t.timescale) && this.log(`Reset initPTS: ${t && Xa(t)} > ${e && Xa(e)}`), this._initPTS = this._initDTS = e;
+    !e || e.trackId !== t.trackId || e.baseTime !== t.baseTime || e.timescale !== t.timescale) && this.log(`Reset initPTS: ${t && Qa(t)} > ${e && Qa(e)}`), this._initPTS = this._initDTS = e;
   }
   resetNextTimestamp() {
     this.log("reset next timestamp"), this.isVideoContiguous = !1, this.isAudioContiguous = !1;
@@ -12413,42 +12414,42 @@ class fs extends Qe {
     return t && this.debug("PTS rollover detected"), s;
   }
   remux(e, t, i, s, n, a, o, l, c) {
-    let h, d, u, f, m, p, g = n, v = n;
-    const E = !c.iframe && e.pid > -1, S = t.pid > -1, b = t.samples.length, A = e.samples.length > 0, x = o && b > 0 || b > 1;
-    if ((!E || A) && (!S || x) || this.ISGenerated || o) {
+    let h, d, u, f, m, g, p = n, v = n;
+    const E = !c.iframe && e.pid > -1, S = t.pid > -1, b = t.samples.length, x = e.samples.length > 0, A = o && b > 0 || b > 1;
+    if ((!E || x) && (!S || A) || this.ISGenerated || o) {
       if (this.ISGenerated) {
-        var L, I, _, D;
+        var w, I, _, D;
         const C = this.videoTrackConfig;
-        (C && (t.width !== C.width || t.height !== C.height || ((L = t.pixelRatio) == null ? void 0 : L[0]) !== ((I = C.pixelRatio) == null ? void 0 : I[0]) || ((_ = t.pixelRatio) == null ? void 0 : _[1]) !== ((D = C.pixelRatio) == null ? void 0 : D[1])) || !C && x || this.nextAudioTs === null && A) && this.resetInitSegment();
+        (C && (t.width !== C.width || t.height !== C.height || ((w = t.pixelRatio) == null ? void 0 : w[0]) !== ((I = C.pixelRatio) == null ? void 0 : I[0]) || ((_ = t.pixelRatio) == null ? void 0 : _[1]) !== ((D = C.pixelRatio) == null ? void 0 : D[1])) || !C && A || this.nextAudioTs === null && x) && this.resetInitSegment();
       }
       this.ISGenerated || (u = this.generateIS(e, t, n, a));
       const $ = this.isVideoContiguous;
       let H = -1, B;
-      if (x && (H = jf(t.samples), !$ && this.config.forceKeyFrameOnDiscontinuity))
-        if (p = !0, H > 0) {
+      if (A && (H = zf(t.samples), !$ && this.config.forceKeyFrameOnDiscontinuity))
+        if (g = !0, H > 0) {
           this.warn(`Dropped ${H} out of ${b} video samples due to a missing keyframe`);
           const C = this.getVideoStartPts(t.samples);
           t.samples = t.samples.slice(H), t.dropped += H, v += (t.samples[0].pts - C) / t.inputTimeScale, B = v;
-        } else H === -1 && (this.warn(`No keyframe found out of ${b} video samples`), p = !1);
+        } else H === -1 && (this.warn(`No keyframe found out of ${b} video samples`), g = !1);
       if (this.ISGenerated) {
-        if (A && x && n) {
+        if (x && A && n) {
           const C = this.getVideoStartPts(t.samples), P = (Ye(e.samples[0].pts, C) - C) / t.inputTimeScale;
-          g += Math.max(0, P), v += Math.max(0, -P);
+          p += Math.max(0, P), v += Math.max(0, -P);
         }
-        if (A) {
-          if (e.samplerate || (this.warn("regenerate InitSegment as audio detected"), u = this.generateIS(e, t, n, a)), d = this.remuxAudio(e, g, this.isAudioContiguous, a, S || x || l === q.AUDIO ? v : void 0, c), x) {
+        if (x) {
+          if (e.samplerate || (this.warn("regenerate InitSegment as audio detected"), u = this.generateIS(e, t, n, a)), d = this.remuxAudio(e, p, this.isAudioContiguous, a, S || A || l === W.AUDIO ? v : void 0, c), A) {
             const C = d ? d.endPTS - d.startPTS : 0;
             t.inputTimeScale || (this.warn("regenerate InitSegment as video detected"), u = this.generateIS(e, t, n, a)), h = this.remuxVideo(t, v, $, C, c);
           }
-        } else x && (h = this.remuxVideo(t, v, $, 0, c));
+        } else A && (h = this.remuxVideo(t, v, $, 0, c));
         h && (h.firstKeyFrame = H, h.independent = H !== -1, h.firstKeyFramePTS = B);
       }
     }
-    return this.ISGenerated && this._initPTS && this._initDTS && (i.samples.length && (m = hc(i, n, this._initPTS, this._initDTS)), s.samples.length && (f = dc(s, n, this._initPTS))), {
+    return this.ISGenerated && this._initPTS && this._initDTS && (i.samples.length && (m = cc(i, n, this._initPTS, this._initDTS)), s.samples.length && (f = hc(s, n, this._initPTS))), {
       audio: d,
       video: h,
       initSegment: u,
-      independent: p,
+      independent: g,
       text: f,
       id3: m
     };
@@ -12463,7 +12464,7 @@ class fs extends Qe {
   }
   generateIS(e, t, i, s) {
     const n = e.samples, a = t.samples, o = this.typeSupported, l = {}, c = this._initPTS, h = !c || s;
-    let d = "audio/mp4", u, f, m, p = -1;
+    let d = "audio/mp4", u, f, m, g = -1;
     if (h && (u = f = 1 / 0), e.config && n.length) {
       switch (e.timescale = e.samplerate, e.segmentCodec) {
         case "mp3":
@@ -12482,10 +12483,10 @@ class fs extends Qe {
           channelCount: e.channelCount
         }
       }, h) {
-        p = e.id, m = e.inputTimeScale;
-        const g = this.computeInitPts(n[0].pts, m, i, "audio");
+        g = e.id, m = e.inputTimeScale;
+        const p = this.computeInitPts(n[0].pts, m, i, "audio");
         // eslint-disable-next-line @typescript-eslint/prefer-optional-chain
-        (!c || m !== c.timescale || i === 0 && g < c.baseTime) && (u = f = g);
+        (!c || m !== c.timescale || i === 0 && p < c.baseTime) && (u = f = p);
       }
     }
     if (t.sps && t.pps && a.length) {
@@ -12499,8 +12500,8 @@ class fs extends Qe {
           height: t.height
         }
       }, h) {
-        p = t.id, m = t.inputTimeScale;
-        const g = this.getVideoStartPts(a), v = Ye(a[0].dts, g), T = this.computeInitPts(v, m, i, "video"), E = this.computeInitPts(g, m, i, "video");
+        g = t.id, m = t.inputTimeScale;
+        const p = this.getVideoStartPts(a), v = Ye(a[0].dts, p), T = this.computeInitPts(v, m, i, "video"), E = this.computeInitPts(p, m, i, "video");
         if (
           // eslint-disable-next-line @typescript-eslint/prefer-optional-chain
           !c || m !== c.timescale || U(u) || i === 0 && E < c.baseTime
@@ -12517,24 +12518,24 @@ class fs extends Qe {
       };
     }
     if (Object.keys(l).length)
-      return this.ISGenerated = !0, h && U(u) ? (c && this.warn(`Timestamps at playlist time: ${s ? "" : "~"}${i} ${u / m} != initPTS: ${c.baseTime / c.timescale} (${c.baseTime}/${c.timescale}) trackId: ${c.trackId}`), this.log(`Found initPTS at playlist time: ${i} offset: ${u / m} (${u}/${m}) trackId: ${p}`), this._initPTS = {
+      return this.ISGenerated = !0, h && U(u) ? (c && this.warn(`Timestamps at playlist time: ${s ? "" : "~"}${i} ${u / m} != initPTS: ${c.baseTime / c.timescale} (${c.baseTime}/${c.timescale}) trackId: ${c.trackId}`), this.log(`Found initPTS at playlist time: ${i} offset: ${u / m} (${u}/${m}) trackId: ${g}`), this._initPTS = {
         baseTime: u,
         timescale: m,
-        trackId: p
+        trackId: g
       }, this._initDTS = {
         baseTime: f,
         timescale: m,
-        trackId: p
+        trackId: g
       }) : u = m = void 0, {
         tracks: l,
         initPTS: u,
         timescale: m,
-        trackId: p
+        trackId: g
       };
   }
   remuxVideo(e, t, i, s, n) {
     const a = e.inputTimeScale, o = e.samples, l = [], c = o.length, h = this._initPTS, d = h.baseTime * a / h.timescale;
-    let u = this.nextVideoTs, f = 8, m = this.videoSampleDuration, p, g, v = Number.POSITIVE_INFINITY, T = Number.NEGATIVE_INFINITY, E = !1;
+    let u = this.nextVideoTs, f = 8, m = this.videoSampleDuration, g, p, v = Number.POSITIVE_INFINITY, T = Number.NEGATIVE_INFINITY, E = !1;
     if (!i || u === null) {
       const O = d + t * a, N = o[0].pts - Ye(o[0].dts, o[0].pts);
       Ti() && u !== null && Math.abs(O - N - (u + d)) < 15e3 ? i = !0 : u = O - N - d;
@@ -12545,48 +12546,48 @@ class fs extends Qe {
       N.pts = Ye(N.pts, S), N.dts = Ye(N.dts, S), N.dts < o[O > 0 ? O - 1 : O].dts && (E = !0);
     }
     E && o.sort(function(O, N) {
-      const z = O.dts - N.dts, W = O.pts - N.pts;
-      return z || W;
-    }), p = o[0].dts, g = o[o.length - 1].dts;
-    const b = g - p, A = b ? Math.round(b / (c - 1)) : m || e.inputTimeScale / 30;
+      const z = O.dts - N.dts, q = O.pts - N.pts;
+      return z || q;
+    }), g = o[0].dts, p = o[o.length - 1].dts;
+    const b = p - g, x = b ? Math.round(b / (c - 1)) : m || e.inputTimeScale / 30;
     if (i) {
-      const O = p - S, N = O > A, z = O < -1;
+      const O = g - S, N = O > x, z = O < -1;
       if ((N || z) && (N ? this.warn(`${(e.segmentCodec || "").toUpperCase()}: ${mi(O, !0)} ms (${O}dts) hole between fragments detected at ${t.toFixed(3)}`) : this.warn(`${(e.segmentCodec || "").toUpperCase()}: ${mi(-O, !0)} ms (${O}dts) overlapping between fragments detected at ${t.toFixed(3)}`), !z || S >= o[0].pts || Ti())) {
-        p = S;
-        const W = o[0].pts - O;
+        g = S;
+        const q = o[0].pts - O;
         if (N)
-          o[0].dts = p, o[0].pts = W;
+          o[0].dts = g, o[0].pts = q;
         else {
-          let ie = !0;
-          for (let Q = 0; Q < o.length && !(o[Q].dts > W && ie); Q++) {
+          let se = !0;
+          for (let Q = 0; Q < o.length && !(o[Q].dts > q && se); Q++) {
             const he = o[Q].pts;
             if (o[Q].dts -= O, o[Q].pts -= O, Q < o.length - 1) {
-              const se = o[Q + 1].pts, de = o[Q].pts, pe = se <= de, Ge = se <= he;
-              ie = pe == Ge;
+              const ne = o[Q + 1].pts, ue = o[Q].pts, pe = ne <= ue, Ge = ne <= he;
+              se = pe == Ge;
             }
           }
         }
-        this.log(`Video: Initial PTS/DTS adjusted: ${mi(W, !0)}/${mi(p, !0)}, delta: ${mi(O, !0)} ms`);
+        this.log(`Video: Initial PTS/DTS adjusted: ${mi(q, !0)}/${mi(g, !0)}, delta: ${mi(O, !0)} ms`);
       }
     }
-    p = Math.max(0, p);
-    let x = 0, w = 0, L = p;
+    g = Math.max(0, g);
+    let A = 0, R = 0, w = g;
     for (let O = 0; O < c; O++) {
-      const N = o[O], z = N.units, W = z.length;
-      let ie = 0;
-      for (let Q = 0; Q < W; Q++)
-        ie += z[Q].data.length;
-      w += ie, x += W, N.length = ie, N.dts < L ? (N.dts = L, L += A / 4 | 0 || 1) : L = N.dts, v = Math.min(N.pts, v), T = Math.max(N.pts, T);
+      const N = o[O], z = N.units, q = z.length;
+      let se = 0;
+      for (let Q = 0; Q < q; Q++)
+        se += z[Q].data.length;
+      R += se, A += q, N.length = se, N.dts < w ? (N.dts = w, w += x / 4 | 0 || 1) : w = N.dts, v = Math.min(N.pts, v), T = Math.max(N.pts, T);
     }
-    g = o[c - 1].dts;
-    const I = w + 4 * x + 8;
+    p = o[c - 1].dts;
+    const I = R + 4 * A + 8;
     let _;
     try {
       _ = new Uint8Array(I);
     } catch (O) {
       this.observer.emit(y.ERROR, y.ERROR, {
         type: Y.MUX_ERROR,
-        details: R.REMUX_ALLOC_ERROR,
+        details: L.REMUX_ALLOC_ERROR,
         fatal: !1,
         chunkMeta: n,
         error: O,
@@ -12599,28 +12600,28 @@ class fs extends Qe {
     let D = !1, $ = Number.POSITIVE_INFINITY, H = Number.POSITIVE_INFINITY, B = Number.NEGATIVE_INFINITY, C = Number.NEGATIVE_INFINITY;
     for (let O = 0; O < c; O++) {
       const N = o[O], z = N.units;
-      let W = 0;
-      for (let he = 0, se = z.length; he < se; he++) {
-        const de = z[he], pe = de.data, Ge = de.data.byteLength;
-        Ie(_, f, Ge), f += 4, _.set(pe, f), f += Ge, W += 4 + Ge;
+      let q = 0;
+      for (let he = 0, ne = z.length; he < ne; he++) {
+        const ue = z[he], pe = ue.data, Ge = ue.data.byteLength;
+        Ie(_, f, Ge), f += 4, _.set(pe, f), f += Ge, q += 4 + Ge;
       }
-      let ie;
+      let se;
       if (O < c - 1)
-        m = o[O + 1].dts - N.dts, ie = o[O + 1].pts - N.pts;
+        m = o[O + 1].dts - N.dts, se = o[O + 1].pts - N.pts;
       else {
-        const he = this.config, se = O > 0 ? N.dts - o[O - 1].dts : A;
-        if (ie = O > 0 ? N.pts - o[O - 1].pts : A, he.stretchShortVideoTrack && this.nextAudioTs !== null) {
-          const de = Math.floor(he.maxBufferHole * a), pe = (s ? v + s * a : this.nextAudioTs + d) - N.pts;
-          pe > de ? (m = pe - se, m < 0 ? m = se : D = !0, this.log(`It is approximately ${pe / 90} ms to the next segment; using duration ${m / 90} ms for the last video frame.`)) : m = se;
+        const he = this.config, ne = O > 0 ? N.dts - o[O - 1].dts : x;
+        if (se = O > 0 ? N.pts - o[O - 1].pts : x, he.stretchShortVideoTrack && this.nextAudioTs !== null) {
+          const ue = Math.floor(he.maxBufferHole * a), pe = (s ? v + s * a : this.nextAudioTs + d) - N.pts;
+          pe > ue ? (m = pe - ne, m < 0 ? m = ne : D = !0, this.log(`It is approximately ${pe / 90} ms to the next segment; using duration ${m / 90} ms for the last video frame.`)) : m = ne;
         } else
-          m = se;
+          m = ne;
       }
       let Q = Math.round(N.pts - N.dts);
-      if ($ = Math.min($, m), B = Math.max(B, m), H = Math.min(H, ie), C = Math.max(C, ie), !i && O === 0 && Q > m) {
-        const he = Math.round(Q / A) * A;
+      if ($ = Math.min($, m), B = Math.max(B, m), H = Math.min(H, se), C = Math.max(C, se), !i && O === 0 && Q > m) {
+        const he = Math.round(Q / x) * x;
         he - Q === 1 && (this.log(`pad first CTS ${Q} -> ${he} of sn: ${n.sn}`), Q = he);
       }
-      l.push(Za(N.key, m, W, Q));
+      l.push(Xa(N.key, m, q, Q));
     }
     if (l.length) {
       const O = Ti();
@@ -12629,31 +12630,31 @@ class fs extends Qe {
           const N = l[0].flags;
           N.dependsOn = 2, N.isNonSync = 0;
         }
-      } else if (Bd() && C - H < B - $ && A / B < 0.025 && l[0].cts === 0) {
+      } else if (Hd() && C - H < B - $ && x / B < 0.025 && l[0].cts === 0) {
         this.warn("Found irregular gaps in sample duration. Using PTS instead of DTS to determine MP4 sample duration.");
-        let N = p;
-        for (let z = 0, W = l.length; z < W; z++) {
-          const ie = N + l[z].duration, Q = N + l[z].cts;
-          if (z < W - 1) {
-            const he = ie + l[z + 1].cts;
+        let N = g;
+        for (let z = 0, q = l.length; z < q; z++) {
+          const se = N + l[z].duration, Q = N + l[z].cts;
+          if (z < q - 1) {
+            const he = se + l[z + 1].cts;
             l[z].duration = he - Q;
           } else
-            l[z].duration = z ? l[z - 1].duration : A;
-          l[z].cts = 0, N = ie;
+            l[z].duration = z ? l[z - 1].duration : x;
+          l[z].cts = 0, N = se;
         }
       }
     }
-    m = D || !m ? A : m;
-    const M = g + m;
-    this.nextVideoTs = u = M - d, this.videoSampleDuration = m, this.isVideoContiguous = !0, n.iframe && (l.length === 1 ? (l[0].duration = m = n.duration * a, this.nextVideoTs = u = p + m - d) : this.warn(`Not adjusting IFrame duration (sample count ${l.length})`));
+    m = D || !m ? x : m;
+    const M = p + m;
+    this.nextVideoTs = u = M - d, this.videoSampleDuration = m, this.isVideoContiguous = !0, n.iframe && (l.length === 1 ? (l[0].duration = m = n.duration * a, this.nextVideoTs = u = g + m - d) : this.warn(`Not adjusting IFrame duration (sample count ${l.length})`));
     const V = {
-      data1: G.moof(n.sn, p, ye(e, {
+      data1: G.moof(n.sn, g, ye(e, {
         samples: l
       })),
       data2: _,
       startPTS: (v - d) / a,
       endPTS: (T + m - d) / a,
-      startDTS: (p - d) / a,
+      startDTS: (g - d) / a,
       endDTS: u / a,
       type: "video",
       hasAudio: !1,
@@ -12666,39 +12667,39 @@ class fs extends Qe {
   getSamplesPerFrame(e) {
     switch (e.segmentCodec) {
       case "mp3":
-        return qf;
+        return jf;
       case "ac3":
-        return Wf;
+        return Yf;
       default:
-        return Kf;
+        return qf;
     }
   }
   remuxAudio(e, t, i, s, n, a) {
-    const o = e.inputTimeScale, l = e.samplerate ? e.samplerate : o, c = o / l, h = this.getSamplesPerFrame(e), d = h * c, u = this._initPTS, f = e.segmentCodec === "mp3" && this.typeSupported.mpeg, m = [], p = n !== void 0;
-    let g = e.samples, v = f ? 0 : 8, T = this.nextAudioTs || -1;
+    const o = e.inputTimeScale, l = e.samplerate ? e.samplerate : o, c = o / l, h = this.getSamplesPerFrame(e), d = h * c, u = this._initPTS, f = e.segmentCodec === "mp3" && this.typeSupported.mpeg, m = [], g = n !== void 0;
+    let p = e.samples, v = f ? 0 : 8, T = this.nextAudioTs || -1;
     const E = u.baseTime * o / u.timescale, S = E + t * o;
-    if (this.isAudioContiguous = i = i || g.length && T > 0 && (s && Math.abs(S - (T + E)) < 9e3 || Math.abs(Ye(g[0].pts, S) - (T + E)) < 20 * d), g.forEach(function(M) {
+    if (this.isAudioContiguous = i = i || p.length && T > 0 && (s && Math.abs(S - (T + E)) < 9e3 || Math.abs(Ye(p[0].pts, S) - (T + E)) < 20 * d), p.forEach(function(M) {
       M.pts = Ye(M.pts, S);
     }), !i || T < 0) {
-      const M = g.length;
-      if (g = g.filter((P) => P.pts >= 0), M !== g.length && this.warn(`Removed ${g.length - M} of ${M} samples (initPTS ${E} / ${o})`), !g.length)
+      const M = p.length;
+      if (p = p.filter((P) => P.pts >= 0), M !== p.length && this.warn(`Removed ${p.length - M} of ${M} samples (initPTS ${E} / ${o})`), !p.length)
         return;
-      n === 0 ? T = 0 : s && !p ? T = Math.max(0, S - E) : T = g[0].pts - E;
+      n === 0 ? T = 0 : s && !g ? T = Math.max(0, S - E) : T = p[0].pts - E;
     }
     if (e.segmentCodec === "aac") {
       const M = this.config.maxAudioFramesDrift;
-      for (let P = 0, F = T + E; P < g.length; P++) {
-        const V = g[P], O = V.pts, N = O - F, z = Math.abs(1e3 * N / o);
-        if (N <= -M * d && p)
+      for (let P = 0, F = T + E; P < p.length; P++) {
+        const V = p[P], O = V.pts, N = O - F, z = Math.abs(1e3 * N / o);
+        if (N <= -M * d && g)
           P === 0 && (this.warn(`Audio frame @ ${(O / o).toFixed(3)}s overlaps marker by ${Math.round(1e3 * N / o)} ms.`), this.nextAudioTs = T = O - E, F = O);
-        else if (N >= M * d && z < Vf && p) {
-          let W = Math.round(N / d);
-          for (F = O - W * d; F < E && W && d; )
-            W--, F += d;
-          P === 0 && (this.nextAudioTs = T = F - E), this.warn(`Injecting ${W} audio frames @ ${((F - E) / o).toFixed(3)}s due to ${Math.round(1e3 * N / o)} ms gap.`);
-          for (let ie = 0; ie < W; ie++) {
-            let Q = Mf.getSilentFrame(e.parsedCodec || e.manifestCodec || e.codec, e.channelCount);
-            Q || (this.log("Unable to get silent frame for given audio codec; duplicating last frame instead."), Q = V.unit.subarray()), g.splice(P, 0, {
+        else if (N >= M * d && z < Wf && g) {
+          let q = Math.round(N / d);
+          for (F = O - q * d; F < E && q && d; )
+            q--, F += d;
+          P === 0 && (this.nextAudioTs = T = F - E), this.warn(`Injecting ${q} audio frames @ ${((F - E) / o).toFixed(3)}s due to ${Math.round(1e3 * N / o)} ms gap.`);
+          for (let se = 0; se < q; se++) {
+            let Q = $f.getSilentFrame(e.parsedCodec || e.manifestCodec || e.codec, e.channelCount);
+            Q || (this.log("Unable to get silent frame for given audio codec; duplicating last frame instead."), Q = V.unit.subarray()), p.splice(P, 0, {
               unit: Q,
               pts: F
             }), F += d, P++;
@@ -12707,50 +12708,50 @@ class fs extends Qe {
         V.pts = F, F += d;
       }
     }
-    let b = null, A = null, x, w = 0, L = g.length;
-    for (; L--; )
-      w += g[L].unit.byteLength;
-    for (let M = 0, P = g.length; M < P; M++) {
-      const F = g[M], V = F.unit;
+    let b = null, x = null, A, R = 0, w = p.length;
+    for (; w--; )
+      R += p[w].unit.byteLength;
+    for (let M = 0, P = p.length; M < P; M++) {
+      const F = p[M], V = F.unit;
       let O = F.pts;
-      if (A !== null) {
+      if (x !== null) {
         const z = m[M - 1];
-        z.duration = Math.round((O - A) / c);
-      } else if (i && e.segmentCodec === "aac" && (O = T + E), b = O, w > 0) {
-        w += v;
+        z.duration = Math.round((O - x) / c);
+      } else if (i && e.segmentCodec === "aac" && (O = T + E), b = O, R > 0) {
+        R += v;
         try {
-          x = new Uint8Array(w);
+          A = new Uint8Array(R);
         } catch (z) {
           this.observer.emit(y.ERROR, y.ERROR, {
             type: Y.MUX_ERROR,
-            details: R.REMUX_ALLOC_ERROR,
+            details: L.REMUX_ALLOC_ERROR,
             fatal: !1,
             chunkMeta: a,
             error: z,
-            bytes: w,
-            reason: `fail allocating audio mdat ${w}`
+            bytes: R,
+            reason: `fail allocating audio mdat ${R}`
           });
           return;
         }
-        f || (Ie(x, 0, w), Ie(x, 4, Z.mdat));
+        f || (Ie(A, 0, R), Ie(A, 4, Z.mdat));
       } else
         return;
-      x && x.set(V, v);
+      A && A.set(V, v);
       const N = V.byteLength;
-      v += N, m.push(Za(!0, h, N, 0)), A = O;
+      v += N, m.push(Xa(!0, h, N, 0)), x = O;
     }
     const I = m.length;
     if (!I)
       return;
     const _ = m[m.length - 1];
-    T = A - E, this.nextAudioTs = T + c * _.duration;
+    T = x - E, this.nextAudioTs = T + c * _.duration;
     const D = f ? new Uint8Array(0) : G.moof(e.sequenceNumber++, b / c, ye({}, e, {
       samples: m
     }));
     e.samples = [];
     const $ = (b - E) / o, H = this.nextAudioTs / o, C = {
       data1: D,
-      data2: x,
+      data2: A,
       startPTS: $,
       endPTS: H,
       startDTS: $,
@@ -12771,13 +12772,13 @@ function Ye(r, e) {
     r += t;
   return r;
 }
-function jf(r) {
+function zf(r) {
   for (let e = 0; e < r.length; e++)
     if (r[e].key)
       return e;
   return -1;
 }
-function hc(r, e, t, i) {
+function cc(r, e, t, i) {
   const s = r.samples.length;
   if (!s)
     return;
@@ -12791,7 +12792,7 @@ function hc(r, e, t, i) {
     samples: a
   };
 }
-function dc(r, e, t) {
+function hc(r, e, t) {
   const i = r.samples.length;
   if (!i)
     return;
@@ -12806,7 +12807,7 @@ function dc(r, e, t) {
     samples: n
   };
 }
-class Yf extends Qe {
+class Qf extends Qe {
   constructor(e, t, i, s) {
     super("passthrough-remuxer", s), this.observer = void 0, this.emitInitSegment = !1, this.audioCodec = void 0, this.videoCodec = void 0, this.initData = void 0, this.initPTS = null, this.initTracks = void 0, this.lastEndTime = null, this.isVideoContiguous = !1, this.videoOnlyRemux = !1, this.decryptdata = null, this.pendingInitSegment = void 0, this.observer = e;
   }
@@ -12837,14 +12838,14 @@ class Yf extends Qe {
     const {
       audio: a,
       video: o
-    } = this.initData = i || dl(e);
+    } = this.initData = i || hl(e);
     if (t)
-      Rd(e, t);
+      Ld(e, t);
     else {
       const c = a || o;
       c != null && c.encrypted && this.warn(`Init segment with encrypted track with has no key ("${c.codec}")!`);
     }
-    a && (s = Ja(a, ve.AUDIO, this)), o && (n = Ja(o, ve.VIDEO, this));
+    a && (s = Za(a, ve.AUDIO, this)), o && (n = Za(o, ve.VIDEO, this));
     const l = {};
     a && o ? l.audiovideo = {
       container: "video/mp4",
@@ -12872,19 +12873,19 @@ class Yf extends Qe {
     var u, f;
     let {
       initPTS: m,
-      lastEndTime: p
+      lastEndTime: g
     } = this;
-    const g = {
+    const p = {
       audio: void 0,
       video: void 0,
       text: void 0,
       id3: i,
       initSegment: void 0
     };
-    U(p) || (p = this.lastEndTime = n || 0);
+    U(g) || (g = this.lastEndTime = n || 0);
     const v = t.samples;
     if (!v.length)
-      return g;
+      return p;
     const T = this.pendingInitSegment;
     T && (this.pendingInitSegment = void 0, this.generateInitSegment(T, this.decryptdata, h));
     const E = {
@@ -12894,30 +12895,30 @@ class Yf extends Qe {
     };
     let S = this.initData;
     if ((u = S) != null && u.length || (this.generateInitSegment(v), S = this.initData), !((f = S) != null && f.length))
-      return this.warn("Failed to generate initSegment."), g;
+      return this.warn("Failed to generate initSegment."), p;
     if (c.iframe && S.audio && S.video) {
       var b;
-      const ee = (b = this.initTracks) == null || (b = b.audiovideo) == null ? void 0 : b.initSegment, re = ee ? Td(ee) : null;
-      if (re) {
-        var A;
-        this.log("Converted muxed init segment to video-only for I-Frame playback"), this.generateInitSegment(re, this.decryptdata), (A = this.initData) != null && A.length && (S = this.initData, this.emitInitSegment = !0, this.videoOnlyRemux = !0);
+      const ee = (b = this.initTracks) == null || (b = b.audiovideo) == null ? void 0 : b.initSegment, ae = ee ? bd(ee) : null;
+      if (ae) {
+        var x;
+        this.log("Converted muxed init segment to video-only for I-Frame playback"), this.generateInitSegment(ae, this.decryptdata), (x = this.initData) != null && x.length && (S = this.initData, this.emitInitSegment = !0, this.videoOnlyRemux = !0);
       }
     }
-    this.emitInitSegment && (E.tracks = this.initTracks, g.initSegment = E, this.emitInitSegment = !1);
-    const x = c.iframe, w = d && (!x || d.includeSampleDetails) ? d.tracks : kd(v, S, c, this, x), L = S.audio ? w[S.audio.id] : null, I = S.video ? w[S.video.id] : null, _ = !!S.audio, D = !!S.video;
+    this.emitInitSegment && (E.tracks = this.initTracks, p.initSegment = E, this.emitInitSegment = !1);
+    const A = c.iframe, R = d && (!A || d.includeSampleDetails) ? d.tracks : Cd(v, S, c, this, A), w = S.audio ? R[S.audio.id] : null, I = S.video ? R[S.video.id] : null, _ = !!S.audio, D = !!S.video;
     let $ = "";
     _ && ($ += "audio"), D && ($ += "video");
-    const H = Qi(I, 1 / 0), B = Qi(L, 1 / 0), C = Qi(I, 0, !0), M = Qi(L, 0, !0);
+    const H = Qi(I, 1 / 0), B = Qi(w, 1 / 0), C = Qi(I, 0, !0), M = Qi(w, 0, !0);
     let P = n, F = 0;
-    I && L && S.audio && (B > C || H > M) && this.warn(`audio and video track sample timestamps do not overlap. v: ${H}-${C} a: ${B}-${M}}`, I, L);
-    const V = !!L && (!I || !m && B < H || !!m && m.trackId === S.audio.id), O = V ? L : I;
+    I && w && S.audio && (B > C || H > M) && this.warn(`audio and video track sample timestamps do not overlap. v: ${H}-${C} a: ${B}-${M}}`, I, w);
+    const V = !!w && (!I || !m && B < H || !!m && m.trackId === S.audio.id), O = V ? w : I;
     if (!O)
-      return this.log(`No media samples found in ${l} ${c.level} ${c.part === -1 ? "" : `part: ${c.part} of`} sn: ${c.sn} at playlist time: ${n}`), g;
-    let N = v, z, W;
+      return this.log(`No media samples found in ${l} ${c.level} ${c.part === -1 ? "" : `part: ${c.part} of`} sn: ${c.sn} at playlist time: ${n}`), p;
+    let N = v, z, q;
     if (I && I.sampleCount >= 1 && S.video && c.iframe) {
       const {
         trun: ee,
-        start: re
+        start: ae
       } = I, we = ee.length === 1, Ae = ee.length ? we ? ee[0].samples : ee[0].samples.concat(...ee.slice(1).map((Ne) => Ne.samples)) : [];
       if (Ae.length) {
         const Ne = ee[0];
@@ -12933,37 +12934,37 @@ class Yf extends Qe {
         if (!(Ue || Ve || this.videoOnlyRemux || !we))
           F = C - H;
         else {
-          const ke = Ve ? He.sampleOffset + He.samples.reduce((Fn, ah) => Fn + ah.size, 0) : void 0, wt = Ue ? c.duration : C - H, Lt = Qf(Ae, wt * S.video.timescale, Ut, $e), je = Sd(v, S.video.id, Ae.length, ke, Lt);
-          je ? (N = je, W = zf(re, Ae)) : this.warn(`IFrame remux skipped (sn ${c.sn}); using native sample duration`), F = je && Lt ? wt : C - H;
+          const ke = Ve ? He.sampleOffset + He.samples.reduce(($n, oh) => $n + oh.size, 0) : void 0, wt = Ue ? c.duration : C - H, Lt = Zf(Ae, wt * S.video.timescale, Ut, $e), je = xd(v, S.video.id, Ae.length, ke, Lt);
+          je ? (N = je, q = Xf(ae, Ae)) : this.warn(`IFrame remux skipped (sn ${c.sn}); using native sample duration`), F = je && Lt ? wt : C - H;
         }
       } else
         this.warn(`Could not remux IFrame track fragment (no samples in range, trun count ${ee.length})`), F = C - H;
     } else
       F = V ? M - B : C - H;
     if (this.videoOnlyRemux && N === v)
-      return this.warn(`Dropping muxed I-Frame fragment that could not be remuxed to video-only (sn: ${c.sn})`), g;
-    const ie = O.timescale, Q = O.start - n * ie, he = V ? S.audio.id : S.video.id;
-    if (P = O.start / ie, !(!!m && c.id > 1) && (a || !m) && (Xf(m, P, n, F) || ie !== m.timescale)) {
+      return this.warn(`Dropping muxed I-Frame fragment that could not be remuxed to video-only (sn: ${c.sn})`), p;
+    const se = O.timescale, Q = O.start - n * se, he = V ? S.audio.id : S.video.id;
+    if (P = O.start / se, !(!!m && c.id > 1) && (a || !m) && (Jf(m, P, n, F) || se !== m.timescale)) {
       let ee = !1;
-      const re = V ? "audio" : "video";
+      const ae = V ? "audio" : "video";
       if (m) {
         const we = n !== 0 ? P / n : 1 + P / 1;
-        ee = P >= 0 && Math.abs(1 - we) < 1e-3, this.log(`${re} timestamps in track ${he} at playlist time: ${a ? "" : "~"}${n} maps to ${P} with initPTS: ${m.baseTime / m.timescale} (${Q / ie - m.baseTime / m.timescale}s diff) (${$}) drift estimate: ${we} ${ee ? "(ignoring drift)" : "remapping timestamps (initPTS)"}`);
+        ee = P >= 0 && Math.abs(1 - we) < 1e-3, this.log(`${ae} timestamps in track ${he} at playlist time: ${a ? "" : "~"}${n} maps to ${P} with initPTS: ${m.baseTime / m.timescale} (${Q / se - m.baseTime / m.timescale}s diff) (${$}) drift estimate: ${we} ${ee ? "(ignoring drift)" : "remapping timestamps (initPTS)"}`);
       }
-      ee || (this.log(`Found initPTS in ${re} track ${he} at playlist time: ${n} offset: ${P - n} (${Q}/${ie})`), m = null, E.initPTS = Q, E.timescale = ie, E.trackId = he);
+      ee || (this.log(`Found initPTS in ${ae} track ${he} at playlist time: ${n} offset: ${P - n} (${Q}/${se})`), m = null, E.initPTS = Q, E.timescale = se, E.trackId = he);
     }
     m ? (E.initPTS = m.baseTime, E.timescale = m.timescale, E.trackId = m.trackId) : ((!E.timescale || E.trackId === void 0 || E.initPTS === void 0) && (this.warn("Could not set initPTS"), E.initPTS = P, E.timescale = 1, E.trackId = -1), this.initPTS = m = {
       baseTime: E.initPTS,
       timescale: E.timescale,
       trackId: E.trackId
     });
-    const de = P - m.baseTime / m.timescale, pe = de + F, Ge = D && O?.ptsMin !== void 0 ? O.ptsMin / O.timescale - m.baseTime / m.timescale : de, pt = W !== void 0 && I ? W / I.timescale - m.baseTime / m.timescale : D && O != null && O.ptsMax ? O.ptsMax / O.timescale - m.baseTime / m.timescale : pe;
+    const ue = P - m.baseTime / m.timescale, pe = ue + F, Ge = D && O?.ptsMin !== void 0 ? O.ptsMin / O.timescale - m.baseTime / m.timescale : ue, pt = q !== void 0 && I ? q / I.timescale - m.baseTime / m.timescale : D && O != null && O.ptsMax ? O.ptsMax / O.timescale - m.baseTime / m.timescale : pe;
     F > 0 ? this.lastEndTime = pe : (this.warn("Duration parsed from mp4 should be greater than zero"), this.resetNextTimestamp());
     const Ce = (S.audio ? S.audio.encrypted : !1) || (S.video ? S.video.encrypted : !1), Re = {
       data1: N,
       data2: z,
       startPTS: Ge,
-      startDTS: de,
+      startDTS: ue,
       endPTS: pt,
       endDTS: pe,
       type: $,
@@ -12973,19 +12974,19 @@ class Yf extends Qe {
       dropped: 0,
       encrypted: Ce
     };
-    g.audio = _ && !D ? Re : void 0, g.video = D ? Re : void 0;
+    p.audio = _ && !D ? Re : void 0, p.video = D ? Re : void 0;
     const It = this.isVideoContiguous, te = I?.sampleCount;
     if (te) {
-      const ee = I.keyFrameIndex, re = ee !== -1;
-      Re.nb = te, Re.dropped = ee === 0 || It ? 0 : re ? ee : te, Re.independent = re, Re.firstKeyFrame = ee, re && I.keyFrameStart && (Re.firstKeyFramePTS = (I.keyFrameStart - m.baseTime) / m.timescale), It || (g.independent = re), this.isVideoContiguous || (this.isVideoContiguous = re), Re.dropped && this.warn(`fmp4 does not start with IDR: firstIDR ${ee}/${te} dropped: ${Re.dropped} start: ${Re.firstKeyFramePTS || "NA"}`);
+      const ee = I.keyFrameIndex, ae = ee !== -1;
+      Re.nb = te, Re.dropped = ee === 0 || It ? 0 : ae ? ee : te, Re.independent = ae, Re.firstKeyFrame = ee, ae && I.keyFrameStart && (Re.firstKeyFramePTS = (I.keyFrameStart - m.baseTime) / m.timescale), It || (p.independent = ae), this.isVideoContiguous || (this.isVideoContiguous = ae), Re.dropped && this.warn(`fmp4 does not start with IDR: firstIDR ${ee}/${te} dropped: ${Re.dropped} start: ${Re.firstKeyFramePTS || "NA"}`);
     }
-    return g.initSegment = E, g.id3 = hc(i, n, m, m), s.samples.length && (g.text = dc(s, n, m)), g;
+    return p.initSegment = E, p.id3 = cc(i, n, m, m), s.samples.length && (p.text = hc(s, n, m)), p;
   }
 }
 function Qi(r, e, t = !1) {
   return r?.start !== void 0 ? (r.start + (t ? r.duration : 0)) / r.timescale : e;
 }
-function zf(r, e) {
+function Xf(r, e) {
   let t = r, i = r;
   for (let s = 0; s < e.length; s++) {
     const {
@@ -12996,7 +12997,7 @@ function zf(r, e) {
   }
   return i;
 }
-function Qf(r, e, t, i) {
+function Zf(r, e, t, i) {
   if (t !== void 0) {
     const n = r[r.length - 1];
     let a = e;
@@ -13017,13 +13018,13 @@ function Qf(r, e, t, i) {
     value: s
   };
 }
-function Xf(r, e, t, i) {
+function Jf(r, e, t, i) {
   if (r === null)
     return !0;
   const s = Math.max(i, 1), n = e - r.baseTime / r.timescale;
   return Math.abs(n - t) >= s;
 }
-function Ja(r, e, t) {
+function Za(r, e, t) {
   const i = r.codec;
   return i && i.length > 4 ? i : e === ve.AUDIO ? i === "ec-3" || i === "ac-3" || i === "alac" ? i : i === "fLaC" || i === "Opus" ? xs(i, !1) : (t.warn(`Unhandled audio codec "${i}" in mp4 MAP`), i || "mp4a") : i === "mjpg" ? i : (t.warn(`Unhandled video codec "${i}" in mp4 MAP`), i || "avc1");
 }
@@ -13034,23 +13035,23 @@ try {
   Ct = Date.now;
 }
 const ms = [{
-  demux: If,
-  remux: Yf
+  demux: wf,
+  remux: Qf
 }, {
   demux: Tt,
   remux: fs
 }, {
-  demux: Sf,
+  demux: xf,
   remux: fs
 }, {
-  demux: xf,
+  demux: If,
   remux: fs
 }];
 ms.splice(2, 0, {
-  demux: bf,
+  demux: Af,
   remux: fs
 });
-class eo {
+class Ja {
   constructor(e, t, i, s, n, a) {
     this.asyncResult = !1, this.logger = void 0, this.observer = void 0, this.typeSupported = void 0, this.config = void 0, this.id = void 0, this.demuxer = void 0, this.remuxer = void 0, this.decrypter = void 0, this.probe = void 0, this.decryptionPromise = null, this.transmuxConfig = void 0, this.currentTransmuxState = void 0, this.observer = e, this.typeSupported = t, this.config = i, this.id = n, this.logger = a;
   }
@@ -13075,36 +13076,36 @@ class eo {
       timeOffset: f,
       initSegmentChange: m
     } = s || o, {
-      audioCodec: p,
-      videoCodec: g,
+      audioCodec: g,
+      videoCodec: p,
       defaultInitPts: v,
       duration: T,
       initSegmentData: E
-    } = l, S = Zf(a, t);
+    } = l, S = em(a, t);
     if (S && si(S.method)) {
-      const w = this.getDecrypter(), L = yn(S.method);
-      return this.asyncResult = !0, this.decryptionPromise = w.decrypt(a, S.key.buffer, S.iv.buffer, L, i.decryptRange).then((I) => {
+      const R = this.getDecrypter(), w = pn(S.method);
+      return this.asyncResult = !0, this.decryptionPromise = R.decrypt(a, S.key.buffer, S.iv.buffer, w, i.decryptRange).then((I) => {
         const _ = this.push(I, null, i);
         return this.decryptionPromise = null, _;
       }), this.decryptionPromise;
     }
     const b = this.needsProbing(h, d);
     if (b) {
-      const w = i.iframe && E && Tt.probe(E, this.logger) ? E : a, L = this.configureTransmuxer(w);
-      if (L)
-        return this.logger.warn(`[transmuxer] ${L.message}`), this.observer.emit(y.ERROR, y.ERROR, {
+      const R = i.iframe && E && Tt.probe(E, this.logger) ? E : a, w = this.configureTransmuxer(R);
+      if (w)
+        return this.logger.warn(`[transmuxer] ${w.message}`), this.observer.emit(y.ERROR, y.ERROR, {
           type: Y.MEDIA_ERROR,
-          details: R.FRAG_PARSING_ERROR,
+          details: L.FRAG_PARSING_ERROR,
           fatal: !1,
-          error: L,
-          reason: L.message
+          error: w,
+          reason: w.message
         }), n.executeEnd = Ct(), Xi(i);
     }
-    (h || d || m || b) && this.resetInitSegment(E, p, g, T, t, i), (h || m || b) && this.resetInitialTimestamp(v), c || this.resetContiguity();
-    const A = this.transmux(a, S, f, u, i);
-    this.asyncResult = Fi(A);
-    const x = this.currentTransmuxState;
-    return x.contiguous = !0, x.discontinuity = !1, x.trackSwitch = !1, n.executeEnd = Ct(), A;
+    (h || d || m || b) && this.resetInitSegment(E, g, p, T, t, i), (h || m || b) && this.resetInitialTimestamp(v), c || this.resetContiguity();
+    const x = this.transmux(a, S, f, u, i);
+    this.asyncResult = Fi(x);
+    const A = this.currentTransmuxState;
+    return A.contiguous = !0, A.discontinuity = !1, A.trackSwitch = !1, n.executeEnd = Ct(), x;
   }
   // Due to data caching, flush calls can produce more than one TransmuxerResult (hence the Array type)
   flush(e) {
@@ -13237,10 +13238,10 @@ class eo {
   }
   getDecrypter() {
     let e = this.decrypter;
-    return e || (e = this.decrypter = new mn(this.config)), e;
+    return e || (e = this.decrypter = new fn(this.config)), e;
   }
 }
-function Zf(r, e) {
+function em(r, e) {
   let t = null;
   return r.byteLength > 0 && e?.key != null && e.iv !== null && e.method != null && (t = e), t;
 }
@@ -13251,20 +13252,20 @@ const Xi = (r) => ({
 function Fi(r) {
   return "then" in r && r.then instanceof Function;
 }
-class Jf {
+class tm {
   constructor(e, t, i, s, n) {
     this.audioCodec = void 0, this.videoCodec = void 0, this.initSegmentData = void 0, this.duration = void 0, this.defaultInitPts = void 0, this.audioCodec = e, this.videoCodec = t, this.initSegmentData = i, this.duration = s, this.defaultInitPts = n || null;
   }
 }
-class em {
+class im {
   constructor(e, t, i, s, n, a) {
     this.discontinuity = void 0, this.contiguous = void 0, this.accurateTimeOffset = void 0, this.trackSwitch = void 0, this.timeOffset = void 0, this.initSegmentChange = void 0, this.discontinuity = e, this.contiguous = t, this.accurateTimeOffset = i, this.trackSwitch = s, this.timeOffset = n, this.initSegmentChange = a;
   }
 }
-let to = 0;
-class uc {
+let eo = 0;
+class dc {
   constructor(e, t, i, s) {
-    this.error = null, this.hls = void 0, this.id = void 0, this.instanceNo = to++, this.observer = void 0, this.frag = null, this.part = null, this.useWorker = void 0, this.workerContext = null, this.transmuxer = null, this.onTransmuxComplete = void 0, this.onFlush = void 0, this.onWorkerMessage = (l) => {
+    this.error = null, this.hls = void 0, this.id = void 0, this.instanceNo = eo++, this.observer = void 0, this.frag = null, this.part = null, this.useWorker = void 0, this.workerContext = null, this.transmuxer = null, this.onTransmuxComplete = void 0, this.onFlush = void 0, this.onWorkerMessage = (l) => {
       const c = l.data, h = this.hls;
       if (!(!h || !(c != null && c.event) || c.instanceNo !== this.instanceNo))
         switch (c.event) {
@@ -13298,7 +13299,7 @@ class uc {
       const c = new Error(`${l.message}  (${l.filename}:${l.lineno})`);
       this.hls.config.enableWorker = !1, this.hls.logger.warn(`Error in "${this.id}" Web Worker, fallback to inline`), this.hls.trigger(y.ERROR, {
         type: Y.OTHER_ERROR,
-        details: R.INTERNAL_EXCEPTION,
+        details: L.INTERNAL_EXCEPTION,
         fatal: !1,
         event: "demuxerWorker",
         error: c
@@ -13309,13 +13310,13 @@ class uc {
     const a = (l, c) => {
       c = c || {}, c.frag = this.frag || void 0, l === y.ERROR && (c = c, c.parent = this.id, c.part = this.part, this.error = c.error), this.hls.trigger(l, c);
     };
-    this.observer = new Tn(), this.observer.on(y.FRAG_DECRYPTED, a), this.observer.on(y.ERROR, a);
-    const o = da(n.preferManagedMediaSource);
+    this.observer = new En(), this.observer.on(y.FRAG_DECRYPTED, a), this.observer.on(y.ERROR, a);
+    const o = ha(n.preferManagedMediaSource);
     if (this.useWorker && typeof Worker < "u") {
       const l = this.hls.logger;
-      if (n.workerPath || af()) {
+      if (n.workerPath || lf()) {
         try {
-          n.workerPath ? (l.log(`loading Web Worker ${n.workerPath} for "${t}"`), this.workerContext = lf(n.workerPath)) : (l.log(`injecting Web Worker for "${t}"`), this.workerContext = of());
+          n.workerPath ? (l.log(`loading Web Worker ${n.workerPath} for "${t}"`), this.workerContext = hf(n.workerPath)) : (l.log(`injecting Web Worker for "${t}"`), this.workerContext = cf());
           const {
             worker: h
           } = this.workerContext;
@@ -13327,18 +13328,18 @@ class uc {
             config: Ee(n)
           });
         } catch (h) {
-          l.warn(`Error setting up "${t}" Web Worker, fallback to inline`, h), this.terminateWorker(), this.error = null, this.transmuxer = new eo(this.observer, o, n, "", t, e.logger);
+          l.warn(`Error setting up "${t}" Web Worker, fallback to inline`, h), this.terminateWorker(), this.error = null, this.transmuxer = new Ja(this.observer, o, n, "", t, e.logger);
         }
         return;
       }
     }
-    this.transmuxer = new eo(this.observer, o, n, "", t, e.logger);
+    this.transmuxer = new Ja(this.observer, o, n, "", t, e.logger);
   }
   reset() {
     if (this.frag = null, this.part = null, this.workerContext) {
       const e = this.instanceNo;
-      this.instanceNo = to++;
-      const t = this.hls.config, i = da(t.preferManagedMediaSource);
+      this.instanceNo = eo++;
+      const t = this.hls.config, i = ha(t.preferManagedMediaSource);
       this.workerContext.worker.postMessage({
         instanceNo: this.instanceNo,
         cmd: "reset",
@@ -13354,7 +13355,7 @@ class uc {
       const {
         worker: e
       } = this.workerContext;
-      this.workerContext = null, e.removeEventListener("message", this.onWorkerMessage), e.removeEventListener("error", this.onWorkerError), cf(this.hls.config.workerPath);
+      this.workerContext = null, e.removeEventListener("message", this.onWorkerMessage), e.removeEventListener("error", this.onWorkerError), df(this.hls.config.workerPath);
     }
   }
   destroy() {
@@ -13373,18 +13374,18 @@ class uc {
     const {
       instanceNo: f,
       transmuxer: m
-    } = this, p = a ? a.start : n.start, g = n.decryptdata, v = this.frag, T = v ? n.cc !== v.cc : !0, E = v ? c.level !== v.level : !0, S = v ? c.sn - v.sn : -1, b = this.part ? c.part - this.part.index : -1, A = S === 0 && c.id > 1 && c.id === v?.stats.chunkCount, x = !E && (S === 1 || S === 0 && (b === 1 || A && b <= 0)), w = self.performance.now();
-    (E || S || n.stats.parsing.start === 0) && (n.stats.parsing.start = w), a && (b || !x) && (a.stats.parsing.start = w);
-    const L = !(v && ((d = n.initSegment) == null ? void 0 : d.url) === ((u = v.initSegment) == null ? void 0 : u.url)), I = new em(T, x, l, E, p, L);
-    if (!x || T || L) {
+    } = this, g = a ? a.start : n.start, p = n.decryptdata, v = this.frag, T = v ? n.cc !== v.cc : !0, E = v ? c.level !== v.level : !0, S = v ? c.sn - v.sn : -1, b = this.part ? c.part - this.part.index : -1, x = S === 0 && c.id > 1 && c.id === v?.stats.chunkCount, A = !E && (S === 1 || S === 0 && (b === 1 || x && b <= 0)), R = self.performance.now();
+    (E || S || n.stats.parsing.start === 0) && (n.stats.parsing.start = R), a && (b || !A) && (a.stats.parsing.start = R);
+    const w = !(v && ((d = n.initSegment) == null ? void 0 : d.url) === ((u = v.initSegment) == null ? void 0 : u.url)), I = new im(T, A, l, E, g, w);
+    if (!A || T || w) {
       this.hls.logger.log(`[transmuxer-interface]: Starting new transmux session for ${n.type} sn: ${c.sn}${c.part > -1 ? " part: " + c.part : ""} ${this.id} playlist: ${c.level} id: ${c.id}
         discontinuity: ${T}
         trackSwitch: ${E}
-        contiguous: ${x}
+        contiguous: ${A}
         accurateTimeOffset: ${l}
-        timeOffset: ${p}
-        initSegmentChange: ${L}`);
-      const _ = new Jf(i, s, t, o, h);
+        timeOffset: ${g}
+        initSegmentChange: ${w}`);
+      const _ = new tm(i, s, t, o, h);
       this.configureTransmuxer(_);
     }
     if (this.frag = n, this.part = a, this.workerContext)
@@ -13392,12 +13393,12 @@ class uc {
         instanceNo: f,
         cmd: "demux",
         data: e,
-        decryptdata: g,
+        decryptdata: p,
         chunkMeta: c,
         state: I
       }, e instanceof ArrayBuffer ? [e] : []);
     else if (m) {
-      const _ = m.push(e, g, c, I);
+      const _ = m.push(e, p, c, I);
       Fi(_) ? _.then((D) => {
         this.handleTransmuxComplete(D);
       }).catch((D) => {
@@ -13429,7 +13430,7 @@ class uc {
   transmuxerError(e, t, i) {
     this.hls && (this.error = e, this.hls.trigger(y.ERROR, {
       type: Y.MEDIA_ERROR,
-      details: R.FRAG_PARSING_ERROR,
+      details: L.FRAG_PARSING_ERROR,
       chunkMeta: t,
       frag: this.frag || void 0,
       part: this.part || void 0,
@@ -13459,10 +13460,10 @@ class uc {
     e.chunkMeta.transmuxing.end = self.performance.now(), this.onTransmuxComplete(e);
   }
 }
-const io = 100;
-class tm extends En {
+const to = 100;
+class sm extends vn {
   constructor(e, t, i) {
-    super(e, t, i, "audio-stream-controller", q.AUDIO), this.mainAnchor = null, this.mainFragLoading = null, this.audioOnly = !1, this.bufferedTrack = null, this.switchingTrack = null, this.trackId = -1, this.nextTrackId = -1, this.waitingData = null, this.mainDetails = null, this.flushing = !1, this.bufferFlushed = !1, this.cachedTrackLoadedData = null, this.registerListeners();
+    super(e, t, i, "audio-stream-controller", W.AUDIO), this.mainAnchor = null, this.mainFragLoading = null, this.audioOnly = !1, this.bufferedTrack = null, this.switchingTrack = null, this.trackId = -1, this.nextTrackId = -1, this.waitingData = null, this.mainDetails = null, this.flushing = !1, this.bufferFlushed = !1, this.cachedTrackLoadedData = null, this.registerListeners();
   }
   onHandlerDestroying() {
     this.unregisterListeners(), super.onHandlerDestroying(), this.resetItem();
@@ -13493,7 +13494,7 @@ class tm extends En {
       trackId: o,
       timestampOffsets: l
     } = t;
-    if (s === q.MAIN) {
+    if (s === W.MAIN) {
       const c = i.cc, h = this.fragCurrent;
       if (this.initPTS = l, this.log(`InitPTS for cc: ${c} found from main: ${n / a} (${n}/${a}) trackId: ${o}`), this.mainAnchor = i, this.state === k.WAITING_INIT_PTS) {
         const d = this.waitingData;
@@ -13510,7 +13511,7 @@ class tm extends En {
     const s = ((i = this.mainFragLoading) == null ? void 0 : i.frag) || null;
     if (t && s?.cc === t.cc)
       return;
-    const n = (s || e).cc, a = this.getLevelDetails(), o = this.getLoadPosition(), l = Ll(a, n, o);
+    const n = (s || e).cc, a = this.getLevelDetails(), o = this.getLoadPosition(), l = wl(a, n, o);
     l && this.fragmentTracker.getState(l) !== Te.OK && (this.log(`Syncing with main frag at ${l.start} cc ${l.cc}`), this.startFragRequested = !1, this.nextLoadPosition = l.start, this.resetLoadingState(), this.state === k.IDLE && this.doTickIdle());
   }
   startLoad(e, t) {
@@ -13519,7 +13520,7 @@ class tm extends En {
       return;
     }
     const i = this.lastCurrentTime;
-    this.stopLoad(), this.setInterval(io), i > 0 && e === -1 && !t && this.initPTS.length && (this.log(`Override startPosition with lastCurrentTime @${i.toFixed(3)}`), e = i), this.state = k.IDLE, this.nextLoadPosition = this.lastCurrentTime = e + this.timelineOffset, this.startPosition = t ? -1 : e, !t && !this.fragmentTracker.hasFragments(this.playlistType) && (this.startFragRequested = !1), this.tick();
+    this.stopLoad(), this.setInterval(to), i > 0 && e === -1 && !t && this.initPTS.length && (this.log(`Override startPosition with lastCurrentTime @${i.toFixed(3)}`), e = i), this.state = k.IDLE, this.nextLoadPosition = this.lastCurrentTime = e + this.timelineOffset, this.startPosition = t ? -1 : e, !t && !this.fragmentTracker.hasFragments(this.playlistType) && (this.startFragRequested = !1), this.tick();
   }
   doTick() {
     switch (this.state) {
@@ -13600,24 +13601,24 @@ class tm extends En {
       }), this.state = k.ENDED;
       return;
     }
-    const d = h.len, u = t.maxBufferLength, f = l.fragments, m = f[0].start, p = this.getLoadPosition(), g = this.flushing || this.switchingTrack && !this.switchingTrack.flushImmediate ? p : h.end;
+    const d = h.len, u = t.maxBufferLength, f = l.fragments, m = f[0].start, g = this.getLoadPosition(), p = this.flushing || this.switchingTrack && !this.switchingTrack.flushImmediate ? g : h.end;
     if (this.switchingTrack && s) {
-      const E = p;
+      const E = g;
       l.PTSKnown && E < m && E >= this.timelineOffset && (h.end > m || h.nextStart) && (this.log(`Alt audio track ahead of main track, seek to start of alt audio track ${E} -> ${m} + 0.05`), s.currentTime = m + 0.05);
     }
-    if (d >= u && !this.switchingTrack && g < f[f.length - 1].start)
+    if (d >= u && !this.switchingTrack && p < f[f.length - 1].start)
       return;
-    let v = this.getNextFragment(g, l);
-    if (v && this.isLoopLoading(v, g) && (v = this.getNextFragmentLoopLoading(v, l, h, q.MAIN, u)), !v) {
+    let v = this.getNextFragment(p, l);
+    if (v && this.isLoopLoading(v, p) && (v = this.getNextFragmentLoopLoading(v, l, h, W.MAIN, u)), !v) {
       this.bufferFlushed = !0;
       return;
     }
     if (this.exceedsMaxBuffer(h, u, v))
       return;
     let T = ((e = this.mainFragLoading) == null ? void 0 : e.frag) || null;
-    if (!this.audioOnly && this.startFragRequested && T && xe(v) && !v.endList && (!l.live || !this.loadingParts && g < this.hls.liveSyncPosition) && (this.fragmentTracker.getState(T) === Te.OK && (this.mainFragLoading = T = null), T && xe(T))) {
+    if (!this.audioOnly && this.startFragRequested && T && xe(v) && !v.endList && (!l.live || !this.loadingParts && p < this.hls.liveSyncPosition) && (this.fragmentTracker.getState(T) === Te.OK && (this.mainFragLoading = T = null), T && xe(T))) {
       if (v.start > T.end) {
-        const S = this.fragmentTracker.getFragAtPos(g, q.MAIN);
+        const S = this.fragmentTracker.getFragAtPos(p, W.MAIN);
         S && S.end > T.end && (T = S, this.mainFragLoading = {
           frag: S,
           targetBufferTime: null
@@ -13626,7 +13627,7 @@ class tm extends En {
       if (v.start > T.end)
         return;
     }
-    this.loadFragment(v, o, g);
+    this.loadFragment(v, o, p);
   }
   onMediaDetaching(e, t) {
     this.bufferFlushed = this.flushing = !1, super.onMediaDetaching(e, t);
@@ -13642,7 +13643,7 @@ class tm extends En {
     const {
       fragCurrent: s
     } = this;
-    s && (s.abortRequests(), this.removeUnbufferedFrags(s.start)), this.resetLoadingState(), i ? (this.switchingTrack = t, t.flushImmediate || (this.nextTrackId = t.id, this.nextLevelSwitch()), this.flushAudioIfNeeded(t), this.state !== k.STOPPED && (this.setInterval(io), this.state = k.IDLE, this.tick())) : (this.resetTransmuxer(), this.switchingTrack = null, this.bufferedTrack = t, this.clearInterval());
+    s && (s.abortRequests(), this.removeUnbufferedFrags(s.start)), this.resetLoadingState(), i ? (this.switchingTrack = t, t.flushImmediate || (this.nextTrackId = t.id, this.nextLevelSwitch()), this.flushAudioIfNeeded(t), this.state !== k.STOPPED && (this.setInterval(to), this.state = k.IDLE, this.tick())) : (this.resetTransmuxer(), this.switchingTrack = null, this.bufferedTrack = t, this.clearInterval());
   }
   onManifestLoading() {
     super.onManifestLoading(), this.bufferFlushed = this.flushing = this.audioOnly = !1, this.resetItem(), this.trackId = -1;
@@ -13715,22 +13716,22 @@ class tm extends En {
     }
     const d = a.defaultAudioCodec || c.audioCodec || "mp4a.40.2";
     let u = this.transmuxer;
-    u || (u = this.transmuxer = new uc(this.hls, q.AUDIO, this._handleTransmuxComplete.bind(this), this._handleTransmuxerFlush.bind(this)));
+    u || (u = this.transmuxer = new dc(this.hls, W.AUDIO, this._handleTransmuxComplete.bind(this), this._handleTransmuxerFlush.bind(this)));
     const f = this.initPTS[i.cc], m = (t = i.initSegment) == null ? void 0 : t.data;
     if (f !== void 0) {
-      const g = s ? s.index : -1, v = g !== -1, T = new gn(i.level, i.sn, i.stats.chunkCount, n.byteLength, g, v, i.duration);
+      const p = s ? s.index : -1, v = p !== -1, T = new mn(i.level, i.sn, i.stats.chunkCount, n.byteLength, p, v, i.duration);
       u.push(n, m, d, "", i, s, h.totalduration, !1, T, f);
     } else {
       this.log(`Unknown video PTS for cc ${i.cc}, waiting for video PTS before demuxing audio frag ${i.sn} of [${h.startSN} ,${h.endSN}],track ${o}`);
       const {
-        cache: p
+        cache: g
       } = this.waitingData = this.waitingData || {
         frag: i,
         part: s,
-        cache: new zl(),
+        cache: new Yl(),
         complete: !1
       };
-      p.push(new Uint8Array(n)), this.state !== k.STOPPED && (this.state = k.WAITING_INIT_PTS);
+      g.push(new Uint8Array(n)), this.state !== k.STOPPED && (this.state = k.WAITING_INIT_PTS);
     }
   }
   _handleFragmentLoadComplete(e) {
@@ -13749,15 +13750,15 @@ class tm extends En {
     i && (this.mediaBuffer = i.buffer || null);
   }
   onFragLoading(e, t) {
-    !this.audioOnly && t.frag.type === q.MAIN && xe(t.frag) && (this.mainFragLoading = t, this.state === k.IDLE && this.tick());
+    !this.audioOnly && t.frag.type === W.MAIN && xe(t.frag) && (this.mainFragLoading = t, this.state === k.IDLE && this.tick());
   }
   onFragBuffered(e, t) {
     const {
       frag: i,
       part: s
     } = t;
-    if (i.type !== q.AUDIO) {
-      !this.audioOnly && i.type === q.MAIN && !i.elementaryStreams.video && !i.elementaryStreams.audiovideo && (this.audioOnly = !0, this.mainFragLoading = null);
+    if (i.type !== W.AUDIO) {
+      !this.audioOnly && i.type === W.MAIN && !i.elementaryStreams.video && !i.elementaryStreams.audiovideo && (this.audioOnly = !0, this.mainFragLoading = null);
       return;
     }
     if (this.fragContextChanged(i)) {
@@ -13772,7 +13773,7 @@ class tm extends En {
   }
   getFwdBufferInfo() {
     const e = this.getBufferOutput();
-    return super.getFwdBufferInfo(e, q.AUDIO);
+    return super.getFwdBufferInfo(e, W.AUDIO);
   }
   getBufferOutput() {
     return this.mediaBuffer ? this.mediaBuffer : this.media;
@@ -13794,40 +13795,40 @@ class tm extends En {
       return;
     }
     switch (t.details) {
-      case R.FRAG_GAP:
-      case R.FRAG_PARSING_ERROR:
-      case R.FRAG_DECRYPT_ERROR:
-      case R.FRAG_LOAD_ERROR:
-      case R.FRAG_LOAD_TIMEOUT:
-      case R.KEY_LOAD_ERROR:
-      case R.KEY_LOAD_TIMEOUT:
-        this.onFragmentOrKeyLoadError(q.AUDIO, t);
+      case L.FRAG_GAP:
+      case L.FRAG_PARSING_ERROR:
+      case L.FRAG_DECRYPT_ERROR:
+      case L.FRAG_LOAD_ERROR:
+      case L.FRAG_LOAD_TIMEOUT:
+      case L.KEY_LOAD_ERROR:
+      case L.KEY_LOAD_TIMEOUT:
+        this.onFragmentOrKeyLoadError(W.AUDIO, t);
         break;
-      case R.AUDIO_TRACK_LOAD_ERROR:
-      case R.AUDIO_TRACK_LOAD_TIMEOUT:
-      case R.LEVEL_PARSING_ERROR:
-        !t.levelRetry && this.state === k.WAITING_TRACK && ((i = t.context) == null ? void 0 : i.type) === oe.AUDIO_TRACK && (this.state = k.IDLE);
+      case L.AUDIO_TRACK_LOAD_ERROR:
+      case L.AUDIO_TRACK_LOAD_TIMEOUT:
+      case L.LEVEL_PARSING_ERROR:
+        !t.levelRetry && this.state === k.WAITING_TRACK && ((i = t.context) == null ? void 0 : i.type) === ce.AUDIO_TRACK && (this.state = k.IDLE);
         break;
-      case R.BUFFER_APPEND_NO_PROGRESS:
+      case L.BUFFER_APPEND_NO_PROGRESS:
         if (t.parent !== "audio")
           return;
         t.frag && (t.appendsWithoutProgress || 0) >= this.config.appendErrorMaxRetry && (this.warn(`Marking fragment ${t.frag.sn} of track ${t.frag.level} as a gap after ${t.appendsWithoutProgress} appends without buffered range growth, to prevent loop loading`), this.fragmentTracker.addAsGap(t.frag));
         break;
-      case R.MEDIA_SOURCE_REQUIRES_RESET:
-        this.onSourceBufferError(q.AUDIO, t);
+      case L.MEDIA_SOURCE_REQUIRES_RESET:
+        this.onSourceBufferError(W.AUDIO, t);
         break;
-      case R.BUFFER_ADD_CODEC_ERROR:
-      case R.BUFFER_APPEND_ERROR:
+      case L.BUFFER_ADD_CODEC_ERROR:
+      case L.BUFFER_APPEND_ERROR:
         if (t.parent !== "audio")
           return;
         this.reduceLengthAndFlushBuffer(t) || this.resetLoadingState();
         break;
-      case R.BUFFER_FULL_ERROR:
+      case L.BUFFER_FULL_ERROR:
         if (t.parent !== "audio")
           return;
         this.reduceLengthAndFlushBuffer(t) && (this.bufferedTrack = null, super.flushMainBuffer(0, Number.POSITIVE_INFINITY, "audio"));
         break;
-      case R.INTERNAL_EXCEPTION:
+      case L.INTERNAL_EXCEPTION:
         this.recoverWorkerError(t);
         break;
     }
@@ -13868,64 +13869,64 @@ class tm extends En {
       audio: u,
       text: f,
       id3: m,
-      initSegment: p
+      initSegment: g
     } = n;
     if (this.fragContextChanged(l) || !d) {
-      this.fragmentTracker.removeFragment(l), p != null && p.tracks && this.resetTransmuxer();
+      this.fragmentTracker.removeFragment(l), g != null && g.tracks && this.resetTransmuxer();
       return;
     }
     if (this.state = k.PARSING, u && this.switchingTrack && !this.switchingTrack.flushImmediate) {
       const {
-        config: g
-      } = this, v = g.nextAudioTrackBufferFlushForwardOffset, T = Math.max(this.getLoadPosition() + v, (c || l).start);
-      super.flushMainBuffer(T, Number.POSITIVE_INFINITY, q.AUDIO);
+        config: p
+      } = this, v = p.nextAudioTrackBufferFlushForwardOffset, T = Math.max(this.getLoadPosition() + v, (c || l).start);
+      super.flushMainBuffer(T, Number.POSITIVE_INFINITY, W.AUDIO);
     }
-    if (p != null && p.tracks) {
-      const g = l.initSegment || l;
-      if (this.unhandledEncryptionError(p, l))
+    if (g != null && g.tracks) {
+      const p = l.initSegment || l;
+      if (this.unhandledEncryptionError(g, l))
         return;
-      this._bufferInitSegment(h, p.tracks, g, a), s.trigger(y.FRAG_PARSING_INIT_SEGMENT, {
-        frag: g,
+      this._bufferInitSegment(h, g.tracks, p, a), s.trigger(y.FRAG_PARSING_INIT_SEGMENT, {
+        frag: p,
         id: i,
-        tracks: p.tracks
+        tracks: g.tracks
       });
     }
     if (u) {
       const {
-        startPTS: g,
+        startPTS: p,
         endPTS: v,
         startDTS: T,
         endDTS: E
       } = u;
       c && (c.elementaryStreams[ve.AUDIO] = {
-        startPTS: g,
+        startPTS: p,
         endPTS: v,
         startDTS: T,
         endDTS: E
-      }), l.setElementaryStreamInfo(ve.AUDIO, g, v, T, E), this.bufferFragmentData(u, l, c, a);
+      }), l.setElementaryStreamInfo(ve.AUDIO, p, v, T, E), this.bufferFragmentData(u, l, c, a);
     }
     if (m != null && (t = m.samples) != null && t.length) {
-      const g = ye({
+      const p = ye({
         id: i,
         frag: l,
         details: d
       }, m);
-      s.trigger(y.FRAG_PARSING_METADATA, g);
+      s.trigger(y.FRAG_PARSING_METADATA, p);
     }
     if (f) {
-      const g = ye({
+      const p = ye({
         id: i,
         frag: l,
         details: d
       }, f);
-      s.trigger(y.FRAG_PARSING_USERDATA, g);
+      s.trigger(y.FRAG_PARSING_USERDATA, p);
     }
   }
   _bufferInitSegment(e, t, i, s) {
     if (this.state !== k.PARSING || (t.video && delete t.video, t.audiovideo && delete t.audiovideo, !t.audio))
       return;
     const n = t.audio;
-    n.id = q.AUDIO;
+    n.id = W.AUDIO;
     const a = e.audioCodec;
     this.log(`Init audio buffer, container:${n.container}, codecs[level/parsed]=[${a}/${n.codec}]`), a?.split(",").length === 1 && (n.levelCodec = a), this.hls.trigger(y.BUFFER_CODECS, t);
     const o = n.initSegment;
@@ -13972,7 +13973,7 @@ class tm extends En {
         characteristics: n,
         audioCodec: a,
         channels: o
-      }, e, qt) || (Is(e.url, this.hls) ? (this.log("Switching audio track : flushing all audio"), super.flushMainBuffer(0, Number.POSITIVE_INFINITY, "audio"), this.bufferedTrack = null) : this.bufferedTrack = e);
+      }, e, Wt) || (Is(e.url, this.hls) ? (this.log("Switching audio track : flushing all audio"), super.flushMainBuffer(0, Number.POSITIVE_INFINITY, "audio"), this.bufferedTrack = null) : this.bufferedTrack = e);
     }
   }
   completeAudioSwitch(e) {
@@ -13988,7 +13989,7 @@ class tm extends En {
     return this.nextTrackId;
   }
 }
-class In extends Qe {
+class An extends Qe {
   constructor(e, t) {
     super(t, e.logger), this.hls = void 0, this.canLoad = !1, this.timer = -1, this.loadingSync = !1, this.hls = e;
   }
@@ -14028,8 +14029,8 @@ class In extends Qe {
           const h = Math.min(t.age - t.partTarget, t.targetduration);
           l >= 0 && h > t.partTarget && (l += 1);
         }
-        const c = i && ua(i);
-        return new fa(o, l >= 0 ? l : void 0, c);
+        const c = i && da(i);
+        return new ua(o, l >= 0 ? l : void 0, c);
       }
     }
   }
@@ -14073,44 +14074,44 @@ class In extends Qe {
         const b = new Error(`${u} playlist ${d.id} hit max allowed unchanged reloads.`);
         this.warn(b);
         const {
-          networkDetails: A,
-          context: x
+          networkDetails: x,
+          context: A
         } = t;
         this.hls.trigger(y.ERROR, {
           type: Y.NETWORK_ERROR,
-          details: R.PLAYLIST_UNCHANGED_ERROR,
+          details: L.PLAYLIST_UNCHANGED_ERROR,
           fatal: !1,
           url: s.url,
           error: b,
           reason: b.message,
           level: t.level,
           parent: u,
-          context: x,
-          networkDetails: A,
+          context: A,
+          networkDetails: x,
           stats: n
         });
         return;
       }
       if (i) {
-        ju(i, s, this);
+        zu(i, s, this);
         const b = s.playlistParsingError;
         if (b) {
           this.warn(b);
-          const A = this.hls;
-          if (!A.config.ignorePlaylistParsingErrors) {
+          const x = this.hls;
+          if (!x.config.ignorePlaylistParsingErrors) {
             const {
-              networkDetails: x
+              networkDetails: A
             } = t;
-            A.trigger(y.ERROR, {
+            x.trigger(y.ERROR, {
               type: Y.NETWORK_ERROR,
-              details: R.LEVEL_PARSING_ERROR,
+              details: L.LEVEL_PARSING_ERROR,
               fatal: !1,
               url: s.url,
               error: b,
               reason: b.message,
               level: t.level,
               parent: u,
-              networkDetails: x,
+              networkDetails: A,
               stats: n
             });
             return;
@@ -14119,15 +14120,15 @@ class In extends Qe {
         }
       }
       s.requestScheduled === -1 && (s.requestScheduled = n.loading.start);
-      const f = this.hls.mainForwardBufferInfo, m = f ? f.end - f.len : 0, p = (s.edge - m) * 1e3, g = Kl(s, p);
-      s.requestScheduled + g < o ? s.requestScheduled = o : s.requestScheduled <= o && (s.requestScheduled += g);
+      const f = this.hls.mainForwardBufferInfo, m = f ? f.end - f.len : 0, g = (s.edge - m) * 1e3, p = Vl(s, g);
+      s.requestScheduled + p < o ? s.requestScheduled = o : s.requestScheduled <= o && (s.requestScheduled += p);
       const v = t.deliveryDirectives;
       if (this.log(`live playlist ${e} ${s.advanced ? `REFRESHED ${s.lastPartSn} - ${s.lastPartIndex}` : s.updated ? "UPDATED" : `MISSED (received ${s.lastPartSn} - ${s.lastPartIndex}${v ? ` | requested ${v.msn} - ${v.part}` : ""})`}`), !this.canLoad || !s.live)
         return;
       let T, E, S;
       if (s.canBlockReload && s.advanced) {
-        const b = this.hls.config.lowLatencyMode, A = s.lastPartSn, x = s.endSN, w = s.lastPartIndex, L = w !== -1, I = A === x;
-        L ? I ? (E = x + 1, S = b ? 0 : w) : (E = A, S = b ? w + 1 : s.maxPartIndex) : E = x + 1;
+        const b = this.hls.config.lowLatencyMode, x = s.lastPartSn, A = s.endSN, R = s.lastPartIndex, w = R !== -1, I = x === A;
+        w ? I ? (E = A + 1, S = b ? 0 : R) : (E = x, S = b ? R + 1 : s.maxPartIndex) : E = A + 1;
         const _ = s.age, D = _ + s.ageHeader;
         let $ = Math.min(D - s.partTarget, s.targetduration * 1.5);
         if ($ > 0) {
@@ -14150,7 +14151,7 @@ class In extends Qe {
           return;
         }
       } else (s.canBlockReload || s.canSkipUntil) && (T = this.getDeliveryDirectives(s, t.deliveryDirectives, E, S));
-      T && E !== void 0 && s.canBlockReload && (s.requestScheduled = n.loading.first + Math.max(g - l * 2, g / 2)), this.scheduleLoading(d, T, s);
+      T && E !== void 0 && s.canBlockReload && (s.requestScheduled = n.loading.first + Math.max(p - l * 2, p / 2)), this.scheduleLoading(d, T, s);
     } else
       this.clearTimer();
   }
@@ -14169,8 +14170,8 @@ class In extends Qe {
     this.log(`reload live playlist ${e.name || e.bitrate + "bps"} in ${Math.round(o)} ms`), this.clearTimer(), this.timer = self.setTimeout(() => this.loadingPlaylist(e, t), o);
   }
   getDeliveryDirectives(e, t, i, s) {
-    let n = ua(e);
-    return t != null && t.skip && e.deltaUpdateFailed && (i = t.msn, s = t.part, n = ds.No), new fa(i, s, n);
+    let n = da(e);
+    return t != null && t.skip && e.deltaUpdateFailed && (i = t.msn, s = t.part, n = ds.No), new ua(i, s, n);
   }
   checkRetry(e) {
     const t = e.details, i = Ss(e), s = e.errorAction, {
@@ -14190,7 +14191,7 @@ class In extends Qe {
         if (this.clearTimer(), d)
           this.log("Waiting for connection (offline)"), e.reason = "offline", this.timer = self.setTimeout(() => this.checkOfflineStatus(), 1e3);
         else {
-          const u = ln(o, a);
+          const u = on(o, a);
           this.warn(`Retrying playlist loading ${a + 1}/${o.maxNumRetry} after "${t}" in ${u}ms`), this.timer = self.setTimeout(() => this.loadPlaylist(), u);
         }
       }
@@ -14202,7 +14203,7 @@ class In extends Qe {
     this.clearTimer(), _i(0) ? this.timer = self.setTimeout(() => this.checkOfflineStatus(), 1e3) : (this.log("Connection restored (online)"), this.loadPlaylist());
   }
 }
-function fc(r, e) {
+function uc(r, e) {
   if (r.length !== e.length)
     return !1;
   for (let t = 0; t < r.length; t++)
@@ -14214,7 +14215,7 @@ function Ni(r, e, t) {
   const i = r["STABLE-RENDITION-ID"];
   return i && !t ? i === e["STABLE-RENDITION-ID"] : !(t || ["LANGUAGE", "NAME", "CHARACTERISTICS", "AUTOSELECT", "DEFAULT", "FORCED", "ASSOC-LANGUAGE"]).some((s) => r[s] !== e[s]);
 }
-class im extends In {
+class rm extends An {
   constructor(e) {
     super(e, "audio-track-controller"), this.tracks = [], this.groupIds = null, this.tracksInGroup = [], this.trackId = -1, this.currentTrack = null, this.selectDefaultTrack = !0, this.registerListeners();
   }
@@ -14276,7 +14277,7 @@ class im extends In {
       this.tracksInGroup = o;
       const l = this.hls.config.audioPreference;
       if (!n && l) {
-        const u = ft(l, o, qt);
+        const u = ft(l, o, Wt);
         if (u > -1)
           n = o[u];
         else {
@@ -14298,7 +14299,7 @@ class im extends In {
         const u = new Error(`No audio track selected for current audio group-ID(s): ${(a = this.groupIds) == null ? void 0 : a.join(",")} track count: ${o.length}`);
         this.warn(u.message), this.hls.trigger(y.ERROR, {
           type: Y.MEDIA_ERROR,
-          details: R.AUDIO_TRACK_LOAD_ERROR,
+          details: L.AUDIO_TRACK_LOAD_ERROR,
           fatal: !0,
           error: u
         });
@@ -14306,7 +14307,7 @@ class im extends In {
     }
   }
   onError(e, t) {
-    t.fatal || !t.context || t.context.type === oe.AUDIO_TRACK && t.context.id === this.trackId && Oi(t.context.groupId, this.groupIds) && this.checkRetry(t);
+    t.fatal || !t.context || t.context.type === ce.AUDIO_TRACK && t.context.id === this.trackId && Oi(t.context.groupId, this.groupIds) && this.checkRetry(t);
   }
   get allAudioTracks() {
     return this.tracks;
@@ -14332,16 +14333,16 @@ class im extends In {
       const i = this.allAudioTracks;
       if (this.selectDefaultTrack = !1, i.length) {
         const s = this.currentTrack;
-        if (s && jt(e, s, qt))
+        if (s && jt(e, s, Wt))
           return s;
-        const n = ft(e, this.tracksInGroup, qt);
+        const n = ft(e, this.tracksInGroup, Wt);
         if (n > -1) {
           const a = this.tracksInGroup[n];
           return this.setAudioTrack(n, "flushImmediate" in e && e.flushImmediate), a;
         } else if (s) {
           let a = t.loadLevel;
           a === -1 && (a = t.firstAutoLevel);
-          const o = hu(e, t.levels, i, a, qt);
+          const o = uu(e, t.levels, i, a, Wt);
           if (o === -1)
             return null;
           t.nextLoadLevel = o;
@@ -14374,7 +14375,7 @@ class im extends In {
     const t = this.tracksInGroup;
     for (let i = 0; i < t.length; i++) {
       const s = t[i];
-      if (!(this.selectDefaultTrack && !s.default) && (!e || jt(e, s, qt)))
+      if (!(this.selectDefaultTrack && !s.default) && (!e || jt(e, s, Wt)))
         return i;
     }
     if (e) {
@@ -14395,7 +14396,7 @@ class im extends In {
           characteristics: a,
           audioCodec: o,
           channels: l
-        }, h, qt))
+        }, h, Wt))
           return c;
       }
       for (let c = 0; c < t.length; c++) {
@@ -14428,7 +14429,7 @@ class im extends In {
     });
   }
 }
-class Rn {
+class In {
   constructor(e) {
     this.hls = null, this.autoLevelCapping = void 0, this.media = void 0, this.restrictedLevels = void 0, this.timer = void 0, this.observer = void 0, this.clientRect = void 0, this.streamController = void 0, this.hls = e, this.autoLevelCapping = Number.POSITIVE_INFINITY, this.media = null, this.restrictedLevels = [], this.clientRect = null, this.registerListeners();
   }
@@ -14508,7 +14509,7 @@ class Rn {
     if (!t.length)
       return -1;
     const i = t.filter((s, n) => this.isLevelAllowed(s) && n <= e);
-    return this.observer || (this.clientRect = null), Rn.getMaxLevelByMediaSize(i, this.mediaWidth, this.mediaHeight);
+    return this.observer || (this.clientRect = null), In.getMaxLevelByMediaSize(i, this.mediaWidth, this.mediaHeight);
   }
   observe() {
     const e = self.ResizeObserver;
@@ -14578,7 +14579,7 @@ class Rn {
     return n;
   }
 }
-var We = class Nr {
+var qe = class Nr {
   /**
   * Creates a new structured field item.
   *
@@ -14589,167 +14590,167 @@ var We = class Nr {
     Array.isArray(e) && (e = e.map((i) => i instanceof Nr ? i : new Nr(i))), this.value = e, this.params = t;
   }
 };
-const sm = "Dict";
-function rm(r) {
+const nm = "Dict";
+function am(r) {
   return Array.isArray(r) ? JSON.stringify(r) : r instanceof Map ? "Map{}" : r instanceof Set ? "Set{}" : typeof r == "object" ? JSON.stringify(r) : String(r);
 }
-function nm(r, e, t, i) {
-  return new Error(`failed to ${r} "${rm(e)}" as ${t}`, {
+function om(r, e, t, i) {
+  return new Error(`failed to ${r} "${am(e)}" as ${t}`, {
     cause: i
   });
 }
-const so = "Bare Item", am = "Boolean", om = "Byte Sequence", lm = "Decimal", cm = "Integer";
-function hm(r) {
+const io = "Bare Item", lm = "Boolean", cm = "Byte Sequence", hm = "Decimal", dm = "Integer";
+function um(r) {
   return r < -999999999999999 || 999999999999999 < r;
 }
-const dm = "String", um = /[\x00-\x1f\x7f]+/;
-var mc = class {
+const fm = "String", mm = /[\x00-\x1f\x7f]+/;
+var fc = class {
   constructor(r) {
     this.description = r;
   }
 };
-const fm = "Token", mm = "Key";
+const gm = "Token", pm = "Key";
 function gt(r, e, t) {
-  return nm("serialize", r, e, t);
-}
-function gm(r) {
-  if (typeof r != "boolean") throw gt(r, am);
-  return r ? "?1" : "?0";
-}
-function pm(r) {
-  if (ArrayBuffer.isView(r) === !1) throw gt(r, om);
-  return `:${id(r)}:`;
-}
-function gc(r) {
-  if (hm(r)) throw gt(r, cm);
-  return r.toString();
+  return om("serialize", r, e, t);
 }
 function ym(r) {
-  return `@${gc(r.getTime() / 1e3)}`;
+  if (typeof r != "boolean") throw gt(r, lm);
+  return r ? "?1" : "?0";
 }
 function vm(r) {
-  const e = tl(r, 3);
-  if (Math.floor(Math.abs(e)).toString().length > 12) throw gt(r, lm);
+  if (ArrayBuffer.isView(r) === !1) throw gt(r, cm);
+  return `:${rd(r)}:`;
+}
+function mc(r) {
+  if (um(r)) throw gt(r, dm);
+  return r.toString();
+}
+function Em(r) {
+  return `@${mc(r.getTime() / 1e3)}`;
+}
+function Tm(r) {
+  const e = el(r, 3);
+  if (Math.floor(Math.abs(e)).toString().length > 12) throw gt(r, hm);
   const t = e.toString();
   return t.includes(".") ? t : `${t}.0`;
 }
-function Em(r) {
-  if (um.test(r)) throw gt(r, dm);
+function Sm(r) {
+  if (mm.test(r)) throw gt(r, fm);
   return `"${r.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
 }
-function Tm(r) {
+function bm(r) {
   return r.description || r.toString().slice(7, -1);
 }
-function ro(r) {
-  const e = Tm(r);
-  if (/^([a-zA-Z*])([!#$%&'*+\-.^_`|~\w:/]*)$/.test(e) === !1) throw gt(e, fm);
+function so(r) {
+  const e = bm(r);
+  if (/^([a-zA-Z*])([!#$%&'*+\-.^_`|~\w:/]*)$/.test(e) === !1) throw gt(e, gm);
   return e;
 }
 function Ur(r) {
   switch (typeof r) {
     case "number":
-      if (!U(r)) throw gt(r, so);
-      return Number.isInteger(r) ? gc(r) : vm(r);
+      if (!U(r)) throw gt(r, io);
+      return Number.isInteger(r) ? mc(r) : Tm(r);
     case "string":
-      return Em(r);
+      return Sm(r);
     case "symbol":
-      return ro(r);
+      return so(r);
     case "boolean":
-      return gm(r);
+      return ym(r);
     case "object":
-      if (r instanceof Date) return ym(r);
-      if (r instanceof Uint8Array) return pm(r);
-      if (r instanceof mc) return ro(r);
+      if (r instanceof Date) return Em(r);
+      if (r instanceof Uint8Array) return vm(r);
+      if (r instanceof fc) return so(r);
     default:
-      throw gt(r, so);
+      throw gt(r, io);
   }
 }
 function Br(r) {
-  if (/^[a-z*][a-z0-9\-_.*]*$/.test(r) === !1) throw gt(r, mm);
+  if (/^[a-z*][a-z0-9\-_.*]*$/.test(r) === !1) throw gt(r, pm);
   return r;
 }
-function wn(r) {
+function Rn(r) {
   return r == null ? "" : Object.entries(r).map(([e, t]) => t === !0 ? `;${Br(e)}` : `;${Br(e)}=${Ur(t)}`).join("");
 }
-function pc(r) {
-  return r instanceof We ? `${Ur(r.value)}${wn(r.params)}` : Ur(r);
+function gc(r) {
+  return r instanceof qe ? `${Ur(r.value)}${Rn(r.params)}` : Ur(r);
 }
-function Sm(r) {
-  return `(${r.value.map(pc).join(" ")})${wn(r.params)}`;
+function xm(r) {
+  return `(${r.value.map(gc).join(" ")})${Rn(r.params)}`;
 }
-function bm(r, e = {
+function Am(r, e = {
   whitespace: !0
 }) {
-  if (typeof r != "object" || r == null) throw gt(r, sm);
+  if (typeof r != "object" || r == null) throw gt(r, nm);
   const t = r instanceof Map ? r.entries() : Object.entries(r), i = e != null && e.whitespace ? " " : "";
   return Array.from(t).map(([s, n]) => {
-    n instanceof We || (n = new We(n));
+    n instanceof qe || (n = new qe(n));
     let a = Br(s);
-    return n.value === !0 ? a += wn(n.params) : (a += "=", Array.isArray(n.value) ? a += Sm(n) : a += pc(n)), a;
+    return n.value === !0 ? a += Rn(n.params) : (a += "=", Array.isArray(n.value) ? a += xm(n) : a += gc(n)), a;
   }).join(`,${i}`);
 }
-function yc(r, e) {
-  return bm(r, e);
+function pc(r, e) {
+  return Am(r, e);
 }
-const xm = ["url"], Am = ["version", "eventTargets", "sid", "transmissionMode"], Im = ["customData", "headers"], no = (r) => r instanceof We ? new We(Math.round(r.value), r.params) : Math.round(r), cr = (r) => Array.isArray(r) ? r.map(no) : no(r), Gr = (r, e) => Array.isArray(r) ? r.map((t) => Gr(t, e)) : r instanceof We && typeof r.value == "string" ? new We(Gr(r.value, e), r.params) : (e.baseUrl && (r = ad(r, nd(e.baseUrl))), e.version === 1 ? encodeURIComponent(r) : r), ao = (r) => r instanceof We ? new We(Math.round(r.value / 100) * 100, r.params) : Math.round(r / 100) * 100, Zi = (r) => Array.isArray(r) ? r.map(ao) : ao(r), Rm = (r, e) => {
+const Im = ["url"], Rm = ["version", "eventTargets", "sid", "transmissionMode"], wm = ["customData", "headers"], ro = (r) => r instanceof qe ? new qe(Math.round(r.value), r.params) : Math.round(r), cr = (r) => Array.isArray(r) ? r.map(ro) : ro(r), Gr = (r, e) => Array.isArray(r) ? r.map((t) => Gr(t, e)) : r instanceof qe && typeof r.value == "string" ? new qe(Gr(r.value, e), r.params) : (e.baseUrl && (r = ld(r, od(e.baseUrl))), e.version === 1 ? encodeURIComponent(r) : r), no = (r) => r instanceof qe ? new qe(Math.round(r.value / 100) * 100, r.params) : Math.round(r / 100) * 100, Zi = (r) => Array.isArray(r) ? r.map(no) : no(r), Lm = (r, e) => {
   let t = r;
-  return e.version >= 2 && (r instanceof We && typeof r.value == "string" ? t = new We([r]) : typeof r == "string" && (t = [r])), Gr(t, e);
-}, wm = {
+  return e.version >= 2 && (r instanceof qe && typeof r.value == "string" ? t = new qe([r]) : typeof r == "string" && (t = [r])), Gr(t, e);
+}, _m = {
   br: cr,
   d: cr,
   bl: Zi,
   dl: Zi,
   mtp: Zi,
-  nor: Rm,
+  nor: Lm,
   rtp: Zi,
   tb: cr
-}, Ui = 2, vc = "bc", Lm = "ps", Ec = "pr", _m = "e", oo = "t", km = "c", Tc = "b", Ln = "rr", Sc = "ce", Ji = {
-  BITRATE_CHANGE: vc,
-  ERROR: _m,
-  RESPONSE_RECEIVED: Ln,
-  CUSTOM_EVENT: Sc
-}, bc = /* @__PURE__ */ new Map([[Lm, "sta"], [Ec, "pr"], [km, "cid"], [Tc, "bg"], [vc, "br"]]), _n = "event", kn = "request", xc = ["cen", "e", "h", "ts"], Ac = ["ab", "bg", "bl", "br", "bs", "bsa", "bsd", "bsda", "cdn", "cid", "cs", "d", "dfa", "dl", "ec", "lab", "lb", "ltc", "msd", "mtp", "nor", "nr", "ot", "pb", "pr", "pt", "rtp", "sf", "sid", "sn", "st", "sta", "su", "tab", "tb", "tbl", "tpb", "v"], Dm = /^[a-zA-Z0-9-.]+-[a-zA-Z0-9-.]+$/;
-function Dn(r) {
-  return Dm.test(r);
-}
-const Cm = new Set(Ac);
-function Ic(r) {
-  return Cm.has(r) || Dn(r);
-}
-const Rc = ["cmsdd", "cmsds", "rc", "smrt", "ttfb", "ttfbb", "ttlb", "url"], Pm = new Set(Rc);
-function wc(r) {
-  return Pm.has(r);
+}, Ui = 2, yc = "bc", km = "ps", vc = "pr", Dm = "e", ao = "t", Cm = "c", Ec = "b", wn = "rr", Tc = "ce", Ji = {
+  BITRATE_CHANGE: yc,
+  ERROR: Dm,
+  RESPONSE_RECEIVED: wn,
+  CUSTOM_EVENT: Tc
+}, Sc = /* @__PURE__ */ new Map([[km, "sta"], [vc, "pr"], [Cm, "cid"], [Ec, "bg"], [yc, "br"]]), Ln = "event", _n = "request", bc = ["cen", "e", "h", "ts"], xc = ["ab", "bg", "bl", "br", "bs", "bsa", "bsd", "bsda", "cdn", "cid", "cs", "d", "dfa", "dl", "ec", "lab", "lb", "ltc", "msd", "mtp", "nor", "nr", "ot", "pb", "pr", "pt", "rtp", "sf", "sid", "sn", "st", "sta", "su", "tab", "tb", "tbl", "tpb", "v"], Pm = /^[a-zA-Z0-9-.]+-[a-zA-Z0-9-.]+$/;
+function kn(r) {
+  return Pm.test(r);
 }
 const Mm = new Set(xc);
-function Om(r) {
-  return Ic(r) || wc(r) || Mm.has(r);
+function Ac(r) {
+  return Mm.has(r) || kn(r);
 }
-const $m = /* @__PURE__ */ new Set(["ab", "bl", "br", "bsa", "bsd", "bsda", "lab", "lb", "mtp", "pb", "tab", "tb", "tbl", "tpb"]), qs = ["bl", "br", "bs", "cid", "d", "dl", "mtp", "nor", "nrr", "ot", "pr", "rtp", "sf", "sid", "st", "su", "tb", "v"], Fm = new Set(qs);
-function Nm(r) {
-  return Fm.has(r) || Dn(r);
+const Ic = ["cmsdd", "cmsds", "rc", "smrt", "ttfb", "ttfbb", "ttlb", "url"], Om = new Set(Ic);
+function Rc(r) {
+  return Om.has(r);
 }
-const Um = /* @__PURE__ */ new Set(["ot", "sf", "st", "e", "sta"]);
+const $m = new Set(bc);
+function Fm(r) {
+  return Ac(r) || Rc(r) || $m.has(r);
+}
+const Nm = /* @__PURE__ */ new Set(["ab", "bl", "br", "bsa", "bsd", "bsda", "lab", "lb", "mtp", "pb", "tab", "tb", "tbl", "tpb"]), Ws = ["bl", "br", "bs", "cid", "d", "dl", "mtp", "nor", "nrr", "ot", "pr", "rtp", "sf", "sid", "st", "su", "tb", "v"], Um = new Set(Ws);
 function Bm(r) {
-  return Um.has(r);
+  return Um.has(r) || kn(r);
 }
-function Gm(r) {
+const Gm = /* @__PURE__ */ new Set(["ot", "sf", "st", "e", "sta"]);
+function Hm(r) {
+  return Gm.has(r);
+}
+function Vm(r) {
   return typeof r == "number" ? U(r) : r != null && r !== "" && r !== !1;
 }
-const Hm = {
-  [_n]: Om,
-  [kn]: Ic
+const Km = {
+  [Ln]: Fm,
+  [_n]: Ac
 };
-function Lc(r, e) {
+function wc(r, e) {
   if (Array.isArray(r)) {
     let t;
     return e && (t = r.find((i) => {
       var s;
       return ((s = i.params) == null ? void 0 : s.ot) === e;
-    })), t || (t = r[0]), Lc(t);
+    })), t || (t = r[0]), wc(t);
   }
-  return r instanceof We ? r.value : r;
+  return r instanceof qe ? r.value : r;
 }
-function Vm(r) {
+function Wm(r) {
   const e = {};
   for (const [i, s] of Object.entries(r)) {
     if (s == null) {
@@ -14758,27 +14759,27 @@ function Vm(r) {
     }
     if (i === "nor") {
       const n = (Array.isArray(s) ? s : [s])[0];
-      if (n instanceof We) {
+      if (n instanceof qe) {
         var t;
         e.nor = n.value, (t = n.params) != null && t.r && (e.nrr = n.params.r);
       } else e.nor = n;
-    } else $m.has(i) ? e[i] = Lc(s, r.ot) : e[i] = s;
+    } else Nm.has(i) ? e[i] = wc(s, r.ot) : e[i] = s;
   }
   return e;
 }
-function _c(r, e = {}) {
+function Lc(r, e = {}) {
   const t = {};
   if (r == null || typeof r != "object") return t;
-  const i = e.version || r.v || Ui, s = e.reportingMode || kn, n = i === 1 ? Vm(r) : r, a = i === 1 ? Nm : Hm[s];
+  const i = e.version || r.v || Ui, s = e.reportingMode || _n, n = i === 1 ? Wm(r) : r, a = i === 1 ? Bm : Km[s];
   let o = Object.keys(n).filter(a);
-  n.e && n.e !== Ln && (o = o.filter((f) => !wc(f)));
+  n.e && n.e !== wn && (o = o.filter((f) => !Rc(f)));
   const l = e.filter;
   typeof l == "function" && (o = o.filter(l));
-  const c = s === _n;
+  const c = s === Ln;
   if (c) {
     const f = n.e;
-    !o.includes("e") && f != null && o.push("e"), o.includes("ts") || o.push("ts"), !o.includes("cen") && n.cen != null && f === Sc && o.push("cen");
-    const m = f ? bc.get(f) : void 0;
+    !o.includes("e") && f != null && o.push("e"), o.includes("ts") || o.push("ts"), !o.includes("cen") && n.cen != null && f === Tc && o.push("cen");
+    const m = f ? Sc.get(f) : void 0;
     m && n[m] != null && !o.includes(m) && o.push(m);
   }
   if (o.length === 0) return t;
@@ -14792,21 +14793,21 @@ function _c(r, e = {}) {
   for (const f of o) {
     var d, u;
     let m = n[f];
-    const p = (d = (u = e.formatters) == null ? void 0 : u[f]) != null ? d : wm[f];
-    if (typeof p == "function" && (m = p(m, h)), f === "v") {
+    const g = (d = (u = e.formatters) == null ? void 0 : u[f]) != null ? d : _m[f];
+    if (typeof g == "function" && (m = g(m, h)), f === "v") {
       if (i === 1) continue;
       m = i;
     }
-    if (f === "pr" && m === 1 && !(c && n.e === Ec)) continue;
+    if (f === "pr" && m === 1 && !(c && n.e === vc)) continue;
     c && f === "ts" && !U(m) && (m = Date.now());
-    const g = c && m === !1 && f === "bg" && n.e === Tc;
-    !Gm(m) && !g || (Bm(f) && typeof m == "string" && (m = new mc(m)), t[f] = m);
+    const p = c && m === !1 && f === "bg" && n.e === Ec;
+    !Vm(m) && !p || (Hm(f) && typeof m == "string" && (m = new fc(m)), t[f] = m);
   }
   return t;
 }
-const vt = "CMCD-Object", qe = "CMCD-Request", Jt = "CMCD-Session", Ze = "CMCD-Status", Km = {
-  REQUEST: qe
-}, qm = {
+const vt = "CMCD-Object", We = "CMCD-Request", Jt = "CMCD-Session", Ze = "CMCD-Status", qm = {
+  REQUEST: We
+}, jm = {
   ab: vt,
   br: vt,
   d: vt,
@@ -14816,19 +14817,19 @@ const vt = "CMCD-Object", qe = "CMCD-Request", Jt = "CMCD-Session", Ze = "CMCD-S
   tab: vt,
   tb: vt,
   tpb: vt,
-  bl: qe,
-  cs: qe,
-  dfa: qe,
-  dl: qe,
-  ltc: qe,
-  mtp: qe,
-  nor: qe,
-  nrr: qe,
-  pb: qe,
-  sn: qe,
-  sta: qe,
-  su: qe,
-  tbl: qe,
+  bl: We,
+  cs: We,
+  dfa: We,
+  dl: We,
+  ltc: We,
+  mtp: We,
+  nor: We,
+  nrr: We,
+  pb: We,
+  sn: We,
+  sta: We,
+  su: We,
+  tbl: We,
   cid: Jt,
   msd: Jt,
   sf: Jt,
@@ -14847,43 +14848,43 @@ const vt = "CMCD-Object", qe = "CMCD-Request", Jt = "CMCD-Session", Ze = "CMCD-S
   pt: Ze,
   rtp: Ze
 };
-function Wm(r) {
+function Ym(r) {
   return Object.keys(r).reduce((e, t) => {
     var i;
     return (i = r[t]) == null || i.forEach((s) => e[s] = t), e;
   }, {});
 }
-function jm(r, e) {
+function zm(r, e) {
   const t = {};
   if (!r) return t;
-  const i = Object.keys(r), s = e ? Wm(e) : {};
+  const i = Object.keys(r), s = e ? Ym(e) : {};
   for (const a of i) {
     var n;
-    const o = qm[a] || s[a] || Km.REQUEST, l = (n = t[o]) != null ? n : t[o] = {};
+    const o = jm[a] || s[a] || qm.REQUEST, l = (n = t[o]) != null ? n : t[o] = {};
     l[a] = r[a];
   }
   return t;
 }
-function Ym(r, e) {
-  const t = {}, i = jm(r, e);
+function Qm(r, e) {
+  const t = {}, i = zm(r, e);
   for (const [s, n] of Object.entries(i)) {
-    const a = yc(n, {
+    const a = pc(n, {
       whitespace: !1
     });
     a && (t[s] = a);
   }
   return t;
 }
-const lo = "CMCD";
-function kc(r) {
-  return yc(r, {
+const oo = "CMCD";
+function _c(r) {
+  return pc(r, {
     whitespace: !1
   });
 }
-function zm(r, e = {}) {
-  return r ? kc(_c(r, e)) : "";
+function Xm(r, e = {}) {
+  return r ? _c(Lc(r, e)) : "";
 }
-const Qm = 30, Hr = [...qs, ...Ac, ...Rc, ...xc].filter((r, e, t) => t.indexOf(r) === e), Xm = "application/cmcd", Zm = 1, Pe = {
+const Zm = 30, Hr = [...Ws, ...xc, ...Ic, ...bc].filter((r, e, t) => t.indexOf(r) === e), Jm = "application/cmcd", eg = 1, Pe = {
   MANIFEST: "m",
   AUDIO: "a",
   VIDEO: "v",
@@ -14902,8 +14903,8 @@ const Qm = 30, Hr = [...qs, ...Ac, ...Rc, ...xc].filter((r, e, t) => t.indexOf(r
   ENDED: "e",
   FATAL_ERROR: "f",
   PRELOADING: "d"
-}, Cn = "query", Dc = "headers";
-function co(r, e, t) {
+}, Dn = "query", kc = "headers";
+function lo(r, e, t) {
   var i;
   const s = new Set((i = e.enabledKeys) != null ? i : []);
   return {
@@ -14913,7 +14914,7 @@ function co(r, e, t) {
     baseUrl: t
   };
 }
-function Jm(r, e) {
+function tg(r, e) {
   if (r === e) return !0;
   if (r.length !== e.length) return !1;
   for (let t = 0; t < r.length; t++) {
@@ -14925,30 +14926,30 @@ function Jm(r, e) {
   }
   return !0;
 }
-const eg = Object.is, tg = (r) => r, Cc = Array.from(bc, ([r, e]) => e === "br" ? {
+const ig = Object.is, sg = (r) => r, Dc = Array.from(Sc, ([r, e]) => e === "br" ? {
   event: r,
   field: e,
-  equal: (t, i) => t === void 0 || i === void 0 ? t === i : Jm(t, i),
+  equal: (t, i) => t === void 0 || i === void 0 ? t === i : tg(t, i),
   snapshot: (t) => t.slice()
 } : {
   event: r,
   field: e,
-  equal: eg,
-  snapshot: tg
-}), ig = new Map(Cc.map((r) => [r.event, r]));
-function sg(r) {
+  equal: ig,
+  snapshot: sg
+}), rg = new Map(Dc.map((r) => [r.event, r]));
+function ng(r) {
   const {
     url: e
-  } = r, t = Hs(r, xm);
+  } = r, t = Hs(r, Im);
   return fetch(e, t);
 }
-function rg(r) {
+function ag(r) {
   const {
     version: e = Ui,
     eventTargets: t = [],
-    sid: i = il(),
-    transmissionMode: s = Cn
-  } = r, n = Hs(r, Am);
+    sid: i = tl(),
+    transmissionMode: s = Dn
+  } = r, n = Hs(r, Rm);
   return j(j({}, n), {}, {
     version: e,
     transmissionMode: s,
@@ -14960,13 +14961,13 @@ function rg(r) {
         enabledKeys: ((c = o.enabledKeys) == null ? void 0 : c.slice()) || [],
         url: o.url,
         events: o.events.slice(),
-        interval: (h = o.interval) != null ? h : Qm,
+        interval: (h = o.interval) != null ? h : Zm,
         batchSize: o.batchSize || 1
       }), a;
     }, [])
   });
 }
-var ng = class {
+var og = class {
   /**
   * Creates a new CMCD reporter.
   *
@@ -14975,12 +14976,12 @@ var ng = class {
   *                    The default is a simple wrapper around the
   *                    native `fetch` API.
   */
-  constructor(r, e = sg) {
+  constructor(r, e = ng) {
     var t;
     this.timeOrigin = performance.timeOrigin || ((t = performance.timing) == null ? void 0 : t.fetchStart) || Date.now() - performance.now(), this.data = {}, this.msd = NaN, this.eventTargets = /* @__PURE__ */ new Map(), this.lastEmitted = {}, this.requestTarget = {
       sn: 0,
       msdSent: !1
-    }, this.config = rg(r), this.data = {
+    }, this.config = ag(r), this.data = {
       cid: this.config.cid,
       sid: this.config.sid,
       v: this.config.version
@@ -15001,9 +15002,9 @@ var ng = class {
   */
   start() {
     this.eventTargets.forEach((r, e) => {
-      if (this.disarmInterval(r), e.interval === 0 || !e.events.includes(oo)) return;
+      if (this.disarmInterval(r), e.interval === 0 || !e.events.includes(ao)) return;
       const t = () => {
-        this.recordTargetEvent(r, e, oo), this.processEventTargets();
+        this.recordTargetEvent(r, e, ao), this.processEventTargets();
       };
       r.intervalId = setInterval(t, e.interval * 1e3), t();
     });
@@ -15050,7 +15051,7 @@ var ng = class {
     r.sid && r.sid !== this.data.sid && this.resetSession(), r.msd && !isNaN(r.msd) && (this.msd = r.msd), this.data = j(j(j({}, this.data), r), {}, {
       msd: void 0
     });
-    for (const e of Cc) e.field in r && !e.equal(this.data[e.field], this.lastEmitted[e.field]) && this.recordEvent(e.event);
+    for (const e of Dc) e.field in r && !e.equal(this.data[e.field], this.lastEmitted[e.field]) && this.recordEvent(e.event);
   }
   /**
   * Records an event. Called by the player when an event occurs.
@@ -15078,7 +15079,7 @@ var ng = class {
   *               into the reporter's data store.
   */
   recordEvent(r, e = {}) {
-    const t = ig.get(r);
+    const t = rg.get(r);
     if (t) {
       const i = t.field, s = e[i];
       s !== void 0 && ye(this.data, {
@@ -15140,14 +15141,14 @@ var ng = class {
     } = r, a = (t = e.url) != null ? t : n?.url;
     if (!a) return;
     const o = new URL(a);
-    o.searchParams.delete(lo);
+    o.searchParams.delete(oo);
     const l = {
       url: o.toString(),
       rc: r.status
     }, c = r.resourceTiming;
     c && (c.startTime != null && (l.ts = Math.round(this.timeOrigin + c.startTime), c.responseStart != null && (l.ttfb = Math.round(c.responseStart - c.startTime))), c.duration != null && (l.ttlb = Math.round(c.duration)));
     const h = (i = (s = n.customData) == null ? void 0 : s.cmcd) != null ? i : {};
-    this.recordEvent(Ln, j(j(j({}, h), l), e));
+    this.recordEvent(wn, j(j(j({}, h), l), e));
   }
   /**
   * Applies the CMCD request report data to the request. Called by the player
@@ -15186,7 +15187,7 @@ var ng = class {
     const {
       customData: i = {},
       headers: s = {}
-    } = r, n = Hs(r, Im), a = j(j({}, n), {}, {
+    } = r, n = Hs(r, wm), a = j(j({}, n), {}, {
       headers: j({}, s),
       customData: j(j({}, i), {}, {
         cmcd: {}
@@ -15195,16 +15196,16 @@ var ng = class {
     if (!((t = this.config.enabledKeys) != null && t.length) || !a.url) return a;
     const o = new URL(a.url), l = j(j(j({}, this.data), e), {}, {
       sn: this.requestTarget.sn++
-    }), c = co(kn, this.config, a.url);
+    }), c = lo(_n, this.config, a.url);
     !isNaN(this.msd) && !this.requestTarget.msdSent && (l.msd = this.msd, this.requestTarget.msdSent = !0);
-    const h = a.customData.cmcd = _c(l, c);
+    const h = a.customData.cmcd = Lc(l, c);
     switch (this.config.transmissionMode) {
-      case Cn:
-        const d = kc(h);
-        d && (o.searchParams.set(lo, d), a.url = o.toString());
+      case Dn:
+        const d = _c(h);
+        d && (o.searchParams.set(oo, d), a.url = o.toString());
         break;
-      case Dc:
-        ye(a.headers, Ym(h, c.customHeaderMap));
+      case kc:
+        ye(a.headers, Qm(h, c.customHeaderMap));
         break;
     }
     return a;
@@ -15234,15 +15235,15 @@ var ng = class {
   * @param data - The data to send in the event report.
   */
   async sendEventReport(r, e) {
-    const t = co(_n, r), {
+    const t = lo(Ln, r), {
       status: i
     } = await this.requester({
       url: r.url,
       method: "POST",
       headers: {
-        "Content-Type": Xm
+        "Content-Type": Jm
       },
-      body: e.map((s) => zm(s, t)).join(`
+      body: e.map((s) => Xm(s, t)).join(`
 `) + `
 `
     });
@@ -15271,23 +15272,23 @@ var ng = class {
     this.eventTargets.forEach((r) => r.sn = 0), this.requestTarget.sn = 0, this.lastEmitted = {};
   }
 };
-const ag = {
+const lg = {
   HLS: "h"
 }, hr = {
   VOD: "v",
   LIVE: "l",
   LOW_LATENCY: "ll"
 };
-function og(r, e) {
-  return new We(r, e);
+function cg(r, e) {
+  return new qe(r, e);
 }
-new Set(qs);
+new Set(Ws);
 new Set(Hr);
-const lg = ["includeKeys"];
-function ho(r) {
-  return Object.keys(r).every(Dn);
+const hg = ["includeKeys"];
+function co(r) {
+  return Object.keys(r).every(kn);
 }
-class cg {
+class dg {
   constructor(e) {
     this.hls = void 0, this.config = void 0, this.media = void 0, this.initialized = !1, this.starved = !1, this.buffering = !0, this.playerState = void 0, this.reporter = void 0, this.playheadLevel = void 0, this.onWaiting = () => {
       this.initialized && (this.starved = !0, this.setPlayerState(Je.REBUFFERING)), this.buffering = !0;
@@ -15330,19 +15331,19 @@ class cg {
           d.br = [f];
           const {
             cmcd: m
-          } = this.config, p = (n = m?.rtpSafetyFactor) != null ? n : 5;
-          if (d.rtp = Math.round(f * p / 100) * 100, h === Pe.MUXED || h == null && o.type === "main") {
+          } = this.config, g = (n = m?.rtpSafetyFactor) != null ? n : 5;
+          if (d.rtp = Math.round(f * g / 100) * 100, h === Pe.MUXED || h == null && o.type === "main") {
             const T = this.getTopBandwidth() / 1e3;
             U(T) && (d.tb = [T]);
             const E = this.getLowestBandwidth() / 1e3;
             U(E) && (d.lb = [E]);
           }
-          const g = this.getBufferLength(o);
-          if (U(g)) {
+          const p = this.getBufferLength(o);
+          if (U(p)) {
             var a;
-            d.bl = [g];
+            d.bl = [p];
             const T = ((a = this.media) == null ? void 0 : a.playbackRate) || 1;
-            d.dl = Math.round(g / T / 100) * 100;
+            d.dl = Math.round(p / T / 100) * 100;
           }
           this.playheadLevel && (d.pb = [this.playheadLevel.bitrate / 1e3]);
           const v = this.hls.maxAutoLevel;
@@ -15352,7 +15353,7 @@ class cg {
           }
         }
         const u = l ? this.getNextPart(l) : this.getNextFrag(o);
-        u != null && u.url && u.url !== o.url && (u.byteRange.length > 0 ? d.nor = [og(u.url, {
+        u != null && u.url && u.url !== o.url && (u.byteRange.length > 0 ? d.nor = [cg(u.url, {
           r: `${u.byteRange[0]}-${u.byteRange[1]}`
         })] : d.nor = [u.url]), this.apply(s, d);
       } catch (o) {
@@ -15396,31 +15397,31 @@ class cg {
     } = this.config;
     if (i == null)
       return;
-    const s = i.version || Zm;
-    if (this.reporter = new ng({
+    const s = i.version || eg;
+    if (this.reporter = new og({
       sid: i.sessionId || this.hls.sessionId,
       cid: i.contentId,
       version: s,
-      transmissionMode: i.useHeaders === !0 ? Dc : Cn,
-      enabledKeys: (e = i.includeKeys) != null ? e : [...s >= Ui ? Hr : qs],
+      transmissionMode: i.useHeaders === !0 ? kc : Dn,
+      enabledKeys: (e = i.includeKeys) != null ? e : [...s >= Ui ? Hr : Ws],
       eventTargets: ((t = i.eventTargets) != null ? t : []).map((n) => {
         let {
           includeKeys: a
-        } = n, o = Hs(n, lg);
+        } = n, o = Hs(n, hg);
         return j(j({}, o), {}, {
           enabledKeys: a ?? Hr
         });
       })
     }, i.loader), this.reporter.update({
-      sf: ag.HLS,
+      sf: lg.HLS,
       sta: this.playerState
     }), i.reporterCallback) {
       const n = this.reporter, a = {
         updateCustomData: (o) => {
-          ho(o) && n.update(o);
+          co(o) && n.update(o);
         },
         recordCustomEvent: (o, l = {}) => {
-          ho(l) && n.recordEvent(Ji.CUSTOM_EVENT, j({
+          co(l) && n.recordEvent(Ji.CUSTOM_EVENT, j({
             cen: o
           }, l));
         }
@@ -15685,8 +15686,8 @@ class cg {
     };
   }
 }
-const hg = 3e5;
-class dg extends Qe {
+const ug = 3e5;
+class fg extends Qe {
   constructor(e) {
     super("content-steering", e.logger), this.hls = void 0, this.loader = null, this.uri = null, this.pathwayId = ".", this._pathwayPriority = null, this.timeToLoad = 300, this.reloadTimer = -1, this.updated = 0, this.started = !1, this.enabled = !0, this.levels = null, this.audioTracks = null, this.subtitleTracks = null, this.penalizedPathways = {}, this.hls = e, this.registerListeners();
   }
@@ -15759,7 +15760,7 @@ class dg extends Qe {
         } = t.context;
         o && s ? a = this.getPathwayForGroupId(o, c, a) : l && (a = l);
       }
-      a in this.penalizedPathways || (this.penalizedPathways[a] = performance.now()), !n && s && (n = this.pathways()), n && n.length > 1 && (this.updatePathwayPriority(n), i.resolved = this.pathwayId !== a, !i.resolved && (t.details !== R.BUFFER_APPEND_ERROR || t.fatal) && this.warn(`Could not resolve ${t.details} ("${t.error.message}") with content-steering for Pathway: ${a} levels: ${s && s.length} priorities: ${Ee(n)} penalized: ${Ee(this.penalizedPathways)}`));
+      a in this.penalizedPathways || (this.penalizedPathways[a] = performance.now()), !n && s && (n = this.pathways()), n && n.length > 1 && (this.updatePathwayPriority(n), i.resolved = this.pathwayId !== a, !i.resolved && (t.details !== L.BUFFER_APPEND_ERROR || t.fatal) && this.warn(`Could not resolve ${t.details} ("${t.error.message}") with content-steering for Pathway: ${a} levels: ${s && s.length} priorities: ${Ee(n)} penalized: ${Ee(this.penalizedPathways)}`));
     }
   }
   filterParsedLevels(e) {
@@ -15779,7 +15780,7 @@ class dg extends Qe {
     let t;
     const i = this.penalizedPathways, s = performance.now();
     Object.keys(i).forEach((n) => {
-      s - i[n] > hg && delete i[n];
+      s - i[n] > ug && delete i[n];
     });
     for (let n = 0; n < e.length; n++) {
       const a = e[n];
@@ -15801,7 +15802,7 @@ class dg extends Qe {
   getPathwayForGroupId(e, t, i) {
     const s = this.getLevelsForPathway(i).concat(this.levels || []);
     for (let n = 0; n < s.length; n++)
-      if (t === oe.AUDIO_TRACK && s[n].hasAudioGroup(e) || t === oe.SUBTITLE_TRACK && s[n].hasSubtitleGroup(e))
+      if (t === ce.AUDIO_TRACK && s[n].hasAudioGroup(e) || t === ce.SUBTITLE_TRACK && s[n].hasSubtitleGroup(e))
         return s[n].pathwayId;
     return i;
   }
@@ -15823,7 +15824,7 @@ class dg extends Qe {
         d["PATHWAY-ID"] = a;
         const u = d.AUDIO && `${d.AUDIO}_clone_${a}`, f = d.SUBTITLES && `${d.SUBTITLES}_clone_${a}`;
         u && (i[d.AUDIO] = u, d.AUDIO = u), f && (s[d.SUBTITLES] = f, d.SUBTITLES = f);
-        const m = Pc(h.uri, d["STABLE-VARIANT-ID"], "PER-VARIANT-URIS", l), p = new Mi({
+        const m = Cc(h.uri, d["STABLE-VARIANT-ID"], "PER-VARIANT-URIS", l), g = new Mi({
           attrs: d,
           audioCodec: h.audioCodec,
           bitrate: h.bitrate,
@@ -15834,14 +15835,14 @@ class dg extends Qe {
           width: h.width
         });
         if (h.audioGroups)
-          for (let g = 1; g < h.audioGroups.length; g++)
-            p.addGroupId("audio", `${h.audioGroups[g]}_clone_${a}`);
+          for (let p = 1; p < h.audioGroups.length; p++)
+            g.addGroupId("audio", `${h.audioGroups[p]}_clone_${a}`);
         if (h.subtitleGroups)
-          for (let g = 1; g < h.subtitleGroups.length; g++)
-            p.addGroupId("text", `${h.subtitleGroups[g]}_clone_${a}`);
-        return p;
+          for (let p = 1; p < h.subtitleGroups.length; p++)
+            g.addGroupId("text", `${h.subtitleGroups[p]}_clone_${a}`);
+        return g;
       });
-      t.push(...c), uo(this.audioTracks, i, l, a), uo(this.subtitleTracks, s, l, a);
+      t.push(...c), ho(this.audioTracks, i, l, a), ho(this.subtitleTracks, s, l, a);
     });
   }
   loadSteeringManifest(e) {
@@ -15859,7 +15860,7 @@ class dg extends Qe {
       Ot(s, "_HLS_pathway", this.pathwayId), Ot(s, "_HLS_throughput", "" + h);
     }
     const n = {
-      type: oe.STEERING_MANIFEST,
+      type: ce.STEERING_MANIFEST,
       responseType: "json",
       url: s.href
     }, a = t.steeringManifestLoadPolicy.default, o = a.errorRetry || a.timeoutRetry || {}, l = {
@@ -15878,18 +15879,18 @@ class dg extends Qe {
         }
         this.updated = performance.now(), this.timeToLoad = m.TTL;
         const {
-          "RELOAD-URI": p,
-          "PATHWAY-CLONES": g,
+          "RELOAD-URI": g,
+          "PATHWAY-CLONES": p,
           "PATHWAY-PRIORITY": v
         } = m;
-        if (p)
+        if (g)
           try {
-            this.uri = new self.URL(p, s).href;
+            this.uri = new self.URL(g, s).href;
           } catch {
-            this.enabled = !1, this.log(`Failed to parse Steering Manifest RELOAD-URI: ${p}`);
+            this.enabled = !1, this.log(`Failed to parse Steering Manifest RELOAD-URI: ${g}`);
             return;
           }
-        this.scheduleRefresh(this.uri || u.url), g && this.clonePathways(g);
+        this.scheduleRefresh(this.uri || u.url), p && this.clonePathways(p);
         const T = {
           steeringManifest: m,
           url: s.toString()
@@ -15903,10 +15904,10 @@ class dg extends Qe {
         }
         let m = this.timeToLoad * 1e3;
         if (h.code === 429) {
-          const p = this.loader;
-          if (typeof p?.getResponseHeader == "function") {
-            const g = p.getResponseHeader("Retry-After");
-            g && (m = parseFloat(g) * 1e3);
+          const g = this.loader;
+          if (typeof g?.getResponseHeader == "function") {
+            const p = g.getResponseHeader("Retry-After");
+            p && (m = parseFloat(p) * 1e3);
           }
           this.log(`Steering manifest ${d.url} rate limited`);
           return;
@@ -15931,16 +15932,16 @@ class dg extends Qe {
     }, t);
   }
 }
-function uo(r, e, t, i) {
+function ho(r, e, t, i) {
   r && Object.keys(e).forEach((s) => {
     const n = r.filter((a) => a.groupId === s).map((a) => {
       const o = ye({}, a);
-      return o.details = void 0, o.attrs = new be(o.attrs), o.url = o.attrs.URI = Pc(a.url, a.attrs["STABLE-RENDITION-ID"], "PER-RENDITION-URIS", t), o.groupId = o.attrs["GROUP-ID"] = e[s], o.attrs["PATHWAY-ID"] = i, o;
+      return o.details = void 0, o.attrs = new be(o.attrs), o.url = o.attrs.URI = Cc(a.url, a.attrs["STABLE-RENDITION-ID"], "PER-RENDITION-URIS", t), o.groupId = o.attrs["GROUP-ID"] = e[s], o.attrs["PATHWAY-ID"] = i, o;
     });
     r.push(...n);
   });
 }
-function Pc(r, e, t, i) {
+function Cc(r, e, t, i) {
   if (e) {
     const {
       [t]: o
@@ -15959,9 +15960,9 @@ function Pc(r, e, t, i) {
     o && Ot(a, o, n[o]);
   }), a.href;
 }
-class ug {
+class mg {
   constructor() {
-    this.status = "initialized", this.requestErrors = [], this.licenseXhr = void 0, this.onmessage = void 0, this.onkeystatuseschange = void 0, this.emitter = new Tn(), this.error = void 0, this.ok = void 0;
+    this.status = "initialized", this.requestErrors = [], this.licenseXhr = void 0, this.onmessage = void 0, this.onkeystatuseschange = void 0, this.emitter = new En(), this.error = void 0, this.ok = void 0;
   }
   get errored() {
     return this.error;
@@ -16013,31 +16014,31 @@ class Bi extends Qe {
           const l = zi(a), c = this.activeLevelKeys();
           if (l === Se.FAIRPLAY && i === "sinf")
             try {
-              const m = at(new Uint8Array(s)), p = dn(JSON.parse(m).sinf), g = fl(p);
-              if (!g)
+              const m = at(new Uint8Array(s)), g = hn(JSON.parse(m).sinf), p = ul(g);
+              if (!p)
                 throw new Error("'schm' box missing or not cbcs/cenc with schi > tenc");
-              o = new Uint8Array(g.subarray(8, 24));
+              o = new Uint8Array(p.subarray(8, 24));
             } catch (m) {
               this.warn(`${n} Failed to parse sinf: ${m}`);
               return;
             }
           else if (l === Se.PLAYREADY)
-            o = vn(new Uint8Array(s));
+            o = yn(new Uint8Array(s));
           else if (l === Se.WIDEVINE) {
-            const m = yl(s).filter((p) => p.systemId === Nl.WIDEVINE);
+            const m = pl(s).filter((g) => g.systemId === Fl.WIDEVINE);
             if (m.length) {
               var h;
-              const p = m[0];
-              o = (h = p.kids) != null && h.length ? p.kids[0] : null;
+              const g = m[0];
+              o = (h = g.kids) != null && h.length ? g.kids[0] : null;
             }
           }
           let d;
           if (o) {
             const m = _e(o);
-            for (let p = 0; p < c.length; p++) {
-              const g = c[p];
-              if (g.keyId && (Ls(o, g.keyId) || g.uri.replace(/-/g, "").indexOf(m) !== -1)) {
-                g.pssh || (g.scheme = i, g.pssh = new Uint8Array(s), g.keyId = o, St.setKeyIdForUri(g.uri, o)), d = this.getSessionForKey(g, "encrypted-event-key-match");
+            for (let g = 0; g < c.length; g++) {
+              const p = c[g];
+              if (p.keyId && (Ls(o, p.keyId) || p.uri.replace(/-/g, "").indexOf(m) !== -1)) {
+                p.pssh || (p.scheme = i, p.pssh = new Uint8Array(s), p.keyId = o, St.setKeyIdForUri(p.uri, o)), d = this.getSessionForKey(p, "encrypted-event-key-match");
                 break;
               }
             }
@@ -16088,7 +16089,7 @@ class Bi extends Qe {
         })).catch((d) => {
           c.length ? l(c) : d instanceof tt ? o(d) : o(new tt({
             type: Y.KEY_SYSTEM_ERROR,
-            details: R.KEY_SYSTEM_NO_ACCESS,
+            details: L.KEY_SYSTEM_NO_ACCESS,
             error: d,
             fatal: !0
           }, d.message));
@@ -16103,13 +16104,13 @@ class Bi extends Qe {
     } = this.config;
     if (typeof i != "function") {
       let s = `Configured requestMediaKeySystemAccess is not a function ${i}`;
-      return Ul === null && self.location.protocol === "http:" && (s = `navigator.requestMediaKeySystemAccess is not available over insecure protocol ${location.protocol}`), Promise.reject(new Error(s));
+      return Nl === null && self.location.protocol === "http:" && (s = `navigator.requestMediaKeySystemAccess is not available over insecure protocol ${location.protocol}`), Promise.reject(new Error(s));
     }
     return i(e, t);
   }
   getMediaKeysPromise(e, t, i) {
     var s;
-    const n = Fu(e, t, i, this.config.drmSystemOptions || {});
+    const n = Uu(e, t, i, this.config.drmSystemOptions || {});
     let a = this.keySystemAccessPromises[e], o = (s = a) == null ? void 0 : s.keySystemAccess;
     if (!o) {
       this.log(`Requesting encrypted media "${e}" key-system access with config: ${Ee(n)}`), o = this.requestMediaKeySystemAccess(e, n);
@@ -16234,7 +16235,7 @@ class Bi extends Qe {
   loadKey(e) {
     const t = e.decryptdata, i = this.getKeyStatus(t);
     if (i === "internal-error") {
-      const o = fo(i, t);
+      const o = uo(i, t);
       return o.data.frag = e, this.error(`${o.message} (${_e(t.keyId || [])})`), Promise.reject(o);
     }
     const s = e.type, n = this.activeKeys, a = n[s];
@@ -16301,7 +16302,7 @@ class Bi extends Qe {
   getUsableKeyPromise(e, t, i) {
     const s = e.keyRequests[t.uri];
     if (s)
-      return this.log(`Waiting for usable key (${i} keyId: ${gg(t)} format: "${t.keyFormat}" URI: ${t.uri})`), s.useable.then(() => e);
+      return this.log(`Waiting for usable key (${i} keyId: ${yg(t)} format: "${t.keyFormat}" URI: ${t.uri})`), s.useable.then(() => e);
   }
   throwIfDestroyed(e = "Invalid state") {
     if (!this.hls)
@@ -16316,7 +16317,7 @@ class Bi extends Qe {
       } else
         this.error(e.message), this.hls.trigger(y.ERROR, {
           type: Y.KEY_SYSTEM_ERROR,
-          details: R.KEY_SYSTEM_NO_KEYS,
+          details: L.KEY_SYSTEM_NO_KEYS,
           error: e,
           fatal: !0,
           reason: `${e.name}: ${e.message}`
@@ -16330,7 +16331,7 @@ class Bi extends Qe {
     if (e.length || (e = di(this.config)), e.length === 0)
       throw new tt({
         type: Y.KEY_SYSTEM_ERROR,
-        details: R.KEY_SYSTEM_NO_CONFIGURED_LICENSE,
+        details: L.KEY_SYSTEM_NO_CONFIGURED_LICENSE,
         fatal: !0
       }, `Missing key-system license configuration options ${Ee({
         drmSystems: this.config.drmSystems
@@ -16391,22 +16392,22 @@ class Bi extends Qe {
     const o = this.filterInitData(e, t, i, s, n);
     if (o && (s = o.initData ? o.initData : null, i = o.initDataType), s === null)
       return n.startsWith("encrypted-event") ? Promise.reject(new Error(`missing initialization data for "${n}"`)) : (this.log(`Skipping key-session request for "${n}" (no initData)`), Promise.resolve(e));
-    const l = t.uri, c = new ug();
+    const l = t.uri, c = new mg();
     e.keyRequests[l] = c;
     const h = (u) => {
       const f = e.mediaKeysSession;
       if (!f) {
-        const g = new Error("invalid state");
-        c.errored = g;
+        const p = new Error("invalid state");
+        c.errored = p;
         return;
       }
       const {
         messageType: m,
-        message: p
+        message: g
       } = u;
-      c.status = m, this.log(`"${m}" message event for session "${f.sessionId}" message size: ${p.byteLength}`), m === "license-request" || m === "license-renewal" ? this.renewLicense(e, t, p).catch((g) => {
-        c.errored = g, c.hasListeners || this.handleError(g), this.removeSession(e);
-      }) : m === "license-release" ? e.keySystem === Se.FAIRPLAY && this.updateKeySession(e, t, Mr("acknowledged")).then(() => this.removeSession(e)).catch((g) => this.handleError(g)) : this.warn(`unhandled media key message type "${m}"`);
+      c.status = m, this.log(`"${m}" message event for session "${f.sessionId}" message size: ${g.byteLength}`), m === "license-request" || m === "license-renewal" ? this.renewLicense(e, t, g).catch((p) => {
+        c.errored = p, c.hasListeners || this.handleError(p), this.removeSession(e);
+      }) : m === "license-release" ? e.keySystem === Se.FAIRPLAY && this.updateKeySession(e, t, Mr("acknowledged")).then(() => this.removeSession(e)).catch((p) => this.handleError(p)) : this.warn(`unhandled media key message type "${m}"`);
     };
     return c.onmessage = h, ge(e.mediaKeysSession, "message", h), this.generateRequest(e, t, i, s, n, !1);
   }
@@ -16417,41 +16418,41 @@ class Bi extends Qe {
     }
     const o = t.uri, l = e.keyRequests[o], c = _e(t.keyId || []), h = (f) => {
       let m;
-      f.startsWith("usable") ? l.resolve() : f === "internal-error" || f === "output-restricted" || f === "output-downscaled" ? m = fo(f, t) : f === "expired" ? m = new Error(`key expired (keyId: ${c})`) : f === "released" ? m = new Error("key released") : f === "status-pending" || this.warn(`unhandled key status change "${f}" (keyId: ${c})`), m && (l.errored = m, l.hasListeners || this.handleError(m));
+      f.startsWith("usable") ? l.resolve() : f === "internal-error" || f === "output-restricted" || f === "output-downscaled" ? m = uo(f, t) : f === "expired" ? m = new Error(`key expired (keyId: ${c})`) : f === "released" ? m = new Error("key released") : f === "status-pending" || this.warn(`unhandled key status change "${f}" (keyId: ${c})`), m && (l.errored = m, l.hasListeners || this.handleError(m));
     }, d = (f) => {
       if (!e.mediaKeysSession) {
         const b = new Error("invalid state");
         l.errored = b;
         return;
       }
-      const p = e.keyStatuses = this.getKeyStatuses(e);
-      if (!Object.keys(p).some((b) => p[b] !== "status-pending"))
+      const g = e.keyStatuses = this.getKeyStatuses(e);
+      if (!Object.keys(g).some((b) => g[b] !== "status-pending"))
         return;
       const v = this.activeLevelKeys();
       for (let b = 0; b < v.length; b++) {
-        const A = _e(v[b].keyId || []);
-        if (p[A] === "expired") {
+        const x = _e(v[b].keyId || []);
+        if (g[x] === "expired") {
           var T;
-          this.log(`Expired key ${Ee(p)} in key-session "${(T = e.mediaKeysSession) == null ? void 0 : T.sessionId}"`), this.renewKeySession(t, e).catch((x) => this.handleError(x));
+          this.log(`Expired key ${Ee(g)} in key-session "${(T = e.mediaKeysSession) == null ? void 0 : T.sessionId}"`), this.renewKeySession(t, e).catch((A) => this.handleError(A));
           break;
         }
       }
-      let E = p[c];
+      let E = g[c];
       if (E)
         h(E);
       else {
         var S;
         e.keyStatusTimeouts || (e.keyStatusTimeouts = {}), (S = e.keyStatusTimeouts)[c] || (S[c] = self.setTimeout(() => {
-          var A;
+          var x;
           if (!e.mediaKeysSession)
             return;
-          const x = this.getKeyStatus(t);
-          if (x && x !== "status-pending") {
-            var w;
-            return this.log(`No status for keyId ${c} in key-session "${(w = e.mediaKeysSession) == null ? void 0 : w.sessionId}". Using session key-status ${x} from other session.`), h(x);
+          const A = this.getKeyStatus(t);
+          if (A && A !== "status-pending") {
+            var R;
+            return this.log(`No status for keyId ${c} in key-session "${(R = e.mediaKeysSession) == null ? void 0 : R.sessionId}". Using session key-status ${A} from other session.`), h(A);
           }
-          this.log(`key status for ${c} in key-session "${(A = e.mediaKeysSession) == null ? void 0 : A.sessionId}" timed out after 1000ms`), E = "internal-error", h(E);
-        }, 1e3)), this.log(`No status for keyId ${c} (${Ee(p)}).`);
+          this.log(`key status for ${c} in key-session "${(x = e.mediaKeysSession) == null ? void 0 : x.sessionId}" timed out after 1000ms`), E = "internal-error", h(E);
+        }, 1e3)), this.log(`No status for keyId ${c} (${Ee(g)}).`);
       }
     };
     l.onkeystatuseschange = d, ge(e.mediaKeysSession, "keystatuseschange", d);
@@ -16462,7 +16463,7 @@ class Bi extends Qe {
     }).catch((f) => {
       throw this.log(`mediaKeysSession.generateRequest failed: ${f}`), new tt({
         type: Y.KEY_SYSTEM_ERROR,
-        details: R.KEY_SYSTEM_NO_SESSION,
+        details: L.KEY_SYSTEM_NO_SESSION,
         error: f,
         decryptdata: t,
         fatal: !1
@@ -16470,8 +16471,8 @@ class Bi extends Qe {
     }).then(() => u).catch((f) => {
       var m;
       this.log(`mediaKeysSession.generateRequest failed: ${f}`);
-      const p = (m = f.data) == null ? void 0 : m.details;
-      return (p === R.KEY_SYSTEM_STATUS_OUTPUT_RESTRICTED || p === R.KEY_SYSTEM_STATUS_INTERNAL_ERROR) && Object.keys(e.keyStatuses).some((g) => e.keyStatuses[g] === "usable") ? (this.handleError(f), e) : this.removeSession(e).then(() => {
+      const g = (m = f.data) == null ? void 0 : m.details;
+      return (g === L.KEY_SYSTEM_STATUS_OUTPUT_RESTRICTED || g === L.KEY_SYSTEM_STATUS_INTERNAL_ERROR) && Object.keys(e.keyStatuses).some((p) => e.keyStatuses[p] === "usable") ? (this.handleError(f), e) : this.removeSession(e).then(() => {
         throw f;
       });
     }).then(() => e);
@@ -16486,17 +16487,17 @@ class Bi extends Qe {
       const a = "buffer" in n ? new Uint8Array(n.buffer, n.byteOffset, n.byteLength) : new Uint8Array(n);
       if (e.keySystem === Se.PLAYREADY && a.length === 16) {
         const l = _e(a);
-        t[l] = s, $l(a);
+        t[l] = s, Ol(a);
       }
       const o = _e(a);
       this.log(`key status change "${s}" for keyStatuses keyId: ${o} key-session "${i}"`), t[o] = s;
     }), t;
   }
   fetchServerCertificate(e) {
-    const t = this.config, i = t.loader, s = new i(t), n = mg(e, t);
+    const t = this.config, i = t.loader, s = new i(t), n = pg(e, t);
     return n ? (this.log(`Fetching server certificate for "${e}"`), new Promise((a, o) => {
       const l = {
-        type: oe.SERVER_CERTIFICATE,
+        type: ce.SERVER_CERTIFICATE,
         responseType: "arraybuffer",
         url: n
       }, c = t.certLoadPolicy.default, h = {
@@ -16506,13 +16507,13 @@ class Bi extends Qe {
         retryDelay: 0,
         maxRetryDelay: 0
       }, d = {
-        onSuccess: (u, f, m, p) => {
+        onSuccess: (u, f, m, g) => {
           a(u.data);
         },
-        onError: (u, f, m, p) => {
+        onError: (u, f, m, g) => {
           o(new tt({
             type: Y.KEY_SYSTEM_ERROR,
-            details: R.KEY_SYSTEM_SERVER_CERTIFICATE_REQUEST_FAILED,
+            details: L.KEY_SYSTEM_SERVER_CERTIFICATE_REQUEST_FAILED,
             fatal: !0,
             networkDetails: m,
             response: j({
@@ -16524,7 +16525,7 @@ class Bi extends Qe {
         onTimeout: (u, f, m) => {
           o(new tt({
             type: Y.KEY_SYSTEM_ERROR,
-            details: R.KEY_SYSTEM_SERVER_CERTIFICATE_REQUEST_FAILED,
+            details: L.KEY_SYSTEM_SERVER_CERTIFICATE_REQUEST_FAILED,
             fatal: !0,
             networkDetails: m,
             response: {
@@ -16547,7 +16548,7 @@ class Bi extends Qe {
       }).catch((a) => {
         n(new tt({
           type: Y.KEY_SYSTEM_ERROR,
-          details: R.KEY_SYSTEM_SERVER_CERTIFICATE_UPDATE_FAILED,
+          details: L.KEY_SYSTEM_SERVER_CERTIFICATE_UPDATE_FAILED,
           error: a,
           fatal: !0
         }, a.message));
@@ -16558,7 +16559,7 @@ class Bi extends Qe {
     return this.requestLicense(e, t, new Uint8Array(i)).then((s) => this.updateKeySession(e, t, new Uint8Array(s)).catch((n) => {
       throw new tt({
         type: Y.KEY_SYSTEM_ERROR,
-        details: R.KEY_SYSTEM_SESSION_UPDATE_FAILED,
+        details: L.KEY_SYSTEM_SESSION_UPDATE_FAILED,
         decryptdata: t,
         error: n,
         fatal: !1
@@ -16604,7 +16605,7 @@ class Bi extends Qe {
   }
   requestLicense(e, t, i) {
     return new Promise((s, n) => {
-      const a = fg(e.keySystem, this.config);
+      const a = gg(e.keySystem, this.config);
       if (!a)
         return n(new Error(`no license server URL configured for key-system "${e.keySystem}"`));
       const o = e.keyRequests[t.uri];
@@ -16638,7 +16639,7 @@ class Bi extends Qe {
             }), o.requestErrors.length > d || c.status >= 400 && c.status < 500)
               n(new tt({
                 type: Y.KEY_SYSTEM_ERROR,
-                details: R.KEY_SYSTEM_LICENSE_REQUEST_FAILED,
+                details: L.KEY_SYSTEM_LICENSE_REQUEST_FAILED,
                 decryptdata: t,
                 fatal: !0,
                 networkDetails: c,
@@ -16687,7 +16688,7 @@ class Bi extends Qe {
     const a = n.length, o = i && !e ? this.queueSetMediaKeys(() => i.setMediaKeys(null)).catch((l) => {
       this.log(`Could not clear media keys: ${l}`), this.hls && this.hls.trigger(y.ERROR, {
         type: Y.OTHER_ERROR,
-        details: R.KEY_SYSTEM_DESTROY_MEDIA_KEYS_ERROR,
+        details: L.KEY_SYSTEM_DESTROY_MEDIA_KEYS_ERROR,
         fatal: !1,
         error: new Error(`Could not clear media keys: ${l}`)
       });
@@ -16695,7 +16696,7 @@ class Bi extends Qe {
     Bi.CDMCleanupPromise = Promise.all(n.map((l) => this.removeSession(l)).concat(o)).catch((l) => {
       this.log(`Could not close sessions and clear media keys: ${l}`), this.hls && this.hls.trigger(y.ERROR, {
         type: Y.OTHER_ERROR,
-        details: R.KEY_SYSTEM_DESTROY_CLOSE_SESSION_ERROR,
+        details: L.KEY_SYSTEM_DESTROY_CLOSE_SESSION_ERROR,
         fatal: !1,
         error: new Error(`Could not close sessions and clear media keys: ${l}`)
       });
@@ -16738,19 +16739,19 @@ class Bi extends Qe {
       const {
         drmSystemOptions: n
       } = this.config;
-      return (Uu(n) ? new Promise((o, l) => {
+      return (Gu(n) ? new Promise((o, l) => {
         self.setTimeout(() => l(new Error("MediaKeySession.remove() timeout")), 8e3), t.remove().then(o).catch(l);
       }) : Promise.resolve()).catch((o) => {
         this.log(`Could not remove session: ${o}`), this.hls && this.hls.trigger(y.ERROR, {
           type: Y.OTHER_ERROR,
-          details: R.KEY_SYSTEM_DESTROY_REMOVE_SESSION_ERROR,
+          details: L.KEY_SYSTEM_DESTROY_REMOVE_SESSION_ERROR,
           fatal: !1,
           error: new Error(`Could not remove session: ${o}`)
         });
       }).then(() => t.close()).then(() => t.closed).catch((o) => {
         this.log(`Could not close session: ${o}`), this.hls && this.hls.trigger(y.ERROR, {
           type: Y.OTHER_ERROR,
-          details: R.KEY_SYSTEM_DESTROY_CLOSE_SESSION_ERROR,
+          details: L.KEY_SYSTEM_DESTROY_CLOSE_SESSION_ERROR,
           fatal: !1,
           error: new Error(`Could not close session: ${o}`)
         });
@@ -16760,7 +16761,7 @@ class Bi extends Qe {
   }
 }
 Bi.CDMCleanupPromise = void 0;
-function fg(r, e) {
+function gg(r, e) {
   const {
     drmSystems: t,
     widevineLicenseUrl: i
@@ -16770,14 +16771,14 @@ function fg(r, e) {
   if (r === Se.WIDEVINE && i)
     return i;
 }
-function mg(r, e) {
+function pg(r, e) {
   const {
     drmSystems: t
   } = e, i = t?.[r];
   if (i)
     return i.serverCertificateUrl;
 }
-function gg(r) {
+function yg(r) {
   if (r.keyFormat === Oe.FAIRPLAY)
     return r.uri;
   if (r.keyId === null)
@@ -16792,8 +16793,8 @@ function dr(r, e) {
       return s.has(t) ? s.get(t) : e.keyStatuses[_e(t)];
   }
 }
-function fo(r, e) {
-  const t = r === "output-restricted", i = t ? R.KEY_SYSTEM_STATUS_OUTPUT_RESTRICTED : R.KEY_SYSTEM_STATUS_INTERNAL_ERROR;
+function uo(r, e) {
+  const t = r === "output-restricted", i = t ? L.KEY_SYSTEM_STATUS_OUTPUT_RESTRICTED : L.KEY_SYSTEM_STATUS_INTERNAL_ERROR;
   return new tt({
     type: Y.KEY_SYSTEM_ERROR,
     details: i,
@@ -16801,7 +16802,7 @@ function fo(r, e) {
     decryptdata: e
   }, t ? "HDCP level output restricted" : `key status changed to "${r}"`);
 }
-class pg {
+class vg {
   constructor(e) {
     this.hls = void 0, this.isVideoPlaybackQualityAvailable = !1, this.timer = void 0, this.media = null, this.lastTime = void 0, this.lastDroppedFrames = 0, this.lastDecodedFrames = 0, this.streamController = void 0, this.hls = e, this.registerListeners();
   }
@@ -16857,7 +16858,7 @@ class pg {
         this.checkFPS(e, e.webkitDecodedFrameCount, e.webkitDroppedFrameCount);
   }
 }
-var Pn = (function() {
+var Cn = (function() {
   if (_s != null && _s.VTTCue)
     return self.VTTCue;
   const r = ["", "lr", "rl"], e = ["start", "middle", "end", "left", "right"];
@@ -16887,7 +16888,7 @@ var Pn = (function() {
       enumerable: !0
     };
     h.hasBeenReset = !1;
-    let u = "", f = !1, m = o, p = l, g = c, v = null, T = "", E = !0, S = "auto", b = "start", A = 50, x = "middle", w = 50, L = "middle";
+    let u = "", f = !1, m = o, g = l, p = c, v = null, T = "", E = !0, S = "auto", b = "start", x = 50, A = "middle", R = 50, w = "middle";
     Object.defineProperty(h, "id", n({}, d, {
       get: function() {
         return u;
@@ -16913,19 +16914,19 @@ var Pn = (function() {
       }
     })), Object.defineProperty(h, "endTime", n({}, d, {
       get: function() {
-        return p;
+        return g;
       },
       set: function(I) {
         if (typeof I != "number")
           throw new TypeError("End time must be set to a number.");
-        p = I, this.hasBeenReset = !0;
+        g = I, this.hasBeenReset = !0;
       }
     })), Object.defineProperty(h, "text", n({}, d, {
       get: function() {
-        return g;
+        return p;
       },
       set: function(I) {
-        g = "" + I, this.hasBeenReset = !0;
+        p = "" + I, this.hasBeenReset = !0;
       }
     })), Object.defineProperty(h, "region", n({}, d, {
       get: function() {
@@ -16972,41 +16973,41 @@ var Pn = (function() {
       }
     })), Object.defineProperty(h, "position", n({}, d, {
       get: function() {
-        return A;
+        return x;
       },
       set: function(I) {
         if (I < 0 || I > 100)
           throw new Error("Position must be between 0 and 100.");
-        A = I, this.hasBeenReset = !0;
+        x = I, this.hasBeenReset = !0;
       }
     })), Object.defineProperty(h, "positionAlign", n({}, d, {
       get: function() {
-        return x;
+        return A;
       },
       set: function(I) {
         const _ = s(I);
         if (!_)
           throw new SyntaxError("An invalid or illegal string was specified.");
-        x = _, this.hasBeenReset = !0;
+        A = _, this.hasBeenReset = !0;
       }
     })), Object.defineProperty(h, "size", n({}, d, {
       get: function() {
-        return w;
+        return R;
       },
       set: function(I) {
         if (I < 0 || I > 100)
           throw new Error("Size must be between 0 and 100.");
-        w = I, this.hasBeenReset = !0;
+        R = I, this.hasBeenReset = !0;
       }
     })), Object.defineProperty(h, "align", n({}, d, {
       get: function() {
-        return L;
+        return w;
       },
       set: function(I) {
         const _ = s(I);
         if (!_)
           throw new SyntaxError("An invalid or illegal string was specified.");
-        L = _, this.hasBeenReset = !0;
+        w = _, this.hasBeenReset = !0;
       }
     })), h.displayState = void 0;
   }
@@ -17014,7 +17015,7 @@ var Pn = (function() {
     return self.WebVTT.convertCueToDOMTree(self, this.text);
   }, a;
 })();
-class yg {
+class Eg {
   decode(e, t) {
     if (!e)
       return "";
@@ -17023,14 +17024,14 @@ class yg {
     return decodeURIComponent(encodeURIComponent(e));
   }
 }
-function Mc(r) {
+function Pc(r) {
   function e(i, s, n, a) {
     return (i | 0) * 3600 + (s | 0) * 60 + (n | 0) + parseFloat(a || 0);
   }
   const t = r.match(/^(?:(\d+):)?(\d{2}):(\d{2})(\.\d+)?/);
   return t ? parseFloat(t[2]) > 59 ? e(t[2], t[3], 0, t[4]) : e(t[1], t[2], t[3], t[4]) : null;
 }
-class vg {
+class Tg {
   constructor() {
     this.values = /* @__PURE__ */ Object.create(null);
   }
@@ -17072,7 +17073,7 @@ class vg {
     return !1;
   }
 }
-function Oc(r, e, t, i) {
+function Mc(r, e, t, i) {
   const s = i ? r.split(i) : [r];
   for (const n in s) {
     if (typeof s[n] != "string")
@@ -17084,24 +17085,24 @@ function Oc(r, e, t, i) {
     e(o, l);
   }
 }
-const Vr = new Pn(0, 0, ""), es = Vr.align === "middle" ? "middle" : "center";
-function Eg(r, e, t) {
+const Vr = new Cn(0, 0, ""), es = Vr.align === "middle" ? "middle" : "center";
+function Sg(r, e, t) {
   const i = r;
   function s() {
-    const o = Mc(r);
+    const o = Pc(r);
     if (o === null)
       throw new Error("Malformed timestamp: " + i);
     return r = r.replace(/^[^\sa-zA-Z-]+/, ""), o;
   }
   function n(o, l) {
-    const c = new vg();
-    Oc(o, function(u, f) {
+    const c = new Tg();
+    Mc(o, function(u, f) {
       let m;
       switch (u) {
         case "region":
-          for (let p = t.length - 1; p >= 0; p--)
-            if (t[p].id === f) {
-              c.set(u, t[p].region);
+          for (let g = t.length - 1; g >= 0; g--)
+            if (t[g].id === f) {
+              c.set(u, t[g].region);
               break;
             }
           break;
@@ -17134,13 +17135,13 @@ function Eg(r, e, t) {
     throw new Error("Malformed time stamp (time stamps must be separated by '-->'): " + i);
   r = r.slice(3), a(), e.endTime = s(), a(), n(r, e);
 }
-function $c(r) {
+function Oc(r) {
   return r.replace(/<br(?: \/)?>/gi, `
 `);
 }
-class Tg {
+class bg {
   constructor() {
-    this.state = "INITIAL", this.buffer = "", this.decoder = new yg(), this.regionList = [], this.cue = null, this.oncue = void 0, this.onparsingerror = void 0, this.onflush = void 0;
+    this.state = "INITIAL", this.buffer = "", this.decoder = new Eg(), this.regionList = [], this.cue = null, this.oncue = void 0, this.onparsingerror = void 0, this.onflush = void 0;
   }
   parse(e) {
     const t = this;
@@ -17149,7 +17150,7 @@ class Tg {
     }));
     function i() {
       let n = t.buffer, a = 0;
-      for (n = $c(n); a < n.length && n[a] !== "\r" && n[a] !== `
+      for (n = Oc(n); a < n.length && n[a] !== "\r" && n[a] !== `
 `; )
         ++a;
       const o = n.slice(0, a);
@@ -17157,7 +17158,7 @@ class Tg {
 ` && ++a, t.buffer = n.slice(a), o;
     }
     function s(n) {
-      Oc(n, function(a, o) {
+      Mc(n, function(a, o) {
       }, /:/);
     }
     try {
@@ -17189,7 +17190,7 @@ class Tg {
             }
             if (!n)
               continue;
-            if (t.cue = new Pn(0, 0, ""), t.state = "CUE", n.indexOf("-->") === -1) {
+            if (t.cue = new Cn(0, 0, ""), t.state = "CUE", n.indexOf("-->") === -1) {
               t.cue.id = n;
               continue;
             }
@@ -17201,7 +17202,7 @@ class Tg {
               continue;
             }
             try {
-              Eg(n, t.cue, t.regionList);
+              Sg(n, t.cue, t.regionList);
             } catch {
               t.cue = null, t.state = "BADCUE";
               continue;
@@ -17249,21 +17250,21 @@ function Ai(r) {
     e = e * 33 ^ r.charCodeAt(--t);
   return (e >>> 0).toString();
 }
-const Sg = /\r\n|\n\r|\n|\r/g, mo = "Missing initPTS for VTT ", bg = function(e) {
+const xg = /\r\n|\n\r|\n|\r/g, fo = "Missing initPTS for VTT ", Ag = function(e) {
   let t = parseInt(e.slice(-3));
   const i = parseInt(e.slice(-6, -4)), s = parseInt(e.slice(-9, -7)), n = e.length > 9 ? parseInt(e.substring(0, e.indexOf(":"))) : 0;
   if (!U(t) || !U(i) || !U(s) || !U(n))
     throw Error(`Malformed X-TIMESTAMP-MAP: Local:${e}`);
   return t += 1e3 * i, t += 60 * 1e3 * s, t += 3600 * 1e3 * n, t;
 };
-function Mn(r, e, t) {
+function Pn(r, e, t) {
   return Ai(r.toString()) + Ai(e.toString()) + Ai(t);
 }
-function xg(r, e, t, i, s, n, a) {
-  const o = new Tg(), l = ze(new Uint8Array(r)).trim().replace(Sg, `
+function Ig(r, e, t, i, s, n, a) {
+  const o = new bg(), l = ze(new Uint8Array(r)).trim().replace(xg, `
 `).split(`
-`), c = [], h = e ? Hf(e.baseTime, e.timescale) : 0;
-  let d = "00:00.000", u = 0, f = 0, m = !1, p, g = !0;
+`), c = [], h = e ? Kf(e.baseTime, e.timescale) : 0;
+  let d = "00:00.000", u = 0, f = 0, m = !1, g, p = !0;
   o.oncue = function(v) {
     const T = t[i];
     let E = t.ccOffset;
@@ -17271,7 +17272,7 @@ function xg(r, e, t, i, s, n, a) {
     if (m) {
       if (T != null && T.new && (E = t.ccOffset = T.start), S) {
         if (!e) {
-          p = new Error(mo + "MPEGTS");
+          g = new Error(fo + "MPEGTS");
           return;
         }
         E = S - t.presentationOffset;
@@ -17279,59 +17280,59 @@ function xg(r, e, t, i, s, n, a) {
     } else if (e)
       E = -e.baseTime / e.timescale;
     else {
-      p = new Error(mo + "without X-TIMESTAMP-MAP");
+      g = new Error(fo + "without X-TIMESTAMP-MAP");
       return;
     }
-    const b = v.endTime - v.startTime, A = Ye((v.startTime + E - f) * 9e4, s * 9e4) / 9e4;
-    v.startTime = Math.max(A, 0), v.endTime = Math.max(A + b, 0);
-    const x = v.text.replace(/^[ \t\r\n\f]+|[ \t\r\n\f]+$/g, "");
-    v.text = decodeURIComponent(encodeURIComponent(x)), v.id ? i && (v.id = `hlsjscc${i}_${v.id}`) : v.id = Mn(v.startTime, v.endTime, x.trim()), v.endTime > 0 && c.push(v);
+    const b = v.endTime - v.startTime, x = Ye((v.startTime + E - f) * 9e4, s * 9e4) / 9e4;
+    v.startTime = Math.max(x, 0), v.endTime = Math.max(x + b, 0);
+    const A = v.text.replace(/^[ \t\r\n\f]+|[ \t\r\n\f]+$/g, "");
+    v.text = decodeURIComponent(encodeURIComponent(A)), v.id ? i && (v.id = `hlsjscc${i}_${v.id}`) : v.id = Pn(v.startTime, v.endTime, A.trim()), v.endTime > 0 && c.push(v);
   }, o.onparsingerror = function(v) {
-    p = v;
+    g = v;
   }, o.onflush = function() {
-    if (p) {
-      a(p);
+    if (g) {
+      a(g);
       return;
     }
     n(c);
   }, l.forEach((v) => {
-    if (g)
+    if (p)
       if (v.startsWith("X-TIMESTAMP-MAP=")) {
-        g = !1, m = !0, v.slice(16).split(",").forEach((T) => {
+        p = !1, m = !0, v.slice(16).split(",").forEach((T) => {
           T.startsWith("LOCAL:") ? d = T.slice(6) : T.startsWith("MPEGTS:") && (u = parseInt(T.slice(7)));
         });
         try {
-          f = bg(d) / 1e3;
+          f = Ag(d) / 1e3;
         } catch (T) {
-          p = T;
+          g = T;
         }
         return;
-      } else v === "" && (g = !1);
+      } else v === "" && (p = !1);
     o.parse(v + `
 `);
   }), o.flush();
 }
-const Kr = "stpp.ttml.im1t", Fc = /^(\d{2,}):(\d{2}):(\d{2}):(\d{2})\.?(\d+)?$/, Nc = /^(\d*(?:\.\d*)?)(h|m|s|ms|f|t)$/, Ag = {
+const Kr = "stpp.ttml.im1t", $c = /^(\d{2,}):(\d{2}):(\d{2}):(\d{2})\.?(\d+)?$/, Fc = /^(\d*(?:\.\d*)?)(h|m|s|ms|f|t)$/, Rg = {
   left: "start",
   center: "center",
   right: "end",
   start: "start",
   end: "end"
 };
-function go(r, e, t, i) {
+function mo(r, e, t, i) {
   const s = J(new Uint8Array(r), ["mdat"]);
   if (s.length === 0) {
     i(new Error("Could not parse IMSC1 mdat"));
     return;
   }
-  const n = s.map((o) => ze(o)), a = Gf(e.baseTime, 1, e.timescale);
+  const n = s.map((o) => ze(o)), a = Vf(e.baseTime, 1, e.timescale);
   try {
-    n.forEach((o) => t(Ig(o, a)));
+    n.forEach((o) => t(wg(o, a)));
   } catch (o) {
     i(o);
   }
 }
-function Ig(r, e) {
+function wg(r, e) {
   const s = new DOMParser().parseFromString(r, "text/xml").getElementsByTagName("tt")[0];
   if (!s)
     throw new Error("Invalid ttml");
@@ -17341,28 +17342,28 @@ function Ig(r, e) {
     tickRate: 1
   }, a = Object.keys(n).reduce((u, f) => (u[f] = s.getAttribute(`ttp:${f}`) || n[f], u), {}), o = (s.getAttribute("ttp:frameRateMultiplier") || "").trim().split(/\s+/).map(Number);
   o.length === 2 && o[0] > 0 && o[1] > 0 && (a.frameRate = Number(a.frameRate) * o[0] / o[1]), !s.getAttribute("ttp:tickRate") && s.getAttribute("ttp:frameRate") && (a.tickRate = Number(a.frameRate) * Number(a.subFrameRate));
-  const l = s.getAttribute("xml:space") !== "preserve", c = po(ur(s, "styling", "style")), h = po(ur(s, "layout", "region")), d = ur(s, "body", "[begin]");
+  const l = s.getAttribute("xml:space") !== "preserve", c = go(ur(s, "styling", "style")), h = go(ur(s, "layout", "region")), d = ur(s, "body", "[begin]");
   return [].map.call(d, (u) => {
-    const f = Rg(u, l);
+    const f = Lg(u, l);
     if (!f || !u.hasAttribute("begin"))
       return null;
-    const m = mr(u.getAttribute("begin"), a), p = mr(u.getAttribute("dur"), a);
-    let g = mr(u.getAttribute("end"), a);
+    const m = mr(u.getAttribute("begin"), a), g = mr(u.getAttribute("dur"), a);
+    let p = mr(u.getAttribute("end"), a);
     if (m === null)
-      throw yo(u);
-    if (g === null) {
-      if (p === null)
-        throw yo(u);
-      g = m + p;
+      throw po(u);
+    if (p === null) {
+      if (g === null)
+        throw po(u);
+      p = m + g;
     }
-    const v = new Pn(m - e, g - e, f);
-    v.id = Mn(v.startTime, v.endTime, v.text);
-    const T = h[u.getAttribute("region")], E = c[u.getAttribute("style")], S = wg(T, E, c), {
+    const v = new Cn(m - e, p - e, f);
+    v.id = Pn(v.startTime, v.endTime, v.text);
+    const T = h[u.getAttribute("region")], E = c[u.getAttribute("style")], S = _g(T, E, c), {
       textAlign: b
     } = S;
     if (b) {
-      const A = Ag[b];
-      A && (v.lineAlign = A), v.align = b;
+      const x = Rg[b];
+      x && (v.lineAlign = x), v.align = b;
     }
     return ye(v, S), v;
   }).filter((u) => u !== null);
@@ -17371,26 +17372,26 @@ function ur(r, e, t) {
   const i = r.getElementsByTagName(e)[0];
   return i ? [].slice.call(i.querySelectorAll(t)) : [];
 }
-function po(r) {
+function go(r) {
   return r.reduce((e, t) => {
     const i = t.getAttribute("xml:id");
     return i && (e[i] = t), e;
   }, {});
 }
-function Rg(r, e) {
-  const t = Uc(r, e);
+function Lg(r, e) {
+  const t = Nc(r, e);
   return e ? t.split(`
 `).map((i) => i.replace(/ {2,}/g, " ").trim()).join(`
 `) : t;
 }
-function Uc(r, e) {
+function Nc(r, e) {
   return [].slice.call(r.childNodes).reduce((t, i, s) => {
     var n;
     return i.nodeName === "br" && s ? t + `
-` : (n = i.childNodes) != null && n.length ? t + Uc(i, e) : t + (e ? i.textContent.replace(/\s+/g, " ") : i.textContent);
+` : (n = i.childNodes) != null && n.length ? t + Nc(i, e) : t + (e ? i.textContent.replace(/\s+/g, " ") : i.textContent);
   }, "");
 }
-function wg(r, e, t) {
+function _g(r, e, t) {
   const i = "http://www.w3.org/ns/ttml#styling";
   let s = null;
   const n = [
@@ -17415,23 +17416,23 @@ function wg(r, e, t) {
 function fr(r, e, t) {
   return r && r.hasAttributeNS(e, t) ? r.getAttributeNS(e, t) : null;
 }
-function yo(r) {
+function po(r) {
   return new Error(`Could not parse ttml timestamp ${r}`);
 }
 function mr(r, e) {
   if (!r)
     return null;
-  if (Fc.test(r))
-    return Lg(r, e);
-  let t = Mc(r);
-  return t === null && Nc.test(r) && (t = _g(r, e)), t;
+  if ($c.test(r))
+    return kg(r, e);
+  let t = Pc(r);
+  return t === null && Fc.test(r) && (t = Dg(r, e)), t;
 }
-function Lg(r, e) {
-  const t = Fc.exec(r), i = (t[4] | 0) + (t[5] | 0) / e.subFrameRate;
+function kg(r, e) {
+  const t = $c.exec(r), i = (t[4] | 0) + (t[5] | 0) / e.subFrameRate;
   return (t[1] | 0) * 3600 + (t[2] | 0) * 60 + (t[3] | 0) + i / e.frameRate;
 }
-function _g(r, e) {
-  const t = Nc.exec(r), i = Number(t[1]);
+function Dg(r, e) {
+  const t = Fc.exec(r), i = Number(t[1]);
   switch (t[2]) {
     case "h":
       return i * 3600;
@@ -17446,14 +17447,14 @@ function _g(r, e) {
   }
   return i;
 }
-function On(r, e, t, i = "", s = "disabled") {
+function Mn(r, e, t, i = "", s = "disabled") {
   const n = r.ownerDocument.createElement("track");
   return n.kind = e, n.label = t, i && (n.srclang = i), n.src = "data:,WEBVTT", n.track.mode = s, r.appendChild(n), n;
 }
-function kg(r) {
-  return r.forced && Hd() ? "forced" : r.characteristics && /transcribes-spoken-dialog/gi.test(r.characteristics) && /describes-music-and-sound/gi.test(r.characteristics) ? "captions" : "subtitles";
+function Cg(r) {
+  return r.forced && Kd() ? "forced" : r.characteristics && /transcribes-spoken-dialog/gi.test(r.characteristics) && /describes-music-and-sound/gi.test(r.characteristics) ? "captions" : "subtitles";
 }
-function qr(r, e) {
+function Wr(r, e) {
   const t = r.mode;
   if (t === "disabled" && (r.mode = "hidden"), r.cues && !r.cues.getCueById(e.id))
     try {
@@ -17470,16 +17471,16 @@ function qr(r, e) {
     }
   t === "disabled" && (r.mode = t);
 }
-function Wr(r, e, t, i) {
+function qr(r, e, t, i) {
   const s = r.mode;
   if (s === "disabled" && (r.mode = "hidden"), r.cues && r.cues.length > 0) {
-    const n = Cg(r.cues, e, t);
+    const n = Mg(r.cues, e, t);
     for (let a = 0; a < n.length; a++)
       (!i || i(n[a])) && r.removeCue(n[a]);
   }
   s === "disabled" && (r.mode = s);
 }
-function Dg(r, e) {
+function Pg(r, e) {
   if (e <= r[0].startTime)
     return 0;
   const t = r.length - 1;
@@ -17495,8 +17496,8 @@ function Dg(r, e) {
       return n;
   return r[i].startTime - e < e - r[s].startTime ? i : s;
 }
-function Cg(r, e, t) {
-  const i = [], s = Dg(r, e);
+function Mg(r, e, t) {
+  const i = [], s = Pg(r, e);
   if (s > -1)
     for (let n = s, a = r.length; n < a; n++) {
       const o = r[n];
@@ -17507,7 +17508,7 @@ function Cg(r, e, t) {
     }
   return i;
 }
-class Pg extends In {
+class Og extends An {
   constructor(e) {
     super(e, "subtitle-track-controller"), this.media = null, this.tracks = [], this.groupIds = null, this.tracksInGroup = [], this.trackId = -1, this.currentTrack = null, this.selectDefaultTrack = !0, this.queuedDefaultTrack = -1, this.useTextTrackPolling = !1, this.subtitlePollingInterval = -1, this._subtitleDisplay = !0, this.asyncPollTrackChange = () => this.pollTrackChange(0), this.onTextTracksChanged = () => {
       if (this.useTextTrackPolling || self.clearInterval(this.subtitlePollingInterval), !this.media || !this.hls.config.renderTextTracksNatively)
@@ -17560,7 +17561,7 @@ class Pg extends In {
     if (!this.media || !this.hls.config.renderTextTracksNatively)
       return;
     this.tracksInGroup.forEach((i) => {
-      i.trackNode || (i.trackNode = On(this.media, kg(i), i.name, i.lang));
+      i.trackNode || (i.trackNode = Mn(this.media, Cg(i), i.name, i.lang));
     });
     const t = (e = this.currentTrack) == null || (e = e.trackNode) == null ? void 0 : e.track;
     t?.mode === "disabled" && (t.mode = this._subtitleDisplay ? "showing" : "hidden");
@@ -17674,7 +17675,7 @@ class Pg extends In {
     return -1;
   }
   onError(e, t) {
-    t.fatal || !t.context || t.context.type === oe.SUBTITLE_TRACK && t.context.id === this.trackId && Oi(t.context.groupId, this.groupIds) && this.checkRetry(t);
+    t.fatal || !t.context || t.context.type === ce.SUBTITLE_TRACK && t.context.id === this.trackId && Oi(t.context.groupId, this.groupIds) && this.checkRetry(t);
   }
   get allSubtitleTracks() {
     return this.tracks;
@@ -17785,8 +17786,8 @@ class Pg extends In {
     this.loadPlaylist(u);
   }
 }
-const gs = 2, Mg = 100;
-class Og extends Ml {
+const gs = 2, $g = 100;
+class Fg extends Pl {
   constructor(e, t) {
     super("gap-controller", e.logger), this.hls = void 0, this.fragmentTracker = void 0, this.media = null, this.mediaSource = void 0, this.nudgeRetry = 0, this.skipRetry = 0, this.stallReported = !1, this.stalled = null, this.moved = !1, this.seeking = !1, this.buffered = {}, this.lastCurrentTime = void 0, this.ended = 0, this.waiting = 0, this.onMediaPlaying = () => {
       this.ended = 0, this.waiting = 0;
@@ -17818,7 +17819,7 @@ class Og extends Ml {
     super.destroy(), this.unregisterListeners(), this.media = this.hls = this.fragmentTracker = null, this.mediaSource = void 0;
   }
   onMediaAttached(e, t) {
-    this.setInterval(Mg), this.mediaSource = t.mediaSource;
+    this.setInterval($g), this.mediaSource = t.mediaSource;
     const i = this.media = t.media;
     ge(i, "playing", this.onMediaPlaying), ge(i, "waiting", this.onMediaWaiting), ge(i, "ended", this.onMediaEnded);
   }
@@ -17883,11 +17884,11 @@ class Og extends Ml {
       return;
     }
     const d = X.bufferInfo(a, e, 0), u = this.fragmentTracker;
-    u && this.hls && To(d, e, u, this.hls);
+    u && this.hls && Eo(d, e, u, this.hls);
     const f = d.nextStart || 0;
     if (o && u && this.hls) {
-      const A = vo(this.hls.inFlightFragments, e), x = d.len > gs, w = !f || A || f - e > gs && !u.getPartialFragment(e);
-      if (x || w)
+      const x = yo(this.hls.inFlightFragments, e), A = d.len > gs, R = !f || x || f - e > gs && !u.getPartialFragment(e);
+      if (A || R)
         return;
       this.moved = !1;
     }
@@ -17895,26 +17896,26 @@ class Og extends Ml {
     if (!this.moved && this.stalled !== null && u) {
       if (!(d.len > 0) && !f)
         return;
-      const x = Math.max(f, d.start || 0) - e, L = !!(m != null && m.live) ? m.targetduration * 2 : gs, I = vi(e, u);
-      if (x > 0 && (x <= L || I)) {
+      const A = Math.max(f, d.start || 0) - e, w = !!(m != null && m.live) ? m.targetduration * 2 : gs, I = vi(e, u);
+      if (A > 0 && (A <= w || I)) {
         a.paused || this._trySkipBufferHole(I);
         return;
       }
     }
-    const p = n.detectStallWithCurrentTimeMs, g = self.performance.now(), v = this.waiting;
+    const g = n.detectStallWithCurrentTimeMs, p = self.performance.now(), v = this.waiting;
     let T = this.stalled;
     if (T === null)
-      if (v > 0 && g - v < p)
+      if (v > 0 && p - v < g)
         T = this.stalled = v;
       else {
-        this.stalled = g;
+        this.stalled = p;
         return;
       }
-    const E = g - T;
+    const E = p - T;
     if (
       // not seeking
       !o && // currentTime has not advanced after threshold or "waiting" event after start
-      (E >= p || v && this.moved) && // not destroyed
+      (E >= g || v && this.moved) && // not destroyed
       this.hls
     ) {
       var S;
@@ -17929,8 +17930,8 @@ class Og extends Ml {
       if (this._reportStall(d), !this.media || !this.hls)
         return;
       if (a.currentTime !== e) {
-        const A = e;
-        e = a.currentTime, this.moved = !0, this.log(`currentTime changed ${A} > ${e}`);
+        const x = e;
+        e = a.currentTime, this.moved = !0, this.log(`currentTime changed ${x} > ${e}`);
         return;
       }
     }
@@ -17962,7 +17963,7 @@ class Og extends Ml {
             const f = X.bufferInfo(this.media, e, 0);
             this.hls.trigger(y.ERROR, {
               type: Y.MEDIA_ERROR,
-              details: R.BUFFER_SEEK_OVER_HOLE,
+              details: L.BUFFER_SEEK_OVER_HOLE,
               fatal: !1,
               error: d,
               reason: d.message,
@@ -17998,7 +17999,7 @@ class Og extends Ml {
   adjacentTraversal(e, t) {
     const i = this.fragmentTracker, s = e.nextStart;
     if (i && s) {
-      const n = i.getFragAtPos(t, q.MAIN), a = i.getFragAtPos(s, q.MAIN);
+      const n = i.getFragAtPos(t, W.MAIN), a = i.getFragAtPos(s, W.MAIN);
       if (n && a)
         return a.sn - n.sn < 2;
     }
@@ -18021,7 +18022,7 @@ class Og extends Ml {
       const a = new Error(`Playback stalling at @${i.currentTime} due to low buffer (${Ee(e)})`);
       this.warn(a.message), t.trigger(y.ERROR, {
         type: Y.MEDIA_ERROR,
-        details: R.BUFFER_STALLED_ERROR,
+        details: L.BUFFER_STALLED_ERROR,
         fatal: !1,
         error: a,
         buffer: e.len,
@@ -18046,7 +18047,7 @@ class Og extends Ml {
     if (!i || !t || !n)
       return 0;
     const a = i.currentTime, o = X.bufferInfo(i, a, 0);
-    To(o, a, t, s);
+    Eo(o, a, t, s);
     const l = a < o.start ? o.start : o.nextStart;
     if (l) {
       const h = o.len <= n.maxBufferHole, d = o.len > 0 && o.len < 1 && i.readyState < 3, u = l - a;
@@ -18054,18 +18055,18 @@ class Og extends Ml {
         if (u > n.maxBufferHole) {
           let v = !1;
           if (a === 0) {
-            const T = t.getAppendedFrag(0, q.MAIN);
+            const T = t.getAppendedFrag(0, W.MAIN);
             T && l < T.end && (v = !0);
           }
           if (!v && e) {
             var c;
-            if (!((c = s.loadLevelObj) != null && c.details) || vo(s.inFlightFragments, l))
+            if (!((c = s.loadLevelObj) != null && c.details) || yo(s.inFlightFragments, l))
               return 0;
             let E = !1, S = e.end;
             for (; S < l; ) {
-              const b = vi(S, t), A = b ? b.duration : 0;
-              if (A > 0)
-                S += A;
+              const b = vi(S, t), x = b ? b.duration : 0;
+              if (x > 0)
+                S += x;
               else {
                 E = !0;
                 break;
@@ -18078,12 +18079,12 @@ class Og extends Ml {
         const {
           nudgeMaxRetry: f,
           skipBufferHolePadding: m
-        } = n, p = ++this.skipRetry > f, g = Math.max(l, a) + m;
-        if (p || (this.warn(`skipping hole, adjusting currentTime from ${a} to ${g}`), this.moved = !0, i.currentTime = g), !(e != null && e.gap) || p) {
-          const v = new Error(p ? `Playhead still not moving after seeking over buffer hole from ${a} to ${g} after ${n.nudgeMaxRetry} attempts.` : `fragment loaded with buffer holes, seeking from ${a} to ${g}`), T = {
+        } = n, g = ++this.skipRetry > f, p = Math.max(l, a) + m;
+        if (g || (this.warn(`skipping hole, adjusting currentTime from ${a} to ${p}`), this.moved = !0, i.currentTime = p), !(e != null && e.gap) || g) {
+          const v = new Error(g ? `Playhead still not moving after seeking over buffer hole from ${a} to ${p} after ${n.nudgeMaxRetry} attempts.` : `fragment loaded with buffer holes, seeking from ${a} to ${p}`), T = {
             type: Y.MEDIA_ERROR,
-            details: R.BUFFER_SEEK_OVER_HOLE,
-            fatal: p,
+            details: L.BUFFER_SEEK_OVER_HOLE,
+            fatal: g,
             error: v,
             reason: v.message,
             buffer: o.len,
@@ -18091,7 +18092,7 @@ class Og extends Ml {
           };
           e && ("fragment" in e ? T.part = e : T.frag = e), s.trigger(y.ERROR, T);
         }
-        return g;
+        return p;
       }
     }
     return 0;
@@ -18113,7 +18114,7 @@ class Og extends Ml {
       const o = a + (s + 1) * n.nudgeOffset, l = new Error(`Nudging 'currentTime' from ${a} to ${o}`);
       this.warn(l.message), i.currentTime = o, t.trigger(y.ERROR, {
         type: Y.MEDIA_ERROR,
-        details: R.BUFFER_NUDGE_ON_STALL,
+        details: L.BUFFER_NUDGE_ON_STALL,
         error: l,
         fatal: !1,
         buffer: e.len,
@@ -18123,7 +18124,7 @@ class Og extends Ml {
       const o = new Error(`Playhead still not moving while enough data buffered @${a} after ${n.nudgeMaxRetry} nudges`);
       this.error(o.message), t.trigger(y.ERROR, {
         type: Y.MEDIA_ERROR,
-        details: R.BUFFER_STALLED_ERROR,
+        details: L.BUFFER_STALLED_ERROR,
         error: o,
         fatal: !0,
         buffer: e.len,
@@ -18132,14 +18133,14 @@ class Og extends Ml {
     }
   }
 }
-function vo(r, e) {
-  const t = Eo(r.main);
+function yo(r, e) {
+  const t = vo(r.main);
   if (t && t.start <= e)
     return t;
-  const i = Eo(r.audio);
+  const i = vo(r.audio);
   return i && i.start <= e ? i : null;
 }
-function Eo(r) {
+function vo(r) {
   if (!r)
     return null;
   switch (r.state) {
@@ -18152,16 +18153,16 @@ function Eo(r) {
   return r.frag;
 }
 function vi(r, e) {
-  return e.getAppendedFrag(r, q.MAIN) || e.getPartialFragment(r);
+  return e.getAppendedFrag(r, W.MAIN) || e.getPartialFragment(r);
 }
-function To(r, e, t, i) {
+function Eo(r, e, t, i) {
   const s = i.latestLevelDetails, n = vi(e, t);
   if (Ds(i.config) && !r.nextStart && s && n && i.interstitialsManager) {
-    const a = "type" in n ? n : n.fragment, o = _l(s, a.sn);
-    o?.level === a.level && Yl(o, i.interstitialsManager.playerQueue, e) && (r.nextStart = o.start);
+    const a = "type" in n ? n : n.fragment, o = Ll(s, a.sn);
+    o?.level === a.level && jl(o, i.interstitialsManager.playerQueue, e) && (r.nextStart = o.start);
   }
 }
-const $g = 0.25;
+const Ng = 0.25;
 function jr() {
   if (!(typeof self > "u"))
     return self.VTTCue || self.TextTrackCue;
@@ -18186,7 +18187,7 @@ const ts = (() => {
   }
   return Number.POSITIVE_INFINITY;
 })();
-class Fg {
+class Ug {
   constructor(e) {
     this.hls = void 0, this.id3Track = null, this.media = null, this.dateRangeCuesAppended = {}, this.removeCues = !0, this.assetCue = void 0, this.onEventCueEnter = () => {
       this.hls && this.hls.trigger(y.EVENT_CUE_ENTER, {});
@@ -18223,7 +18224,7 @@ class Fg {
     this.dateRangeCuesAppended = {};
   }
   createTrack(e) {
-    return On(e, "metadata", "id3", "", "hidden");
+    return Mn(e, "metadata", "id3", "", "hidden");
   }
   onFragParsingMetadata(e, t) {
     if (!this.media || !this.hls)
@@ -18244,15 +18245,15 @@ class Fg {
         const l = n[o].type;
         if (l === Be.emsg && !i || !s)
           continue;
-        const c = rl(n[o].data), h = n[o].pts;
+        const c = sl(n[o].data), h = n[o].pts;
         let d = h + n[o].duration;
-        d > ts && (d = ts), d - h <= 0 && (d = h + $g);
+        d > ts && (d = ts), d - h <= 0 && (d = h + Ng);
         for (let f = 0; f < c.length; f++) {
           const m = c[f];
-          if (!nl(m)) {
+          if (!rl(m)) {
             this.updateId3CueEnds(h, l);
-            const p = gr(a, h, d, m, l);
-            p && this.id3Track.track.addCue(p);
+            const g = gr(a, h, d, m, l);
+            g && this.id3Track.track.addCue(g);
           }
         }
       }
@@ -18285,7 +18286,7 @@ class Fg {
     } = a;
     if (n && (o || l)) {
       let c;
-      s === "audio" ? c = (h) => h.type === Be.audioId3 && l : s === "video" ? c = (h) => h.type === Be.emsg && o : c = (h) => h.type === Be.audioId3 && l || h.type === Be.emsg && o, Wr(n.track, t, i, c);
+      s === "audio" ? c = (h) => h.type === Be.audioId3 && l : s === "video" ? c = (h) => h.type === Be.emsg && o : c = (h) => h.type === Be.audioId3 && l || h.type === Be.emsg && o, qr(n.track, t, i, c);
     }
   }
   onLevelUpdated(e, {
@@ -18310,11 +18311,11 @@ class Fg {
     const o = jr();
     if (i && s && !a) {
       const {
-        fragmentStart: p,
-        fragmentEnd: g
+        fragmentStart: g,
+        fragmentEnd: p
       } = e;
       let v = this.assetCue;
-      v ? (v.startTime = p, v.endTime = g) : o && (v = this.assetCue = gr(o, p, g, {
+      v ? (v.startTime = g, v.endTime = p) : o && (v = this.assetCue = gr(o, g, p, {
         assetPlayerId: this.hls.config.assetPlayerId
       }, "hlsjs.interstitial.asset"), v && (v.id = i, this.id3Track || (this.id3Track = this.createTrack(this.media)), this.id3Track.track.addCue(v), v.addEventListener("enter", this.onEventCueEnter)));
     }
@@ -18329,10 +18330,10 @@ class Fg {
     if (l && t) {
       var u;
       if ((u = l.track.cues) != null && u.length) {
-        const p = Object.keys(d).filter((g) => h.indexOf(g) === -1);
-        for (let g = p.length; g--; ) {
+        const g = Object.keys(d).filter((p) => h.indexOf(p) === -1);
+        for (let p = g.length; p--; ) {
           var f;
-          const v = p[g], T = (f = d[v]) == null ? void 0 : f.cues;
+          const v = g[p], T = (f = d[v]) == null ? void 0 : f.cues;
           delete d[v], T && Object.keys(T).forEach((E) => {
             const S = T[E];
             if (S) {
@@ -18350,15 +18351,15 @@ class Fg {
     const m = e.fragments[e.fragments.length - 1];
     if (!(h.length === 0 || !U(m?.programDateTime))) {
       this.id3Track || (this.id3Track = this.createTrack(this.media));
-      for (let p = 0; p < h.length; p++) {
-        const g = h[p], v = c[g], T = v.startTime, E = d[g], S = E?.cues || {};
-        let b = E?.durationKnown || !1, A = ts;
+      for (let g = 0; g < h.length; g++) {
+        const p = h[g], v = c[p], T = v.startTime, E = d[p], S = E?.cues || {};
+        let b = E?.durationKnown || !1, x = ts;
         const {
-          duration: x,
-          endDate: w
+          duration: A,
+          endDate: R
         } = v;
-        if (w && x !== null)
-          A = T + x, b = !0;
+        if (R && A !== null)
+          x = T + A, b = !0;
         else if (v.endOnNext && !b) {
           const I = h.reduce((_, D) => {
             if (D !== v.id) {
@@ -18368,27 +18369,27 @@ class Fg {
             }
             return _;
           }, null);
-          I && (A = I.startTime, b = !0);
+          I && (x = I.startTime, b = !0);
         }
-        const L = Object.keys(v.attr);
-        for (let I = 0; I < L.length; I++) {
-          const _ = L[I];
-          if (!Mu(_))
+        const w = Object.keys(v.attr);
+        for (let I = 0; I < w.length; I++) {
+          const _ = w[I];
+          if (!$u(_))
             continue;
           const D = S[_];
           if (D)
-            b && !(E != null && E.durationKnown) ? D.endTime = A : Math.abs(D.startTime - T) > 0.01 && (D.startTime = T, D.endTime = A);
+            b && !(E != null && E.durationKnown) ? D.endTime = x : Math.abs(D.startTime - T) > 0.01 && (D.startTime = T, D.endTime = x);
           else if (o) {
             let $ = v.attr[_];
-            Ou(_) && ($ = al($));
-            const B = gr(o, T, A, {
+            Fu(_) && ($ = nl($));
+            const B = gr(o, T, x, {
               key: _,
               data: $
             }, Be.dateRange);
-            B && (B.id = g, this.id3Track.track.addCue(B), S[_] = B, a && (_ === "X-ASSET-LIST" || _ === "X-ASSET-URL") && B.addEventListener("enter", this.onEventCueEnter));
+            B && (B.id = p, this.id3Track.track.addCue(B), S[_] = B, a && (_ === "X-ASSET-LIST" || _ === "X-ASSET-URL") && B.addEventListener("enter", this.onEventCueEnter));
           }
         }
-        d[g] = {
+        d[p] = {
           cues: S,
           dateRange: v,
           durationKnown: b
@@ -18397,24 +18398,24 @@ class Fg {
     }
   }
 }
-function Bc() {
+function Uc() {
   return self.SourceBuffer || self.WebKitSourceBuffer;
 }
-function Gc() {
+function Bc() {
   if (!Ft())
     return !1;
-  const e = Bc();
+  const e = Uc();
   return !e || e.prototype && typeof e.prototype.appendBuffer == "function" && typeof e.prototype.remove == "function";
 }
-function Ng() {
-  if (!Gc())
+function Bg() {
+  if (!Bc())
     return !1;
   const r = Ft();
   return typeof r?.isTypeSupported == "function" && (["avc1.42E01E,mp4a.40.2", "av01.0.01M.08", "vp09.00.50.08"].some((e) => r.isTypeSupported(Pi(e, "video"))) || ["mp4a.40.2", "fLaC"].some((e) => r.isTypeSupported(Pi(e, "audio"))));
 }
-function Ug() {
+function Gg() {
   var r;
-  const e = Bc();
+  const e = Uc();
   return typeof (e == null || (r = e.prototype) == null ? void 0 : r.changeType) == "function";
 }
 var et = {
@@ -18422,16 +18423,16 @@ var et = {
   SWITCHING: 1,
   SWITCHED: 2
 };
-const Bg = 100;
-class Hc extends En {
+const Hg = 100;
+class Gc extends vn {
   constructor(e, t, i) {
-    super(e, t, i, "stream-controller", q.MAIN), this.audioCodecSwap = !1, this.level = -1, this._forceStartLoad = !1, this._hasEnoughToStart = !1, this.altAudio = et.DISABLED, this.audioOnly = !1, this._couldBacktrack = !1, this._backtrackFragment = void 0, this.audioCodecSwitch = !1, this.videoBuffer = null, this.onMediaPlaying = () => {
+    super(e, t, i, "stream-controller", W.MAIN), this.audioCodecSwap = !1, this.level = -1, this._forceStartLoad = !1, this._hasEnoughToStart = !1, this.altAudio = et.DISABLED, this.audioOnly = !1, this._couldBacktrack = !1, this._backtrackFragment = void 0, this.audioCodecSwitch = !1, this.videoBuffer = null, this.onMediaPlaying = () => {
       this.tick();
     }, this.onMediaSeeked = () => {
       const s = this.media, n = s ? s.currentTime : null;
       if (n === null || !U(n) || (this.log(`Media seeked to ${n}`), !this.getBufferedFrag(n)))
         return;
-      const a = this.getFwdBufferInfoAtPos(s, n, q.MAIN, 0);
+      const a = this.getFwdBufferInfoAtPos(s, n, W.MAIN, 0);
       if (!a || a.len === 0) {
         this.log(`Main buffer empty at ${n} on "seeked" event: ${a && a.len}`);
         return;
@@ -18462,7 +18463,7 @@ class Hc extends En {
         lastCurrentTime: i,
         hls: s
       } = this;
-      if (this.stopLoad(), this.setInterval(Bg), this.level = -1, !this.startFragRequested) {
+      if (this.stopLoad(), this.setInterval(Hg), this.level = -1, !this.startFragRequested) {
         let n = s.startLevel;
         n === -1 && (s.config.testBandwidth && this.levels.length > 1 ? (n = 0, this.bitrateTest = !0) : n = s.firstAutoLevel), s.nextLoadLevel = n, this.level = s.loadLevel, this._hasEnoughToStart = !!t;
       }
@@ -18517,10 +18518,10 @@ class Hc extends En {
       return;
     const l = this.getLevelDetails();
     if (l && this._streamEnded(o, l) && this.altAudio !== et.SWITCHING) {
-      const p = {
+      const g = {
         type: this.targetBufferType()
       };
-      this.hls.trigger(y.BUFFER_EOS, p), this.state = k.ENDED;
+      this.hls.trigger(y.BUFFER_EOS, g), this.state = k.ENDED;
       return;
     }
     if (!this.buffering)
@@ -18539,15 +18540,15 @@ class Hc extends En {
     let f = this.getNextFragment(u, c);
     if (this.couldBacktrack && !this.fragPrevious && f && xe(f) && this.fragmentTracker.getState(f) !== Te.OK) {
       var m;
-      const g = ((m = this.backtrackFragment) != null ? m : f).sn - c.startSN, v = c.fragments[g - 1];
+      const p = ((m = this.backtrackFragment) != null ? m : f).sn - c.startSN, v = c.fragments[p - 1];
       v && f.cc === v.cc && (f = v, this.fragmentTracker.removeFragment(v));
     } else this.backtrackFragment && o.len && (this.backtrackFragment = void 0);
     if (f && this.isLoopLoading(f, u)) {
       if (!f.gap) {
-        const g = this.audioOnly && !this.altAudio ? ve.AUDIO : ve.VIDEO, v = (g === ve.VIDEO ? this.videoBuffer : this.mediaBuffer) || this.media;
-        v && this.afterBufferFlushed(v, g);
+        const p = this.audioOnly && !this.altAudio ? ve.AUDIO : ve.VIDEO, v = (p === ve.VIDEO ? this.videoBuffer : this.mediaBuffer) || this.media;
+        v && this.afterBufferFlushed(v, p);
       }
-      f = this.getNextFragmentLoopLoading(f, c, o, q.MAIN, d);
+      f = this.getNextFragmentLoopLoading(f, c, o, W.MAIN, d);
     }
     f && (this.exceedsMaxBuffer(o, d, f) || this.loadFragment(f, a, u));
   }
@@ -18643,7 +18644,7 @@ class Hc extends En {
       const a = t.levels[n].audioCodec;
       a && (i = i || a.indexOf("mp4a.40.2") !== -1, s = s || a.indexOf("mp4a.40.5") !== -1);
     }
-    this.audioCodecSwitch = i && s && !Ug(), this.audioCodecSwitch && this.log("Both AAC/HE-AAC audio found in levels; declaring level codec as HE-AAC"), this.levels = t.levels, this.startFragRequested = !1;
+    this.audioCodecSwitch = i && s && !Gg(), this.audioCodecSwitch && this.log("Both AAC/HE-AAC audio found in levels; declaring level codec as HE-AAC"), this.levels = t.levels, this.startFragRequested = !1;
   }
   onLevelLoading(e, t) {
     const {
@@ -18740,10 +18741,10 @@ class Hc extends En {
       this.warn(`Dropping fragment ${i.sn} of level ${i.level} after level details were reset`), this.fragmentTracker.removeFragment(i);
       return;
     }
-    const c = o.videoCodec, h = l.PTSKnown || !l.live, d = (t = i.initSegment) == null ? void 0 : t.data, u = this._getAudioCodec(o), f = this.transmuxer = this.transmuxer || new uc(this.hls, q.MAIN, this._handleTransmuxComplete.bind(this), this._handleTransmuxerFlush.bind(this)), m = s ? s.index : -1, p = m !== -1, {
-      decryptRange: g,
+    const c = o.videoCodec, h = l.PTSKnown || !l.live, d = (t = i.initSegment) == null ? void 0 : t.data, u = this._getAudioCodec(o), f = this.transmuxer = this.transmuxer || new dc(this.hls, W.MAIN, this._handleTransmuxComplete.bind(this), this._handleTransmuxerFlush.bind(this)), m = s ? s.index : -1, g = m !== -1, {
+      decryptRange: p,
       byteRange: v
-    } = ws(i, s, this.iframesOnly), T = new gn(i.level, i.sn, i.stats.chunkCount, v ? v.end - v.start : n.byteLength, m, p, i.duration, this.iframesOnly, g), E = this.initPTS[i.cc];
+    } = ws(i, s, this.iframesOnly), T = new mn(i.level, i.sn, i.stats.chunkCount, v ? v.end - v.start : n.byteLength, m, g, i.duration, this.iframesOnly, p), E = this.initPTS[i.cc];
     f.push(n, d, u, c, i, s, l.totalduration, h, T, E);
   }
   onAudioTrackSwitching(e, t) {
@@ -18796,7 +18797,7 @@ class Hc extends En {
     const {
       frag: i,
       part: s
-    } = t, n = i.type === q.MAIN;
+    } = t, n = i.type === W.MAIN;
     if (n) {
       if (this.fragContextChanged(i)) {
         this.warn(`Fragment ${i.sn}${s ? " p: " + s.index : ""} of level ${i.level} finished buffering, but was aborted. state: ${this.state}`), this.state === k.PARSED && (this.state = k.IDLE);
@@ -18823,40 +18824,40 @@ class Hc extends En {
       return;
     }
     switch (t.details) {
-      case R.FRAG_GAP:
-      case R.FRAG_PARSING_ERROR:
-      case R.FRAG_DECRYPT_ERROR:
-      case R.FRAG_LOAD_ERROR:
-      case R.FRAG_LOAD_TIMEOUT:
-      case R.KEY_LOAD_ERROR:
-      case R.KEY_LOAD_TIMEOUT:
-        this.onFragmentOrKeyLoadError(q.MAIN, t);
+      case L.FRAG_GAP:
+      case L.FRAG_PARSING_ERROR:
+      case L.FRAG_DECRYPT_ERROR:
+      case L.FRAG_LOAD_ERROR:
+      case L.FRAG_LOAD_TIMEOUT:
+      case L.KEY_LOAD_ERROR:
+      case L.KEY_LOAD_TIMEOUT:
+        this.onFragmentOrKeyLoadError(W.MAIN, t);
         break;
-      case R.LEVEL_LOAD_ERROR:
-      case R.LEVEL_LOAD_TIMEOUT:
-      case R.LEVEL_PARSING_ERROR:
-        !t.levelRetry && this.state === k.WAITING_LEVEL && ((i = t.context) == null ? void 0 : i.type) === oe.LEVEL && (this.state = k.IDLE);
+      case L.LEVEL_LOAD_ERROR:
+      case L.LEVEL_LOAD_TIMEOUT:
+      case L.LEVEL_PARSING_ERROR:
+        !t.levelRetry && this.state === k.WAITING_LEVEL && ((i = t.context) == null ? void 0 : i.type) === ce.LEVEL && (this.state = k.IDLE);
         break;
-      case R.BUFFER_APPEND_NO_PROGRESS:
+      case L.BUFFER_APPEND_NO_PROGRESS:
         if (t.parent !== "main")
           return;
         t.frag && (t.appendsWithoutProgress || 0) >= this.config.appendErrorMaxRetry && (this.warn(`Marking fragment ${t.frag.sn} of level ${t.frag.level} as a gap after ${t.appendsWithoutProgress} appends without buffered range growth, to prevent loop loading`), this.fragmentTracker.addAsGap(t.frag));
         break;
-      case R.MEDIA_SOURCE_REQUIRES_RESET:
-        this.onSourceBufferError(q.MAIN, t);
+      case L.MEDIA_SOURCE_REQUIRES_RESET:
+        this.onSourceBufferError(W.MAIN, t);
         break;
-      case R.BUFFER_ADD_CODEC_ERROR:
-      case R.BUFFER_APPEND_ERROR:
+      case L.BUFFER_ADD_CODEC_ERROR:
+      case L.BUFFER_APPEND_ERROR:
         if (t.parent !== "main")
           return;
         this.reduceLengthAndFlushBuffer(t) && this.resetLoadingState();
         break;
-      case R.BUFFER_FULL_ERROR:
+      case L.BUFFER_FULL_ERROR:
         if (t.parent !== "main")
           return;
         this.reduceLengthAndFlushBuffer(t) && (!this.config.interstitialsController && this.config.assetPlayerId ? this._hasEnoughToStart = !0 : this.flushMainBuffer(0, Number.POSITIVE_INFINITY));
         break;
-      case R.INTERNAL_EXCEPTION:
+      case L.INTERNAL_EXCEPTION:
         this.recoverWorkerError(t);
         break;
     }
@@ -18940,21 +18941,21 @@ class Hc extends En {
       initSegment: f
     } = s, {
       details: m
-    } = c, p = this.altAudio ? void 0 : s.audio;
+    } = c, g = this.altAudio ? void 0 : s.audio;
     if (this.fragContextChanged(o)) {
       this.fragmentTracker.removeFragment(o);
       return;
     }
     if (this.state = k.PARSING, f) {
-      const g = f.tracks;
-      if (g) {
+      const p = f.tracks;
+      if (p) {
         const S = o.initSegment || o;
         if (this.unhandledEncryptionError(f, o))
           return;
-        this._bufferInitSegment(c, g, S, n), i.trigger(y.FRAG_PARSING_INIT_SEGMENT, {
+        this._bufferInitSegment(c, p, S, n), i.trigger(y.FRAG_PARSING_INIT_SEGMENT, {
           frag: S,
           id: t,
-          tracks: g
+          tracks: p
         });
       }
       const v = f.initPTS, T = f.timescale, E = this.initPTS[o.cc];
@@ -18977,31 +18978,31 @@ class Hc extends En {
       }
     }
     if (h && m) {
-      p && h.type === "audiovideo" && this.logMuxedErr(o);
-      const g = m.fragments[o.sn - 1 - m.startSN], v = o.sn === m.startSN, T = !g || o.cc > g.cc;
+      g && h.type === "audiovideo" && this.logMuxedErr(o);
+      const p = m.fragments[o.sn - 1 - m.startSN], v = o.sn === m.startSN, T = !p || o.cc > p.cc;
       if (s.independent !== !1) {
         const {
           startPTS: E,
           endPTS: S,
           startDTS: b,
-          endDTS: A
+          endDTS: x
         } = h;
         if (l)
           l.elementaryStreams[h.type] = {
             startPTS: E,
             endPTS: S,
             startDTS: b,
-            endDTS: A
+            endDTS: x
           };
         else if (h.firstKeyFrame && h.independent && n.id === 1 && !T && (this.couldBacktrack = !0), h.dropped && h.independent) {
-          const x = this.getMainFwdBufferInfo(), w = (x ? x.end : this.getLoadPosition()) + this.config.maxBufferHole, L = h.firstKeyFramePTS ? h.firstKeyFramePTS : E;
-          if (!v && w < L - this.config.maxBufferHole && !T) {
+          const A = this.getMainFwdBufferInfo(), R = (A ? A.end : this.getLoadPosition()) + this.config.maxBufferHole, w = h.firstKeyFramePTS ? h.firstKeyFramePTS : E;
+          if (!v && R < w - this.config.maxBufferHole && !T) {
             this.backtrack(o);
             return;
           } else T && (o.gap = !0);
-          o.setElementaryStreamInfo(h.type, o.start, S, o.start, A, !0);
+          o.setElementaryStreamInfo(h.type, o.start, S, o.start, x, !0);
         } else v && E - (m.appliedTimelineOffset || 0) > gs && (o.gap = !0);
-        o.setElementaryStreamInfo(h.type, E, S, b, A), this.backtrackFragment && (this.backtrackFragment = o), this.bufferFragmentData(h, o, l, n, v || T);
+        o.setElementaryStreamInfo(h.type, E, S, b, x), this.backtrackFragment && (this.backtrackFragment = o), this.bufferFragmentData(h, o, l, n, v || T);
       } else if (v || T)
         o.gap = !0;
       else {
@@ -19009,37 +19010,37 @@ class Hc extends En {
         return;
       }
     }
-    if (p) {
+    if (g) {
       const {
-        startPTS: g,
+        startPTS: p,
         endPTS: v,
         startDTS: T,
         endDTS: E
-      } = p;
+      } = g;
       l && (l.elementaryStreams[ve.AUDIO] = {
-        startPTS: g,
+        startPTS: p,
         endPTS: v,
         startDTS: T,
         endDTS: E
-      }), o.setElementaryStreamInfo(ve.AUDIO, g, v, T, E), this.bufferFragmentData(p, o, l, n);
+      }), o.setElementaryStreamInfo(ve.AUDIO, p, v, T, E), this.bufferFragmentData(g, o, l, n);
     }
     if (m && u != null && u.samples.length) {
-      const g = {
+      const p = {
         id: t,
         frag: o,
         details: m,
         samples: u.samples
       };
-      i.trigger(y.FRAG_PARSING_METADATA, g);
+      i.trigger(y.FRAG_PARSING_METADATA, p);
     }
     if (m && d) {
-      const g = {
+      const p = {
         id: t,
         frag: o,
         details: m,
         samples: d.samples
       };
-      i.trigger(y.FRAG_PARSING_USERDATA, g);
+      i.trigger(y.FRAG_PARSING_USERDATA, p);
     }
   }
   logMuxedErr(e) {
@@ -19060,12 +19061,12 @@ class Hc extends En {
       if (h === "mp4a" && (h = "mp4a.40.5"), this.audioCodecSwitch) {
         h && (h.indexOf("mp4a.40.5") !== -1 ? h = "mp4a.40.2" : h = "mp4a.40.5");
         const d = n.metadata;
-        d && "channelCount" in d && (d.channelCount || 1) !== 1 && !Gd() && (h = "mp4a.40.5");
+        d && "channelCount" in d && (d.channelCount || 1) !== 1 && !Vd() && (h = "mp4a.40.5");
       }
-      h && h.indexOf("mp4a.40.5") !== -1 && Vd() && n.container !== "audio/mpeg" && (h = "mp4a.40.2", this.log(`Android: force audio codec to ${h}`)), c && c !== h && this.log(`Swapping manifest audio codec "${c}" for "${h}"`), n.levelCodec = h, n.id = q.MAIN, this.log(`Init audio buffer, container:${n.container}, codecs[selected/level/parsed]=[${h || ""}/${c || ""}/${n.codec}]`), delete t.audiovideo;
+      h && h.indexOf("mp4a.40.5") !== -1 && Wd() && n.container !== "audio/mpeg" && (h = "mp4a.40.2", this.log(`Android: force audio codec to ${h}`)), c && c !== h && this.log(`Swapping manifest audio codec "${c}" for "${h}"`), n.levelCodec = h, n.id = W.MAIN, this.log(`Init audio buffer, container:${n.container}, codecs[selected/level/parsed]=[${h || ""}/${c || ""}/${n.codec}]`), delete t.audiovideo;
     }
     if (a) {
-      a.levelCodec = e.videoCodec, a.id = q.MAIN;
+      a.levelCodec = e.videoCodec, a.id = W.MAIN;
       const c = a.codec;
       if (c?.length === 4)
         switch (c) {
@@ -19103,7 +19104,7 @@ class Hc extends En {
   }
   getMainFwdBufferInfo() {
     const e = this.getBufferOutput();
-    return this.getFwdBufferInfo(e, q.MAIN);
+    return this.getFwdBufferInfo(e, W.MAIN);
   }
   get maxBufferLength() {
     const {
@@ -19153,7 +19154,7 @@ class Hc extends En {
     return this._forceStartLoad;
   }
 }
-class Vc extends Hc {
+class Hc extends Gc {
   constructor(...e) {
     super(...e), this.currentOp = void 0, this.nextOp = void 0, this.cached = [], this.cachedSize = 0, this.cacheFragmentData = !0, this.initDetails = void 0, this.onBufferedToEnd = () => {
       const t = this.media;
@@ -19191,7 +19192,7 @@ class Vc extends Hc {
     return !1;
   }
   getBufferedAt(e) {
-    return this.fragmentTracker.getBufferedFrag(e, q.MAIN);
+    return this.fragmentTracker.getBufferedFrag(e, W.MAIN);
   }
   // Retain fragment data for re-buffering (up to iframeCacheLimit bytes, LRU)
   cacheSet(e, t) {
@@ -19243,7 +19244,7 @@ class Vc extends Hc {
   replayCachedFragment(e) {
     const t = e.data.slice().buffer;
     this.log(`Buffering cached ${e.type} sn: ${e.sn} of level ${e.level} (${t.byteLength} bytes)`), this.fragCurrent = e, this.startFragRequested = !0;
-    const i = e.stats = new on();
+    const i = e.stats = new an();
     i.loading.start = i.loading.first = i.loading.end = self.performance.now(), i.loaded = i.total = t.byteLength, i.chunkCount = 1, this.state = k.FRAG_LOADING;
     const s = {
       frag: e,
@@ -19266,7 +19267,7 @@ class Vc extends Hc {
       const i = this.media;
       if (i) {
         const s = X.bufferInfo(i, e, 0), n = s.len ? s.nextStart : 0;
-        n && (this.fragmentTracker.removeFragmentsInRange(n, 1 / 0, q.MAIN), this.flushMainBuffer(n, 1 / 0));
+        n && (this.fragmentTracker.removeFragmentsInRange(n, 1 / 0, W.MAIN), this.flushMainBuffer(n, 1 / 0));
       }
       this.hls.once(y.BUFFERED_TO_END, this.onBufferedToEnd);
     }
@@ -19311,11 +19312,11 @@ class Vc extends Hc {
     };
   }
   _streamEnded() {
-    const e = this.playhead, t = this.fragmentTracker.getBufferedFrag(e, q.MAIN);
+    const e = this.playhead, t = this.fragmentTracker.getBufferedFrag(e, W.MAIN);
     return !!(t != null && t.endList);
   }
 }
-class Gg extends Vc {
+class Vg extends Hc {
   constructor(...e) {
     super(...e), this._img = void 0, this.queued = void 0, this.cacheFragmentData = !1;
   }
@@ -19388,7 +19389,7 @@ class Gg extends Vc {
     const n = new Error(e);
     this.hls.trigger(y.ERROR, {
       type: Y.MEDIA_ERROR,
-      details: R.FRAG_PARSING_ERROR,
+      details: L.FRAG_PARSING_ERROR,
       chunkMeta: s,
       frag: t,
       part: i,
@@ -19432,13 +19433,13 @@ class Gg extends Vc {
     };
   }
 }
-const Hg = 10, Vg = "Image I-Frame player does not accept HTMLMediaElements", So = {
+const Kg = 10, Wg = "Image I-Frame player does not accept HTMLMediaElements", To = {
   seekOnAppend: !0
 };
 let is, pr;
-class Kg extends Qe {
+class qg extends Qe {
   constructor(e, t) {
-    super("iframes", e.logger), this.hls = void 0, this.stats = void 0, this.variableList = null, this.initPTS = [], this.iframeInstances = void 0, this.instanceCounter = 0, is || (is = qg(t)), pr || (pr = Wg(is)), this.hls = e, this.iframeInstances = [], this.registerListeners();
+    super("iframes", e.logger), this.hls = void 0, this.stats = void 0, this.variableList = null, this.initPTS = [], this.iframeInstances = void 0, this.instanceCounter = 0, is || (is = jg(t)), pr || (pr = Yg(is)), this.hls = e, this.iframeInstances = [], this.registerListeners();
   }
   registerListeners() {
     const e = this.hls;
@@ -19470,12 +19471,12 @@ class Kg extends Qe {
     id: t,
     timestampOffsets: i
   }) {
-    t === q.MAIN && (this.initPTS = i);
+    t === W.MAIN && (this.initPTS = i);
   }
   onFragBuffered(e, t) {
     var i;
     const s = this.hls;
-    s && s.hasEnoughToStart && (((i = s.mainForwardBufferInfo) == null ? void 0 : i.len) || 0) > Hg && this.iframeInstances.forEach((n) => {
+    s && s.hasEnoughToStart && (((i = s.mainForwardBufferInfo) == null ? void 0 : i.len) || 0) > Kg && this.iframeInstances.forEach((n) => {
       if (!n.loadingEnabled) {
         var a;
         n.startLoad(((a = this.hls) == null || (a = a.media) == null ? void 0 : a.currentTime) || 0);
@@ -19511,8 +19512,8 @@ class Kg extends Qe {
     } = this;
     if (!(t != null && t.length) || !f || !a)
       return null;
-    const p = `${s || ""}iframe-player-${this.instanceCounter++}`, g = n.levels, v = c || g[h], T = Rl(v, o.videoPreference), E = v?.pathwayId || ".", S = j(j({}, o), {}, {
-      loggerId: p,
+    const g = `${s || ""}iframe-player-${this.instanceCounter++}`, p = n.levels, v = c || p[h], T = Il(v, o.videoPreference), E = v?.pathwayId || ".", S = j(j({}, o), {}, {
+      loggerId: g,
       primarySessionId: u,
       videoPreference: T,
       abrEwmaDefaultEstimate: d,
@@ -19543,7 +19544,7 @@ class Kg extends Qe {
       testBandwidth: !1,
       progressive: !1
     }, i), b = new e(S, a, this.initPTS, l);
-    return this.iframeInstances = this.iframeInstances.filter((A) => !A.url), this.iframeInstances.push(b), b.trigger(y.MANIFEST_LOADED, {
+    return this.iframeInstances = this.iframeInstances.filter((x) => !x.url), this.iframeInstances.push(b), b.trigger(y.MANIFEST_LOADED, {
       levels: t,
       contentSteering: {
         uri: "",
@@ -19561,25 +19562,25 @@ class Kg extends Qe {
     }), b;
   }
 }
-function qg(r) {
+function jg(r) {
   return class extends r {
     constructor(t, i, s, n) {
-      t.streamController || (t.streamController = Vc), super(t), this._url = i, this.streamController.setInitPts(s), this.streamController.initDetails = n;
+      t.streamController || (t.streamController = Hc), super(t), this._url = i, this.streamController.setInitPts(s), this.streamController.initDetails = n;
     }
     loadSource() {
     }
-    loadMediaAt(t, i = So) {
+    loadMediaAt(t, i = To) {
       if (t < 0)
         return;
-      const s = j(j({}, So), i);
+      const s = j(j({}, To), i);
       this.loadingEnabled || this.startLoad(t), this.streamController.loadMediaAt(t, s);
     }
   };
 }
-function Wg(r) {
+function Yg(r) {
   return class extends r {
     constructor(t, i, s, n) {
-      t.cmcdController = void 0, t.emeController = void 0, t.streamController || (t.streamController = Gg), t.capLevelController = void 0, t.bufferController = void 0, super(t, i, s, n);
+      t.cmcdController = void 0, t.emeController = void 0, t.streamController || (t.streamController = Vg), t.capLevelController = void 0, t.bufferController = void 0, super(t, i, s, n);
     }
     attachImage(t) {
       this.streamController.image = t;
@@ -19590,7 +19591,7 @@ function Wg(r) {
     loadSource() {
     }
     attachMedia() {
-      throw new Error(Vg);
+      throw new Error(Wg);
     }
     detachMedia() {
     }
@@ -19610,10 +19611,10 @@ const $t = 0.025;
 let Os = /* @__PURE__ */ (function(r) {
   return r[r.Point = 0] = "Point", r[r.Range = 1] = "Range", r;
 })({});
-function jg(r, e, t) {
+function zg(r, e, t) {
   return `${r.identifier}-${t + 1}-${Ai(e)}`;
 }
-class Yg {
+class Qg {
   constructor(e, t) {
     this.base = void 0, this._duration = null, this._timelineStart = null, this.appendInPlaceDisabled = void 0, this.appendInPlaceStarted = void 0, this.dateRange = void 0, this.hasPlayed = !1, this.cumulativeDuration = 0, this.resumeOffset = NaN, this.playoutLimit = NaN, this.restrictions = {
       skip: !1,
@@ -19651,7 +19652,7 @@ class Yg {
     if (this.snapOptions.out) {
       const t = this.dateRange.tagAnchor;
       if (t)
-        return bo(t, e) ? ps(e, t) : e;
+        return So(t, e) ? ps(e, t) : e;
     }
     return e;
   }
@@ -19677,7 +19678,7 @@ class Yg {
     if (this.snapOptions.in) {
       const t = this.resumeAnchor;
       if (t)
-        return bo(t, e) ? ps(e, t) : e;
+        return So(t, e) ? ps(e, t) : e;
     }
     return e;
   }
@@ -19732,16 +19733,16 @@ class Yg {
     return this.assetList.length > 0 || this.assetListResponse !== null;
   }
   toString() {
-    return zg(this);
+    return Xg(this);
   }
 }
 function ps(r, e) {
   return r - e.start < e.duration / 2 && !(Math.abs(r - (e.start + e.duration)) < $t) ? e.start : e.start + e.duration;
 }
-function bo(r, e) {
+function So(r, e) {
   return e > r.start - $t && e < r.start + r.duration + $t;
 }
-function Kc(r, e, t) {
+function Vc(r, e, t) {
   const i = new self.URL(r, t);
   return i.protocol !== "data:" && Ot(i, "_HLS_primary_id", e), i;
 }
@@ -19750,14 +19751,14 @@ function yr(r, e) {
     var t;
   return e;
 }
-function zg(r) {
+function Xg(r) {
   return `["${r.identifier}" ${r.cue.pre ? "<pre>" : r.cue.post ? "<post>" : ""}${r.timelineStart.toFixed(2)}-${r.resumeTime.toFixed(2)}]`;
 }
 function ti(r) {
   const e = r.timelineStart, t = r.duration || 0;
   return `["${r.identifier}" ${e.toFixed(2)}-${(e + t).toFixed(2)}]`;
 }
-class Qg {
+class Zg {
   constructor(e, t, i, s) {
     this.hls = void 0, this.interstitial = void 0, this.assetItem = void 0, this.tracks = null, this.hasDetails = !1, this.mediaAttached = null, this._currentTime = void 0, this._bufferedEosTime = void 0, this.checkPlayout = () => {
       this.reachedPlayout(this.currentTime) && this.hls && this.hls.trigger(y.PLAYOUT_LIMIT_REACHED, {});
@@ -19787,7 +19788,7 @@ class Qg {
       else {
         let t = this.assetItem.uri;
         try {
-          t = Kc(t, e.config.primarySessionId || "").href;
+          t = Vc(t, e.config.primarySessionId || "").href;
         } catch {
         }
         e.loadSource(t);
@@ -19930,7 +19931,7 @@ class Qg {
   }
 }
 const vr = 0.033;
-class Xg extends Qe {
+class Jg extends Qe {
   constructor(e, t) {
     super("interstitials-sched", t), this.onScheduleUpdate = void 0, this.eventMap = {}, this.events = null, this.items = null, this.durations = {
       primary: 0,
@@ -20035,17 +20036,17 @@ class Xg extends Qe {
       url: s.url
     }, t), l = Object.keys(n), c = a ? a.filter((h) => l.indexOf(h.identifier) === -1) : [];
     o.length && o.sort((h, d) => {
-      const u = h.cue.pre, f = h.cue.post, m = d.cue.pre, p = d.cue.post;
+      const u = h.cue.pre, f = h.cue.post, m = d.cue.pre, g = d.cue.post;
       if (u && !m)
         return -1;
-      if (m && !u || f && !p)
+      if (m && !u || f && !g)
         return 1;
-      if (p && !f)
+      if (g && !f)
         return -1;
-      if (!u && !m && !f && !p) {
-        const g = h.startTime, v = d.startTime;
-        if (g !== v)
-          return g - v;
+      if (!u && !m && !f && !g) {
+        const p = h.startTime, v = d.startTime;
+        if (p !== v)
+          return p - v;
       }
       return h.dateRange.tagOrder - d.dateRange.tagOrder;
     }), this.events = o, c.forEach((h) => {
@@ -20065,7 +20066,7 @@ class Xg extends Qe {
       const o = n[a], l = e[o];
       if (l.isInterstitial) {
         let c = this.eventMap[o];
-        c ? c.setDateRange(l) : (c = new Yg(l, t), this.eventMap[o] = c, i === !1 && (c.appendInPlace = i)), s.push(c);
+        c ? c.setDateRange(l) : (c = new Qg(l, t), this.eventMap[o] = c, i === !1 && (c.appendInPlace = i)), s.push(c);
       }
     }
     return s;
@@ -20077,16 +20078,16 @@ class Xg extends Qe {
       this.resolveOffsets(e, t);
       let c = 0, h = 0;
       if (e.forEach((d, u) => {
-        const f = d.cue.pre, m = d.cue.post, p = e[u - 1] || null, g = d.appendInPlace, v = m ? a : d.startOffset, T = d.duration, E = d.timelineOccupancy === Os.Range ? T : 0, S = f && n.live ? i + (d.resumeOffset || 0) : 0, b = S || d.resumptionOffset, A = p?.startTime === v, x = v + d.cumulativeDuration;
-        let w = g ? x + T : v + b;
+        const f = d.cue.pre, m = d.cue.post, g = e[u - 1] || null, p = d.appendInPlace, v = m ? a : d.startOffset, T = d.duration, E = d.timelineOccupancy === Os.Range ? T : 0, S = f && n.live ? i + (d.resumeOffset || 0) : 0, b = S || d.resumptionOffset, x = g?.startTime === v, A = v + d.cumulativeDuration;
+        let R = p ? A + T : v + b;
         if (f || !m && v <= 0) {
           const I = h;
-          h += E, d.timelineStart = x;
+          h += E, d.timelineStart = A;
           const _ = o;
           o += T, s.push({
             event: d,
-            start: x,
-            end: w,
+            start: A,
+            end: R,
             playout: {
               start: _,
               end: o
@@ -20097,7 +20098,7 @@ class Xg extends Qe {
             }
           });
         } else if (v <= a) {
-          if (!A) {
+          if (!x) {
             const D = v - c;
             if (D > vr) {
               const $ = c, H = h;
@@ -20119,16 +20120,16 @@ class Xg extends Qe {
                 }
               };
               s.push(C);
-            } else D > 0 && p && (p.cumulativeDuration += D, s[s.length - 1].end = v);
+            } else D > 0 && g && (g.cumulativeDuration += D, s[s.length - 1].end = v);
           }
-          m && (w = x), d.timelineStart = x;
+          m && (R = A), d.timelineStart = A;
           const I = h;
           h += E;
           const _ = o;
           o += T, s.push({
             event: d,
-            start: x,
-            end: w,
+            start: A,
+            end: R,
             playout: {
               start: _,
               end: o
@@ -20140,8 +20141,8 @@ class Xg extends Qe {
           });
         } else
           return;
-        const L = S || d.resumeTime;
-        m || L > a ? c = a : !f && w && d.appendInPlaceStarted && L - w > vr ? c = w : c = L;
+        const w = S || d.resumeTime;
+        m || w > a ? c = a : !f && R && d.appendInPlaceStarted && w - R > vr ? c = R : c = w;
       }), c < a) {
         var l;
         const d = c, u = h, f = a - c;
@@ -20230,7 +20231,7 @@ class Xg extends Qe {
 function Ke(r) {
   return `[${r.event ? '"' + r.event.identifier + '"' : "primary"}: ${r.start.toFixed(2)}-${r.end.toFixed(2)}]`;
 }
-class Zg {
+class ep {
   constructor(e) {
     this.hls = void 0, this.hls = e;
   }
@@ -20241,15 +20242,15 @@ class Zg {
     const i = e.assetListUrl;
     let s;
     try {
-      s = Kc(i, this.hls.sessionId, e.baseUrl);
+      s = Vc(i, this.hls.sessionId, e.baseUrl);
     } catch (u) {
-      const f = this.assignAssetListError(e, R.ASSET_LIST_LOAD_ERROR, u, i);
+      const f = this.assignAssetListError(e, L.ASSET_LIST_LOAD_ERROR, u, i);
       this.hls.trigger(y.ERROR, f);
       return;
     }
     t && s.protocol !== "data:" && Ot(s, "_HLS_start_offset", "" + t);
     const n = this.hls.config, a = n.loader, o = new a(n), l = {
-      type: oe.INTERSTITIAL_ASSET_LIST,
+      type: ce.INTERSTITIAL_ASSET_LIST,
       responseType: "json",
       url: s.href
     }, c = n.interstitialAssetListLoadPolicy.default, h = {
@@ -20259,26 +20260,26 @@ class Zg {
       retryDelay: 0,
       maxRetryDelay: 0
     }, d = {
-      onSuccess: (u, f, m, p) => {
-        const g = u.data, v = g?.ASSETS;
+      onSuccess: (u, f, m, g) => {
+        const p = u.data, v = p?.ASSETS;
         if (!Array.isArray(v)) {
-          const T = this.assignAssetListError(e, R.ASSET_LIST_PARSING_ERROR, new Error("Invalid interstitial asset list"), m.url, f, p);
+          const T = this.assignAssetListError(e, L.ASSET_LIST_PARSING_ERROR, new Error("Invalid interstitial asset list"), m.url, f, g);
           this.hls.trigger(y.ERROR, T);
           return;
         }
-        e.assetListResponse = g, this.hls.trigger(y.ASSET_LIST_LOADED, {
+        e.assetListResponse = p, this.hls.trigger(y.ASSET_LIST_LOADED, {
           event: e,
-          assetListResponse: g,
-          networkDetails: p
+          assetListResponse: p,
+          networkDetails: g
         });
       },
-      onError: (u, f, m, p) => {
-        const g = this.assignAssetListError(e, R.ASSET_LIST_LOAD_ERROR, new Error(`Error loading X-ASSET-LIST: HTTP status ${u.code} ${u.text} (${f.url})`), f.url, p, m);
-        this.hls.trigger(y.ERROR, g);
+      onError: (u, f, m, g) => {
+        const p = this.assignAssetListError(e, L.ASSET_LIST_LOAD_ERROR, new Error(`Error loading X-ASSET-LIST: HTTP status ${u.code} ${u.text} (${f.url})`), f.url, g, m);
+        this.hls.trigger(y.ERROR, p);
       },
       onTimeout: (u, f, m) => {
-        const p = this.assignAssetListError(e, R.ASSET_LIST_LOAD_TIMEOUT, new Error(`Timeout loading X-ASSET-LIST (${f.url})`), f.url, u, m);
-        this.hls.trigger(y.ERROR, p);
+        const g = this.assignAssetListError(e, L.ASSET_LIST_LOAD_TIMEOUT, new Error(`Timeout loading X-ASSET-LIST (${f.url})`), f.url, u, m);
+        this.hls.trigger(y.ERROR, g);
       }
     };
     return o.load(l, h, d), this.hls.trigger(y.ASSET_LIST_LOADING, {
@@ -20298,7 +20299,7 @@ class Zg {
     };
   }
 }
-function xo(r) {
+function bo(r) {
   var e;
   r == null || (e = r.play()) == null || e.catch(() => {
   });
@@ -20306,7 +20307,7 @@ function xo(r) {
 function Ht(r, e) {
   return `[${r}] Advancing timeline position to ${e}`;
 }
-class Jg extends Qe {
+class tp extends Qe {
   constructor(e, t) {
     super("interstitials", e.logger), this.HlsPlayerClass = void 0, this.hls = void 0, this.assetListLoader = void 0, this.mediaSelection = null, this.altSelection = null, this.media = null, this.detachedData = null, this.requiredTracks = null, this.manager = null, this.playerQueue = [], this.bufferedPos = -1, this.timelinePos = -1, this.schedule = void 0, this.playingItem = null, this.bufferingItem = null, this.waitingItem = null, this.endedItem = null, this.playingAsset = null, this.endedAsset = null, this.bufferingAsset = null, this.bufferPastEdge = !1, this.shouldPlay = !1, this.onPlay = () => {
       this.shouldPlay = !0;
@@ -20331,9 +20332,9 @@ class Jg extends Qe {
         const f = this.findItemIndex(o);
         let m = this.schedule.findItemIndexAtTime(i);
         if (m === -1 && (m = f + (a ? -1 : 1), this.log(`seeked ${a ? "back " : ""}to position not covered by schedule ${i} (resolving from ${f} to ${m})`)), !this.isInterstitial(o) && (l = this.media) != null && l.paused && (this.shouldPlay = !1), !a && m > f) {
-          const p = this.schedule.findJumpRestrictedIndex(f + 1, m);
-          if (p > f) {
-            this.setSchedulePosition(p);
+          const g = this.schedule.findJumpRestrictedIndex(f + 1, m);
+          if (g > f) {
+            this.setSchedulePosition(g);
             return;
           }
         }
@@ -20378,9 +20379,9 @@ class Jg extends Qe {
       const n = this.schedule;
       if (!n)
         return;
-      const a = this.playingItem, o = n.events || [], l = n.items || [], c = n.durations, h = i.map((g) => g.identifier), d = !!(o.length || h.length);
+      const a = this.playingItem, o = n.events || [], l = n.items || [], c = n.durations, h = i.map((p) => p.identifier), d = !!(o.length || h.length);
       (d || s) && this.log(`INTERSTITIALS_UPDATED (${o.length}): ${o}
-Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.log(`Removed events ${h}`);
+Schedule: ${l.map((p) => Ke(p))} pos: ${this.timelinePos}`), h.length && this.log(`Removed events ${h}`);
       let u = null, f = null;
       a && (u = this.updateItem(a, this.timelinePos), this.itemsMatch(a, u) ? this.playingItem = u : this.waitingItem = null);
       const m = this.waitingItem;
@@ -20389,19 +20390,19 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
         schedule: l.slice(0),
         scheduleIndex: -1
       })));
-      const p = this.bufferingItem;
-      if (p && (f = this.updateItem(p, this.bufferedPos), this.itemsMatch(p, f) ? this.bufferingItem = f : p.event && (this.bufferingItem = this.playingItem, this.clearInterstitial(p.event, null))), i.forEach((g) => {
-        g.assetList.forEach((v) => {
+      const g = this.bufferingItem;
+      if (g && (f = this.updateItem(g, this.bufferedPos), this.itemsMatch(g, f) ? this.bufferingItem = f : g.event && (this.bufferingItem = this.playingItem, this.clearInterstitial(g.event, null))), i.forEach((p) => {
+        p.assetList.forEach((v) => {
           this.clearAssetPlayer(v.identifier, null);
         });
-      }), this.playerQueue.forEach((g) => {
-        if (g.interstitial.appendInPlace) {
-          const v = g.assetItem.timelineStart, T = g.timelineOffset - v;
+      }), this.playerQueue.forEach((p) => {
+        if (p.interstitial.appendInPlace) {
+          const v = p.assetItem.timelineStart, T = p.timelineOffset - v;
           if (T)
             try {
-              g.timelineOffset = v;
+              p.timelineOffset = v;
             } catch (E) {
-              Math.abs(T) > $t && this.warn(`${E} ("${g.assetId}" ${g.timelineOffset}->${v})`);
+              Math.abs(T) > $t && this.warn(`${E} ("${p.assetId}" ${p.timelineOffset}->${v})`);
             }
         }
       }), d || s) {
@@ -20414,9 +20415,9 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
           this.warn(`Interstitial "${a.event.identifier}" removed while playing`), this.primaryFallback(a.event);
           return;
         }
-        a && this.trimInPlace(u, a), p && f !== u && this.trimInPlace(f, p), this.checkBuffer();
+        a && this.trimInPlace(u, a), g && f !== u && this.trimInPlace(f, g), this.checkBuffer();
       }
-    }, this.hls = e, this.HlsPlayerClass = t, this.assetListLoader = new Zg(e), this.schedule = new Xg(this.onScheduleUpdate, e.logger), this.registerListeners();
+    }, this.hls = e, this.HlsPlayerClass = t, this.assetListLoader = new ep(e), this.schedule = new Jg(this.onScheduleUpdate, e.logger), this.registerListeners();
   }
   registerListeners() {
     const e = this.hls;
@@ -20479,29 +20480,29 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
       return null;
     if (this.manager)
       return this.manager;
-    const e = this, t = () => e.bufferingItem || e.waitingItem, i = (d) => d && e.getAssetPlayer(d.identifier), s = (d, u, f, m, p) => {
+    const e = this, t = () => e.bufferingItem || e.waitingItem, i = (d) => d && e.getAssetPlayer(d.identifier), s = (d, u, f, m, g) => {
       if (d) {
-        let g = d[u].start;
+        let p = d[u].start;
         const v = d.event;
         if (v) {
           if (u === "playout" || v.timelineOccupancy !== Os.Point) {
             const T = i(f);
-            T?.interstitial === v && (g += T.assetItem.startOffset + T[p]);
+            T?.interstitial === v && (p += T.assetItem.startOffset + T[g]);
           }
         } else {
           const T = m === "bufferedPos" ? a() : e[m];
-          g += T - d.start;
+          p += T - d.start;
         }
-        return g;
+        return p;
       }
       return 0;
     }, n = (d, u) => {
       var f;
       if (d !== 0 && u !== "primary" && (f = e.schedule) != null && f.length) {
         var m;
-        const p = e.schedule.findItemIndexAtTime(d), g = (m = e.schedule.items) == null ? void 0 : m[p];
-        if (g) {
-          const v = g[u].start - g.start;
+        const g = e.schedule.findItemIndexAtTime(d), p = (m = e.schedule.items) == null ? void 0 : m[g];
+        if (p) {
+          const v = p[u].start - p.start;
           return d + v;
         }
       }
@@ -20514,43 +20515,43 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
       return (u = e.primaryDetails) != null && u.live ? e.primaryDetails.edge : ((f = e.schedule) == null ? void 0 : f.durations[d]) || 0;
     }, l = (d, u) => {
       var f, m;
-      const p = e.effectivePlayingItem;
-      if (p != null && (f = p.event) != null && f.restrictions.skip || !e.schedule)
+      const g = e.effectivePlayingItem;
+      if (g != null && (f = g.event) != null && f.restrictions.skip || !e.schedule)
         return;
       e.log(`seek to ${d} "${u}"`);
-      const g = e.effectivePlayingItem, v = e.schedule.findItemIndexAtTime(d, u), T = (m = e.schedule.items) == null ? void 0 : m[v], E = e.getBufferingPlayer(), S = E?.interstitial, b = S?.appendInPlace, A = g && e.itemsMatch(g, T);
-      if (g && (b || A)) {
-        const x = i(e.playingAsset), w = x?.media || e.primaryMedia;
-        if (w) {
-          const L = u === "primary" ? w.currentTime : s(g, u, e.playingAsset, "timelinePos", "currentTime"), I = d - L, _ = (b ? L : w.currentTime) + I;
-          if (_ >= 0 && (!x || b || _ <= x.duration)) {
-            w.currentTime = _;
+      const p = e.effectivePlayingItem, v = e.schedule.findItemIndexAtTime(d, u), T = (m = e.schedule.items) == null ? void 0 : m[v], E = e.getBufferingPlayer(), S = E?.interstitial, b = S?.appendInPlace, x = p && e.itemsMatch(p, T);
+      if (p && (b || x)) {
+        const A = i(e.playingAsset), R = A?.media || e.primaryMedia;
+        if (R) {
+          const w = u === "primary" ? R.currentTime : s(p, u, e.playingAsset, "timelinePos", "currentTime"), I = d - w, _ = (b ? w : R.currentTime) + I;
+          if (_ >= 0 && (!A || b || _ <= A.duration)) {
+            R.currentTime = _;
             return;
           }
         }
       }
       if (T) {
-        let x = d;
+        let A = d;
         if (u !== "primary") {
-          const L = T[u].start, I = d - L;
-          x = T.start + I;
+          const w = T[u].start, I = d - w;
+          A = T.start + I;
         }
-        const w = !e.isInterstitial(T);
-        if ((!e.isInterstitial(g) || g.event.appendInPlace) && (w || T.event.appendInPlace)) {
-          const L = e.media || (b ? E?.media : null);
-          L && (L.currentTime = x);
-        } else if (g) {
-          const L = e.findItemIndex(g);
-          if (v > L) {
-            const _ = e.schedule.findJumpRestrictedIndex(L + 1, v);
-            if (_ > L) {
+        const R = !e.isInterstitial(T);
+        if ((!e.isInterstitial(p) || p.event.appendInPlace) && (R || T.event.appendInPlace)) {
+          const w = e.media || (b ? E?.media : null);
+          w && (w.currentTime = A);
+        } else if (p) {
+          const w = e.findItemIndex(p);
+          if (v > w) {
+            const _ = e.schedule.findJumpRestrictedIndex(w + 1, v);
+            if (_ > w) {
               e.setSchedulePosition(_);
               return;
             }
           }
           let I = 0;
-          if (w)
-            e.timelinePos = x, e.checkBuffer();
+          if (R)
+            e.timelinePos = A, e.checkBuffer();
           else {
             const _ = T.event.assetList, D = d - (T[u] || T).start;
             for (let $ = _.length; $--; ) {
@@ -20759,10 +20760,10 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
         n = this.detachedData, this.log(`using detachedData: MediaSource ${Ee(n)}`);
       else if (!this.detachedData || a.media === t) {
         const m = this.playerQueue;
-        m.length > 1 && m.forEach((p) => {
-          if (o && p.interstitial.appendInPlace !== l) {
-            const g = p.interstitial;
-            this.clearInterstitial(p.interstitial, null), g.appendInPlace = !1, g.appendInPlace && this.warn(`Could not change append strategy for queued assets ${g}`);
+        m.length > 1 && m.forEach((g) => {
+          if (o && g.interstitial.appendInPlace !== l) {
+            const p = g.interstitial;
+            this.clearInterstitial(g.interstitial, null), p.appendInPlace = !1, p.appendInPlace && this.warn(`Could not change append strategy for queued assets ${p}`);
           }
         }), this.hls.detachMedia(), this.detachedData = {
           media: t
@@ -20785,10 +20786,10 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
       };
     }
     if (!d && l) {
-      const m = e, p = m.assetItem.timelineStart;
-      if (p) {
-        const g = m.hls, v = Math.max(this.timelinePos - p, Number.EPSILON);
-        g.startPosition !== v && (this.log(`Set ${m} startPosition: ${v}`), g.config.startPosition = v, g.loadingEnabled && g.startLoad(v));
+      const m = e, g = m.assetItem.timelineStart;
+      if (g) {
+        const p = m.hls, v = Math.max(this.timelinePos - g, Number.EPSILON);
+        p.startPosition !== v && (this.log(`Set ${m} startPosition: ${v}`), p.config.startPosition = v, p.loadingEnabled && p.startLoad(v));
       }
     }
     e.attachMedia(u);
@@ -20899,17 +20900,17 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
       const d = a.event, u = this.playingAsset, f = u?.identifier, m = f ? this.getAssetPlayer(f) : null;
       if (m && f && (!this.eventItemsMatch(a, n) || t !== void 0 && f !== d.assetList[t].identifier)) {
         var l;
-        const p = d.findAssetIndex(u);
-        if (this.log(`INTERSTITIAL_ASSET_ENDED ${p + 1}/${d.assetList.length} ${ti(u)}`), this.endedAsset = u, this.playingAsset = null, this.hls.trigger(y.INTERSTITIAL_ASSET_ENDED, {
+        const g = d.findAssetIndex(u);
+        if (this.log(`INTERSTITIAL_ASSET_ENDED ${g + 1}/${d.assetList.length} ${ti(u)}`), this.endedAsset = u, this.playingAsset = null, this.hls.trigger(y.INTERSTITIAL_ASSET_ENDED, {
           asset: u,
-          assetListIndex: p,
+          assetListIndex: g,
           event: d,
           schedule: s.slice(0),
           scheduleIndex: e,
           player: m
         }), a !== this.playingItem) {
           this.itemsMatch(a, this.playingItem) && // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-          !this.playingAsset && this.advanceAfterAssetEnded(d, this.findItemIndex(this.playingItem), p);
+          !this.playingAsset && this.advanceAfterAssetEnded(d, this.findItemIndex(this.playingItem), g);
           return;
         }
         this.retreiveMediaSource(f, n), m.media && !((l = this.detachedData) != null && l.mediaSource) && m.detachMedia();
@@ -20921,9 +20922,9 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
       }), d.cue.once && this.hls)) {
         var c;
         this.updateSchedule();
-        const p = (c = this.schedule) == null ? void 0 : c.items;
-        if (n && p) {
-          const g = this.findItemIndex(n), v = this.livePrerollResumption(d);
+        const g = (c = this.schedule) == null ? void 0 : c.items;
+        if (n && g) {
+          const p = this.findItemIndex(n), v = this.livePrerollResumption(d);
           if (v !== void 0) {
             let T = v;
             const E = this.getNextItemIndex(a);
@@ -20935,12 +20936,12 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
                 b && (T = Math.min(Math.max(s[E].start, ps(T, b)), s[E].end));
               }
             }
-            if (this.log(Ht("live join (preroll)", T)), this.timelinePos = T, E !== g && (E || E === 0)) {
-              this.advanceSchedule(E, p, void 0, a, o);
+            if (this.log(Ht("live join (preroll)", T)), this.timelinePos = T, E !== p && (E || E === 0)) {
+              this.advanceSchedule(E, g, void 0, a, o);
               return;
             }
           }
-          this.advanceSchedule(g, p, t, a, o);
+          this.advanceSchedule(p, g, t, a, o);
         }
         return;
       }
@@ -20994,8 +20995,8 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
       }
       if (!this.eventItemsMatch(o, this.bufferingItem) && h.appendInPlace && this.isAssetBuffered(f))
         return;
-      this.startAssetPlayer(u, i, t, e, l), this.shouldPlay && xo(u.media);
-    } else o ? (this.resumePrimary(o, e, s), this.shouldPlay && xo(this.hls.media)) : n && this.isInterstitial(s) && (this.endedItem = null, this.playingItem = s, s.event.appendInPlace || this.attachPrimary(a.durations.primary, null));
+      this.startAssetPlayer(u, i, t, e, l), this.shouldPlay && bo(u.media);
+    } else o ? (this.resumePrimary(o, e, s), this.shouldPlay && bo(this.hls.media)) : n && this.isInterstitial(s) && (this.endedItem = null, this.playingItem = s, s.event.appendInPlace || this.attachPrimary(a.durations.primary, null));
   }
   get playbackDisabled() {
     return this.hls.config.enableInterstitialPlayback === !1;
@@ -21141,13 +21142,13 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
     this.mediaSelection = n;
   }
   onAudioTrackSwitching(e, t) {
-    const i = ga(t);
+    const i = ma(t);
     this.playerQueue.forEach(({
       hls: s
     }) => s && (s.setAudioOption(t) || s.setAudioOption(i)));
   }
   onSubtitleTrackSwitch(e, t) {
-    const i = ga(t);
+    const i = ma(t);
     this.playerQueue.forEach(({
       hls: s
     }) => s && (s.setSubtitleOption(t) || t.id !== -1 && s.setSubtitleOption(i)));
@@ -21407,7 +21408,7 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
   createAsset(e, t, i, s, n, a) {
     const o = {
       parentIdentifier: e.identifier,
-      identifier: jg(e, a, t),
+      identifier: zg(e, a, t),
       duration: n,
       startOffset: i,
       timelineStart: s,
@@ -21416,7 +21417,7 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
     return this.createAssetPlayer(e, o, t);
   }
   createAssetPlayer(e, t, i) {
-    const s = this.hls, n = s.userConfig, a = s.loadLevelObj || s.levels[s.currentLevel], o = Rl(a, n.videoPreference), l = s.audioTracks[s.audioTrack], c = s.subtitleTracks[s.subtitleTrack];
+    const s = this.hls, n = s.userConfig, a = s.loadLevelObj || s.levels[s.currentLevel], o = Il(a, n.videoPreference), l = s.audioTracks[s.audioTrack], c = s.subtitleTracks[s.subtitleTrack];
     let h = 0;
     if (this.primaryLive || e.appendInPlace) {
       const S = this.timelinePos - t.timelineStart;
@@ -21445,34 +21446,34 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
     f != null && f.sessionId && f.contentId && (u.cmcd = ye({}, f, {
       contentId: Ai(t.uri)
     })), this.getAssetPlayer(d) && this.warn(`Duplicate date range identifier ${e} and asset ${d}`);
-    const m = new Qg(this.HlsPlayerClass, u, e, t);
+    const m = new Zg(this.HlsPlayerClass, u, e, t);
     this.playerQueue.push(m), e.assetList[i] = t;
-    let p = !0;
-    const g = (S) => {
+    let g = !0;
+    const p = (S) => {
       if (S.live) {
-        const x = new Error(`Interstitials MUST be VOD assets ${e}`), w = {
+        const A = new Error(`Interstitials MUST be VOD assets ${e}`), R = {
           fatal: !0,
           type: Y.OTHER_ERROR,
-          details: R.INTERSTITIAL_ASSET_ITEM_ERROR,
-          error: x
-        }, L = this.findEventIndex(e.identifier);
-        this.handleAssetItemError(w, e, L, i, x.message);
+          details: L.INTERSTITIAL_ASSET_ITEM_ERROR,
+          error: A
+        }, w = this.findEventIndex(e.identifier);
+        this.handleAssetItemError(R, e, w, i, A.message);
         return;
       }
-      const b = S.edge - S.fragmentStart, A = t.duration;
-      (p || A === null || b > A) && (p = !1, this.log(`Interstitial asset "${d}" duration change ${A} > ${b}`), t.duration = b, this.updateSchedule());
+      const b = S.edge - S.fragmentStart, x = t.duration;
+      (g || x === null || b > x) && (g = !1, this.log(`Interstitial asset "${d}" duration change ${x} > ${b}`), t.duration = b, this.updateSchedule());
     };
     m.on(y.LEVEL_UPDATED, (S, {
       details: b
-    }) => g(b)), m.on(y.LEVEL_PTS_UPDATED, (S, {
+    }) => p(b)), m.on(y.LEVEL_PTS_UPDATED, (S, {
       details: b
-    }) => g(b)), m.on(y.EVENT_CUE_ENTER, () => this.onInterstitialCueEnter());
+    }) => p(b)), m.on(y.EVENT_CUE_ENTER, () => this.onInterstitialCueEnter());
     const v = (S, b) => {
-      const A = this.getAssetPlayer(d);
-      if (A && b.tracks) {
-        A.off(y.BUFFER_CODECS, v), A.tracks = b.tracks;
-        const x = this.primaryMedia;
-        this.bufferingAsset === A.assetItem && x && !A.media && this.bufferAssetPlayer(A, x);
+      const x = this.getAssetPlayer(d);
+      if (x && b.tracks) {
+        x.off(y.BUFFER_CODECS, v), x.tracks = b.tracks;
+        const A = this.primaryMedia;
+        this.bufferingAsset === x.assetItem && A && !x.media && this.bufferAssetPlayer(x, A);
       }
     };
     m.on(y.BUFFER_CODECS, v);
@@ -21488,33 +21489,33 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
       if (!this.getAssetPlayer(d) || !this.schedule)
         return;
       this.shouldPlay = !0;
-      const A = this.findEventIndex(e.identifier);
-      this.advanceAfterAssetEnded(e, A, S);
+      const x = this.findEventIndex(e.identifier);
+      this.advanceAfterAssetEnded(e, x, S);
     };
     return m.once(y.MEDIA_ENDED, E(i)), m.once(y.PLAYOUT_LIMIT_REACHED, E(1 / 0)), m.on(y.ERROR, (S, b) => {
       if (!this.schedule)
         return;
-      const A = this.getAssetPlayer(d);
-      if (b.details === R.BUFFER_STALLED_ERROR) {
-        if (A != null && A.appendInPlace) {
+      const x = this.getAssetPlayer(d);
+      if (b.details === L.BUFFER_STALLED_ERROR) {
+        if (x != null && x.appendInPlace) {
           this.handleInPlaceStall(e);
           return;
         }
         this.onTimeupdate(), this.checkBuffer(!0);
         return;
-      } else if (b.details === R.BUFFER_SEEK_OVER_HOLE)
+      } else if (b.details === L.BUFFER_SEEK_OVER_HOLE)
         return;
       this.handleAssetItemError(b, e, this.findEventIndex(e.identifier), i, `Asset player error ${b.error} ${e}`);
     }), m.on(y.DESTROYING, () => {
       if (!this.getAssetPlayer(d) || !this.schedule)
         return;
-      const b = new Error(`Asset player destroyed unexpectedly ${d}`), A = {
+      const b = new Error(`Asset player destroyed unexpectedly ${d}`), x = {
         fatal: !0,
         type: Y.OTHER_ERROR,
-        details: R.INTERSTITIAL_ASSET_ITEM_ERROR,
+        details: L.INTERSTITIAL_ASSET_ITEM_ERROR,
         error: b
       };
-      this.handleAssetItemError(A, e, this.findEventIndex(e.identifier), i, b.message);
+      this.handleAssetItemError(x, e, this.findEventIndex(e.identifier), i, b.message);
     }), this.log(`INTERSTITIAL_ASSET_PLAYER_CREATED ${ti(t)}`), this.hls.trigger(y.INTERSTITIAL_ASSET_PLAYER_CREATED, {
       asset: t,
       assetListIndex: i,
@@ -21592,11 +21593,11 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
         this.log(`Waiting for track info before buffering ${e}`);
         return;
       }
-      if (c && !el(c, e.tracks)) {
+      if (c && !Jo(c, e.tracks)) {
         const h = new Error(`Asset ${ti(n)} SourceBuffer tracks ('${Object.keys(e.tracks)}') are not compatible with primary content tracks ('${Object.keys(c)}')`), d = {
           fatal: !0,
           type: Y.OTHER_ERROR,
-          details: R.INTERSTITIAL_ASSET_ITEM_ERROR,
+          details: L.INTERSTITIAL_ASSET_ITEM_ERROR,
           error: h
         }, u = s.findAssetIndex(n);
         this.handleAssetItemError(d, s, this.findEventIndex(s.identifier), u, h.message);
@@ -21629,7 +21630,7 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
     }
   }
   handleAssetItemError(e, t, i, s, n) {
-    if (e.details === R.BUFFER_STALLED_ERROR)
+    if (e.details === L.BUFFER_STALLED_ERROR)
       return;
     const a = t.assetList[s] || null;
     if (this.warn(`INTERSTITIAL_ASSET_ERROR ${a && ti(a)} ${e.error}`), !this.schedule)
@@ -21647,11 +21648,11 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
     if (this.hls.trigger(y.INTERSTITIAL_ASSET_ERROR, d), !e.fatal)
       return;
     const u = this.playingAsset, f = this.bufferingAsset, m = new Error(n);
-    if (a && (this.clearAssetPlayer(o, null), a.error = m), !t.assetList.some((p) => !p.error))
+    if (a && (this.clearAssetPlayer(o, null), a.error = m), !t.assetList.some((g) => !g.error))
       t.error = m;
     else
-      for (let p = s; p < t.assetList.length; p++)
-        this.resetAssetPlayer(t.assetList[p].identifier);
+      for (let g = s; g < t.assetList.length; g++)
+        this.resetAssetPlayer(t.assetList[g].identifier);
     this.updateSchedule(!0), t.error ? this.primaryFallback(t) : u?.identifier === o ? this.advanceAfterAssetEnded(t, i, s) : f?.identifier === o && this.isInterstitial(this.bufferingItem) && this.advanceAssetBuffering(this.bufferingItem, f);
   }
   primaryFallback(e) {
@@ -21678,45 +21679,45 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
       return;
     const l = n.timelineStart, c = n.duration;
     let h = 0;
-    o.forEach((m, p) => {
-      const g = parseFloat(m.DURATION);
-      this.createAsset(n, p, h, l + h, g, m.URI), h += g;
+    o.forEach((m, g) => {
+      const p = parseFloat(m.DURATION);
+      this.createAsset(n, g, h, l + h, p, m.URI), h += p;
     }), n.duration = h, this.log(`Loaded asset-list with duration: ${h} (was: ${c}) ${n}`);
     const d = this.waitingItem, u = d?.event.identifier === a;
     this.updateSchedule();
     const f = (s = this.bufferingItem) == null ? void 0 : s.event;
     if (u) {
-      const m = this.findEventIndex(a), p = this.getEventItem(a);
-      if (p) {
-        if (!this.playingItem && this.timelinePos > p.end && this.schedule.findItemIndexAtTime(this.timelinePos) !== m) {
+      const m = this.findEventIndex(a), g = this.getEventItem(a);
+      if (g) {
+        if (!this.playingItem && this.timelinePos > g.end && this.schedule.findItemIndexAtTime(this.timelinePos) !== m) {
           n.error = new Error(`Interstitial ${o.length ? "no longer within playback range" : "asset-list is empty"} ${this.timelinePos} ${n}`), this.log(n.error.message), this.updateSchedule(!0), this.primaryFallback(n);
           return;
         }
-        this.setBufferingItem(p);
+        this.setBufferingItem(g);
       }
       this.setSchedulePosition(m);
     } else if (f?.identifier === a) {
       const m = n.assetList[0];
       if (m) {
-        const p = this.getAssetPlayer(m.identifier);
+        const g = this.getAssetPlayer(m.identifier);
         if (f.appendInPlace) {
-          const g = this.primaryMedia;
-          p && g && this.bufferAssetPlayer(p, g);
-        } else p && p.loadSource();
+          const p = this.primaryMedia;
+          g && p && this.bufferAssetPlayer(g, p);
+        } else g && g.loadSource();
       }
     }
   }
   onError(e, t) {
     if (this.schedule)
       switch (t.details) {
-        case R.ASSET_LIST_PARSING_ERROR:
-        case R.ASSET_LIST_LOAD_ERROR:
-        case R.ASSET_LIST_LOAD_TIMEOUT: {
+        case L.ASSET_LIST_PARSING_ERROR:
+        case L.ASSET_LIST_LOAD_ERROR:
+        case L.ASSET_LIST_LOAD_TIMEOUT: {
           const i = t.interstitial;
           i && (this.updateSchedule(!0), this.primaryFallback(i));
           break;
         }
-        case R.BUFFER_STALLED_ERROR: {
+        case L.BUFFER_STALLED_ERROR: {
           const i = this.endedItem || this.waitingItem || this.playingItem;
           if (this.isInterstitial(i) && i.event.appendInPlace) {
             this.handleInPlaceStall(i.event);
@@ -21729,7 +21730,7 @@ Schedule: ${l.map((g) => Ke(g))} pos: ${this.timelinePos}`), h.length && this.lo
       }
   }
 }
-class ep {
+class ip {
   constructor(e) {
     this.hls = void 0, this.media = null, this.currentTime = 0, this.stallCount = 0, this._latency = null, this._targetLatencyUpdated = !1, this.onTimeupdate = () => {
       var t;
@@ -21754,8 +21755,8 @@ class ep {
         return;
       const h = a - c, d = Math.min(this.maxLatency, c + s.targetduration), u = h < d, f = Ds(n) && !!((t = this.hls.interstitialsManager) != null && (t = t.playingItem) != null && t.event);
       if (u && h > 0.05 && this.forwardBufferLength > 1 && !f) {
-        const m = Math.min(2, Math.max(1, l)), p = Math.round(2 / (1 + Math.exp(-0.75 * h - this.edgeStalled)) * 20) / 20, g = Math.min(m, Math.max(1, p));
-        this.changeMediaPlaybackRate(i, g);
+        const m = Math.min(2, Math.max(1, l)), g = Math.round(2 / (1 + Math.exp(-0.75 * h - this.edgeStalled)) * 20) / 20, p = Math.min(m, Math.max(1, g));
+        this.changeMediaPlaybackRate(i, p);
       } else i.playbackRate !== 1 && i.playbackRate !== 0 && this.changeMediaPlaybackRate(i, 1);
     }, this.hls = e, this.registerListeners();
   }
@@ -21863,7 +21864,7 @@ class ep {
   }
   onError(e, t) {
     var i;
-    t.details === R.BUFFER_STALLED_ERROR && (this.stallCount++, this.hls && (i = this.levelDetails) != null && i.live && this.hls.logger.warn("[latency-controller]: Stall detected, adjusting target latency"));
+    t.details === L.BUFFER_STALLED_ERROR && (this.stallCount++, this.hls && (i = this.levelDetails) != null && i.live && this.hls.logger.warn("[latency-controller]: Stall detected, adjusting target latency"));
   }
   changeMediaPlaybackRate(e, t) {
     var i, s;
@@ -21878,10 +21879,10 @@ class ep {
     return e === null ? null : e - this.currentTime;
   }
 }
-const Ao = 500, tp = 1e-6;
-class ip extends En {
+const xo = 500, sp = 1e-6;
+class rp extends vn {
   constructor(e, t, i) {
-    super(e, t, i, "subtitle-stream-controller", q.SUBTITLE), this.currentTrackId = -1, this.tracksBuffered = [], this.mainDetails = null, this.registerListeners();
+    super(e, t, i, "subtitle-stream-controller", W.SUBTITLE), this.currentTrackId = -1, this.tracksBuffered = [], this.mainDetails = null, this.registerListeners();
   }
   onHandlerDestroying() {
     this.unregisterListeners(), super.onHandlerDestroying(), this.mainDetails = null;
@@ -21901,7 +21902,7 @@ class ip extends En {
     e.off(y.LEVEL_LOADED, this.onLevelLoaded, this), e.off(y.SUBTITLE_TRACKS_UPDATED, this.onSubtitleTracksUpdated, this), e.off(y.SUBTITLE_TRACK_SWITCH, this.onSubtitleTrackSwitch, this), e.off(y.SUBTITLE_TRACK_LOADED, this.onSubtitleTrackLoaded, this), e.off(y.SUBTITLE_FRAG_PROCESSED, this.onSubtitleFragProcessed, this), e.off(y.BUFFER_FLUSHING, this.onBufferFlushing, this);
   }
   startLoad(e, t) {
-    this.stopLoad(), this.state = k.IDLE, this.setInterval(Ao), this.nextLoadPosition = this.lastCurrentTime = e + this.timelineOffset, this.startPosition = t ? -1 : e, this.tick();
+    this.stopLoad(), this.state = k.IDLE, this.setInterval(xo), this.nextLoadPosition = this.lastCurrentTime = e + this.timelineOffset, this.startPosition = t ? -1 : e, this.tick();
   }
   onManifestLoading() {
     super.onManifestLoading(), this.mainDetails = null;
@@ -21935,7 +21936,7 @@ class ip extends En {
     if (c ? c.end = d : (c = {
       start: h,
       end: d
-    }, l.push(c)), !a || d >= n.end - tp) {
+    }, l.push(c)), !a || d >= n.end - sp) {
       const u = this.fragmentTracker.fragBuffered(n);
       a && u && (u.range.subs = {
         time: [{
@@ -21967,23 +21968,23 @@ class ip extends En {
               break;
             o++;
           }
-      }), this.fragmentTracker.removeFragmentsInRange(i, n, q.SUBTITLE);
+      }), this.fragmentTracker.removeFragmentsInRange(i, n, W.SUBTITLE);
     }
   }
   // If something goes wrong, proceed to next frag, if we were processing one.
   onError(e, t) {
     const i = t.frag;
-    i?.type === q.SUBTITLE && (t.details === R.FRAG_GAP && this.fragmentTracker.addAsGap(i), this.fragCurrent && this.fragCurrent.abortRequests(), this.state !== k.STOPPED && (this.state = k.IDLE));
+    i?.type === W.SUBTITLE && (t.details === L.FRAG_GAP && this.fragmentTracker.addAsGap(i), this.fragCurrent && this.fragCurrent.abortRequests(), this.state !== k.STOPPED && (this.state = k.IDLE));
   }
   // Got all new subtitle levels.
   onSubtitleTracksUpdated(e, {
     subtitleTracks: t
   }) {
-    if (this.levels && fc(this.levels, t)) {
+    if (this.levels && uc(this.levels, t)) {
       this.levels = t.map((i) => new Mi(i));
       return;
     }
-    this.tracksBuffered = [], this.levels = t.map((i) => new Mi(i)), this.fragmentTracker.removeFragmentsInRange(0, Number.POSITIVE_INFINITY, q.SUBTITLE), this.fragPrevious = null, this.mediaBuffer = null;
+    this.tracksBuffered = [], this.levels = t.map((i) => new Mi(i)), this.fragmentTracker.removeFragmentsInRange(0, Number.POSITIVE_INFINITY, W.SUBTITLE), this.fragPrevious = null, this.mediaBuffer = null;
   }
   onSubtitleTrackSwitch(e, t) {
     var i;
@@ -21996,7 +21997,7 @@ class ip extends En {
       this.mediaBuffer = null;
       return;
     }
-    this.mediaBuffer = this.mediaBufferTimeRanges, this.state !== k.STOPPED && this.setInterval(Ao);
+    this.mediaBuffer = this.mediaBufferTimeRanges, this.state !== k.STOPPED && this.setInterval(xo);
   }
   // Got a new set of subtitle fragments.
   onSubtitleTrackLoaded(e, t) {
@@ -22063,7 +22064,7 @@ class ip extends En {
   // FRAG_DECRYPTED. On full-segment failure, reset to IDLE so the next tick retries.
   decryptPayload(e, t, i) {
     const s = t.decryptdata, n = performance.now();
-    this.decrypter.decrypt(new Uint8Array(e), s.key.buffer, s.iv.buffer, yn(s.method)).then((a) => {
+    this.decrypter.decrypt(new Uint8Array(e), s.key.buffer, s.iv.buffer, pn(s.method)).then((a) => {
       this.fragContextChanged(t) || this.hls.trigger(y.FRAG_DECRYPTED, {
         frag: t,
         part: i,
@@ -22076,7 +22077,7 @@ class ip extends En {
     }).catch((a) => {
       this.hls.trigger(y.ERROR, {
         type: Y.MEDIA_ERROR,
-        details: R.FRAG_DECRYPT_ERROR,
+        details: L.FRAG_DECRYPT_ERROR,
         fatal: !1,
         error: a,
         reason: a.message,
@@ -22113,8 +22114,8 @@ class ip extends En {
         var t;
         if (f.end === c.end)
           return;
-        const m = f.sn - a.startSN, p = a.fragments[m - 1];
-        f.cc === p?.cc && !((t = a.partList) != null && t.length) && this.fragmentTracker.getState(p) === Te.NOT_LOADED && (f = p);
+        const m = f.sn - a.startSN, g = a.fragments[m - 1];
+        f.cc === g?.cc && !((t = a.partList) != null && t.length) && this.fragmentTracker.getState(g) === Te.NOT_LOADED && (f = g);
       }
       this.loadFragment(f, n, h);
     }
@@ -22124,10 +22125,10 @@ class ip extends En {
     (s === Te.NOT_LOADED || s === Te.PARTIAL) && super.loadFragment(e, t, i);
   }
   get mediaBufferTimeRanges() {
-    return new sp(this.tracksBuffered[this.currentTrackId] || []);
+    return new np(this.tracksBuffered[this.currentTrackId] || []);
   }
 }
-class sp {
+class np {
   constructor(e) {
     this.buffered = void 0;
     const t = (i, s, n) => {
@@ -22148,7 +22149,7 @@ class sp {
     };
   }
 }
-const rp = {
+const ap = {
   42: 225,
   // lowercase a, acute accent
   92: 233,
@@ -22336,7 +22337,7 @@ const rp = {
   // Box drawings heavy up and right
   207: 9499
   // Box drawings heavy up and left
-}, qc = (r) => String.fromCharCode(rp[r] || r), st = 15, it = 42, np = {
+}, Kc = (r) => String.fromCharCode(ap[r] || r), st = 15, it = 42, op = {
   17: 1,
   18: 3,
   21: 5,
@@ -22345,7 +22346,7 @@ const rp = {
   16: 11,
   19: 12,
   20: 14
-}, ap = {
+}, lp = {
   17: 2,
   18: 4,
   21: 6,
@@ -22353,7 +22354,7 @@ const rp = {
   23: 10,
   19: 13,
   20: 15
-}, op = {
+}, cp = {
   25: 1,
   26: 3,
   29: 5,
@@ -22362,7 +22363,7 @@ const rp = {
   24: 11,
   27: 12,
   28: 14
-}, lp = {
+}, hp = {
   25: 2,
   26: 4,
   29: 6,
@@ -22370,8 +22371,8 @@ const rp = {
   31: 10,
   27: 13,
   28: 15
-}, cp = ["white", "green", "blue", "cyan", "red", "yellow", "magenta", "black", "transparent"];
-class hp {
+}, dp = ["white", "green", "blue", "cyan", "red", "yellow", "magenta", "black", "transparent"];
+class up {
   constructor() {
     this.time = null, this.verboseLevel = 0;
   }
@@ -22480,7 +22481,7 @@ class Wc {
     return "color=" + this.foreground + ", underline=" + this.underline + ", italics=" + this.italics + ", background=" + this.background + ", flash=" + this.flash;
   }
 }
-class dp {
+class fp {
   constructor() {
     this.uchar = " ", this.penState = new Wc();
   }
@@ -22497,11 +22498,11 @@ class dp {
     this.uchar = e.uchar, this.penState.styles = e.penState.styles;
   }
 }
-class up {
+class mp {
   constructor(e) {
     this.chars = [], this.pos = 0, this.currPenState = new Wc(), this.cueStartTime = null, this.logger = void 0;
     for (let t = 0; t < it; t++)
-      this.chars.push(new dp());
+      this.chars.push(new fp());
     this.logger = e;
   }
   equals(e) {
@@ -22556,7 +22557,7 @@ class up {
   }
   insertChar(e) {
     e >= 144 && this.backSpace();
-    const t = qc(e);
+    const t = Kc(e);
     if (this.pos >= it) {
       this.logger.log(0, () => "Cannot insert " + e.toString(16) + " (" + t + ") at position " + this.pos + ". Skipping it!");
       return;
@@ -22591,7 +22592,7 @@ class Er {
   constructor(e) {
     this.rows = [], this.currRow = st - 1, this.nrRollUpRows = null, this.lastOutputScreen = null, this.logger = void 0;
     for (let t = 0; t < st; t++)
-      this.rows.push(new up(e));
+      this.rows.push(new mp(e));
     this.logger = e;
   }
   reset() {
@@ -22712,7 +22713,7 @@ class Er {
     return this.rows;
   }
 }
-class fp {
+class gp {
   constructor(e, t, i) {
     this.chNr = void 0, this.outputFilter = void 0, this.mode = void 0, this.verbose = void 0, this.displayedMemory = void 0, this.nonDisplayedMemory = void 0, this.lastOutputScreen = void 0, this.currRollUpRow = void 0, this.writeScreen = void 0, this.cueStartTime = void 0, this.logger = void 0, this.chNr = e, this.outputFilter = t, this.mode = null, this.verbose = 0, this.displayedMemory = new Er(i), this.nonDisplayedMemory = new Er(i), this.lastOutputScreen = new Er(i), this.currRollUpRow = this.displayedMemory.rows[st - 1], this.writeScreen = this.displayedMemory, this.mode = null, this.cueStartTime = null, this.logger = i;
   }
@@ -22809,9 +22810,9 @@ class fp {
     this.outputFilter && (this.displayedMemory.isEmpty() || (this.outputFilter.newCue && this.outputFilter.newCue(this.cueStartTime, e, this.displayedMemory), this.cueStartTime = e));
   }
 }
-class Io {
+class Ao {
   constructor(e, t, i) {
-    this.channels = [null, null, null], this.currentChannel = 0, this.cmdHistory = gp(), this.logger = void 0, this.field = void 0, this.outputFilters = void 0, this.logger = new hp(), this.field = e, this.outputFilters = [null, t, i];
+    this.channels = [null, null, null], this.currentChannel = 0, this.cmdHistory = yp(), this.logger = void 0, this.field = void 0, this.outputFilters = void 0, this.logger = new up(), this.field = e, this.outputFilters = [null, t, i];
   }
   getHandler(e) {
     return this.outputFilters[e];
@@ -22822,7 +22823,7 @@ class Io {
   }
   getChannel(e) {
     let t = this.channels[e];
-    return t || (t = this.channels[e] = new fp(this.field + e - 1, this.outputFilters[e], this.logger)), t;
+    return t || (t = this.channels[e] = new gp(this.field + e - 1, this.outputFilters[e], this.logger)), t;
   }
   /**
    * Add data for time t in forms of list of bytes (unsigned ints). The bytes are treated as pairs.
@@ -22837,7 +22838,7 @@ class Io {
       this.logger.log(3, () => "[" + Vt([t[i], t[i + 1]]) + "] -> (" + Vt([s, n]) + ")");
       const l = this.cmdHistory;
       if (s >= 16 && s <= 31) {
-        if (mp(s, n, l)) {
+        if (pp(s, n, l)) {
           ss(null, null, l), this.logger.log(3, () => "Repeated command (" + Vt([s, n]) + ") is dropped");
           continue;
         }
@@ -22885,7 +22886,7 @@ class Io {
     if (!(s || n))
       return !1;
     const a = e <= 23 ? 1 : 2;
-    return t >= 64 && t <= 95 ? i = a === 1 ? np[e] : op[e] : i = a === 1 ? ap[e] : lp[e], this.getChannel(a).setPAC(this.interpretPAC(i, t)), this.currentChannel = a, !0;
+    return t >= 64 && t <= 95 ? i = a === 1 ? op[e] : cp[e] : i = a === 1 ? lp[e] : hp[e], this.getChannel(a).setPAC(this.interpretPAC(i, t)), this.currentChannel = a, !0;
   }
   /**
    * Interpret the second byte of the pac, and return the information.
@@ -22910,7 +22911,7 @@ class Io {
     let i, s = null, n = null;
     if (e >= 25 ? (i = 2, n = e - 8) : (i = 1, n = e), n >= 17 && n <= 19) {
       let a;
-      n === 17 ? a = t + 80 : n === 18 ? a = t + 112 : a = t + 144, this.logger.log(2, () => "Special char '" + qc(a) + "' in channel " + i), s = [a];
+      n === 17 ? a = t + 80 : n === 18 ? a = t + 112 : a = t + 144, this.logger.log(2, () => "Special char '" + Kc(a) + "' in channel " + i), s = [a];
     } else e >= 32 && e <= 127 && (s = t === 0 ? [e] : [e, t]);
     return s && this.logger.log(3, () => "Char codes =  " + Vt(s).join(",")), s;
   }
@@ -22924,7 +22925,7 @@ class Io {
       return !1;
     let n;
     const a = {};
-    e === 16 || e === 24 ? (n = Math.floor((t - 32) / 2), a.background = cp[n], t % 2 === 1 && (a.background = a.background + "_semi")) : t === 45 ? a.background = "transparent" : (a.foreground = "black", t === 47 && (a.underline = !0));
+    e === 16 || e === 24 ? (n = Math.floor((t - 32) / 2), a.background = dp[n], t % 2 === 1 && (a.background = a.background + "_semi")) : t === 45 ? a.background = "transparent" : (a.foreground = "black", t === 47 && (a.underline = !0));
     const o = e <= 23 ? 1 : 2;
     return this.getChannel(o).setBkgData(a), !0;
   }
@@ -22951,10 +22952,10 @@ class Io {
 function ss(r, e, t) {
   t.a = r, t.b = e;
 }
-function mp(r, e, t) {
+function pp(r, e, t) {
   return t.a === r && t.b === e;
 }
-function gp() {
+function yp() {
   return {
     a: null,
     b: null
@@ -22974,9 +22975,9 @@ class rs {
     this.cueRanges = [], this.startTime = null;
   }
 }
-class pp {
+class vp {
   constructor(e) {
-    this.hls = void 0, this.media = null, this.config = void 0, this.enabled = !0, this.Cues = void 0, this.tracks = [], this.initPTS = [], this.unparsedFrags = [], this.captionsTracks = {}, this.cueCache = {}, this.nonNativeCaptionsTracks = {}, this.cea608Parser1 = void 0, this.cea608Parser2 = void 0, this.lastCc = -1, this.lastSn = -1, this.lastPartIndex = -1, this.prevCC = -1, this.vttCCs = Ro(), this.captionsProperties = void 0, this.hls = e, this.config = e.config, this.Cues = e.config.cueHandler, this.cueCache = {}, this.captionsProperties = {
+    this.hls = void 0, this.media = null, this.config = void 0, this.enabled = !0, this.Cues = void 0, this.tracks = [], this.initPTS = [], this.unparsedFrags = [], this.captionsTracks = {}, this.cueCache = {}, this.nonNativeCaptionsTracks = {}, this.cea608Parser1 = void 0, this.cea608Parser2 = void 0, this.lastCc = -1, this.lastSn = -1, this.lastPartIndex = -1, this.prevCC = -1, this.vttCCs = Io(), this.captionsProperties = void 0, this.hls = e, this.config = e.config, this.Cues = e.config.cueHandler, this.cueCache = {}, this.captionsProperties = {
       textTrack1: {
         label: this.config.captionsTextTrack1Label,
         languageCode: this.config.captionsTextTrack1LanguageCode
@@ -23003,12 +23004,12 @@ class pp {
   }
   initCea608Parsers() {
     const e = new rs(this, "textTrack1"), t = new rs(this, "textTrack2"), i = new rs(this, "textTrack3"), s = new rs(this, "textTrack4");
-    this.cea608Parser1 = new Io(1, e, t), this.cea608Parser2 = new Io(3, i, s);
+    this.cea608Parser1 = new Ao(1, e, t), this.cea608Parser2 = new Ao(3, i, s);
   }
   addCues(e, t, i, s, n) {
     let a = !1;
     for (let l = n.length; l--; ) {
-      const c = n[l], h = yp(c[0], c[1], t, i);
+      const c = n[l], h = Ep(c[0], c[1], t, i);
       if (h >= 0 && (c[0] = Math.min(c[0], t), c[1] = Math.max(c[1], i), a = !0, h / (i - t) > 0.5))
         return;
     }
@@ -23040,7 +23041,7 @@ class pp {
     const {
       unparsedFrags: s
     } = this;
-    t === q.MAIN && (this.initPTS = i), s.length && (this.unparsedFrags = [], s.forEach((n) => {
+    t === W.MAIN && (this.initPTS = i), s.length && (this.unparsedFrags = [], s.forEach((n) => {
       this.initPTS[n.frag.cc] ? this.onFragLoaded(y.FRAG_LOADED, n) : this.hls.trigger(y.SUBTITLE_FRAG_PROCESSED, {
         success: !1,
         frag: n.frag,
@@ -23064,7 +23065,7 @@ class pp {
       label: a,
       languageCode: o
     } = t[e];
-    n && (s[e] = [], i[e] = On(n, "captions", a, o, "hidden"));
+    n && (s[e] = [], i[e] = Mn(n, "captions", a, o, "hidden"));
   }
   createNonNativeTrack(e) {
     if (this.nonNativeCaptionsTracks[e])
@@ -23101,11 +23102,11 @@ class pp {
     }
   }
   onManifestLoading() {
-    this.lastCc = -1, this.lastSn = -1, this.lastPartIndex = -1, this.prevCC = -1, this.vttCCs = Ro(), this.tracks = [], this.captionsTracks = {}, this.nonNativeCaptionsTracks = {}, this.unparsedFrags = [], this.initPTS = [], this.cea608Parser1 && this.cea608Parser2 && (this.cea608Parser1.reset(), this.cea608Parser2.reset());
+    this.lastCc = -1, this.lastSn = -1, this.lastPartIndex = -1, this.prevCC = -1, this.vttCCs = Io(), this.tracks = [], this.captionsTracks = {}, this.nonNativeCaptionsTracks = {}, this.unparsedFrags = [], this.initPTS = [], this.cea608Parser1 && this.cea608Parser2 && (this.cea608Parser1.reset(), this.cea608Parser2.reset());
   }
   onSubtitleTracksUpdated(e, t) {
     const i = t.subtitleTracks || [];
-    if (i.length && !this.config.renderTextTracksNatively && !fc(this.tracks, i)) {
+    if (i.length && !this.config.renderTextTracksNatively && !uc(this.tracks, i)) {
       const s = i.map((n) => ({
         label: n.name,
         kind: n.type.toLowerCase(),
@@ -23132,7 +23133,7 @@ class pp {
     return t?.attrs["CLOSED-CAPTIONS"];
   }
   onFragLoading(e, t) {
-    if (this.enabled && t.frag.type === q.MAIN) {
+    if (this.enabled && t.frag.type === W.MAIN) {
       var i, s;
       const {
         cea608Parser1: n,
@@ -23150,7 +23151,7 @@ class pp {
       frag: i,
       payload: s
     } = t;
-    if (i.level < this.tracks.length && i.type === q.SUBTITLE) {
+    if (i.level < this.tracks.length && i.type === W.SUBTITLE) {
       var n;
       if (s.byteLength || (n = i.initSegment) != null && (n = n.data) != null && n.byteLength) {
         const a = i.decryptdata, o = "stats" in t;
@@ -23183,7 +23184,7 @@ class pp {
       return;
     }
     const n = this.hls;
-    go(i, this.initPTS[t.cc], (a) => {
+    mo(i, this.initPTS[t.cc], (a) => {
       this._appendCues(a, t.level), n.trigger(y.SUBTITLE_FRAG_PROCESSED, {
         success: !0,
         frag: t,
@@ -23212,7 +23213,7 @@ class pp {
       return;
     }
     const c = this.hls, h = (t = i.initSegment) == null ? void 0 : t.data, d = h ? Xe(h, new Uint8Array(s)).buffer : s;
-    xg(d, this.initPTS[i.cc], this.vttCCs, i.cc, (n && !h ? n : i).start, (u) => {
+    Ig(d, this.initPTS[i.cc], this.vttCCs, i.cc, (n && !h ? n : i).start, (u) => {
       this._appendCues(u, i.level), c.trigger(y.SUBTITLE_FRAG_PROCESSED, {
         success: !0,
         frag: i,
@@ -23237,7 +23238,7 @@ class pp {
       frag: t,
       payload: i
     } = e, s = this.tracks[t.level];
-    s.textCodec || go(i, this.initPTS[t.cc], () => {
+    s.textCodec || mo(i, this.initPTS[t.cc], () => {
       s.textCodec = Kr, this._parseIMSC1(e);
     }, () => {
       s.textCodec = "wvtt";
@@ -23250,7 +23251,7 @@ class pp {
       const n = (s = this.tracks[t].trackNode) == null ? void 0 : s.track;
       if (!n || n.mode === "disabled")
         return;
-      e.forEach((a) => qr(n, a));
+      e.forEach((a) => Wr(n, a));
     } else {
       const n = this.tracks[t];
       if (!n)
@@ -23268,7 +23269,7 @@ class pp {
     const {
       frag: i
     } = t;
-    i.type === q.SUBTITLE && this.onFragLoaded(y.FRAG_LOADED, t);
+    i.type === W.SUBTITLE && this.onFragLoaded(y.FRAG_LOADED, t);
   }
   onSubtitleTracksCleared() {
     this.tracks = [], this.captionsTracks = {};
@@ -23280,7 +23281,7 @@ class pp {
       frag: i,
       samples: s
     } = t;
-    if (!(i.type === q.MAIN && this.closedCaptionsForLevel(i) === "NONE"))
+    if (!(i.type === W.MAIN && this.closedCaptionsForLevel(i) === "NONE"))
       for (let n = 0; n < s.length; n++) {
         const a = s[n].bytes;
         if (a) {
@@ -23308,7 +23309,7 @@ class pp {
           if (h) {
             const d = o[l];
             for (let u = 0; u < d.length; u++)
-              qr(h, d[u]);
+              Wr(h, d[u]);
           }
           delete o[l];
         });
@@ -23330,7 +23331,7 @@ class pp {
           captionsTracks: l,
           cueCache: c
         } = this;
-        Object.keys(l).forEach((h) => Wr(l[h].track, i, s)), Object.keys(c).forEach((h) => {
+        Object.keys(l).forEach((h) => qr(l[h].track, i, s)), Object.keys(c).forEach((h) => {
           const d = c[h];
           for (let u = d.length; u--; ) {
             const f = d[u];
@@ -23341,7 +23342,7 @@ class pp {
       this.config.renderTextTracksNatively && i === 0 && n !== void 0 && this.tracks.forEach((l) => {
         var c;
         const h = (c = l.trackNode) == null ? void 0 : c.track;
-        h && Wr(h, i, n);
+        h && qr(h, i, n);
       });
     }
   }
@@ -23360,10 +23361,10 @@ class pp {
     return t;
   }
 }
-function yp(r, e, t, i) {
+function Ep(r, e, t, i) {
   return Math.min(e, i) - Math.max(r, t);
 }
-function Ro() {
+function Io() {
   return {
     ccOffset: 0,
     presentationOffset: 0,
@@ -23374,7 +23375,7 @@ function Ro() {
     }
   };
 }
-const vp = /\s/, Ep = {
+const Tp = /\s/, Sp = {
   newCue(r, e, t, i) {
     const s = [];
     let n, a, o, l, c;
@@ -23382,18 +23383,18 @@ const vp = /\s/, Ep = {
     for (let u = 0; u < i.rows.length; u++)
       if (n = i.rows[u], o = !0, l = 0, c = "", !n.isEmpty()) {
         var d;
-        for (let p = 0; p < n.chars.length; p++)
-          vp.test(n.chars[p].uchar) && o ? l++ : (c += n.chars[p].uchar, o = !1);
+        for (let g = 0; g < n.chars.length; g++)
+          Tp.test(n.chars[g].uchar) && o ? l++ : (c += n.chars[g].uchar, o = !1);
         n.cueStartTime = e, e === t && (t += 1e-4), l >= 16 ? l-- : l++;
-        const f = $c(c.trim()), m = Mn(e, t, f);
+        const f = Oc(c.trim()), m = Pn(e, t, f);
         r != null && (d = r.cues) != null && d.getCueById(m) || (a = new h(e, t, f), a.id = m, a.line = u + 1, a.align = "left", a.position = 10 + Math.min(80, Math.floor(l * 8 / 32) * 10), s.push(a));
       }
-    return r && s.length && (s.sort((u, f) => u.line === "auto" || f.line === "auto" ? 0 : u.line > 8 && f.line > 8 ? f.line - u.line : u.line - f.line), s.forEach((u) => qr(r, u))), s;
+    return r && s.length && (s.sort((u, f) => u.line === "auto" || f.line === "auto" ? 0 : u.line > 8 && f.line > 8 ? f.line - u.line : u.line - f.line), s.forEach((u) => Wr(r, u))), s;
   }
 };
-class jc {
+class qc {
   constructor() {
-    this.requestTimeout = void 0, this.retryTimeout = void 0, this.retryDelay = 0, this.config = null, this.callbacks = null, this.context = null, this.stats = new on();
+    this.requestTimeout = void 0, this.retryTimeout = void 0, this.retryDelay = 0, this.config = null, this.callbacks = null, this.context = null, this.stats = new an();
   }
   destroy() {
     this.callbacks = this.context = this.config = null, this.abortInternal(), this.stats = null;
@@ -23425,10 +23426,10 @@ class jc {
       context: t,
       stats: i
     } = this;
-    this.retryDelay = ln(e, i.retry), i.retry++, fe.warn(`${status ? "HTTP Status " + status : "Timeout"} while loading ${t?.url}, retrying ${i.retry}/${e.maxNumRetry} in ${this.retryDelay}ms`), this.abortInternal(), this.resetInternalLoader(), self.clearTimeout(this.retryTimeout), this.retryTimeout = self.setTimeout(() => this.loadInternal(), this.retryDelay);
+    this.retryDelay = on(e, i.retry), i.retry++, fe.warn(`${status ? "HTTP Status " + status : "Timeout"} while loading ${t?.url}, retrying ${i.retry}/${e.maxNumRetry} in ${this.retryDelay}ms`), this.abortInternal(), this.resetInternalLoader(), self.clearTimeout(this.retryTimeout), this.retryTimeout = self.setTimeout(() => this.loadInternal(), this.retryDelay);
   }
 }
-function Tp() {
+function bp() {
   if (
     // @ts-ignore
     self.fetch && self.AbortController && self.ReadableStream && self.Request
@@ -23439,10 +23440,10 @@ function Tp() {
     }
   return !1;
 }
-const Sp = /(\d+)-(\d+)\/(\d+)/;
-class wo extends jc {
+const xp = /(\d+)-(\d+)\/(\d+)/;
+class Ro extends qc {
   constructor(e) {
-    super(), this.fetchSetup = void 0, this.request = null, this.response = null, this.controller = null, this.fetchSetup = e.fetchSetup || Ip;
+    super(), this.fetchSetup = void 0, this.request = null, this.response = null, this.controller = null, this.fetchSetup = e.fetchSetup || wp;
   }
   destroy() {
     this.request = null, super.destroy(), this.response = null, this.controller = null, this.fetchSetup = null;
@@ -23465,7 +23466,7 @@ class wo extends jc {
     if (!e || !t)
       return;
     i.loading.first = 0, i.loaded = 0, i.aborted = !1, this.controller = new self.AbortController();
-    const s = bp(t, this.controller.signal), n = t.responseType === "arraybuffer", a = n ? "byteLength" : "length", {
+    const s = Ap(t, this.controller.signal), n = t.responseType === "arraybuffer", a = n ? "byteLength" : "length", {
       maxTimeToFirstByteMs: o,
       maxLoadTimeMs: l
     } = e.loadPolicy;
@@ -23480,11 +23481,11 @@ class wo extends jc {
       }, l - (u - i.loading.start)), !h.ok) {
         const {
           status: m,
-          statusText: p
+          statusText: g
         } = h;
-        throw new Rp(p || "fetch, bad network response", m, h);
+        throw new Lp(g || "fetch, bad network response", m, h);
       }
-      i.loading.first = u, i.total = Ap(h.headers) || i.total;
+      i.loading.first = u, i.total = Rp(h.headers) || i.total;
       const f = (d = this.callbacks) == null ? void 0 : d.onProgress;
       return f && U(e.highWaterMark) ? this.loadProgressively(h, i, t, e.highWaterMark, f) : n ? h.arrayBuffer() : t.responseType === "json" ? h.json() : h.text();
     }).then((h) => {
@@ -23495,25 +23496,25 @@ class wo extends jc {
       self.clearTimeout(this.requestTimeout), i.loading.end = Math.max(self.performance.now(), i.loading.first);
       const m = h[a];
       m && (i.loaded = i.total = m);
-      const p = {
+      const g = {
         url: f.url,
         data: h,
         code: f.status
-      }, g = (d = this.callbacks) == null ? void 0 : d.onProgress;
-      g && !U(e.highWaterMark) && g(i, t, h, f), (u = this.callbacks) == null || u.onSuccess(p, i, t, f);
+      }, p = (d = this.callbacks) == null ? void 0 : d.onProgress;
+      p && !U(e.highWaterMark) && p(i, t, h, f), (u = this.callbacks) == null || u.onSuccess(g, i, t, f);
     }).catch((h) => {
       if (self.clearTimeout(this.requestTimeout), i.aborted)
         return;
-      const d = h && h.code || 0, u = h ? h.message : null, f = e.loadPolicy.errorRetry, m = i.retry, p = {
+      const d = h && h.code || 0, u = h ? h.message : null, f = e.loadPolicy.errorRetry, m = i.retry, g = {
         url: t.url,
         data: void 0,
         code: d
       };
-      if (Li(f, m, !1, p))
+      if (Li(f, m, !1, g))
         this.retry(f);
       else {
-        var g;
-        fe.error(`${d} while loading ${t.url}`), (g = this.callbacks) == null || g.onError({
+        var p;
+        fe.error(`${d} while loading ${t.url}`), (p = this.callbacks) == null || p.onError({
           code: d,
           text: u
         }, t, h ? h.details : null, i);
@@ -23532,7 +23533,7 @@ class wo extends jc {
     return this.response ? this.response.headers.get(e) : null;
   }
   loadProgressively(e, t, i, s = 0, n) {
-    const a = new zl(), o = e.body.getReader(), l = () => o.read().then((c) => {
+    const a = new Yl(), o = e.body.getReader(), l = () => o.read().then((c) => {
       if (c.done)
         return a.dataLength && n(t, i, a.flush().buffer, e), Promise.resolve(new ArrayBuffer(0));
       const h = c.value, d = h.length;
@@ -23541,7 +23542,7 @@ class wo extends jc {
     return l();
   }
 }
-function bp(r, e) {
+function Ap(r, e) {
   const t = {
     method: "GET",
     mode: "cors",
@@ -23551,15 +23552,15 @@ function bp(r, e) {
   };
   return r.rangeEnd && t.headers.set("Range", "bytes=" + r.rangeStart + "-" + String(r.rangeEnd - 1)), t;
 }
-function xp(r) {
-  const e = Sp.exec(r);
+function Ip(r) {
+  const e = xp.exec(r);
   if (e)
     return parseInt(e[2]) - parseInt(e[1]) + 1;
 }
-function Ap(r) {
+function Rp(r) {
   const e = r.get("Content-Range");
   if (e) {
-    const i = xp(e);
+    const i = Ip(e);
     if (U(i))
       return i;
   }
@@ -23567,16 +23568,16 @@ function Ap(r) {
   if (t)
     return parseInt(t);
 }
-function Ip(r, e) {
+function wp(r, e) {
   return new self.Request(r.url, e);
 }
-class Rp extends Error {
+class Lp extends Error {
   constructor(e, t, i) {
     super(e), this.code = void 0, this.details = void 0, this.code = t, this.details = i;
   }
 }
-const wp = (r, e, t) => Math.max(e, Math.min(r, t)), Lp = /^age:\s*[\d.]+\s*$/im;
-class Yc extends jc {
+const _p = (r, e, t) => Math.max(e, Math.min(r, t)), kp = /^age:\s*[\d.]+\s*$/im;
+class jc extends qc {
   constructor(e) {
     super(), this.xhrSetup = void 0, this.loader = null, this.xhrSetup = e.xhrSetup || null;
   }
@@ -23647,16 +23648,16 @@ class Yc extends jc {
         if (m != null) {
           var a, o;
           i.loading.end = Math.max(self.performance.now(), i.loading.first);
-          const p = t.responseType === "arraybuffer" ? m.byteLength : m.length;
-          i.loaded = i.total = p, i.bwEstimate = i.total * 8e3 / (i.loading.end - i.loading.first);
-          const g = (a = this.callbacks) == null ? void 0 : a.onProgress;
-          g && g(i, e, m, t);
+          const g = t.responseType === "arraybuffer" ? m.byteLength : m.length;
+          i.loaded = i.total = g, i.bwEstimate = i.total * 8e3 / (i.loading.end - i.loading.first);
+          const p = (a = this.callbacks) == null ? void 0 : a.onProgress;
+          p && p(i, e, m, t);
           const v = {
             url: t.responseURL,
             data: m,
             code: c
           };
-          e.rangeEnd && p !== e.rangeEnd - e.rangeStart && fe.warn(`Payload length ${p} does not match requested Range: bytes=${e.rangeStart}-${e.rangeEnd - 1}`), (o = this.callbacks) == null || o.onSuccess(v, i, e, t);
+          e.rangeEnd && g !== e.rangeEnd - e.rangeStart && fe.warn(`Payload length ${g} does not match requested Range: bytes=${e.rangeStart}-${e.rangeEnd - 1}`), (o = this.callbacks) == null || o.onSuccess(v, i, e, t);
           return;
         }
       }
@@ -23682,7 +23683,7 @@ class Yc extends jc {
   }
   getCacheAge() {
     let e = null;
-    if (this.loader && Lp.test(this.loader.getAllResponseHeaders())) {
+    if (this.loader && kp.test(this.loader.getAllResponseHeaders())) {
       const t = this.loader.getResponseHeader("age");
       e = t ? parseFloat(t) : null;
     }
@@ -23692,12 +23693,12 @@ class Yc extends jc {
     return this.loader && new RegExp(`^${e}:\\s*[\\d.]+\\s*$`, "im").test(this.loader.getAllResponseHeaders()) ? this.loader.getResponseHeader(e) : null;
   }
 }
-const _p = {
+const Dp = {
   maxTimeToFirstByteMs: 8e3,
   maxLoadTimeMs: 2e4,
   timeoutRetry: null,
   errorRetry: null
-}, kp = j(j({
+}, Cp = j(j({
   autoStartLoad: !0,
   // used by stream-controller
   startPosition: -1,
@@ -23790,7 +23791,7 @@ const _p = {
   appendTimeout: 1 / 0,
   // used by buffer-controller
   ignorePlaylistParsingErrors: !1,
-  loader: Yc,
+  loader: jc,
   // loader: FetchLoader,
   fLoader: void 0,
   // used by fragment-loader
@@ -23844,7 +23845,7 @@ const _p = {
   // used by eme-controller
   drmSystemOptions: {},
   // used by eme-controller
-  requestMediaKeySystemAccessFunc: Ul,
+  requestMediaKeySystemAccessFunc: Nl,
   // used by eme-controller
   requireKeySystemAccessOnStart: !1,
   // used by eme-controller
@@ -23869,7 +23870,7 @@ const _p = {
   errorPenaltyExpireMs: 0,
   // used by error-controller and abr-controller
   certLoadPolicy: {
-    default: _p
+    default: Dp
   },
   keyLoadPolicy: {
     default: {
@@ -23983,30 +23984,30 @@ const _p = {
   fragLoadingMaxRetry: 6,
   fragLoadingRetryDelay: 1e3,
   fragLoadingMaxRetryTimeout: 64e3,
-  streamController: Hc,
-  abrController: du,
-  bufferController: Su,
-  capLevelController: Rn,
-  errorController: pu,
-  fpsController: pg,
-  id3TrackController: Fg,
-  gapController: Og,
-  latencyController: ep
-}, Dp()), {}, {
-  subtitleStreamController: ip,
-  subtitleTrackController: Pg,
-  timelineController: pp,
-  audioStreamController: tm,
-  audioTrackController: im,
+  streamController: Gc,
+  abrController: fu,
+  bufferController: xu,
+  capLevelController: In,
+  errorController: vu,
+  fpsController: vg,
+  id3TrackController: Ug,
+  gapController: Fg,
+  latencyController: ip
+}, Pp()), {}, {
+  subtitleStreamController: rp,
+  subtitleTrackController: Og,
+  timelineController: vp,
+  audioStreamController: sm,
+  audioTrackController: rm,
   emeController: Bi,
-  cmcdController: cg,
-  contentSteeringController: dg,
-  iframeController: Kg,
-  interstitialsController: Jg
+  cmcdController: dg,
+  contentSteeringController: fg,
+  iframeController: qg,
+  interstitialsController: tp
 });
-function Dp() {
+function Pp() {
   return {
-    cueHandler: Ep,
+    cueHandler: Sp,
     // used by timeline-controller
     enableWebVTT: !0,
     // used by timeline-controller
@@ -24033,7 +24034,7 @@ function Dp() {
     renderTextTracksNatively: !0
   };
 }
-function Cp(r, e, t) {
+function Mp(r, e, t) {
   if ((e.liveSyncDurationCount || e.liveMaxLatencyDurationCount) && (e.liveSyncDuration || e.liveMaxLatencyDuration))
     throw new Error("Illegal hls.js config: don't mix up liveSyncDurationCount/liveMaxLatencyDurationCount and liveSyncDuration/liveMaxLatencyDuration");
   if (e.liveMaxLatencyDurationCount !== void 0 && (e.liveSyncDurationCount === void 0 || e.liveMaxLatencyDurationCount <= e.liveSyncDurationCount))
@@ -24041,7 +24042,7 @@ function Cp(r, e, t) {
   if (e.liveMaxLatencyDuration !== void 0 && (e.liveSyncDuration === void 0 || e.liveMaxLatencyDuration <= e.liveSyncDuration))
     throw new Error('Illegal hls.js config: "liveMaxLatencyDuration" must be greater than "liveSyncDuration"');
   if (e.liveMaxUnchangedPlaylistRefresh !== void 0) {
-    const a = e.liveMaxUnchangedPlaylistRefresh, o = wp(a, 2, 1 / 0);
+    const a = e.liveMaxUnchangedPlaylistRefresh, o = _p(a, 2, 1 / 0);
     o !== a && t.warn(`hls.js config: "liveMaxUnchangedPlaylistRefresh" clamped from ${a} to ${o}.`), e.liveMaxUnchangedPlaylistRefresh = o;
   }
   const i = zr(r), s = ["manifest", "level", "frag"], n = ["TimeOut", "MaxRetry", "RetryDelay", "MaxRetryTimeout"];
@@ -24075,11 +24076,11 @@ function Cp(r, e, t) {
 function zr(r) {
   return r && typeof r == "object" ? Array.isArray(r) ? r.map(zr) : Object.keys(r).reduce((e, t) => (e[t] = zr(r[t]), e), {}) : r;
 }
-function Pp(r, e) {
+function Op(r, e) {
   const t = r.loader;
-  t !== wo && t !== Yc ? (e.log("[config]: Custom loader detected, cannot enable progressive streaming"), r.progressive = !1) : Tp() && (r.loader = wo, r.progressive = !0, r.enableSoftwareAES = !0, e.log("[config]: Progressive streaming enabled, using FetchLoader"));
+  t !== Ro && t !== jc ? (e.log("[config]: Custom loader detected, cannot enable progressive streaming"), r.progressive = !1) : bp() && (r.loader = Ro, r.progressive = !0, r.enableSoftwareAES = !0, e.log("[config]: Progressive streaming enabled, using FetchLoader"));
 }
-class Mp extends In {
+class $p extends An {
   constructor(e, t) {
     super(e, "level-controller"), this._levels = [], this._firstLevel = -1, this._maxAutoLevel = -1, this._startLevel = void 0, this.currentLevel = null, this.currentLevelIndex = -1, this.manualLevelIndex = -1, this.steering = void 0, this.lastABRSwitchTime = -1, this._iframeVariants = [], this.onParsedComplete = void 0, this.steering = t, this._registerListeners();
   }
@@ -24113,10 +24114,10 @@ class Mp extends In {
     const i = this.hls.config.preferManagedMediaSource, s = [], n = {}, a = {};
     let o = !1, l = !1, c = !1, h = !1;
     t.levels.forEach((d) => {
-      const u = d.attrs, f = Lo(d, i), {
+      const u = d.attrs, f = wo(d, i), {
         audioCodec: m,
-        videoCodec: p,
-        imageCodec: g,
+        videoCodec: g,
+        imageCodec: p,
         width: v,
         height: T
       } = d;
@@ -24124,15 +24125,15 @@ class Mp extends In {
         this.log(`Some or all CODECS not supported "${u.CODECS}"`);
         return;
       }
-      o || (o = !!(v && T)), l || (l = !!p), c || (c = !!m), h || (h = !!g);
+      o || (o = !!(v && T)), l || (l = !!g), c || (c = !!m), h || (h = !!p);
       const {
         CODECS: E,
         "FRAME-RATE": S,
         "HDCP-LEVEL": b,
-        "PATHWAY-ID": A,
-        RESOLUTION: x,
-        "VIDEO-RANGE": w
-      } = u, I = `${`${A || "."}-`}${d.bitrate}-${x}-${S}-${E}-${w}-${b}`;
+        "PATHWAY-ID": x,
+        RESOLUTION: A,
+        "VIDEO-RANGE": R
+      } = u, I = `${`${x || "."}-`}${d.bitrate}-${A}-${S}-${E}-${R}-${b}`;
       if (n[I])
         if (n[I].uri !== d.url && !d.attrs["PATHWAY-ID"]) {
           const _ = a[I] += 1;
@@ -24148,9 +24149,9 @@ class Mp extends In {
   }
   createLevel(e) {
     const t = new Mi(e), i = e.supplemental;
-    if (i != null && i.videoCodec && !Qc(i.videoCodec, this.hls.config.preferManagedMediaSource)) {
+    if (i != null && i.videoCodec && !zc(i.videoCodec, this.hls.config.preferManagedMediaSource)) {
       const s = new Error(`SUPPLEMENTAL-CODECS not supported "${i.videoCodec}"`);
-      this.log(s.message), t.supportedResult = Sl(s, []);
+      this.log(s.message), t.supportedResult = Tl(s, []);
     }
     return t;
   }
@@ -24160,49 +24161,49 @@ class Mp extends In {
     const d = ((o = t.stats) == null ? void 0 : o.parsing) || {}, u = this.hls.config.preferManagedMediaSource;
     if ((i || s) && n && (h = h.filter(({
       videoCodec: b,
-      videoRange: A,
-      width: x,
-      height: w
-    }) => (!!b || !!(x && w)) && iu(A))), s && a && (h = h.filter((b) => !b.imageCodec)), h.length === 0) {
+      videoRange: x,
+      width: A,
+      height: R
+    }) => (!!b || !!(A && R)) && ru(x))), s && a && (h = h.filter((b) => !b.imageCodec)), h.length === 0) {
       Promise.resolve().then(() => {
         if (this.hls) {
-          let b = "no level with compatible codecs found in manifest", A = b;
-          t.levels.length && (A = `one or more CODECS in variant not supported: ${Ee(t.levels.map((w) => w.attrs.CODECS).filter((w, L, I) => I.indexOf(w) === L))}`, this.warn(A), b += ` (${A})`);
-          const x = new Error(b);
+          let b = "no level with compatible codecs found in manifest", x = b;
+          t.levels.length && (x = `one or more CODECS in variant not supported: ${Ee(t.levels.map((R) => R.attrs.CODECS).filter((R, w, I) => I.indexOf(R) === w))}`, this.warn(x), b += ` (${x})`);
+          const A = new Error(b);
           this.hls.trigger(y.ERROR, {
             type: Y.MEDIA_ERROR,
-            details: R.MANIFEST_INCOMPATIBLE_CODECS_ERROR,
+            details: L.MANIFEST_INCOMPATIBLE_CODECS_ERROR,
             fatal: !0,
             url: t.url,
-            error: x,
-            reason: A
+            error: A,
+            reason: x
           });
         }
       }), d.end = performance.now();
       return;
     }
-    t.audioTracks && (l = t.audioTracks.filter((b) => !b.audioCodec || zc(b.audioCodec, u)), _o(l)), t.subtitles && (c = t.subtitles, _o(c));
+    t.audioTracks && (l = t.audioTracks.filter((b) => !b.audioCodec || Yc(b.audioCodec, u)), Lo(l)), t.subtitles && (c = t.subtitles, Lo(c));
     const f = h.slice(0);
-    h.sort((b, A) => {
-      if (b.attrs["HDCP-LEVEL"] !== A.attrs["HDCP-LEVEL"])
-        return (b.attrs["HDCP-LEVEL"] || "") > (A.attrs["HDCP-LEVEL"] || "") ? 1 : -1;
-      if (i && b.height !== A.height)
-        return b.height - A.height;
-      if (b.frameRate !== A.frameRate)
-        return b.frameRate - A.frameRate;
-      if (b.videoRange !== A.videoRange)
-        return As.indexOf(b.videoRange) - As.indexOf(A.videoRange);
-      if (b.videoCodec !== A.videoCodec) {
-        const x = ca(b.videoCodec), w = ca(A.videoCodec);
-        if (x !== w)
-          return w - x;
+    h.sort((b, x) => {
+      if (b.attrs["HDCP-LEVEL"] !== x.attrs["HDCP-LEVEL"])
+        return (b.attrs["HDCP-LEVEL"] || "") > (x.attrs["HDCP-LEVEL"] || "") ? 1 : -1;
+      if (i && b.height !== x.height)
+        return b.height - x.height;
+      if (b.frameRate !== x.frameRate)
+        return b.frameRate - x.frameRate;
+      if (b.videoRange !== x.videoRange)
+        return As.indexOf(b.videoRange) - As.indexOf(x.videoRange);
+      if (b.videoCodec !== x.videoCodec) {
+        const A = la(b.videoCodec), R = la(x.videoCodec);
+        if (A !== R)
+          return R - A;
       }
-      if (b.uri === A.uri && b.codecSet !== A.codecSet) {
-        const x = bs(b.codecSet), w = bs(A.codecSet);
-        if (x !== w)
-          return w - x;
+      if (b.uri === x.uri && b.codecSet !== x.codecSet) {
+        const A = bs(b.codecSet), R = bs(x.codecSet);
+        if (A !== R)
+          return R - A;
       }
-      return b.averageBitrate !== A.averageBitrate ? b.averageBitrate - A.averageBitrate : 0;
+      return b.averageBitrate !== x.averageBitrate ? b.averageBitrate - x.averageBitrate : 0;
     });
     let m = f[0];
     if (this.steering && (h = this.steering.filterParsedLevels(h), h.length !== f.length)) {
@@ -24215,22 +24216,22 @@ class Mp extends In {
     this._levels = h;
     for (let b = 0; b < h.length; b++)
       if (h[b] === m) {
-        var p;
+        var g;
         this._firstLevel = b;
-        const A = m.bitrate, x = this.hls.bandwidthEstimate;
-        if (this.log(`manifest loaded, ${h.length} level(s) found, first bitrate: ${A}`), ((p = this.hls.userConfig) == null ? void 0 : p.abrEwmaDefaultEstimate) === void 0) {
-          const w = Math.min(A, this.hls.config.abrEwmaDefaultEstimateMax);
-          w > x && x === this.hls.abrEwmaDefaultEstimate && (this.hls.bandwidthEstimate = w);
+        const x = m.bitrate, A = this.hls.bandwidthEstimate;
+        if (this.log(`manifest loaded, ${h.length} level(s) found, first bitrate: ${x}`), ((g = this.hls.userConfig) == null ? void 0 : g.abrEwmaDefaultEstimate) === void 0) {
+          const R = Math.min(x, this.hls.config.abrEwmaDefaultEstimateMax);
+          R > A && A === this.hls.abrEwmaDefaultEstimate && (this.hls.bandwidthEstimate = R);
         }
         break;
       }
-    const g = t.iframeVariants.filter((b) => Lo(b, u));
-    this._iframeVariants = g;
+    const p = t.iframeVariants.filter((b) => wo(b, u));
+    this._iframeVariants = p;
     const v = n && !s, T = this.hls.config, E = !!(T.audioStreamController && T.audioTrackController), S = {
       levels: h,
       audioTracks: l,
       subtitleTracks: c,
-      iframeVariants: g,
+      iframeVariants: p,
       sessionData: t.sessionData,
       sessionKeys: t.sessionKeys,
       firstLevel: this._firstLevel,
@@ -24261,7 +24262,7 @@ class Mp extends In {
       const h = new Error("invalid level idx"), d = e < 0;
       if (this.hls.trigger(y.ERROR, {
         type: Y.OTHER_ERROR,
-        details: R.LEVEL_SWITCH_ERROR,
+        details: L.LEVEL_SWITCH_ERROR,
         level: e,
         fatal: d,
         error: h,
@@ -24346,13 +24347,13 @@ class Mp extends In {
     }
   }
   onError(e, t) {
-    t.fatal || !t.context || t.context.type === oe.LEVEL && t.context.level === this.level && this.checkRetry(t);
+    t.fatal || !t.context || t.context.type === ce.LEVEL && t.context.level === this.level && this.checkRetry(t);
   }
   // reset errors on the successful load of a fragment
   onFragBuffered(e, {
     frag: t
   }) {
-    if (t.type === q.MAIN) {
+    if (t.type === W.MAIN) {
       const i = t.elementaryStreams;
       if (!Object.keys(i).some((n) => !!i[n]))
         return;
@@ -24442,31 +24443,31 @@ class Mp extends In {
     }));
   }
 }
-function zc(r, e) {
+function Yc(r, e) {
   return Ci(r, "audio", e);
 }
-function Qc(r, e) {
+function zc(r, e) {
   return Ci(r, "video", e);
 }
-function Lo(r, e) {
+function wo(r, e) {
   let {
     audioCodec: t,
     videoCodec: i
   } = r;
-  t && (r.audioCodec = t = xs(t, e) || void 0), i && (i = r.videoCodec = jd(i));
+  t && (r.audioCodec = t = xs(t, e) || void 0), i && (i = r.videoCodec = zd(i));
   const {
     unknownCodecs: s
   } = r;
-  return !(s?.length || 0 || t && !zc(t, e) || i && !Qc(i, e));
+  return !(s?.length || 0 || t && !Yc(t, e) || i && !zc(i, e));
 }
-function _o(r) {
+function Lo(r) {
   const e = {};
   r.forEach((t) => {
     const i = t.groupId || "";
     t.id = e[i] = e[i] || 0, e[i]++;
   });
 }
-class Op extends Qe {
+class Fp extends Qe {
   constructor(e, t) {
     super("key-loader", t), this.config = void 0, this.keyLoaderInfo = {}, this.emeController = null, this.config = e;
   }
@@ -24499,7 +24500,7 @@ class Op extends Qe {
     const s = e.decryptdata;
     if (!s) {
       const a = new Error(i ? `Expected frag.decryptdata to be defined after setting format ${i}` : `Missing decryption data on fragment in onKeyLoading (emeEnabled with controller: ${this.emeController && this.config.emeEnabled})`);
-      return Promise.reject(_t(e, R.KEY_LOAD_ERROR, a));
+      return Promise.reject(_t(e, L.KEY_LOAD_ERROR, a));
     }
     const n = e;
     switch (s.method) {
@@ -24512,14 +24513,14 @@ class Op extends Qe {
       case "AES-256-CTR":
         return this.loadKeyHTTP(n);
       default:
-        return Promise.reject(_t(e, R.KEY_LOAD_ERROR, new Error(`Key supplied with unsupported METHOD: "${s.method}"`)));
+        return Promise.reject(_t(e, L.KEY_LOAD_ERROR, new Error(`Key supplied with unsupported METHOD: "${s.method}"`)));
     }
   }
   loadKeyEME(e) {
     if (this.emeController && this.config.emeEnabled) {
       var t;
       if (!e.decryptdata.keyId && (t = e.initSegment) != null && t.data) {
-        const i = wd(e.initSegment.data);
+        const i = _d(e.initSegment.data);
         if (i.length) {
           let s = i[0];
           const n = e.decryptdata.uri;
@@ -24539,12 +24540,12 @@ class Op extends Qe {
         }
       }));
     }
-    return Promise.reject(_t(e, R.KEY_LOAD_ERROR, new Error(`emeEnabled with controller: ${this.emeController && this.config.emeEnabled})`)));
+    return Promise.reject(_t(e, L.KEY_LOAD_ERROR, new Error(`emeEnabled with controller: ${this.emeController && this.config.emeEnabled})`)));
   }
   loadKeyHTTP(e) {
     const t = e.decryptdata, i = t.uri;
     if (!i)
-      return Promise.reject(_t(e, R.KEY_LOAD_ERROR, new Error(`Invalid key URI: "${i}"`)));
+      return Promise.reject(_t(e, L.KEY_LOAD_ERROR, new Error(`Invalid key URI: "${i}"`)));
     const s = this.keyLoaderInfo[i];
     if (s) {
       if (s.decryptdata.key)
@@ -24567,7 +24568,7 @@ class Op extends Qe {
     };
     return l.keyLoadPromise = new Promise((c, h) => {
       const d = {
-        type: oe.KEY,
+        type: ce.KEY,
         keyInfo: l,
         frag: e,
         responseType: "arraybuffer",
@@ -24579,30 +24580,30 @@ class Op extends Qe {
         retryDelay: 0,
         maxRetryDelay: 0
       }, m = {
-        onSuccess: (p, g, v, T) => {
+        onSuccess: (g, p, v, T) => {
           const {
             frag: E,
             keyInfo: S,
             url: b
           } = v;
           if (!E.decryptdata || S !== this.keyLoaderInfo[b])
-            return this.resetLoader(v), h(_t(E, R.KEY_LOAD_ERROR, new Error("after key load, decryptdata unset or changed"), T));
-          S.decryptdata.key = E.decryptdata.key = new Uint8Array(p.data), E.keyLoader = S.loader = S.keyLoadPromise = null, c({
+            return this.resetLoader(v), h(_t(E, L.KEY_LOAD_ERROR, new Error("after key load, decryptdata unset or changed"), T));
+          S.decryptdata.key = E.decryptdata.key = new Uint8Array(g.data), E.keyLoader = S.loader = S.keyLoadPromise = null, c({
             frag: E,
             keyInfo: S
           });
         },
-        onError: (p, g, v, T) => {
-          this.resetLoader(g), h(_t(e, R.KEY_LOAD_ERROR, new Error(`HTTP Error ${p.code} loading key ${p.text}`), v, j({
+        onError: (g, p, v, T) => {
+          this.resetLoader(p), h(_t(e, L.KEY_LOAD_ERROR, new Error(`HTTP Error ${g.code} loading key ${g.text}`), v, j({
             url: i,
             data: void 0
-          }, p)));
+          }, g)));
         },
-        onTimeout: (p, g, v) => {
-          this.resetLoader(g), h(_t(e, R.KEY_LOAD_TIMEOUT, new Error("key loading timed out"), v));
+        onTimeout: (g, p, v) => {
+          this.resetLoader(p), h(_t(e, L.KEY_LOAD_TIMEOUT, new Error("key loading timed out"), v));
         },
-        onAbort: (p, g, v) => {
-          this.resetLoader(g), h(_t(e, R.INTERNAL_ABORTED, new Error("key loading aborted"), v));
+        onAbort: (g, p, v) => {
+          this.resetLoader(p), h(_t(e, L.INTERNAL_ABORTED, new Error("key loading aborted"), v));
         }
       };
       o.load(d, f, m);
@@ -24617,7 +24618,7 @@ class Op extends Qe {
     t.keyLoader === n && (t.keyLoader = i.loader = i.keyLoadPromise = null), delete this.keyLoaderInfo[s], n && n.destroy();
   }
 }
-function _t(r, e = R.KEY_LOAD_ERROR, t, i, s) {
+function _t(r, e = L.KEY_LOAD_ERROR, t, i, s) {
   return new dt({
     type: Y.NETWORK_ERROR,
     details: e,
@@ -24628,24 +24629,24 @@ function _t(r, e = R.KEY_LOAD_ERROR, t, i, s) {
     networkDetails: i || null
   });
 }
-function ko(r) {
+function _o(r) {
   const {
     type: e
   } = r;
   switch (e) {
-    case oe.AUDIO_TRACK:
-      return q.AUDIO;
-    case oe.SUBTITLE_TRACK:
-      return q.SUBTITLE;
+    case ce.AUDIO_TRACK:
+      return W.AUDIO;
+    case ce.SUBTITLE_TRACK:
+      return W.SUBTITLE;
     default:
-      return q.MAIN;
+      return W.MAIN;
   }
 }
 function Tr(r, e) {
   let t = r.url;
   return (t === void 0 || t.indexOf("data:") === 0) && (t = e.url), t;
 }
-class $p {
+class Np {
   constructor(e) {
     this.hls = void 0, this.loaders = /* @__PURE__ */ Object.create(null), this.variableList = null, this.onManifestLoaded = this.checkAutostartLoad, this.hls = e, this.registerListeners();
   }
@@ -24699,7 +24700,7 @@ class $p {
       id: null,
       level: 0,
       responseType: "text",
-      type: oe.MANIFEST,
+      type: ce.MANIFEST,
       url: i,
       deliveryDirectives: null,
       levelOrTrack: null
@@ -24719,7 +24720,7 @@ class $p {
       level: s,
       pathwayId: n,
       responseType: "text",
-      type: oe.LEVEL,
+      type: ce.LEVEL,
       url: a,
       deliveryDirectives: o,
       levelOrTrack: l
@@ -24738,7 +24739,7 @@ class $p {
       groupId: s,
       level: null,
       responseType: "text",
-      type: oe.AUDIO_TRACK,
+      type: ce.AUDIO_TRACK,
       url: n,
       deliveryDirectives: a,
       levelOrTrack: o
@@ -24757,17 +24758,17 @@ class $p {
       groupId: s,
       level: null,
       responseType: "text",
-      type: oe.SUBTITLE_TRACK,
+      type: ce.SUBTITLE_TRACK,
       url: n,
       deliveryDirectives: a,
       levelOrTrack: o
     });
   }
   onLevelsUpdated(e, t) {
-    const i = this.loaders[oe.LEVEL];
+    const i = this.loaders[ce.LEVEL];
     if (i) {
       const s = i.context;
-      s && !t.levels.some((n) => n === s.levelOrTrack) && (i.abort(), delete this.loaders[oe.LEVEL]);
+      s && !t.levels.some((n) => n === s.levelOrTrack) && (i.abort(), delete this.loaders[ce.LEVEL]);
     }
   }
   load(e) {
@@ -24783,12 +24784,12 @@ class $p {
       c.log(`[playlist-loader]: aborting previous loader for type: ${e.type}`), s.abort();
     }
     let n;
-    if (e.type === oe.MANIFEST ? n = i.manifestLoadPolicy.default : n = ye({}, i.playlistLoadPolicy.default, {
+    if (e.type === ce.MANIFEST ? n = i.manifestLoadPolicy.default : n = ye({}, i.playlistLoadPolicy.default, {
       timeoutRetry: null,
       errorRetry: null
     }), s = this.createInternalLoader(e), U((t = e.deliveryDirectives) == null ? void 0 : t.part)) {
       let c;
-      if (e.type === oe.LEVEL && e.level !== null ? c = this.hls.levels[e.level].details : e.type === oe.AUDIO_TRACK && e.id !== null ? c = this.hls.audioTracks[e.id].details : e.type === oe.SUBTITLE_TRACK && e.id !== null && (c = this.hls.subtitleTracks[e.id].details), c) {
+      if (e.type === ce.LEVEL && e.level !== null ? c = this.hls.levels[e.level].details : e.type === ce.AUDIO_TRACK && e.id !== null ? c = this.hls.audioTracks[e.id].details : e.type === ce.SUBTITLE_TRACK && e.id !== null && (c = this.hls.subtitleTracks[e.id].details), c) {
         const h = c.partTarget, d = c.targetduration;
         if (h && d) {
           const u = Math.max(h * 3, d * 0.8) * 1e3;
@@ -24810,7 +24811,7 @@ class $p {
         const f = this.getInternalLoader(d);
         this.resetInternalLoader(d.type);
         const m = c.data;
-        h.parsing.start = performance.now(), mt.isMediaPlaylist(m) || d.type !== oe.MANIFEST ? this.handleTrackOrLevelPlaylist(c, h, d, u || null, f) : this.handleMasterPlaylist(c, h, d, u);
+        h.parsing.start = performance.now(), mt.isMediaPlaylist(m) || d.type !== ce.MANIFEST ? this.handleTrackOrLevelPlaylist(c, h, d, u || null, f) : this.handleMasterPlaylist(c, h, d, u);
       },
       onError: (c, h, d, u) => {
         this.handleNetworkError(h, d, !1, c, u);
@@ -24846,9 +24847,9 @@ class $p {
       sessionData: u,
       sessionKeys: f,
       startTimeOffset: m,
-      variableList: p
+      variableList: g
     } = l;
-    this.variableList = p, h.forEach((E) => {
+    this.variableList = g, h.forEach((E) => {
       const {
         unknownCodecs: S
       } = E;
@@ -24857,21 +24858,21 @@ class $p {
           preferManagedMediaSource: b
         } = this.hls.config;
         let {
-          audioCodec: A,
-          videoCodec: x
+          audioCodec: x,
+          videoCodec: A
         } = E;
-        for (let w = S.length; w--; ) {
-          const L = S[w];
-          Ci(L, "audio", b) ? (E.audioCodec = A = A ? `${A},${L}` : L, ni.audio[A.substring(0, 4)] = 2, S.splice(w, 1)) : Ci(L, "video", b) && (E.videoCodec = x = x ? `${x},${L}` : L, ni.video[x.substring(0, 4)] = 2, S.splice(w, 1));
+        for (let R = S.length; R--; ) {
+          const w = S[R];
+          Ci(w, "audio", b) ? (E.audioCodec = x = x ? `${x},${w}` : w, ni.audio[x.substring(0, 4)] = 2, S.splice(R, 1)) : Ci(w, "video", b) && (E.videoCodec = A = A ? `${A},${w}` : w, ni.video[A.substring(0, 4)] = 2, S.splice(R, 1));
         }
       }
     });
     const {
-      AUDIO: g = [],
+      AUDIO: p = [],
       SUBTITLES: v,
       "CLOSED-CAPTIONS": T
     } = mt.parseMasterPlaylistMedia(a, o, l);
-    g.length && !g.some((S) => !S.url) && h[0].audioCodec && !h[0].attrs.AUDIO && (this.hls.logger.log("[playlist-loader]: audio codec signaled in quality level, but no embedded audio track signaled, create one"), g.unshift({
+    p.length && !p.some((S) => !S.url) && h[0].audioCodec && !h[0].attrs.AUDIO && (this.hls.logger.log("[playlist-loader]: audio codec signaled in quality level, but no embedded audio track signaled, create one"), p.unshift({
       type: "main",
       name: "main",
       groupId: "main",
@@ -24884,7 +24885,7 @@ class $p {
       url: ""
     })), n.trigger(y.MANIFEST_LOADED, {
       levels: h,
-      audioTracks: g,
+      audioTracks: p,
       subtitles: v,
       iframeVariants: d,
       captions: T,
@@ -24895,7 +24896,7 @@ class $p {
       sessionData: u,
       sessionKeys: f,
       startTimeOffset: m,
-      variableList: p
+      variableList: g
     });
   }
   handleTrackOrLevelPlaylist(e, t, i, s, n) {
@@ -24903,8 +24904,8 @@ class $p {
       id: o,
       level: l,
       type: c
-    } = i, h = Tr(e, i), d = U(l) ? l : U(o) ? o : 0, u = ko(i), f = mt.parseLevelPlaylist(e.data, h, d, u, 0, this.variableList);
-    if (c === oe.MANIFEST) {
+    } = i, h = Tr(e, i), d = U(l) ? l : U(o) ? o : 0, u = _o(i), f = mt.parseLevelPlaylist(e.data, h, d, u, 0, this.variableList);
+    if (c === ce.MANIFEST) {
       const m = {
         attrs: new be({}),
         bitrate: 0,
@@ -24912,7 +24913,7 @@ class $p {
         name: "",
         url: h
       };
-      f.requestScheduled = t.loading.start + Kl(f, 0), a.trigger(y.MANIFEST_LOADED, {
+      f.requestScheduled = t.loading.start + Vl(f, 0), a.trigger(y.MANIFEST_LOADED, {
         levels: [m],
         audioTracks: [],
         iframeVariants: [],
@@ -24931,8 +24932,8 @@ class $p {
   handleManifestParsingError(e, t, i, s, n) {
     this.hls.trigger(y.ERROR, {
       type: Y.NETWORK_ERROR,
-      details: R.MANIFEST_PARSING_ERROR,
-      fatal: t.type === oe.MANIFEST,
+      details: L.MANIFEST_PARSING_ERROR,
+      fatal: t.type === ce.MANIFEST,
       url: e.url,
       err: i,
       error: i,
@@ -24945,23 +24946,23 @@ class $p {
   }
   handleNetworkError(e, t, i = !1, s, n) {
     let a = `A network ${i ? "timeout" : "error" + (s ? " (status " + s.code + ")" : "")} occurred while loading ${e.type}`;
-    e.type === oe.LEVEL ? a += `: ${e.level} id: ${e.id}` : (e.type === oe.AUDIO_TRACK || e.type === oe.SUBTITLE_TRACK) && (a += ` id: ${e.id} group-id: "${e.groupId}"`);
+    e.type === ce.LEVEL ? a += `: ${e.level} id: ${e.id}` : (e.type === ce.AUDIO_TRACK || e.type === ce.SUBTITLE_TRACK) && (a += ` id: ${e.id} group-id: "${e.groupId}"`);
     const o = new Error(a);
     this.hls.logger.warn(`[playlist-loader]: ${a}`);
-    let l = R.UNKNOWN, c = !1;
+    let l = L.UNKNOWN, c = !1;
     const h = this.getInternalLoader(e);
     switch (e.type) {
-      case oe.MANIFEST:
-        l = i ? R.MANIFEST_LOAD_TIMEOUT : R.MANIFEST_LOAD_ERROR, c = !0;
+      case ce.MANIFEST:
+        l = i ? L.MANIFEST_LOAD_TIMEOUT : L.MANIFEST_LOAD_ERROR, c = !0;
         break;
-      case oe.LEVEL:
-        l = i ? R.LEVEL_LOAD_TIMEOUT : R.LEVEL_LOAD_ERROR, c = !1;
+      case ce.LEVEL:
+        l = i ? L.LEVEL_LOAD_TIMEOUT : L.LEVEL_LOAD_ERROR, c = !1;
         break;
-      case oe.AUDIO_TRACK:
-        l = i ? R.AUDIO_TRACK_LOAD_TIMEOUT : R.AUDIO_TRACK_LOAD_ERROR, c = !1;
+      case ce.AUDIO_TRACK:
+        l = i ? L.AUDIO_TRACK_LOAD_TIMEOUT : L.AUDIO_TRACK_LOAD_ERROR, c = !1;
         break;
-      case oe.SUBTITLE_TRACK:
-        l = i ? R.SUBTITLE_TRACK_LOAD_TIMEOUT : R.SUBTITLE_LOAD_ERROR, c = !1;
+      case ce.SUBTITLE_TRACK:
+        l = i ? L.SUBTITLE_TRACK_LOAD_TIMEOUT : L.SUBTITLE_LOAD_ERROR, c = !1;
         break;
     }
     h && this.resetInternalLoader(e.type);
@@ -24993,23 +24994,23 @@ class $p {
       id: d,
       groupId: u,
       deliveryDirectives: f
-    } = s, m = Tr(t, s), p = ko(s);
-    let g = typeof s.level == "number" && p === q.MAIN ? c : void 0;
+    } = s, m = Tr(t, s), g = _o(s);
+    let p = typeof s.level == "number" && g === W.MAIN ? c : void 0;
     h && "iframes" in h && h.iframes && !e.iframesOnly && (e.playlistParsingError = new Error("EXT-X-I-FRAME-STREAM-INF media playlist MUST contain an EXT-X-I-FRAMES-ONLY tag"), e.iframesOnly = !0);
     const v = e.playlistParsingError;
     if (v) {
       if (this.hls.logger.warn(`${v} ${e.url}`), !o.config.ignorePlaylistParsingErrors) {
         o.trigger(y.ERROR, {
           type: Y.NETWORK_ERROR,
-          details: R.LEVEL_PARSING_ERROR,
+          details: L.LEVEL_PARSING_ERROR,
           fatal: !1,
           url: m,
           error: v,
           reason: v.message,
           response: t,
           context: s,
-          level: g,
-          parent: p,
+          level: p,
+          parent: g,
           networkDetails: n,
           stats: i
         });
@@ -25021,44 +25022,44 @@ class $p {
       const T = e.playlistParsingError = new Error("No Segments found in Playlist");
       o.trigger(y.ERROR, {
         type: Y.NETWORK_ERROR,
-        details: R.LEVEL_EMPTY_ERROR,
+        details: L.LEVEL_EMPTY_ERROR,
         fatal: !1,
         url: m,
         error: T,
         reason: T.message,
         response: t,
         context: s,
-        level: g,
-        parent: p,
+        level: p,
+        parent: g,
         networkDetails: n,
         stats: i
       });
       return;
     }
     switch (e.live && a && (a.getCacheAge && (e.ageHeader = a.getCacheAge() || 0), (!a.getCacheAge || isNaN(e.ageHeader)) && (e.ageHeader = 0)), l) {
-      case oe.MANIFEST:
-      case oe.LEVEL:
-        if (g) {
+      case ce.MANIFEST:
+      case ce.LEVEL:
+        if (p) {
           if (!h)
-            g = 0;
-          else if (h !== o.levels[g]) {
+            p = 0;
+          else if (h !== o.levels[p]) {
             const T = o.levels.indexOf(h);
-            T > -1 && (g = T);
+            T > -1 && (p = T);
           }
         }
         o.trigger(y.LEVEL_LOADED, {
           details: e,
           levelInfo: h || o.levels[0],
-          level: g || 0,
+          level: p || 0,
           id: d || 0,
           stats: i,
           networkDetails: n,
           deliveryDirectives: f,
-          withoutMultiVariant: l === oe.MANIFEST,
+          withoutMultiVariant: l === ce.MANIFEST,
           context: s
         });
         break;
-      case oe.AUDIO_TRACK:
+      case ce.AUDIO_TRACK:
         o.trigger(y.AUDIO_TRACK_LOADED, {
           details: e,
           track: h,
@@ -25070,7 +25071,7 @@ class $p {
           context: s
         });
         break;
-      case oe.SUBTITLE_TRACK:
+      case ce.SUBTITLE_TRACK:
         o.trigger(y.SUBTITLE_TRACK_LOADED, {
           details: e,
           track: h,
@@ -25096,13 +25097,13 @@ class rt {
    * Check if the required MediaSource Extensions are available.
    */
   static isMSESupported() {
-    return Gc();
+    return Bc();
   }
   /**
    * Check if MediaSource Extensions are available and isTypeSupported checks pass for any baseline codecs.
    */
   static isSupported() {
-    return Ng();
+    return Bg();
   }
   /**
    * Get the MediaSource global used for MSE playback (ManagedMediaSource, MediaSource, or WebKitMediaSource).
@@ -25120,13 +25121,13 @@ class rt {
     return Y;
   }
   static get ErrorDetails() {
-    return R;
+    return L;
   }
   /**
    * Get the default configuration applied to new instances.
    */
   static get DefaultConfig() {
-    return rt.defaultConfig ? rt.defaultConfig : kp;
+    return rt.defaultConfig ? rt.defaultConfig : Cp;
   }
   /**
    * Replace the default configuration applied to new instances.
@@ -25139,9 +25140,9 @@ class rt {
    * @param userConfig - Configuration options applied over `Hls.DefaultConfig`
    */
   constructor(e = {}) {
-    this.config = void 0, this.userConfig = void 0, this.logger = void 0, this._url = null, this.streamController = void 0, this.coreComponents = void 0, this.networkControllers = void 0, this._emitter = new Tn(), this._autoLevelCapping = -1, this._maxHdcpLevel = null, this.abrController = void 0, this.bufferController = void 0, this.capLevelController = void 0, this.latencyController = void 0, this.levelController = void 0, this.audioStreamController = void 0, this.subtititleStreamController = void 0, this.audioTrackController = void 0, this.subtitleTrackController = void 0, this.interstitialsController = void 0, this.iframeController = void 0, this.gapController = void 0, this.emeController = void 0, this.cmcdController = void 0, this._media = null, this._sessionId = void 0, this.triggeringException = void 0, this.started = !1;
-    const t = this.logger = ed(e.debug || !1, "Hls instance", e.loggerId || e.assetPlayerId), i = this.config = Cp(rt.DefaultConfig, e, t);
-    this.userConfig = e, i.progressive && Pp(i, t);
+    this.config = void 0, this.userConfig = void 0, this.logger = void 0, this._url = null, this.streamController = void 0, this.coreComponents = void 0, this.networkControllers = void 0, this._emitter = new En(), this._autoLevelCapping = -1, this._maxHdcpLevel = null, this.abrController = void 0, this.bufferController = void 0, this.capLevelController = void 0, this.latencyController = void 0, this.levelController = void 0, this.audioStreamController = void 0, this.subtititleStreamController = void 0, this.audioTrackController = void 0, this.subtitleTrackController = void 0, this.interstitialsController = void 0, this.iframeController = void 0, this.gapController = void 0, this.emeController = void 0, this.cmcdController = void 0, this._media = null, this._sessionId = void 0, this.triggeringException = void 0, this.started = !1;
+    const t = this.logger = id(e.debug || !1, "Hls instance", e.loggerId || e.assetPlayerId), i = this.config = Mp(rt.DefaultConfig, e, t);
+    this.userConfig = e, i.progressive && Op(i, t);
     const {
       streamController: s,
       abrController: n,
@@ -25152,18 +25153,18 @@ class rt {
       id3TrackController: h,
       iframeController: d,
       gapController: u
-    } = i, f = new l(this), m = this.abrController = new n(this), p = new xu(this), g = i.interstitialsController, v = g ? this.interstitialsController = new g(this, rt) : null, T = a ? this.bufferController = new a(this, p) : null, E = o ? this.capLevelController = new o(this) : null, S = c ? new c(this) : null, b = i.cmcdController, A = b ? this.cmcdController = new b(this) : null, x = new $p(this), w = i.contentSteeringController, L = w ? new w(this) : null, I = this.levelController = new Mp(this, L), _ = h ? new h(this) : void 0, D = new Op(this.config, this.logger), $ = this.streamController = new s(this, p, D), H = this.gapController = u ? new u(this, p) : void 0;
+    } = i, f = new l(this), m = this.abrController = new n(this), g = new Iu(this), p = i.interstitialsController, v = p ? this.interstitialsController = new p(this, rt) : null, T = a ? this.bufferController = new a(this, g) : null, E = o ? this.capLevelController = new o(this) : null, S = c ? new c(this) : null, b = i.cmcdController, x = b ? this.cmcdController = new b(this) : null, A = new Np(this), R = i.contentSteeringController, w = R ? new R(this) : null, I = this.levelController = new $p(this, w), _ = h ? new h(this) : void 0, D = new Fp(this.config, this.logger), $ = this.streamController = new s(this, g, D), H = this.gapController = u ? new u(this, g) : void 0;
     E && E.setStreamController($);
-    const B = [x, I, $];
-    v && B.splice(1, 0, v), L && B.splice(1, 0, L), this.networkControllers = B;
+    const B = [A, I, $];
+    v && B.splice(1, 0, v), w && B.splice(1, 0, w), this.networkControllers = B;
     const C = [m];
-    T && C.push(T), H && C.push(H), E && C.push(E), S && (S.setStreamController($), C.push(S)), _ && C.push(_), C.push(p), this.audioTrackController = this.createController(i.audioTrackController, B);
+    T && C.push(T), H && C.push(H), E && C.push(E), S && (S.setStreamController($), C.push(S)), _ && C.push(_), C.push(g), this.audioTrackController = this.createController(i.audioTrackController, B);
     const M = i.audioStreamController;
-    M && B.push(this.audioStreamController = new M(this, p, D)), this.subtitleTrackController = this.createController(i.subtitleTrackController, B);
+    M && B.push(this.audioStreamController = new M(this, g, D)), this.subtitleTrackController = this.createController(i.subtitleTrackController, B);
     const P = i.subtitleStreamController;
-    P && B.push(this.subtititleStreamController = new P(this, p, D)), this.createController(i.timelineController, C), D.emeController = this.emeController = this.createController(i.emeController, C), A && C.push(A), this.latencyController = this.createController(i.latencyController, C), this.coreComponents = C, this.iframeController = d ? new d(this, rt) : void 0, B.push(f);
+    P && B.push(this.subtititleStreamController = new P(this, g, D)), this.createController(i.timelineController, C), D.emeController = this.emeController = this.createController(i.emeController, C), x && C.push(x), this.latencyController = this.createController(i.latencyController, C), this.coreComponents = C, this.iframeController = d ? new d(this, rt) : void 0, B.push(f);
     const F = f.onErrorOut;
-    typeof F == "function" && this.on(y.ERROR, F, f), this.on(y.MANIFEST_LOADED, x.onManifestLoaded, x);
+    typeof F == "function" && this.on(y.ERROR, F, f), this.on(y.MANIFEST_LOADED, A.onManifestLoaded, A);
   }
   createController(e, t) {
     if (e) {
@@ -25202,7 +25203,7 @@ class rt {
         const s = e === y.ERROR;
         this.trigger(y.ERROR, {
           type: Y.OTHER_ERROR,
-          details: R.INTERNAL_EXCEPTION,
+          details: L.INTERNAL_EXCEPTION,
           fatal: s,
           event: e,
           error: i
@@ -25230,7 +25231,7 @@ class rt {
       const n = new Error(`attachMedia failed: invalid argument (${e})`);
       this.trigger(y.ERROR, {
         type: Y.OTHER_ERROR,
-        details: R.ATTACH_MEDIA_ERROR,
+        details: L.ATTACH_MEDIA_ERROR,
         fatal: !0,
         error: n
       });
@@ -25267,7 +25268,7 @@ class rt {
   loadSource(e) {
     var t;
     this.stopLoad();
-    const i = this.media, s = this._url, n = this._url = an.buildAbsoluteURL(self.location.href, e, {
+    const i = this.media, s = this._url, n = this._url = nn.buildAbsoluteURL(self.location.href, e, {
       alwaysNormalize: !0
     });
     this._autoLevelCapping = -1, this._maxHdcpLevel = null, this.logger.log(`loadSource:${n}`), i && s && (s !== n || (t = this.bufferController) != null && t.hasSourceTypes()) && (this.detachMedia(), this.attachMedia(i)), this.trigger(y.MANIFEST_LOADING, {
@@ -25343,9 +25344,9 @@ class rt {
   }
   get inFlightFragments() {
     const e = {
-      [q.MAIN]: this.streamController.inFlightFrag
+      [W.MAIN]: this.streamController.inFlightFrag
     };
-    return this.audioStreamController && (e[q.AUDIO] = this.audioStreamController.inFlightFrag), this.subtititleStreamController && (e[q.SUBTITLE] = this.subtititleStreamController.inFlightFrag), e;
+    return this.audioStreamController && (e[W.AUDIO] = this.audioStreamController.inFlightFrag), this.subtititleStreamController && (e[W.SUBTITLE] = this.subtititleStreamController.inFlightFrag), e;
   }
   /**
    * Swap through possible audio codecs in the stream (for example to switch from stereo to 5.1)
@@ -25372,7 +25373,7 @@ class rt {
    */
   get sessionId() {
     let e = this._sessionId;
-    return e || (e = this._sessionId = il()), e;
+    return e || (e = this._sessionId = tl()), e;
   }
   /**
    * @returns an array of levels (variants) sorted by HDCP-LEVEL, RESOLUTION (height), FRAME-RATE, CODECS, VIDEO-RANGE, and BANDWIDTH
@@ -25538,7 +25539,7 @@ class rt {
     return this._maxHdcpLevel;
   }
   set maxHdcpLevel(e) {
-    tu(e) && this._maxHdcpLevel !== e && (this._maxHdcpLevel = e, this.levelController.checkMaxAutoUpdated());
+    su(e) && this._maxHdcpLevel !== e && (this._maxHdcpLevel = e, this.levelController.checkMaxAutoUpdated());
   }
   /**
    * True when automatic level selection enabled
@@ -25849,18 +25850,18 @@ class rt {
    * returns mediaCapabilities.decodingInfo for a variant/rendition
    */
   getMediaDecodingInfo(e, t = this.allAudioTracks) {
-    const i = Il(t);
-    return bl(e, i, navigator.mediaCapabilities);
+    const i = Al(t);
+    return Sl(e, i, navigator.mediaCapabilities);
   }
 }
 rt.defaultConfig = void 0;
-const Fp = {
+const Up = {
   bundlePolicy: "max-bundle",
   iceServers: [
     { urls: ["stun:stun.cloudflare.com:3478", "stun:stun.l.google.com:19302"] }
   ]
 };
-class Np extends EventTarget {
+class Bp extends EventTarget {
   constructor(e) {
     super(), this.candidates = [], this.destroyed = !1, this.failureSent = !1, this.video = e;
   }
@@ -25872,7 +25873,7 @@ class Np extends EventTarget {
   }
   async connect(e, t = !0, i) {
     if (this.destroy(), this.destroyed = !1, this.failureSent = !1, i?.aborted) throw new DOMException("Aborted", "AbortError");
-    const s = new RTCPeerConnection(Fp), n = new WebSocket(e), a = new MediaStream();
+    const s = new RTCPeerConnection(Up), n = new WebSocket(e), a = new MediaStream();
     this.peer = s, this.socket = n, this.stream = a;
     const o = () => !this.destroyed && this.peer === s;
     s.addTransceiver("video", { direction: "recvonly" }), s.addTransceiver("audio", { direction: "recvonly" }), s.onicecandidate = ({ candidate: l }) => {
@@ -25880,13 +25881,13 @@ class Np extends EventTarget {
     }, await new Promise((l, c) => {
       let h = !1, d = !1, u = !1, f;
       const m = () => {
-        d = !0, p(), g();
-      }, p = () => {
-        this.video.removeEventListener("loadeddata", m), this.video.removeEventListener("playing", m);
+        d = !0, g(), p();
       }, g = () => {
+        this.video.removeEventListener("loadeddata", m), this.video.removeEventListener("playing", m);
+      }, p = () => {
         h && d && v();
       }, v = (E) => {
-        u || (u = !0, window.clearTimeout(f), p(), i?.removeEventListener("abort", T), this.cancelConnect = void 0, E ? c(E) : l());
+        u || (u = !0, window.clearTimeout(f), g(), i?.removeEventListener("abort", T), this.cancelConnect = void 0, E ? c(E) : l());
       };
       f = window.setTimeout(() => v(new Error("go2rtc WebRTC did not produce a video frame")), 8e3);
       const T = () => v(new DOMException("Aborted", "AbortError"));
@@ -25914,7 +25915,7 @@ class Np extends EventTarget {
             if (S.type === "webrtc/answer" && S.value) {
               if (await s.setRemoteDescription({ type: "answer", sdp: S.value }), !o()) return;
               for (const b of this.candidates.splice(0)) await s.addIceCandidate(b);
-              h = !0, g();
+              h = !0, p();
             } else if (S.type === "webrtc/candidate" && S.value) {
               const b = { candidate: S.value, sdpMid: "0" };
               s.remoteDescription ? await s.addIceCandidate(b) : this.candidates.push(b);
@@ -25977,12 +25978,12 @@ class ns {
     Number.isFinite(e) && (this.lastMediaTime = e), this.lastFrameAt = t;
   }
 }
-async function Up(r, e, t = 1e4) {
+async function Gp(r, e, t = 1e4) {
   const i = r, s = r.currentTime, n = r.getVideoPlaybackQuality?.().totalVideoFrames, a = i.webkitDecodedFrameCount;
   return new Promise((o, l) => {
     let c = !1, h;
     const d = () => {
-      clearInterval(T), clearTimeout(E), h !== void 0 && i.cancelVideoFrameCallback?.(h), r.removeEventListener("error", v), e?.removeEventListener("abort", g);
+      clearInterval(T), clearTimeout(E), h !== void 0 && i.cancelVideoFrameCallback?.(h), r.removeEventListener("error", v), e?.removeEventListener("abort", p);
     }, u = (S, b) => {
       c || (c = !0, d(), b ? l(b) : o(S ?? r.currentTime));
     }, f = () => {
@@ -25991,27 +25992,35 @@ async function Up(r, e, t = 1e4) {
       const b = i.webkitDecodedFrameCount;
       return a !== void 0 && b !== void 0 ? b > a : Math.abs(r.currentTime - s) >= 0.04;
     }, m = () => {
-      if (e?.aborted) return g();
+      if (e?.aborted) return p();
       r.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && f() && u(r.currentTime);
-    }, p = (S, b) => {
-      if (e?.aborted) return g();
-      const A = n === void 0 || b.presentedFrames === void 0 || b.presentedFrames > n;
-      r.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && A ? u(b.mediaTime ?? r.currentTime) : c || (h = i.requestVideoFrameCallback?.(p));
-    }, g = () => u(void 0, new DOMException("Aborted", "AbortError")), v = () => u(void 0, new Error("Media element reported an error")), T = setInterval(m, 100), E = setTimeout(() => u(void 0, new Error("Video frames did not advance")), t);
-    r.addEventListener("error", v, { once: !0 }), e?.addEventListener("abort", g, { once: !0 }), i.requestVideoFrameCallback && (h = i.requestVideoFrameCallback(p)), m();
+    }, g = (S, b) => {
+      if (e?.aborted) return p();
+      const x = n === void 0 || b.presentedFrames === void 0 || b.presentedFrames > n;
+      r.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && x ? u(b.mediaTime ?? r.currentTime) : c || (h = i.requestVideoFrameCallback?.(g));
+    }, p = () => u(void 0, new DOMException("Aborted", "AbortError")), v = () => u(void 0, new Error("Media element reported an error")), T = setInterval(m, 100), E = setTimeout(() => u(void 0, new Error("Video frames did not advance")), t);
+    r.addEventListener("error", v, { once: !0 }), e?.addEventListener("abort", p, { once: !0 }), i.requestVideoFrameCallback && (h = i.requestVideoFrameCallback(g)), m();
   });
 }
-async function Xc(r, e, t = 15e3) {
+class Qc extends Error {
+  constructor() {
+    super("Historical media metadata timed out");
+  }
+}
+async function Xc(r, e, t = 15e3, i) {
   if (e?.aborted) throw new DOMException("Aborted", "AbortError");
-  r.readyState >= HTMLMediaElement.HAVE_METADATA || await new Promise((i, s) => {
-    const n = () => {
-      clearTimeout(h), r.removeEventListener("loadedmetadata", o), r.removeEventListener("durationchange", o), r.removeEventListener("error", l), e?.removeEventListener("abort", c);
-    }, a = (d) => {
-      n(), d ? s(d) : i();
-    }, o = () => {
-      r.readyState >= HTMLMediaElement.HAVE_METADATA && a();
-    }, l = () => a(new Error("Historical media failed to load")), c = () => a(new DOMException("Aborted", "AbortError")), h = setTimeout(() => a(new Error("Historical media metadata timed out")), t);
-    r.addEventListener("loadedmetadata", o, { once: !0 }), r.addEventListener("durationchange", o, { once: !0 }), r.addEventListener("error", l, { once: !0 }), e?.addEventListener("abort", c, { once: !0 });
+  r.readyState >= HTMLMediaElement.HAVE_METADATA || await new Promise((s, n) => {
+    let a;
+    const o = () => {
+      clearTimeout(a), clearTimeout(m), r.removeEventListener("loadedmetadata", c), r.removeEventListener("durationchange", c), r.removeEventListener("error", h), e?.removeEventListener("abort", d), r.removeEventListener("progress", f), i?.activity.removeEventListener("progress", f);
+    }, l = (g) => {
+      o(), g ? n(g) : s();
+    }, c = () => {
+      r.readyState >= HTMLMediaElement.HAVE_METADATA && l();
+    }, h = () => l(new Error("Historical media failed to load")), d = () => l(new DOMException("Aborted", "AbortError")), u = () => l(new Qc()), f = () => {
+      clearTimeout(a), a = setTimeout(u, t);
+    }, m = i ? setTimeout(u, i.maximumMs) : void 0;
+    f(), i && (r.addEventListener("progress", f), i.activity.addEventListener("progress", f)), r.addEventListener("loadedmetadata", c), r.addEventListener("durationchange", c), r.addEventListener("error", h, { once: !0 }), e?.addEventListener("abort", d, { once: !0 });
   });
 }
 function $s(r) {
@@ -26028,54 +26037,54 @@ function Zc(r, e, t = 0.75, i = "nearest") {
   ]).filter((a) => a.distance <= t), n = i === "nearest" ? s : s.filter((a) => a.direction === i);
   return (n.length ? n : s).sort((a, o) => a.distance - o.distance)[0]?.value;
 }
-function Bp(r, e, t) {
+function Hp(r, e, t) {
   for (const i of r) {
     const s = i.programDateTime, n = typeof s == "number" ? s / 1e3 : Date.parse(String(s)) / 1e3;
     if (Number.isFinite(n) && e >= n - 0.25 && e <= n + i.duration + 0.25) return i.start + Math.max(0, e - n);
   }
   return Math.max(0, e - t);
 }
-async function $n(r, e, t, i = 12e3, s = !1, n = 3, a = "nearest") {
+async function On(r, e, t, i = 12e3, s = !1, n = 3, a = "nearest") {
   const o = () => typeof s == "function" ? s() : s;
   return new Promise((l, c) => {
-    let h = !1, d = !1, u = 0, f = !1, m = !1, p, g, v = !1, T = 0, E;
+    let h = !1, d = !1, u = 0, f = !1, m = !1, g, p, v = !1, T = 0, E;
     const S = () => r.webkitDecodedFrameCount ?? r.getVideoPlaybackQuality?.().totalVideoFrames;
     let b = S();
-    const A = Date.now(), x = A + i, w = r, L = typeof w.requestVideoFrameCallback == "function", I = () => {
-      window.clearInterval(P), window.clearTimeout(F), r.removeEventListener("seeked", C), r.removeEventListener("error", $), r.removeEventListener("loadeddata", C), r.removeEventListener("seeked", H), t?.removeEventListener("abort", D), p !== void 0 && w.cancelVideoFrameCallback?.(p);
+    const x = Date.now(), A = x + i, R = r, w = typeof R.requestVideoFrameCallback == "function", I = () => {
+      window.clearInterval(P), window.clearTimeout(F), r.removeEventListener("seeked", C), r.removeEventListener("error", $), r.removeEventListener("loadeddata", C), r.removeEventListener("seeked", H), t?.removeEventListener("abort", D), g !== void 0 && R.cancelVideoFrameCallback?.(g);
     }, _ = (V, O) => {
       h || (h = !0, I(), O ? c(O) : l(V ?? (typeof e == "function" ? e() : e)));
     }, D = () => _(void 0, new DOMException("Aborted", "AbortError")), $ = () => _(void 0, new Error("Historical video could not be decoded")), H = () => {
       v = !0, T = Date.now(), C();
     }, B = () => {
-      !w.requestVideoFrameCallback || h || (p = w.requestVideoFrameCallback((V, O) => {
-        p = void 0;
+      !R.requestVideoFrameCallback || h || (g = R.requestVideoFrameCallback((V, O) => {
+        g = void 0;
         const N = O?.mediaTime;
-        m = v && !r.seeking, g = typeof N == "number" ? N : r.currentTime, C(), h || B();
+        m = v && !r.seeking, p = typeof N == "number" ? N : r.currentTime, C(), h || B();
       }));
     }, C = () => {
       if (!d || r.seeking || h) return;
-      const V = typeof e == "function" ? e() : e, O = S(), N = b !== void 0 && O !== void 0 && O > b, z = r.currentTime, W = E !== void 0 && Math.abs(z - E) <= 0.75;
-      let ie = !1;
-      for (let pe = 0; pe < (r.buffered?.length ?? 0); pe++) z >= r.buffered.start(pe) && z <= r.buffered.end(pe) && (ie = !0);
-      const Q = v && W && r.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && r.videoWidth > 0 && (N || !L || Date.now() - T >= 250 && ie), he = g !== void 0 && E !== void 0 && Math.abs(g - E) <= 0.75, se = !he && o() && m && g !== void 0 && E !== void 0 && g >= E && g - E <= n && Math.abs(z - g) <= 0.75 && $s(r).some((pe) => pe.start <= E && g <= pe.end), de = L && (he || se) ? g : Q ? z : void 0;
-      de !== void 0 && (Math.abs(de - V) > n + 0.1 || _(de));
+      const V = typeof e == "function" ? e() : e, O = S(), N = b !== void 0 && O !== void 0 && O > b, z = r.currentTime, q = E !== void 0 && Math.abs(z - E) <= 0.75;
+      let se = !1;
+      for (let pe = 0; pe < (r.buffered?.length ?? 0); pe++) z >= r.buffered.start(pe) && z <= r.buffered.end(pe) && (se = !0);
+      const Q = v && q && r.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && r.videoWidth > 0 && (N || !w || Date.now() - T >= 250 && se), he = p !== void 0 && E !== void 0 && Math.abs(p - E) <= 0.75, ne = !he && o() && m && p !== void 0 && E !== void 0 && p >= E && p - E <= n && Math.abs(z - p) <= 0.75 && $s(r).some((pe) => pe.start <= E && p <= pe.end), ue = w && (he || ne) ? p : Q ? z : void 0;
+      ue !== void 0 && (Math.abs(ue - V) > n + 0.1 || _(ue));
     }, M = () => {
       if (h || t?.aborted) {
         t?.aborted && D();
         return;
       }
-      if (Date.now() >= x) {
+      if (Date.now() >= A) {
         _(void 0, new Error(d ? "Historical seek timed out before a decoded frame was ready" : "Historical timestamp is not seekable"));
         return;
       }
       if (d) {
         if (C(), h || f || r.seeking || E === void 0 || Date.now() - u < 1500 || r.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || Math.abs(r.currentTime - E) <= n) return;
-        f = !0, v = !1, m = !1, g = void 0, d = !1;
+        f = !0, v = !1, m = !1, p = void 0, d = !1;
       }
       if (r.readyState < HTMLMediaElement.HAVE_METADATA) return;
       const V = typeof e == "function" ? e() : e, O = $s(r);
-      if (!O.some((W) => V >= W.start && V <= W.end) && Date.now() - A < Math.min(1e3, i / 3)) return;
+      if (!O.some((q) => V >= q.start && V <= q.end) && Date.now() - x < Math.min(1e3, i / 3)) return;
       const z = Zc(O, V, n, a);
       if (z !== void 0) {
         if (!r.seeking && r.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && r.videoWidth > 0 && Math.abs(r.currentTime - z) < 0.025) {
@@ -26084,10 +26093,10 @@ async function $n(r, e, t, i = 12e3, s = !1, n = 3, a = "nearest") {
         }
         r.removeEventListener("seeked", C), r.addEventListener("seeked", H);
         try {
-          d = !0, E = z, b = S(), u = Date.now(), p === void 0 && B(), r.currentTime = z, o() && r.play().catch(() => {
+          d = !0, E = z, b = S(), u = Date.now(), g === void 0 && B(), r.currentTime = z, o() && r.play().catch(() => {
           }), !r.seeking && Math.abs(r.currentTime - z) <= 0.1 && C();
-        } catch (W) {
-          _(void 0, W instanceof Error ? W : new Error(String(W)));
+        } catch (q) {
+          _(void 0, q instanceof Error ? q : new Error(String(q)));
         }
       }
     }, P = window.setInterval(M, 100), F = window.setTimeout(() => _(void 0, new Error("Historical seek timed out before a decoded frame was ready")), i);
@@ -26096,7 +26105,7 @@ async function $n(r, e, t, i = 12e3, s = !1, n = 3, a = "nearest") {
   });
 }
 class Jc extends EventTarget {
-  constructor(e, t = (s) => new Np(s), i = Up) {
+  constructor(e, t = (s) => new Bp(s), i = Gp) {
     super(), this.video = e, this.sessionFactory = t, this.waitForFrames = i, this.generation = 0, this.tracker = new ns(), this.failureSent = !1, this.nativeCleanup = [], this.liveHealth = !1, this.lastFrameDispatchAt = 0;
   }
   get currentUrl() {
@@ -26117,7 +26126,7 @@ class Jc extends EventTarget {
   mediaTimeForTimestamp(e, t) {
     const i = this.hls?.levels?.[this.hls.currentLevel]?.details;
     if (i) {
-      const n = Bp(i.fragments, e, Number.NaN);
+      const n = Hp(i.fragments, e, Number.NaN);
       if (Number.isFinite(n)) return n;
     }
     const s = this.video.getStartDate?.();
@@ -26152,26 +26161,38 @@ class Jc extends EventTarget {
     }), await this.waitForFrames(this.video, this.loadAbort?.signal, 12e3)), s !== this.generation) throw new DOMException("Aborted", "AbortError");
     this.markFrame(), this.startHealthMonitor();
   }
-  async loadHistorical(e, t = !1, i) {
+  async loadHistorical(e, t = !1, i, s) {
     if (i?.aborted) throw new DOMException("Aborted", "AbortError");
     if (!t && e === this.current && this.kind === "hls" && !this.liveHealth && !this.video.error && this.video.readyState >= HTMLMediaElement.HAVE_METADATA) return;
-    const s = this.beginLoad("hls", e, !1);
+    const n = this.beginLoad("hls", e, !1);
     this.webRtc?.destroy(), this.webRtc = void 0, this.video.srcObject = null, this.video.preload = "auto";
-    const n = () => {
-      s === this.generation && this.cancelPending();
+    const a = () => {
+      n === this.generation && this.cancelPending();
     };
-    i?.addEventListener("abort", n, { once: !0 });
-    let a;
-    const o = new Promise((c, h) => {
-      a = h;
-    }), l = (c) => a(new Error(c.detail.reason));
-    this.addEventListener("failure", l);
+    i?.addEventListener("abort", a, { once: !0 });
+    let o;
+    const l = new Promise((m, g) => {
+      o = g;
+    }), c = (m) => o(new Error(m.detail.reason));
+    this.addEventListener("failure", c);
+    const h = new EventTarget(), d = !!this.video.canPlayType("application/vnd.apple.mpegurl");
+    let u = !0, f;
     try {
-      if (this.attachHls(e, !1), await Promise.race([Xc(this.video, this.loadAbort?.signal, 2e4), o]), s !== this.generation || i?.aborted) throw new DOMException("Aborted", "AbortError");
-    } catch (c) {
-      throw s === this.generation && this.loadAbort?.abort(), c;
+      if (this.attachHls(e, !1, d ? void 0 : (m, g) => {
+        if (!/\/seg-[^/?]+\.(m4s|ts)(?:[?#]|$)/i.test(g)) return;
+        f ??= m;
+        let p = 0;
+        m.addEventListener("progress", (v) => {
+          !u || n !== this.generation || v.loaded <= p || (p = v.loaded, h.dispatchEvent(new Event("progress")), m === f && v.lengthComputable && v.total > 0 && s?.(Math.min(100, 5 * Math.floor(20 * v.loaded / v.total))));
+        });
+      }), await Promise.race([
+        Xc(this.video, this.loadAbort?.signal, d ? 45e3 : 2e4, { activity: h, maximumMs: 75e3 }),
+        l
+      ]), n !== this.generation || i?.aborted) throw new DOMException("Aborted", "AbortError");
+    } catch (m) {
+      throw n === this.generation && this.loadAbort?.abort(), m;
     } finally {
-      i?.removeEventListener("abort", n), this.removeEventListener("failure", l);
+      u = !1, i?.removeEventListener("abort", a), this.removeEventListener("failure", c);
     }
   }
   async probeWebRTC(e, t = !0) {
@@ -26231,15 +26252,15 @@ class Jc extends EventTarget {
   beginLoad(e, t, i) {
     return this.generation += 1, this.loadAbort?.abort(), this.cancelProbe(), this.loadAbort = new AbortController(), this.stopHealthMonitor(), this.removeNativeMediaListeners(), this.kind = e, this.current = t, this.liveHealth = i, this.failureSent = !1, this.tracker = new ns(), this.lastFrameDispatchAt = 0, this.generation;
   }
-  attachHls(e, t) {
+  attachHls(e, t, i) {
     if (this.installNativeMediaListeners(t), this.video.canPlayType("application/vnd.apple.mpegurl"))
       this.clearHls(), this.video.src = e, this.video.load();
     else if (rt.isSupported()) {
       this.clearHls();
-      const i = new rt({ maxBufferLength: 30, backBufferLength: 30, enableWorker: !0 });
-      this.hls = i, i.on(rt.Events.ERROR, (s, n) => {
-        !n.fatal || this.hls !== i || this.fail(`HLS ${n.type}: ${n.details}`);
-      }), i.loadSource(e), i.attachMedia(this.video);
+      const s = new rt({ maxBufferLength: 30, backBufferLength: 30, enableWorker: !0, xhrSetup: i });
+      this.hls = s, s.on(rt.Events.ERROR, (n, a) => {
+        !a.fatal || this.hls !== s || this.fail(`HLS ${a.type}: ${a.details}`);
+      }), s.loadSource(e), s.attachMedia(this.video);
     } else throw new Error("HLS is not supported by this browser");
   }
   async restoreHlsAfterPromotion(e) {
@@ -26300,21 +26321,21 @@ class Jc extends EventTarget {
     this.failureSent || (this.failureSent = !0, this.dispatchEvent(new CustomEvent("failure", { detail: { provider: this.kind, reason: e } })));
   }
 }
-const Do = [3e3, 7e3, 15e3, 3e4, 6e4];
-function Gp(r, e = Math.random) {
-  const t = Do[Math.min(Math.max(0, r - 1), Do.length - 1)], i = 0.85 + Math.max(0, Math.min(1, e())) * 0.3;
+const ko = [3e3, 7e3, 15e3, 3e4, 6e4];
+function Vp(r, e = Math.random) {
+  const t = ko[Math.min(Math.max(0, r - 1), ko.length - 1)], i = 0.85 + Math.max(0, Math.min(1, e())) * 0.3;
   return Math.round(t * i);
 }
-function Hp(r, e = 0) {
+function Kp(r, e = 0) {
   return r === "connecting" ? "Connecting to camera…" : r === "switching" ? "Switching to a more reliable connection…" : r === "interrupted" || r === "retrying" && e < 3 ? "Connection interrupted. Reconnecting…" : r === "retrying" ? "Unable to connect. Retrying automatically…" : "";
 }
-class Co {
+class Do {
   constructor(e = Math.random, t = setTimeout, i = clearTimeout) {
     this.random = e, this.setTimer = t, this.clearTimer = i, this.attempt = 0;
   }
   schedule(e, t = Date.now()) {
     this.cancel(), this.attempt += 1;
-    const i = Gp(this.attempt, this.random);
+    const i = Vp(this.attempt, this.random);
     return this.nextRetryAt = t + i, this.timer = this.setTimer(() => {
       this.timer = void 0, this.nextRetryAt = void 0, e();
     }, i), i;
@@ -26326,7 +26347,7 @@ class Co {
     this.cancel(), this.attempt = 0;
   }
 }
-class Vp extends EventTarget {
+class Wp extends EventTarget {
   constructor(e) {
     super(), this.container = e, this.active = !1, this.previousOverflow = "", this.onKeyDown = (t) => {
       t.key !== "Escape" || t.defaultPrevented || (t.preventDefault(), this.exit());
@@ -26348,7 +26369,7 @@ class Vp extends EventTarget {
     this.exit();
   }
 }
-class Kp extends EventTarget {
+class qp extends EventTarget {
   constructor(e, t) {
     super(), this.host = e, this.target = t, this.value = { scale: 1, x: 0, y: 0 }, this.pointers = /* @__PURE__ */ new Map(), this.lastTap = 0, this.down = (i) => {
       i.target?.closest("button,select,input,label") || (this.host.setPointerCapture(i.pointerId), this.pointers.set(i.pointerId, i), this.pointers.size === 1 && i.timeStamp - this.lastTap < 320 && (this.value = this.value.scale > 1 ? { scale: 1, x: 0, y: 0 } : { scale: 2, x: 0, y: 0 }, this.apply()), this.lastTap = i.timeStamp);
@@ -26384,7 +26405,7 @@ class Kp extends EventTarget {
     this.host.removeEventListener("pointerdown", this.down), this.host.removeEventListener("pointermove", this.move), this.host.removeEventListener("pointerup", this.up), this.host.removeEventListener("pointercancel", this.up);
   }
 }
-async function qp(r, e) {
+async function jp(r, e) {
   if (e?.aborted) throw new DOMException("Aborted", "AbortError");
   const t = new AbortController(), i = () => t.abort(), s = setTimeout(i, 2e3);
   e?.addEventListener("abort", i, { once: !0 });
@@ -26402,7 +26423,7 @@ async function qp(r, e) {
     clearTimeout(s), e?.removeEventListener("abort", i);
   }
 }
-async function Wp(r, e) {
+async function Yp(r, e) {
   try {
     const t = document.createElement("canvas");
     if (t.width = r.videoWidth, t.height = r.videoHeight, !t.width || !t.height) throw new Error("Video frame is not ready");
@@ -26414,7 +26435,7 @@ async function Wp(r, e) {
     return i.blob();
   }
 }
-async function jp(r, e, t, i = 12e3) {
+async function zp(r, e, t, i = 12e3) {
   const s = new AbortController(), n = () => s.abort();
   t?.addEventListener("abort", n, { once: !0 });
   const a = setTimeout(n, i);
@@ -26423,18 +26444,18 @@ async function jp(r, e, t, i = 12e3) {
     if (r.play().catch(() => {
     }), await Xc(r, s.signal, i), s.signal.aborted) throw new DOMException("Aborted", "AbortError");
     const o = Math.min(Math.max(0, e), Number.isFinite(r.duration) ? Math.max(0, r.duration - 0.05) : e);
-    return await $n(r, o, s.signal, i, !0);
+    return await On(r, o, s.signal, i, !0);
   } catch (o) {
     throw s.signal.aborted && !t?.aborted ? new DOMException("Preview decoding timed out", "TimeoutError") : o;
   } finally {
     clearTimeout(a), t?.removeEventListener("abort", n), r.pause();
   }
 }
-async function Po(r, e = 1, t = 12e3, i) {
+async function Co(r, e = 1, t = 12e3, i) {
   const s = document.createElement("video");
   s.muted = !0, s.playsInline = !0, s.preload = "auto", s.crossOrigin = "anonymous", s.setAttribute("aria-hidden", "true"), s.tabIndex = -1, s.style.cssText = "position:fixed;width:2px;height:2px;left:0;bottom:0;opacity:.01;pointer-events:none", document.body.append(s);
   try {
-    s.src = r, s.load(), await jp(s, e, i, t);
+    s.src = r, s.load(), await zp(s, e, i, t);
     const n = document.createElement("canvas");
     if (n.width = s.videoWidth, n.height = s.videoHeight, !n.width || !n.height) throw new Error("Authenticated recording frame is empty");
     return n.getContext("2d").drawImage(s, 0, 0), await new Promise((a, o) => n.toBlob((l) => l ? a(l) : o(new Error("Canvas export failed")), "image/jpeg", 0.85));
@@ -26442,26 +26463,26 @@ async function Po(r, e = 1, t = 12e3, i) {
     s.pause(), s.removeAttribute("src"), s.load(), s.remove();
   }
 }
-const Yp = 7200;
+const Qp = 7200;
 function as(r) {
   const e = new Date(r * 1e3), t = (i) => String(i).padStart(2, "0");
   return `${e.getFullYear()}-${t(e.getMonth() + 1)}-${t(e.getDate())}T${t(e.getHours())}:${t(e.getMinutes())}`;
 }
-function Mo(r) {
+function Po(r) {
   const e = new Date(r).getTime();
   return Number.isFinite(e) ? e / 1e3 : Number.NaN;
 }
-function Oo(r, e, t = Date.now() / 1e3) {
+function Mo(r, e, t = Date.now() / 1e3) {
   if (!Number.isFinite(r) || !Number.isFinite(e)) return "Choose a valid start and end date and time.";
   if (e <= r) return "End must be after start.";
   if (e > t + 1) return "End cannot be in the future.";
-  if (e - r > Yp) return "Choose a range of two hours or less.";
+  if (e - r > Qp) return "Choose a range of two hours or less.";
 }
-function zp(r) {
+function Xp(r) {
   const e = r.reduce((t, i) => t + (i.segment_size ?? 0), 0);
   return e > 0 ? e * 1024 * 1024 : void 0;
 }
-async function Qp(r, e, t, i, s = globalThis.fetch.bind(globalThis)) {
+async function Zp(r, e, t, i, s = globalThis.fetch.bind(globalThis)) {
   const n = await s(r, { credentials: "same-origin", signal: i });
   if (!n.ok) throw new Error(`Download failed (${n.status})`);
   const a = Number(n.headers.get("content-length")), o = a > 0 ? a : e;
@@ -26478,16 +26499,16 @@ async function Qp(r, e, t, i, s = globalThis.fetch.bind(globalThis)) {
   }
   return t(100), new Blob(c, { type: n.headers.get("content-type") ?? "video/mp4" });
 }
-const Xp = 946684800;
-function Zp(r, e, t = Date.now() / 1e3) {
+const Jp = 946684800;
+function e0(r, e, t = Date.now() / 1e3) {
   const i = Number(r), s = i + e;
-  if (!(!Number.isFinite(i) || i < Xp) && !(!Number.isFinite(e) || e < 0) && !(!Number.isFinite(s) || s > t + 2))
+  if (!(!Number.isFinite(i) || i < Jp) && !(!Number.isFinite(e) || e < 0) && !(!Number.isFinite(s) || s > t + 2))
     return s;
 }
 function os(r, e = Date.now() / 1e3, t = 3) {
   return r >= e - t;
 }
-const Jp = 600, e0 = "This recording is temporarily unavailable. Please try again.";
+const t0 = 600, i0 = "This recording is temporarily unavailable. Please try again.";
 function Sr(r, e, t = 3) {
   const i = e.find((n) => n.start <= r && n.end >= r);
   if (i) {
@@ -26499,11 +26520,11 @@ function Sr(r, e, t = 3) {
     { timestamp: Math.max(n.start, n.end - 0.05), span: n, adjusted: !0, preference: "earlier", distance: Math.abs(n.end - r) }
   ]).filter((n) => n.distance <= t).sort((n, a) => n.distance - a.distance)[0];
 }
-function Qr(r, e, t, i = t ? 30 : 10) {
-  const s = Math.max(0, Math.floor(Math.max(t?.start ?? 0, r - i))), n = e - 3, a = t?.end ?? Number.POSITIVE_INFINITY, o = Math.min(n, a, r + Jp), l = Math.min(n, a, Math.max(s + 0.25, r + 0.25));
+function eh(r, e, t, i = t ? 30 : 10) {
+  const s = Math.max(0, Math.floor(Math.max(t?.start ?? 0, r - i))), n = e - 3, a = t?.end ?? Number.POSITIVE_INFINITY, o = Math.min(n, a, r + t0), l = Math.min(n, a, Math.max(s + 0.25, r + 0.25));
   return { start: s, end: Math.max(s + 1, Math.ceil(Math.max(l, o))) };
 }
-class $o {
+class Oo {
   constructor(e, t) {
     this.video = e, this.source = t;
   }
@@ -26511,61 +26532,69 @@ class $o {
     const t = () => {
       if (e.signal.aborted || !e.owns()) throw Gs();
     }, { timestamp: i, span: s, preference: n } = e.resolution, a = () => !(typeof e.paused == "function" ? e.paused() : e.paused), o = e.window, l = !e.force && o && this.source.currentUrl === o.url && i >= o.start && i < o.end - 0.05 && !this.video.error && Zc($s(this.video), this.source.mediaTimeForTimestamp(i, o.start), 3, n) !== void 0, c = e.seek && !!this.video.canPlayType("application/vnd.apple.mpegurl");
-    let h = 2, d = l ? o : Qr(i, Date.now() / 1e3, s, c ? h : void 0);
-    const u = performance.now();
-    let f, m;
-    for (let p = 1; p <= 3; p++) {
-      const g = performance.now();
-      let v = "vod-url";
-      const T = (E, S) => {
+    let h = 2;
+    const d = () => eh(i, Date.now() / 1e3, s, c ? h : void 0), u = d(), f = c && !e.force && !!s && u.end >= i + 15, m = () => ({ ...u, end: Math.ceil(i + 5), starter: !0 });
+    let g = l ? o : f && e.preferStarter ? m() : u, p = !!g.starter;
+    const v = performance.now();
+    let T, E;
+    for (let S = 1; S <= 3; S++) {
+      const b = performance.now();
+      let x = "vod-url";
+      const A = (R, w) => {
         e.owns() && !e.signal.aborted && e.progress({
           requested: e.requested,
           target: i,
           span: s,
-          window: d,
-          attempt: p,
-          stage: v,
-          error: E,
-          actual: S,
-          elapsedMs: Math.round(performance.now() - u),
-          previousFailure: f
+          window: g,
+          attempt: S,
+          stage: x,
+          error: R,
+          actual: w,
+          elapsedMs: Math.round(performance.now() - v),
+          previousFailure: T
         });
       };
       try {
         t();
-        const E = l && p === 1 ? o.url : await nt(e.url(d.start, d.end), e.signal);
-        t(), v = "media-metadata", T(), l && p === 1 || await this.source.loadHistorical(E, e.force || p > 1 || !!this.video.error, e.signal), t();
-        let S = this.video.currentTime;
-        e.seek && (v = "decoded-frame", T(), S = await $n(
+        const R = l && S === 1 ? o.url : await nt(e.url(g.start, g.end), e.signal);
+        if (t(), x = "media-metadata", A(), !(l && S === 1)) {
+          const _ = e.force || S > 1 || !!this.video.error;
+          e.buffer ? (e.buffer(void 0), await this.source.loadHistorical(R, _, e.signal, (D) => {
+            e.owns() && !e.signal.aborted && e.buffer?.(D);
+          }), e.buffer(void 0)) : await this.source.loadHistorical(R, _, e.signal);
+        }
+        t();
+        let w = this.video.currentTime;
+        e.seek && (x = "decoded-frame", A(), w = await On(
           this.video,
-          () => this.source.mediaTimeForTimestamp(i, d.start),
+          () => this.source.mediaTimeForTimestamp(i, g.start),
           e.signal,
-          p === 1 ? 12e3 : 16e3,
+          S === 1 ? 12e3 : 16e3,
           a,
           3,
           n
         )), t();
-        const b = this.source.wallClockTimestamp(d.start) ?? d.start + S;
-        if (!Number.isFinite(b) || Math.abs(b - e.requested) > 3.1)
+        const I = this.source.wallClockTimestamp(g.start) ?? g.start + w;
+        if (!Number.isFinite(I) || Math.abs(I - e.requested) > 3.1)
           throw new Error("Decoded frame was outside the requested recording position");
         if (a()) {
-          v = "playback-start", T();
+          x = "playback-start", A();
           try {
             await nt(this.video.play(), e.signal, 8e3);
-          } catch (A) {
-            if (t(), a()) throw A;
+          } catch (_) {
+            if (t(), a()) throw _;
           }
           t();
         }
-        return v = "complete", T(void 0, b), { window: { ...d, url: E }, timestamp: b };
-      } catch (E) {
-        t(), m = E instanceof DOMException && E.name === "AbortError" ? new Error(`Browser interrupted historical playback during ${v}`, { cause: E }) : E, f = `attempt ${p}, ${v}, ${Math.round(performance.now() - g)} ms: ${m instanceof Error ? m.message : String(m)}`, T(m), p < 3 && (c && v === "decoded-frame" && (d !== o && (h += 3), d = Qr(i, Date.now() / 1e3, s, h)), await Mh(p === 1 ? 400 : 1200, e.signal));
+        return x = "complete", A(void 0, I), { window: { ...g, url: R }, timestamp: I };
+      } catch (R) {
+        t(), E = R instanceof DOMException && R.name === "AbortError" ? new Error(`Browser interrupted historical playback during ${x}`, { cause: R }) : R, T = `attempt ${S}, ${x}, ${Math.round(performance.now() - b)} ms: ${E instanceof Error ? E.message : String(E)}`, A(E), S < 3 && (g.starter ? g = d() : f && !p && R instanceof Qc ? (g = m(), p = !0) : c && x === "decoded-frame" && (g !== o && (h += 3), g = d()), await $h(S === 1 ? 400 : 1200, e.signal));
       }
     }
-    throw m instanceof Error ? m : new Error(String(m));
+    throw E instanceof Error ? E : new Error(String(E));
   }
 }
-class t0 {
+class s0 {
   constructor() {
     this.advancedAt = 0;
   }
@@ -26576,8 +26605,8 @@ class t0 {
     return e.seeking ? (this.reset(), !1) : ((this.time === void 0 || Math.abs(e.currentTime - this.time) > 0.02) && (this.time = e.currentTime, this.advancedAt = t), e.ended || Number.isFinite(e.duration) && e.duration > 0 && e.currentTime >= e.duration - 0.75 && t - this.advancedAt >= 1500);
   }
 }
-const i0 = ["quality", "detections", "controls", "status"], s0 = ["top-left", "top-right", "bottom-left", "bottom-right"];
-function r0(r) {
+const r0 = ["quality", "detections", "controls", "status"], n0 = ["top-left", "top-right", "bottom-left", "bottom-right"];
+function a0(r) {
   if (r === void 0) return;
   const e = (t, i = !1) => {
     if (!t || typeof t != "object" || Array.isArray(t)) throw new Error("overlay_layout must contain positioning groups");
@@ -26586,11 +26615,11 @@ function r0(r) {
         e(n, !0);
         continue;
       }
-      if (!i0.includes(s)) throw new Error(`Unknown overlay group: ${s}`);
+      if (!r0.includes(s)) throw new Error(`Unknown overlay group: ${s}`);
       if (!n || typeof n != "object" || Array.isArray(n)) throw new Error("Overlay position must be an object");
       for (const [a, o] of Object.entries(n))
         if (a === "anchor") {
-          if (!s0.includes(o)) throw new Error("Invalid overlay anchor");
+          if (!n0.includes(o)) throw new Error("Invalid overlay anchor");
         } else if (a === "x" || a === "y" || a === "background_opacity") {
           if (typeof o != "number" || !Number.isFinite(o) || o < 0 || o > (a === "background_opacity" ? 1 : 500))
             throw new Error(`Invalid overlay ${a}`);
@@ -26599,7 +26628,7 @@ function r0(r) {
   };
   e(r);
 }
-function n0(r, e, t = !1, i = !1) {
+function o0(r, e, t = !1, i = !1) {
   const n = { ...{
     quality: { anchor: "top-right", x: 12, y: 38, background_opacity: 0.32 },
     detections: { anchor: "top-left", x: 12, y: t ? 68 : 12, background_opacity: 0.35 },
@@ -26608,7 +26637,7 @@ function n0(r, e, t = !1, i = !1) {
   }[r], ...e?.[r], ...t ? e?.fullscreen?.[r] : void 0 }, [a, o] = n.anchor.split("-"), l = (c, h) => t ? `calc(env(safe-area-inset-${c}, 0px) + ${h}px)` : `${h}px`;
   return `top:auto;right:auto;bottom:auto;left:auto;${a}:${l(a, n.y)};${o}:${l(o, n.x)};${r === "controls" ? `${o === "left" ? "right" : "left"}:${l(o === "left" ? "right" : "left", n.x)};` : ""}--overlay-bg:rgb(15 18 22 / ${n.background_opacity})`;
 }
-class a0 {
+class l0 {
   constructor(e = (t) => new Jc(t)) {
     this.makeSource = e;
   }
@@ -26644,7 +26673,7 @@ class a0 {
     }
   }
 }
-function o0(r) {
+function c0(r) {
   if (r.review_camera !== void 0 && (typeof r.review_camera != "string" || !r.review_camera.trim()))
     throw new Error("review_camera must be a Frigate camera name");
   if (r.default_quality !== void 0 && r.default_quality !== "sd" && r.default_quality !== "hd")
@@ -26670,28 +26699,28 @@ function ys(r, e) {
     live_provider: r.live_provider
   };
 }
-function Fo(r) {
+function $o(r) {
   return r.review_camera ?? ys(r, "sd").camera;
 }
-function No(r) {
+function Fo(r) {
   return [...new Set(r.streams ? [r.streams.sd.camera, r.streams.hd.camera] : [r.name])];
 }
-function Uo(r, e, t = e) {
+function No(r, e, t = e) {
   return ii(kt(r, [], e - 1, t + 1)).some((s) => s.kind === "recording" && s.start <= e && s.end >= t);
 }
 function br(r, e, t, i = t) {
-  if (Uo(e[r], t, i)) return r;
+  if (No(e[r], t, i)) return r;
   const s = r === "hd" ? "sd" : "hd";
-  return Uo(e[s], t, i) ? s : void 0;
+  return No(e[s], t, i) ? s : void 0;
 }
 function vs(r = /* @__PURE__ */ new Date()) {
   return `${r.getFullYear()}-${String(r.getMonth() + 1).padStart(2, "0")}`;
 }
-function l0(r, e) {
+function h0(r, e) {
   const [t, i] = r.split("-").map(Number);
   return vs(new Date(t, i - 1 + e, 1, 12));
 }
-function c0(r, e = /* @__PURE__ */ new Date(), t = /* @__PURE__ */ new Set()) {
+function d0(r, e = /* @__PURE__ */ new Date(), t = /* @__PURE__ */ new Set()) {
   const [i, s] = r.split("-").map(Number), n = new Date(i, s - 1, 1, 12), a = new Date(i, s - 1, 1 - n.getDay(), 12), o = new Date(e.getFullYear(), e.getMonth(), e.getDate(), 23, 59, 59, 999).getTime();
   return Array.from({ length: 42 }, (l, c) => {
     const h = new Date(a);
@@ -26706,14 +26735,14 @@ function c0(r, e = /* @__PURE__ */ new Date(), t = /* @__PURE__ */ new Set()) {
     };
   });
 }
-function h0(r) {
+function u0(r) {
   const [e, t] = r.split("-").map(Number);
   return { after: new Date(e, t - 1, 1).getTime() / 1e3, before: new Date(e, t, 1).getTime() / 1e3 };
 }
-function d0(r, e) {
+function f0(r, e) {
   return new Set(r.filter((t) => t.day.startsWith(`${e}-`) && (t.hours?.some((i) => i.duration > 0) ?? !1)).map((t) => t.day));
 }
-function u0(r) {
+function m0(r) {
   const e = /* @__PURE__ */ new Map();
   for (const t of r) {
     const i = t.end_time || t.start_time + (t.duration ?? 0), s = new Date(t.start_time * 1e3);
@@ -26726,24 +26755,24 @@ function u0(r) {
   }
   return e;
 }
-function eh(r) {
+function th(r) {
   return Math.max(2, Math.min(30, Math.floor(r * 60 / 150 / 2) * 2));
 }
-function th(r, e, t = Date.now() / 1e3) {
-  const i = eh(e);
+function ih(r, e, t = Date.now() / 1e3) {
+  const i = th(e);
   return Math.floor(Math.min(r, t - 3) / i) * i;
 }
-function f0(r, e, t = Date.now() / 1e3) {
-  const i = eh(e);
-  return [...new Set([1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144].map((s) => th(r - s * i, e, t)))];
+function g0(r, e, t = Date.now() / 1e3) {
+  const i = th(e);
+  return [...new Set([1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144].map((s) => ih(r - s * i, e, t)))];
 }
-function m0(r, e, t) {
+function p0(r, e, t) {
   if (!t || t.before <= r || t.after >= e) return { after: r, before: e };
   if (!(t.after <= r && t.before >= e))
     return t.after - r >= e - t.before ? { after: r, before: Math.min(e, t.after + 10) } : { after: Math.max(r, t.before - 10), before: e };
 }
-const g0 = { CHILD: 2 }, ih = (r) => (...e) => ({ _$litDirective$: r, values: e });
-let sh = class {
+const y0 = { CHILD: 2 }, sh = (r) => (...e) => ({ _$litDirective$: r, values: e });
+let rh = class {
   constructor(e) {
   }
   get _$AU() {
@@ -26759,11 +26788,11 @@ let sh = class {
     return this.render(...t);
   }
 };
-const { I: p0 } = Rh, Bo = (r) => r, Go = () => document.createComment(""), gi = (r, e, t) => {
+const { I: v0 } = wh, Uo = (r) => r, Bo = () => document.createComment(""), gi = (r, e, t) => {
   const i = r._$AA.parentNode, s = e === void 0 ? r._$AB : e._$AA;
   if (t === void 0) {
-    const n = i.insertBefore(Go(), s), a = i.insertBefore(Go(), s);
-    t = new p0(n, a, r, r.options);
+    const n = i.insertBefore(Bo(), s), a = i.insertBefore(Bo(), s);
+    t = new v0(n, a, r, r.options);
   } else {
     const n = t._$AB.nextSibling, a = t._$AM, o = a !== r;
     if (o) {
@@ -26773,22 +26802,22 @@ const { I: p0 } = Rh, Bo = (r) => r, Go = () => document.createComment(""), gi =
     if (n !== s || o) {
       let l = t._$AA;
       for (; l !== n; ) {
-        const c = Bo(l).nextSibling;
-        Bo(i).insertBefore(l, s), l = c;
+        const c = Uo(l).nextSibling;
+        Uo(i).insertBefore(l, s), l = c;
       }
     }
   }
   return t;
-}, Kt = (r, e, t = r) => (r._$AI(e, t), r), y0 = {}, v0 = (r, e = y0) => r._$AH = e, E0 = (r) => r._$AH, xr = (r) => {
+}, Kt = (r, e, t = r) => (r._$AI(e, t), r), E0 = {}, T0 = (r, e = E0) => r._$AH = e, S0 = (r) => r._$AH, xr = (r) => {
   r._$AR(), r._$AA.remove();
 };
-const Ho = (r, e, t) => {
+const Go = (r, e, t) => {
   const i = /* @__PURE__ */ new Map();
   for (let s = e; s <= t; s++) i.set(r[s], s);
   return i;
-}, Ar = ih(class extends sh {
+}, Ar = sh(class extends rh {
   constructor(r) {
-    if (super(r), r.type !== g0.CHILD) throw Error("repeat() can only be used in text expressions");
+    if (super(r), r.type !== y0.CHILD) throw Error("repeat() can only be used in text expressions");
   }
   dt(r, e, t) {
     let i;
@@ -26802,7 +26831,7 @@ const Ho = (r, e, t) => {
     return this.dt(r, e, t).values;
   }
   update(r, [e, t, i]) {
-    const s = E0(r), { values: n, keys: a } = this.dt(e, t, i);
+    const s = S0(r), { values: n, keys: a } = this.dt(e, t, i);
     if (!Array.isArray(s)) return this.ut = a, n;
     const o = this.ut ??= [], l = [];
     let c, h, d = 0, u = s.length - 1, f = 0, m = n.length - 1;
@@ -26812,29 +26841,29 @@ const Ho = (r, e, t) => {
     else if (o[u] === a[m]) l[m] = Kt(s[u], n[m]), u--, m--;
     else if (o[d] === a[m]) l[m] = Kt(s[d], n[m]), gi(r, l[m + 1], s[d]), d++, m--;
     else if (o[u] === a[f]) l[f] = Kt(s[u], n[f]), gi(r, s[d], s[u]), u--, f++;
-    else if (c === void 0 && (c = Ho(a, f, m), h = Ho(o, d, u)), c.has(o[d])) if (c.has(o[u])) {
-      const p = h.get(a[f]), g = p !== void 0 ? s[p] : null;
-      if (g === null) {
+    else if (c === void 0 && (c = Go(a, f, m), h = Go(o, d, u)), c.has(o[d])) if (c.has(o[u])) {
+      const g = h.get(a[f]), p = g !== void 0 ? s[g] : null;
+      if (p === null) {
         const v = gi(r, s[d]);
         Kt(v, n[f]), l[f] = v;
-      } else l[f] = Kt(g, n[f]), gi(r, s[d], g), s[p] = null;
+      } else l[f] = Kt(p, n[f]), gi(r, s[d], p), s[g] = null;
       f++;
     } else xr(s[u]), u--;
     else xr(s[d]), d++;
     for (; f <= m; ) {
-      const p = gi(r, l[m + 1]);
-      Kt(p, n[f]), l[f++] = p;
+      const g = gi(r, l[m + 1]);
+      Kt(g, n[f]), l[f++] = g;
     }
     for (; d <= u; ) {
-      const p = s[d++];
-      p !== null && xr(p);
+      const g = s[d++];
+      g !== null && xr(g);
     }
-    return this.ut = a, v0(r, l), bt;
+    return this.ut = a, T0(r, l), bt;
   }
 });
-const T0 = {}, S0 = ih(class extends sh {
+const b0 = {}, x0 = sh(class extends rh {
   constructor() {
-    super(...arguments), this.ot = T0;
+    super(...arguments), this.ot = b0;
   }
   render(r, e) {
     return e();
@@ -26846,32 +26875,32 @@ const T0 = {}, S0 = ih(class extends sh {
     return this.ot = Array.isArray(e) ? Array.from(e) : e, this.render(e, t);
   }
 });
-function rh(r) {
+function nh(r) {
   return {
     maxVelocity: Math.min(Math.max(r * 0.55, 30), 600),
     maxTravel: Math.min(Math.max(r * 0.08, 8), 180)
   };
 }
-function b0(r, e) {
-  const t = rh(e).maxVelocity;
+function A0(r, e) {
+  const t = nh(e).maxVelocity;
   return Math.max(-t, Math.min(t, r));
 }
-function x0(r, e) {
+function I0(r, e) {
   const t = Math.max(0, Math.min(e, 0.05)), i = r * Math.exp(-9 * t);
   return { delta: i * t, velocity: i };
 }
-var A0 = Object.defineProperty, I0 = Object.getOwnPropertyDescriptor, At = (r, e, t, i) => {
-  for (var s = i > 1 ? void 0 : i ? I0(e, t) : e, n = r.length - 1, a; n >= 0; n--)
+var R0 = Object.defineProperty, w0 = Object.getOwnPropertyDescriptor, At = (r, e, t, i) => {
+  for (var s = i > 1 ? void 0 : i ? w0(e, t) : e, n = r.length - 1, a; n >= 0; n--)
     (a = r[n]) && (s = (i ? a(e, t, s) : a(s)) || s);
-  return i && s && A0(e, t, s), s;
+  return i && s && R0(e, t, s), s;
 };
-const nh = {
+const ah = {
   weekday: "short",
   month: "short",
   day: "numeric",
   hour: "numeric",
   minute: "2-digit"
-}, R0 = new Intl.DateTimeFormat(void 0, nh), w0 = new Intl.DateTimeFormat(void 0, { ...nh, second: "2-digit" });
+}, L0 = new Intl.DateTimeFormat(void 0, ah), _0 = new Intl.DateTimeFormat(void 0, { ...ah, second: "2-digit" });
 let ot = class extends Mt {
   constructor() {
     super(...arguments), this.timestamp = Date.now() / 1e3, this.zoom = 60, this.spans = [], this.hdSpans = [], this.thumbnails = /* @__PURE__ */ new Map(), this.rangeSelection = !1, this.selectionStart = 0, this.selectionEnd = 0, this.dragging = !1, this.startX = 0, this.startTimestamp = 0, this.dragWidth = 1, this.velocity = 0, this.displaySpans = [], this.trackAnchor = Number.NaN, this.trackSpans = [], this.trackHd = [], this.flushDrag = () => {
@@ -26885,10 +26914,10 @@ let ot = class extends Mt {
     }, this.up = () => {
       if (!this.dragging) return;
       this.dragging = !1, this.lastMove = void 0;
-      const r = this.timestamp, e = rh(Et(this.zoom)).maxTravel, t = performance.now();
+      const r = this.timestamp, e = nh(Et(this.zoom)).maxTravel, t = performance.now();
       let i = t, s = this.velocity;
       const n = (a) => {
-        const o = x0(s, (a - i) / 1e3);
+        const o = I0(s, (a - i) / 1e3);
         i = a, s = o.velocity;
         const l = e - Math.abs(this.timestamp - r), c = Math.sign(o.delta) * Math.min(Math.abs(o.delta), Math.max(0, l)), h = Math.min(Date.now() / 1e3, this.timestamp + c);
         if (a - t >= 280 || l <= 0.01 || Math.abs(s) < 0.8 || h >= Date.now() / 1e3 - 0.05) {
@@ -26910,21 +26939,21 @@ let ot = class extends Mt {
     t && (this.trackAnchor = this.timestamp), (t || r.has("spans")) && (this.trackSpans = this.displaySpans.filter((i) => i.kind !== "gap" && i.end >= this.trackAnchor - e * 1.5 && i.start <= this.trackAnchor + e * 1.5)), (t || r.has("hdSpans")) && (this.trackHd = ii(this.hdSpans).filter((i) => i.kind === "recording" && i.end >= this.trackAnchor - e * 1.5 && i.start <= this.trackAnchor + e * 1.5));
   }
   render() {
-    const r = Et(this.zoom), e = this.timestamp - r / 2, t = this.zoom <= 15 ? w0 : R0, i = this.trackAnchor - r / 2, s = Math.max(0, Math.min(100, (this.selectionStart - e) / r * 100)), n = Math.max(0, Math.min(100, (this.selectionEnd - e) / r * 100));
-    return ce`<div class="interaction" @pointerdown=${this.down} @pointermove=${this.move} @pointerup=${this.release} @pointercancel=${this.cancel} @lostpointercapture=${this.cancel} @contextmenu=${(a) => a.preventDefault()} @wheel=${this.wheel}></div><div class="ticks">
+    const r = Et(this.zoom), e = this.timestamp - r / 2, t = this.zoom <= 15 ? _0 : L0, i = this.trackAnchor - r / 2, s = Math.max(0, Math.min(100, (this.selectionStart - e) / r * 100)), n = Math.max(0, Math.min(100, (this.selectionEnd - e) / r * 100));
+    return le`<div class="interaction" @pointerdown=${this.down} @pointermove=${this.move} @pointerup=${this.release} @pointercancel=${this.cancel} @lostpointercapture=${this.cancel} @contextmenu=${(a) => a.preventDefault()} @wheel=${this.wheel}></div><div class="ticks">
       <div class="track" style=${`position:absolute;inset:0;will-change:transform;transform:translate3d(${(this.trackAnchor - this.timestamp) / r * 100}%,0,0)`}>
-      ${S0([this.trackSpans, this.trackHd, this.thumbnails, this.zoom], () => ce`
-      ${Ar(this.trackHd, (a) => a.id, (a) => ce`<div class="hd-coverage" title="HD recording available" style=${`left:${(Math.max(a.start, i - r) - i) / r * 100}%;width:${(Math.min(a.end, i + r * 2) - Math.max(a.start, i - r)) / r * 100}%`}></div>`)}
+      ${x0([this.trackSpans, this.trackHd, this.thumbnails, this.zoom], () => le`
+      ${Ar(this.trackHd, (a) => a.id, (a) => le`<div class="hd-coverage" title="HD recording available" style=${`left:${(Math.max(a.start, i - r) - i) / r * 100}%;width:${(Math.min(a.end, i + r * 2) - Math.max(a.start, i - r)) / r * 100}%`}></div>`)}
       ${Ar(this.trackSpans, (a) => a.id, (a) => {
       const o = (Math.max(a.start, i - r) - i) / r * 100, l = (Math.min(a.end, i + r * 2) - Math.max(a.start, i - r)) / r * 100;
-      return ce`<div title=${a.label ?? a.kind} class="span ${a.kind}" style=${`left:${o}%;width:${Math.max(0.2, l)}%`}></div>`;
+      return le`<div title=${a.label ?? a.kind} class="span ${a.kind}" style=${`left:${o}%;width:${Math.max(0.2, l)}%`}></div>`;
     })}
       ${this.zoom <= 60 ? Ar(this.trackSpans.filter((a) => a.start >= i - r && this.thumbnails.has(a.id)), (a) => a.id, (a) => {
       const o = (a.start - i) / r * 100;
-      return ce`<img class="event-thumbnail" style=${`left:${o}%`} src=${this.thumbnails.get(a.id)} alt="${a.label ?? a.kind} event thumbnail">`;
-    }) : ne}`)}
+      return le`<img class="event-thumbnail" style=${`left:${o}%`} src=${this.thumbnails.get(a.id)} alt="${a.label ?? a.kind} event thumbnail">`;
+    }) : ie}`)}
       </div>
-    </div><div class="edge"></div>${this.rangeSelection ? ce`<div class="range-fill" style=${`left:${s}%;width:${Math.max(0, n - s)}%`}></div><button class="range-handle start" aria-label="Adjust download start" style=${`left:${s}%`} @pointerdown=${(a) => this.rangeDown(a, "start")} @pointermove=${this.rangeMove} @pointerup=${this.rangeUp} @pointercancel=${this.rangeUp}></button><button class="range-handle end" aria-label="Adjust download end" style=${`left:${n}%`} @pointerdown=${(a) => this.rangeDown(a, "end")} @pointermove=${this.rangeMove} @pointerup=${this.rangeUp} @pointercancel=${this.rangeUp}></button>` : ne}<div class="playhead"></div><div class="label">${t.format(new Date(this.timestamp * 1e3))}</div>`;
+    </div><div class="edge"></div>${this.rangeSelection ? le`<div class="range-fill" style=${`left:${s}%;width:${Math.max(0, n - s)}%`}></div><button class="range-handle start" aria-label="Adjust download start" style=${`left:${s}%`} @pointerdown=${(a) => this.rangeDown(a, "start")} @pointermove=${this.rangeMove} @pointerup=${this.rangeUp} @pointercancel=${this.rangeUp}></button><button class="range-handle end" aria-label="Adjust download end" style=${`left:${n}%`} @pointerdown=${(a) => this.rangeDown(a, "end")} @pointermove=${this.rangeMove} @pointerup=${this.rangeUp} @pointercancel=${this.rangeUp}></button>` : ie}<div class="playhead"></div><div class="label">${t.format(new Date(this.timestamp * 1e3))}</div>`;
   }
   down(r) {
     this.pointer !== void 0 || r.button > 0 || (r.preventDefault(), cancelAnimationFrame(this.inertia ?? 0), this.pointer = r.pointerId, r.currentTarget.setPointerCapture(r.pointerId), this.dragging = !0, this.dragWidth = this.clientWidth || 1, this.startX = r.clientX, this.startTimestamp = this.timestamp, this.lastMove = { timestamp: this.timestamp, time: r.timeStamp }, this.velocity = 0, this.emit(this.timestamp, !0));
@@ -26935,7 +26964,7 @@ let ot = class extends Mt {
     const e = Et(this.zoom), t = this.startTimestamp - (r.clientX - this.startX) / this.dragWidth * e;
     if (this.lastMove && r.timeStamp > this.lastMove.time) {
       const i = (t - this.lastMove.timestamp) / ((r.timeStamp - this.lastMove.time) / 1e3);
-      this.velocity = b0(this.velocity * 0.55 + i * 0.45, e);
+      this.velocity = A0(this.velocity * 0.55 + i * 0.45, e);
     }
     this.lastMove = { timestamp: t, time: r.timeStamp }, this.pendingTimestamp = t, this.dragFrame ??= requestAnimationFrame(this.flushDrag);
   }
@@ -26957,7 +26986,7 @@ let ot = class extends Mt {
     this.activeRangeHandle === "start" ? o = Math.min(Math.max(s, n), l - 1) : l = Math.max(o + 1, Math.min(a, n)), this.dispatchEvent(new CustomEvent("range-change", { detail: { start: o, end: l, active: this.activeRangeHandle, timestamp: this.activeRangeHandle === "start" ? o : l, preview: e }, bubbles: !0, composed: !0 }));
   }
 };
-ot.styles = Jr`
+ot.styles = Zr`
     .hd-coverage{position:absolute;top:62px;height:3px;background:#76e8e1;border-radius:1px;pointer-events:none}
     :host{display:block;position:relative;height:128px;overflow:hidden;background:#282b2f;color:white;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:18px}
     .interaction{position:absolute;inset:0;z-index:5;touch-action:none}
@@ -26996,11 +27025,11 @@ ot = At([
   Bs("blue-timeline")
 ], ot);
 let pi;
-const L0 = {
+const k0 = {
   bundlePolicy: "max-bundle",
   iceServers: [{ urls: ["stun:stun.cloudflare.com:3478", "stun:stun.l.google.com:19302"] }]
-}, _0 = 12e4;
-class k0 extends EventTarget {
+}, D0 = 12e4;
+class C0 extends EventTarget {
   constructor() {
     super(...arguments), this.status = { phase: "idle", message: "Tap to talk" }, this.generation = 0;
   }
@@ -27012,7 +27041,7 @@ class k0 extends EventTarget {
     if (this.active) return;
     pi?.stop(), pi = this;
     const t = ++this.generation, i = () => t === this.generation && pi === this;
-    this.setStatus("requesting", "Allow microphone access…"), this.limitTimer = setTimeout(() => this.stop("Microphone off · time limit reached"), _0);
+    this.setStatus("requesting", "Allow microphone access…"), this.limitTimer = setTimeout(() => this.stop("Microphone off · time limit reached"), D0);
     try {
       if (!navigator.mediaDevices?.getUserMedia) throw new Error("microphone-unavailable");
       const s = await navigator.mediaDevices.getUserMedia({
@@ -27020,7 +27049,7 @@ class k0 extends EventTarget {
         video: !1
       });
       if (!i()) {
-        s.getTracks().forEach((g) => g.stop());
+        s.getTracks().forEach((p) => p.stop());
         return;
       }
       this.stream = s;
@@ -27031,32 +27060,32 @@ class k0 extends EventTarget {
       }, this.setStatus("connecting", "Connecting microphone…"), this.startupTimer = setTimeout(() => this.fail("Talk signaling/ICE startup timed out"), 15e3);
       const a = await e();
       if (!i()) return;
-      const o = this.peer = new RTCPeerConnection(L0);
+      const o = this.peer = new RTCPeerConnection(k0);
       o.addTransceiver(n, { direction: "sendonly" });
       const l = this.socket = new WebSocket(a);
       let c = !1, h = !1;
       const d = [], u = [];
       let f = Promise.resolve();
-      const m = (g, v) => {
-        i() && l.readyState === WebSocket.OPEN && l.send(JSON.stringify({ type: g, value: v }));
-      }, p = () => {
+      const m = (p, v) => {
+        i() && l.readyState === WebSocket.OPEN && l.send(JSON.stringify({ type: p, value: v }));
+      }, g = () => {
         if (!i()) return;
-        const g = o.connectionState, v = o.iceConnectionState;
-        if (g === "failed" || g === "closed" || v === "failed" || v === "closed") {
-          this.fail("Talk peer failed: " + g + "/" + v);
+        const p = o.connectionState, v = o.iceConnectionState;
+        if (p === "failed" || p === "closed" || v === "failed" || v === "closed") {
+          this.fail("Talk peer failed: " + p + "/" + v);
           return;
         }
-        if (g === "disconnected" || v === "disconnected") {
+        if (p === "disconnected" || v === "disconnected") {
           this.disconnectTimer || (this.disconnectTimer = setTimeout(() => {
             i() && this.fail("Talk ICE did not recover within 3 seconds");
           }, 3e3));
           return;
         }
-        c && (g === "connected" || v === "connected" || v === "completed") && (clearTimeout(this.disconnectTimer), this.disconnectTimer = void 0, clearTimeout(this.startupTimer), this.startupTimer = void 0, this.setStatus("talking", "Microphone on · tap to stop"));
+        c && (p === "connected" || v === "connected" || v === "completed") && (clearTimeout(this.disconnectTimer), this.disconnectTimer = void 0, clearTimeout(this.startupTimer), this.startupTimer = void 0, this.setStatus("talking", "Microphone on · tap to stop"));
       };
-      o.onconnectionstatechange = p, o.oniceconnectionstatechange = p, o.onicecandidate = (g) => {
+      o.onconnectionstatechange = g, o.oniceconnectionstatechange = g, o.onicecandidate = (p) => {
         if (!i()) return;
-        const v = g.candidate?.candidate ?? "";
+        const v = p.candidate?.candidate ?? "";
         h ? m("webrtc/candidate", v) : u.push(v);
       }, l.onerror = () => {
         i() && this.fail("Talk WebSocket error");
@@ -27066,17 +27095,17 @@ class k0 extends EventTarget {
         if (i()) {
           clearTimeout(this.socketTimer), this.socketTimer = void 0;
           try {
-            const g = await o.createOffer();
-            if (!i() || (await o.setLocalDescription(g), !i())) return;
-            m("webrtc/offer", g.sdp ?? ""), h = !0, u.splice(0).forEach((v) => m("webrtc/candidate", v));
-          } catch (g) {
-            i() && this.fail(String(g));
+            const p = await o.createOffer();
+            if (!i() || (await o.setLocalDescription(p), !i())) return;
+            m("webrtc/offer", p.sdp ?? ""), h = !0, u.splice(0).forEach((v) => m("webrtc/candidate", v));
+          } catch (p) {
+            i() && this.fail(String(p));
           }
         }
-      }, l.onmessage = (g) => {
+      }, l.onmessage = (p) => {
         f = f.then(async () => {
-          if (!i() || typeof g.data != "string") return;
-          const v = JSON.parse(g.data);
+          if (!i() || typeof p.data != "string") return;
+          const v = JSON.parse(p.data);
           if (v.type === "error") throw new Error(v.value || "go2rtc rejected talk");
           if (v.type === "webrtc/answer" && v.value) {
             if (await o.setRemoteDescription({ type: "answer", sdp: v.value }), !i()) return;
@@ -27087,7 +27116,7 @@ class k0 extends EventTarget {
               if (!i()) return;
               await o.addIceCandidate(E);
             }
-            p();
+            g();
           } else if (v.type === "webrtc/candidate" && v.value) {
             const T = { candidate: v.value, sdpMid: "0" };
             c ? await o.addIceCandidate(T) : d.push(T);
@@ -27117,7 +27146,7 @@ class k0 extends EventTarget {
     this.status = { phase: e, message: t, reason: i }, this.dispatchEvent(new CustomEvent("change", { detail: this.status }));
   }
 }
-async function D0(r, e, t = "frigate", i = window.location.origin) {
+async function P0(r, e, t = "frigate", i = window.location.origin) {
   if (!r.stream_name?.trim()) throw new Error("Talk requires a dedicated stream_name");
   let s;
   if (r.go2rtc_url) {
@@ -27134,14 +27163,14 @@ async function D0(r, e, t = "frigate", i = window.location.origin) {
     throw new Error("HTTPS requires a secure talk proxy");
   return s.toString();
 }
-var C0 = Object.defineProperty, P0 = Object.getOwnPropertyDescriptor, zt = (r, e, t, i) => {
-  for (var s = i > 1 ? void 0 : i ? P0(e, t) : e, n = r.length - 1, a; n >= 0; n--)
+var M0 = Object.defineProperty, O0 = Object.getOwnPropertyDescriptor, zt = (r, e, t, i) => {
+  for (var s = i > 1 ? void 0 : i ? O0(e, t) : e, n = r.length - 1, a; n >= 0; n--)
     (a = r[n]) && (s = (i ? a(e, t, s) : a(s)) || s);
-  return i && s && C0(e, t, s), s;
+  return i && s && M0(e, t, s), s;
 };
 let xt = class extends Mt {
   constructor() {
-    super(), this.camera = "", this.instance = "frigate", this.available = !0, this.status = { phase: "idle", message: "Tap to talk" }, this.session = new k0(), this.context = "", this.visibilityChanged = () => {
+    super(), this.camera = "", this.instance = "frigate", this.available = !0, this.status = { phase: "idle", message: "Tap to talk" }, this.session = new C0(), this.context = "", this.visibilityChanged = () => {
       document.hidden && this.stop();
     }, this.stop = () => {
       this.session.stop();
@@ -27154,7 +27183,7 @@ let xt = class extends Mt {
       }
       if (!this.available || !this.config || !this.isConnected || document.hidden || navigator.onLine === !1) return;
       const e = this.config, t = this.hass, i = this.instance;
-      this.dispatchEvent(new Event("talk-start")), this.session.start(() => D0(e, t, i));
+      this.dispatchEvent(new Event("talk-start")), this.session.start(() => P0(e, t, i));
     }, this.session.addEventListener("change", (r) => {
       this.status = r.detail, this.dispatchEvent(new CustomEvent("talk-status", { detail: this.status, bubbles: !0, composed: !0 }));
     });
@@ -27171,17 +27200,17 @@ let xt = class extends Mt {
   }
   render() {
     const r = this.session.active, e = r ? "Stop talking" : this.available ? "Tap to talk" : "Talk is available in Live";
-    return ce`<button type="button" class=${this.status.phase} aria-label=${e}
+    return le`<button type="button" class=${this.status.phase} aria-label=${e}
       aria-pressed=${r ? "true" : "false"} title=${this.status.message}
       ?disabled=${!this.available && !r} @click=${this.toggle}
       @pointerdown=${this.isolate} @pointerup=${this.isolate} @pointercancel=${this.isolate}
       @contextmenu=${(t) => t.preventDefault()}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zM17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
     </button>
-    ${this.status.phase !== "idle" || this.status.message !== "Tap to talk" ? ce`<span class="note" role="status" aria-live="polite">${this.status.message}</span>` : ne}`;
+    ${this.status.phase !== "idle" || this.status.message !== "Tap to talk" ? le`<span class="note" role="status" aria-live="polite">${this.status.message}</span>` : ie}`;
   }
 };
-xt.styles = Jr`
+xt.styles = Zr`
     :host{display:block;position:relative;flex:0 0 auto}
     button{display:flex;align-items:center;justify-content:center;width:var(--talk-size,44px);height:var(--talk-size,44px);box-sizing:border-box;padding:0;border:0;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff30;background:var(--talk-background,#15171acc);color:#fff;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
     button:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -27208,20 +27237,20 @@ zt([
   Fe({ type: Boolean })
 ], xt.prototype, "available", 2);
 zt([
-  ue()
+  de()
 ], xt.prototype, "status", 2);
 xt = zt([
   Bs("blue-talk-control")
 ], xt);
-var M0 = Object.defineProperty, O0 = Object.getOwnPropertyDescriptor, ae = (r, e, t, i) => {
-  for (var s = i > 1 ? void 0 : i ? O0(e, t) : e, n = r.length - 1, a; n >= 0; n--)
+var $0 = Object.defineProperty, F0 = Object.getOwnPropertyDescriptor, re = (r, e, t, i) => {
+  for (var s = i > 1 ? void 0 : i ? F0(e, t) : e, n = r.length - 1, a; n >= 0; n--)
     (a = r[n]) && (s = (i ? a(e, t, s) : a(s)) || s);
-  return i && s && M0(e, t, s), s;
+  return i && s && $0(e, t, s), s;
 };
-const Vo = 2e4, $0 = 6e4, F0 = new Intl.DateTimeFormat(void 0, { month: "long", year: "numeric" }), N0 = [];
-let le = class extends Mt {
+const Ho = 2e4, N0 = 6e4, U0 = new Intl.DateTimeFormat(void 0, { month: "long", year: "numeric" }), B0 = [];
+let oe = class extends Mt {
   constructor() {
-    super(), this.playback = new Ph(""), this.activeQuality = "sd", this.preferredQuality = "sd", this.qualityNote = "", this.qualityDiagnostic = "", this.qualitySpans = {}, this.qualityPromoting = !1, this.qualityHandoff = new a0(), this.zoom = 15, this.spans = [], this.busy = !1, this.error = "", this.exporting = "", this.previewImageUrl = "", this.previewTimestamp = Date.now() / 1e3, this.historyHandoff = !1, this.timelineThumbnails = /* @__PURE__ */ new Map(), this.toolsOpen = !1, this.isFullscreen = !1, this.controlsCollapsed = !1, this.calendarOpen = !1, this.calendarMonth = vs(), this.calendarRecordingDates = /* @__PURE__ */ new Set(), this.calendarLoading = !1, this.calendarMessage = "", this.keyframeUrl = "", this.warning = "", this.historicalDiagnostic = "", this.previewDiagnostic = "", this.downloadOpen = !1, this.downloadMode = "menu", this.downloadStart = 0, this.downloadEnd = 0, this.downloadStartInput = "", this.downloadEndInput = "", this.downloadMessage = "", this.downloadProgress = 0, this.reviews = [], this.loadToken = 0, this.timelineToken = 0, this.timelineForegroundToken = 0, this.timelineRequests = /* @__PURE__ */ new Set(), this.historyRequestToken = 0, this.timelineLoadedAt = 0, this.timelineReliable = !1, this.previewKey = "", this.previewInFlight = !1, this.previewUrls = /* @__PURE__ */ new Map(), this.previewRequestToken = 0, this.thumbnailUrls = /* @__PURE__ */ new Map(), this.runtimeActive = !1, this.historyRollover = !1, this.historyTail = new t0(), this.historyRolloverAfter = 0, this.historyRecovery = new Co(), this.historyTimelineRefreshAt = 0, this.calendarToken = 0, this.calendarRecordingStarts = /* @__PURE__ */ new Map(), this.calendarCoverageKey = "", this.connections = /* @__PURE__ */ new Map(), this.backgroundPrefetchKey = "", this.updateViewport = () => this.shell?.style.setProperty("--viewport-height", `${window.visualViewport?.height ?? window.innerHeight}px`), this.stopControlPointer = (r) => r.stopPropagation(), this.toggleFullscreen = (r) => {
+    super(), this.playback = new Oh(""), this.activeQuality = "sd", this.preferredQuality = "sd", this.qualityNote = "", this.qualityDiagnostic = "", this.qualitySpans = {}, this.qualityPromoting = !1, this.qualityHandoff = new l0(), this.zoom = 15, this.spans = [], this.busy = !1, this.error = "", this.exporting = "", this.previewImageUrl = "", this.previewTimestamp = Date.now() / 1e3, this.historyHandoff = !1, this.timelineThumbnails = /* @__PURE__ */ new Map(), this.toolsOpen = !1, this.isFullscreen = !1, this.controlsCollapsed = !1, this.calendarOpen = !1, this.calendarMonth = vs(), this.calendarRecordingDates = /* @__PURE__ */ new Set(), this.calendarLoading = !1, this.calendarMessage = "", this.keyframeUrl = "", this.warning = "", this.historicalDiagnostic = "", this.previewDiagnostic = "", this.downloadOpen = !1, this.downloadMode = "menu", this.downloadStart = 0, this.downloadEnd = 0, this.downloadStartInput = "", this.downloadEndInput = "", this.downloadMessage = "", this.downloadProgress = 0, this.reviews = [], this.loadToken = 0, this.timelineToken = 0, this.timelineForegroundToken = 0, this.timelineRequests = /* @__PURE__ */ new Set(), this.historyRequestToken = 0, this.timelineLoadedAt = 0, this.timelineReliable = !1, this.previewKey = "", this.previewInFlight = !1, this.previewUrls = /* @__PURE__ */ new Map(), this.previewRequestToken = 0, this.thumbnailUrls = /* @__PURE__ */ new Map(), this.runtimeActive = !1, this.slowHistoryUntil = /* @__PURE__ */ new Map(), this.historyRollover = !1, this.historyTail = new s0(), this.historyRolloverAfter = 0, this.historyRecovery = new Do(), this.historyTimelineRefreshAt = 0, this.calendarToken = 0, this.calendarRecordingStarts = /* @__PURE__ */ new Map(), this.calendarCoverageKey = "", this.connections = /* @__PURE__ */ new Map(), this.backgroundPrefetchKey = "", this.updateViewport = () => this.shell?.style.setProperty("--viewport-height", `${window.visualViewport?.height ?? window.innerHeight}px`), this.stopControlPointer = (r) => r.stopPropagation(), this.toggleFullscreen = (r) => {
       r?.stopPropagation(), this.fullscreen?.toggle(), this.updateComplete.then(() => {
         this.updateViewport(), this.renderRoot.querySelector(this.isFullscreen ? ".fullscreen-exit" : ".fullscreen-enter")?.focus({ preventScroll: !0 });
       });
@@ -27237,7 +27266,7 @@ let le = class extends Mt {
       const r = Math.min(Date.now() / 1e3, this.mode === "history" ? this.timestamp + 30 : Date.now() / 1e3), e = Math.max(0, r - 600);
       this.downloadStartInput = as(e), this.downloadEndInput = as(r), this.downloadMessage = "", this.downloadMode = "range";
     }, this.downloadEnteredRange = () => {
-      const r = Mo(this.downloadStartInput), e = Mo(this.downloadEndInput), t = Oo(r, e);
+      const r = Po(this.downloadStartInput), e = Po(this.downloadEndInput), t = Mo(r, e);
       if (t) {
         this.downloadMessage = t;
         return;
@@ -27262,11 +27291,11 @@ let le = class extends Mt {
     }, this.sourceFrame = (r) => {
       if (!this.runtimeActive || this.qualityPromoting) return;
       if (this.mode === "history") {
-        this.video.dataset.mode === "history" && (this.warning = "", this.historyHealthySince !== void 0 && Date.now() - this.historyHealthySince >= Vo && this.historyRecovery.reset());
+        this.video.dataset.mode === "history" && (this.warning = "", this.historyHealthySince !== void 0 && Date.now() - this.historyHealthySince >= Ho && this.historyRecovery.reset());
         return;
       }
       const e = r.detail, t = this.connectionState(this.camera), i = t.phase === "healthy" && t.provider === e.provider;
-      t.backoff.cancel(), t.provider = e.provider, t.lastFrameAt = e.at, t.phase = "healthy", t.connecting = !1, (!i || t.healthySince === void 0) && (t.healthySince = e.at), e.at - t.healthySince >= Vo && t.backoff.reset(), this.keyframeUrl = "", this.busy = !1, this.warning = "", e.provider === "hls" ? this.scheduleWebRtcProbe(this.camera) : this.cancelProbeTimer(t), this.scheduleBackgroundPrefetch(), this.requestUpdate();
+      t.backoff.cancel(), t.provider = e.provider, t.lastFrameAt = e.at, t.phase = "healthy", t.connecting = !1, (!i || t.healthySince === void 0) && (t.healthySince = e.at), e.at - t.healthySince >= Ho && t.backoff.reset(), this.keyframeUrl = "", this.busy = !1, this.warning = "", e.provider === "hls" ? this.scheduleWebRtcProbe(this.camera) : this.cancelProbeTimer(t), this.scheduleBackgroundPrefetch(), this.requestUpdate();
     }, this.sourceFailure = (r) => {
       if (!this.runtimeActive || this.qualityPromoting || this.qualityAbort && this.qualityAbort === this.historySeekAbort) return;
       if (this.cancelQualitySwitch(), this.mode === "history") {
@@ -27323,7 +27352,7 @@ let le = class extends Mt {
       this.connectionReturned();
     }, this.mediaTimeUpdate = () => {
       if (this.mode !== "history" || this.video.dataset.mode !== "history" || this.video.seeking) return;
-      const r = Number(this.video.dataset.start), e = this.source?.wallClockTimestamp(r) ?? Zp(this.video.dataset.start, this.video.currentTime);
+      const r = Number(this.video.dataset.start), e = this.source?.wallClockTimestamp(r) ?? e0(this.video.dataset.start, this.video.currentTime);
       if (e !== void 0) {
         if (os(e)) {
           this.goLive();
@@ -27368,13 +27397,13 @@ let le = class extends Mt {
   setConfig(r) {
     if (!r.cameras?.length) throw new Error("blue-frigate-card requires at least one camera");
     for (const t of r.cameras) {
-      if (o0(t), r0(t.overlay_layout), t.talk && (typeof t.talk.stream_name != "string" || !t.talk.stream_name.trim()))
+      if (c0(t), a0(t.overlay_layout), t.talk && (typeof t.talk.stream_name != "string" || !t.talk.stream_name.trim()))
         throw new Error("Camera talk requires a dedicated stream_name");
       if (t.talk?.go2rtc_url !== void 0 && typeof t.talk.go2rtc_url != "string")
         throw new Error("Camera talk go2rtc_url must be a proxy URL");
     }
     const e = !this.config;
-    e || (this.cancelQualitySwitch(), this.timelineToken++, this.timelineForegroundToken = 0, this.timelineRequests.clear(), this.timelineReliable = !1, this.timelineCoverage = void 0, this.qualitySpans = {}), this.config = r, e && (this.camera = r.initial_camera ?? r.cameras[0].name, this.zoom = r.initial_zoom ?? 15, this.controlsCollapsed = r.controls_collapsed ?? r.timeline_collapsed ?? !1), e && (this.activeQuality = this.preferredQuality = this.logicalCamera().default_quality ?? "sd"), this.api = new zn(r.frigate_url ?? ""), this.requestUpdate();
+    e || (this.cancelQualitySwitch(), this.timelineToken++, this.timelineForegroundToken = 0, this.timelineRequests.clear(), this.timelineReliable = !1, this.timelineCoverage = void 0, this.qualitySpans = {}), this.config = r, e && (this.camera = r.initial_camera ?? r.cameras[0].name, this.zoom = r.initial_zoom ?? 15, this.controlsCollapsed = r.controls_collapsed ?? r.timeline_collapsed ?? !1), e && (this.activeQuality = this.preferredQuality = this.logicalCamera().default_quality ?? "sd"), this.api = new Yn(r.frigate_url ?? ""), this.requestUpdate();
   }
   getCardSize() {
     return 8;
@@ -27392,7 +27421,7 @@ let le = class extends Mt {
     this.setupRuntime();
   }
   setupRuntime() {
-    this.runtimeActive || !this.playback || !this.video || (this.runtimeActive = !0, this.playback.attach(this.video), this.source = new Jc(this.video), this.source.addEventListener("failure", this.sourceFailure), this.source.addEventListener("frame", this.sourceFrame), this.fullscreen = new Vp(this.shell), this.fullscreen.addEventListener("change", (r) => this.isFullscreen = r.detail), this.transform = new Kp(this.viewport, this.video), this.resize = new ResizeObserver(() => this.updateViewport()), this.resize.observe(this.shell), window.visualViewport?.addEventListener("resize", this.updateViewport), window.addEventListener("orientationchange", this.updateViewport), window.addEventListener("online", this.connectionReturned), window.addEventListener("offline", this.connectionLost), window.addEventListener("pageshow", this.connectionReturned), document.addEventListener("visibilitychange", this.visibilityChanged), this.video.addEventListener("timeupdate", this.mediaTimeUpdate), this.video.addEventListener("ended", this.mediaEnded), this.clock = window.setInterval(() => {
+    this.runtimeActive || !this.playback || !this.video || (this.runtimeActive = !0, this.playback.attach(this.video), this.source = new Jc(this.video), this.source.addEventListener("failure", this.sourceFailure), this.source.addEventListener("frame", this.sourceFrame), this.fullscreen = new Wp(this.shell), this.fullscreen.addEventListener("change", (r) => this.isFullscreen = r.detail), this.transform = new qp(this.viewport, this.video), this.resize = new ResizeObserver(() => this.updateViewport()), this.resize.observe(this.shell), window.visualViewport?.addEventListener("resize", this.updateViewport), window.addEventListener("orientationchange", this.updateViewport), window.addEventListener("online", this.connectionReturned), window.addEventListener("offline", this.connectionLost), window.addEventListener("pageshow", this.connectionReturned), document.addEventListener("visibilitychange", this.visibilityChanged), this.video.addEventListener("timeupdate", this.mediaTimeUpdate), this.video.addEventListener("ended", this.mediaEnded), this.clock = window.setInterval(() => {
       this.mode === "live" ? (this.timestamp = Date.now() / 1e3, this.timestamp - this.timelineLoadedAt >= 15 && this.loadTimeline(), (this.toolsOpen || this.connectionState(this.camera).phase !== "healthy") && this.requestUpdate()) : !this.paused && this.video.dataset.mode === "history" && (this.refreshHistoricalTimeline(this.timestamp), this.mediaEnded());
     }, 1e3), this.load(this.mode === "history"), this.loadTimeline());
   }
@@ -27406,47 +27435,52 @@ let le = class extends Mt {
     return t.path;
   }
   render() {
-    if (!this.config) return ne;
-    const r = this.config.cameras.find((h) => h.name === this.camera)?.talk, e = this.cameraOverlays(), t = this.logicalCamera().overlay_layout, i = !!(t?.quality || this.isFullscreen && t?.fullscreen?.quality), s = this.connectionState(this.camera);
-    let n = this.mode === "live" ? Hp(s.phase, s.backoff.attempt) : "";
+    if (!this.config) return ie;
+    const r = this.config.cameras.find((d) => d.name === this.camera)?.talk, e = this.cameraOverlays(), t = this.logicalCamera().overlay_layout, i = !!(t?.quality || this.isFullscreen && t?.fullscreen?.quality), s = this.connectionState(this.camera);
+    let n = this.mode === "live" ? Kp(s.phase, s.backoff.attempt) : "";
     this.mode === "live" && this.keyframeUrl && (n = s.phase === "connecting" ? "Connecting · preview image" : n ? `${n} · preview image` : "Preview image");
-    const a = this.mode === "live" ? n || this.qualityNote : this.busy && !this.historyHandoff ? "Loading footage…" : this.error || this.warning || this.qualityNote, o = this.mode === "live" ? s.backoff.attempt >= 3 : !!this.error, l = this.calendarOpen ? c0(this.calendarMonth, /* @__PURE__ */ new Date(), this.calendarRecordingDates) : [], c = this.calendarOpen ? F0.format(/* @__PURE__ */ new Date(`${this.calendarMonth}-01T12:00:00`)) : "";
-    return ce`<ha-card><div class="shell ${this.isFullscreen ? "custom-fullscreen" : ""} ${this.controlsCollapsed ? "controls-collapsed" : ""} ${r ? "has-talk" : ""}">
-      ${this.isFullscreen ? ce`<button class="viewer-control fullscreen-exit" aria-label="Exit fullscreen" @click=${this.toggleFullscreen}><ha-icon icon="mdi:fullscreen-exit"></ha-icon></button>` : ne}
-      ${this.config.cameras.length > 1 ? ce`<div class="camera-header"><select class="camera-select" aria-label="Camera" .value=${this.camera} @change=${this.cameraChanged}>${this.config.cameras.map((h) => ce`<option value=${h.name}>${h.title ?? h.name}</option>`)}</select></div>` : ne}
+    const a = this.mode === "history" && this.busy && (!this.historyHandoff || !!this.historyWindow?.starter), o = this.mode === "live" ? n || this.qualityNote : a ? "Buffering footage…" : this.error || this.warning || this.qualityNote, l = this.mode === "live" ? s.backoff.attempt >= 3 : !!this.error, c = this.calendarOpen ? d0(this.calendarMonth, /* @__PURE__ */ new Date(), this.calendarRecordingDates) : [], h = this.calendarOpen ? U0.format(/* @__PURE__ */ new Date(`${this.calendarMonth}-01T12:00:00`)) : "";
+    return le`<ha-card><div class="shell ${this.isFullscreen ? "custom-fullscreen" : ""} ${this.controlsCollapsed ? "controls-collapsed" : ""} ${r ? "has-talk" : ""}">
+      ${this.isFullscreen ? le`<button class="viewer-control fullscreen-exit" aria-label="Exit fullscreen" @click=${this.toggleFullscreen}><ha-icon icon="mdi:fullscreen-exit"></ha-icon></button>` : ie}
+      ${this.config.cameras.length > 1 ? le`<div class="camera-header"><select class="camera-select" aria-label="Camera" .value=${this.camera} @change=${this.cameraChanged}>${this.config.cameras.map((d) => le`<option value=${d.name}>${d.title ?? d.name}</option>`)}</select></div>` : ie}
       <div class="viewer-wrap"><div class="viewport">
         <video class="media-video" playsinline ?muted=${this.muted}></video>
-        ${i ? this.renderQualityToggle(!0) : ne}
-        ${this.keyframeUrl && this.mode === "live" ? ce`<img class="keyframe" src=${this.keyframeUrl} alt="Camera preview image" @error=${() => this.keyframeUrl = ""}>` : ne}
-        ${this.previewImageUrl ? ce`<div class="scrub-surface"><img class="scrub-frame" src=${this.previewImageUrl} alt="Decoded recording preview">${this.historyHandoff ? ne : ce`<span class="scrub-note">Preview · ${new Date(this.previewTimestamp * 1e3).toLocaleTimeString()}</span>`}</div>` : ne}
-        ${e.length ? ce`<div class="detections" style=${this.overlayPosition("detections")}>${e.map((h) => ce`<div class="detection-badge ${this.hass?.states?.[h.entity]?.state === "on" ? "active" : ""}" title=${h.label ?? h.entity}><ha-icon icon=${h.icon ?? "mdi:motion-sensor"}></ha-icon></div>`)}</div>` : ne}
-        ${a ? ce`<div class="status ${o ? "error" : ""}" style=${this.overlayPosition("status")} role="status" @pointerdown=${this.stopControlPointer}><span class="status-dot"></span><span>${a}</span>${this.mode === "live" && (s.phase === "retrying" || s.phase === "interrupted") ? ce`<button @click=${this.retryNow}>Retry now</button>` : ne}</div>` : ne}
+        ${i ? this.renderQualityToggle(!0) : ie}
+        ${this.keyframeUrl && this.mode === "live" ? le`<img class="keyframe" src=${this.keyframeUrl} alt="Camera preview image" @error=${() => this.keyframeUrl = ""}>` : ie}
+        ${this.previewImageUrl ? le`<div class="scrub-surface"><img class="scrub-frame" src=${this.previewImageUrl} alt="Decoded recording preview">${this.historyHandoff ? ie : le`<span class="scrub-note">Preview · ${new Date(this.previewTimestamp * 1e3).toLocaleTimeString()}</span>`}</div>` : ie}
+        ${e.length ? le`<div class="detections" style=${this.overlayPosition("detections")}>${e.map((d) => le`<div class="detection-badge ${this.hass?.states?.[d.entity]?.state === "on" ? "active" : ""}" title=${d.label ?? d.entity}><ha-icon icon=${d.icon ?? "mdi:motion-sensor"}></ha-icon></div>`)}</div>` : ie}
+        ${o ? le`<div class="status ${l ? "error" : ""}" style=${this.overlayPosition("status")} role="status" @pointerdown=${this.stopControlPointer}><span class="status-dot"></span>${a ? le`
+          <span class="buffer-status">
+            <span>${o}<span aria-hidden="true">${this.startupBufferPercent === void 0 ? ie : ` ${this.startupBufferPercent}%`}</span></span>
+            <progress aria-label="Footage buffering" max="100" value=${Mh(this.startupBufferPercent)}></progress>
+          </span>
+        ` : le`<span>${o}</span>`}${this.mode === "live" && (s.phase === "retrying" || s.phase === "interrupted") ? le`<button @click=${this.retryNow}>Retry now</button>` : ie}</div>` : ie}
         <div class="viewer-controls" style=${this.overlayPosition("controls")} @pointerdown=${this.stopControlPointer}>
           <div class="control-group controls-left">
             <button class="viewer-control fullscreen-enter" aria-label=${this.isFullscreen ? "Exit fullscreen" : "Enter fullscreen"} @click=${this.toggleFullscreen}><ha-icon icon=${this.isFullscreen ? "mdi:fullscreen-exit" : "mdi:fullscreen"}></ha-icon></button>
-            ${i ? ne : this.renderQualityToggle(!1)}
+            ${i ? ie : this.renderQualityToggle(!1)}
           <button class="viewer-control ${this.controlsCollapsed ? "" : "active"}" aria-label=${this.controlsCollapsed ? "Show controls" : "Hide controls"} title=${this.controlsCollapsed ? "Show controls" : "Hide controls"} @click=${this.toggleControls}><ha-icon icon="mdi:menu"></ha-icon></button>
           </div>
           <div class="control-group controls-right">
           <button class="viewer-control" aria-label=${this.muted ? "Unmute" : "Mute"} @click=${this.toggleMute}><ha-icon icon=${this.muted ? "mdi:volume-off" : "mdi:volume-high"}></ha-icon></button>
-          ${r ? ce`<blue-talk-control .config=${r} .hass=${this.hass}
+          ${r ? le`<blue-talk-control .config=${r} .hass=${this.hass}
             .camera=${this.camera} .instance=${this.config.frigate_client_id ?? "frigate"}
             .available=${this.mode === "live" && !this.config.demo}
             @talk-start=${() => {
       this.muted && (this.muted = !1);
     }}
-            @talk-status=${(h) => this.talkDiagnostic = h.detail}></blue-talk-control>` : ne}
+            @talk-status=${(d) => this.talkDiagnostic = d.detail}></blue-talk-control>` : ie}
           </div>
         </div>
       </div></div>
       <div class="control-drawer ${this.controlsCollapsed ? "collapsed" : ""}">
-      <div class="timeline-panel"><div class="timeline-row"><blue-timeline .timestamp=${this.timestamp} .zoom=${this.zoom} .spans=${this.spans} .hdSpans=${this.qualitySpans.hd ?? N0} .thumbnails=${this.timelineThumbnails} .rangeSelection=${this.downloadOpen && this.downloadMode === "timeline"} .selectionStart=${this.downloadStart} .selectionEnd=${this.downloadEnd} @timeline-seek=${this.timelineSeek} @range-change=${this.downloadRangeChanged}></blue-timeline><button class="live ${this.mode === "live" ? "active" : ""}" @click=${this.goLive}>Live</button></div>
-        <div class="timeline-footer">${this.logicalCamera().streams ? ce`<span class="quality-legend" title="The thin line marks times with HD recordings"><span class="hd-swatch" aria-hidden="true"></span>HD available</span>` : ne}
-        <div class="scale-picker">${Oh.map((h) => ce`<button class=${h === this.zoom ? "selected" : ""} @click=${() => {
-      this.zoom = h, this.timelineCoverage = void 0, this.backgroundPrefetchKey = "", this.loadTimeline();
-    }}>${h < 60 ? `${h}m` : h < 1440 ? `${h / 60}h` : "24h"}</button>`)}</div></div>
+      <div class="timeline-panel"><div class="timeline-row"><blue-timeline .timestamp=${this.timestamp} .zoom=${this.zoom} .spans=${this.spans} .hdSpans=${this.qualitySpans.hd ?? B0} .thumbnails=${this.timelineThumbnails} .rangeSelection=${this.downloadOpen && this.downloadMode === "timeline"} .selectionStart=${this.downloadStart} .selectionEnd=${this.downloadEnd} @timeline-seek=${this.timelineSeek} @range-change=${this.downloadRangeChanged}></blue-timeline><button class="live ${this.mode === "live" ? "active" : ""}" @click=${this.goLive}>Live</button></div>
+        <div class="timeline-footer">${this.logicalCamera().streams ? le`<span class="quality-legend" title="The thin line marks times with HD recordings"><span class="hd-swatch" aria-hidden="true"></span>HD available</span>` : ie}
+        <div class="scale-picker">${Fh.map((d) => le`<button class=${d === this.zoom ? "selected" : ""} @click=${() => {
+      this.zoom = d, this.timelineCoverage = void 0, this.backgroundPrefetchKey = "", this.loadTimeline();
+    }}>${d < 60 ? `${d}m` : d < 1440 ? `${d / 60}h` : "24h"}</button>`)}</div></div>
       </div>
-      ${this.downloadOpen && this.downloadMode === "timeline" ? ce`<div class="download-selection"><span class="range-time start">Start ${new Date(this.downloadStart * 1e3).toLocaleString()}</span><span class="range-time end">End ${new Date(this.downloadEnd * 1e3).toLocaleString()}</span><button @click=${this.closeDownload}>Cancel</button><button class="primary" @click=${() => this.downloadClip(this.downloadStart, this.downloadEnd)}>Download</button></div>` : ne}
+      ${this.downloadOpen && this.downloadMode === "timeline" ? le`<div class="download-selection"><span class="range-time start">Start ${new Date(this.downloadStart * 1e3).toLocaleString()}</span><span class="range-time end">End ${new Date(this.downloadEnd * 1e3).toLocaleString()}</span><button @click=${this.closeDownload}>Cancel</button><button class="primary" @click=${() => this.downloadClip(this.downloadStart, this.downloadEnd)}>Download</button></div>` : ie}
       <div class="playback">
         <button class="transport" @click=${this.previousEvent} aria-label="Previous event"><ha-icon icon="mdi:skip-previous"></ha-icon></button>
         <button class="transport step" @click=${this.rewind} aria-label=${this.mode === "live" ? "Back 30 seconds" : "Back 15 seconds"}><ha-icon icon=${this.mode === "live" ? "mdi:rewind-30" : "mdi:rewind-15"}></ha-icon></button>
@@ -27454,7 +27488,7 @@ let le = class extends Mt {
         <button class="transport step" @click=${() => this.skipSeconds(15)} aria-label="Forward 15 seconds"><ha-icon icon="mdi:fast-forward-15"></ha-icon></button>
         <button class="transport" @click=${this.nextEvent} aria-label="Next event"><ha-icon icon="mdi:skip-next"></ha-icon></button>
       </div>
-      ${this.toolsOpen ? ce`<div class="tools"><button @click=${() => this.transform?.reset()}><ha-icon icon="mdi:magnify-remove-outline"></ha-icon> Reset zoom</button><details class="diagnostics"><summary>Diagnostics</summary>${this.renderDiagnostics(s)}</details></div>` : ne}
+      ${this.toolsOpen ? le`<div class="tools"><button @click=${() => this.transform?.reset()}><ha-icon icon="mdi:magnify-remove-outline"></ha-icon> Reset zoom</button><details class="diagnostics"><summary>Diagnostics</summary>${this.renderDiagnostics(s)}</details></div>` : ie}
       <div class="bottom-nav">
         <button class="nav-action" @click=${this.openDownload}><ha-icon icon="mdi:download-outline"></ha-icon><span>${this.exporting || "Download"}</span></button>
         <button class="nav-action" @click=${this.takeScreenshot}><ha-icon icon="mdi:camera-outline"></ha-icon><span>Photo</span></button>
@@ -27462,8 +27496,8 @@ let le = class extends Mt {
         <button class="nav-action" @click=${this.toggleTools}><ha-icon icon="mdi:dots-horizontal"></ha-icon><span>More</span></button>
       </div>
       </div>
-      ${this.calendarOpen ? ce`<div class="calendar-backdrop" @click=${() => this.calendarOpen = !1}><div class="calendar-dialog" role="dialog" aria-modal="true" aria-label="Choose date" @click=${(h) => h.stopPropagation()}><div class="calendar-head"><button aria-label="Previous month" @click=${() => this.changeCalendarMonth(-1)}><ha-icon icon="mdi:chevron-left"></ha-icon></button><strong>${c}</strong><button aria-label="Next month" @click=${() => this.changeCalendarMonth(1)}><ha-icon icon="mdi:chevron-right"></ha-icon></button></div><div class="calendar-message">${this.calendarLoading ? "Checking recording availability…" : this.calendarMessage}</div><div class="calendar-grid">${["S", "M", "T", "W", "T", "F", "S"].map((h) => ce`<div class="weekday">${h}</div>`)}${l.map((h) => ce`<button class="day ${h.inMonth ? "" : "outside"} ${h.hasRecording ? "recorded" : ""}" ?disabled=${h.future || !h.hasRecording} @click=${() => this.selectCalendarDate(h.date)}>${h.day}</button>`)}</div></div></div>` : ne}
-      ${this.downloadOpen && this.downloadMode !== "timeline" ? ce`<div class="calendar-backdrop" @click=${this.closeDownload}><div class="download-dialog" role="dialog" aria-modal="true" aria-label="Download recording" @click=${(h) => h.stopPropagation()}><div class="download-title"><h3>Download recording</h3><button class="dialog-close" aria-label="Close download" @click=${this.closeDownload}><ha-icon icon="mdi:close"></ha-icon></button></div>${this.downloadMode === "menu" ? ce`<div class="download-options"><button class="download-option" @click=${this.downloadLastTenMinutes}><ha-icon icon="mdi:history"></ha-icon><span><strong>Last 10 minutes</strong><br><small>Up to the current time</small></span></button><button class="download-option" @click=${this.openDownloadRange}><ha-icon icon="mdi:calendar-clock"></ha-icon><span><strong>Date and time range</strong><br><small>Choose validated start and end fields</small></span></button><button class="download-option" @click=${this.openTimelineDownload}><ha-icon icon="mdi:timeline-clock-outline"></ha-icon><span><strong>Select from timeline</strong><br><small>Adjust both markers with keyframe previews</small></span></button></div>` : this.downloadMode === "range" ? ce`<div class="download-form"><label>Start<input type="datetime-local" .value=${this.downloadStartInput} max=${as(Date.now() / 1e3)} @input=${(h) => this.downloadStartInput = h.target.value}></label><label>End<input type="datetime-local" .value=${this.downloadEndInput} max=${as(Date.now() / 1e3)} @input=${(h) => this.downloadEndInput = h.target.value}></label><div class="download-message">${this.downloadMessage}</div><div class="download-actions"><button @click=${() => this.downloadMode = "menu"}>Back</button><button class="primary" @click=${this.downloadEnteredRange}>Download</button></div></div>` : ce`<div class="download-progress"><div>${this.downloadMessage}</div><div class="download-percent">${this.downloadProgress}%</div><progress max="100" .value=${this.downloadProgress}></progress>${this.downloadProgress < 100 ? ce`<div class="download-actions"><button @click=${this.closeDownload}>Cancel</button></div>` : ce`<div class="download-actions"><button class="primary" @click=${this.closeDownload}>Done</button></div>`}</div>`}</div></div>` : ne}
+      ${this.calendarOpen ? le`<div class="calendar-backdrop" @click=${() => this.calendarOpen = !1}><div class="calendar-dialog" role="dialog" aria-modal="true" aria-label="Choose date" @click=${(d) => d.stopPropagation()}><div class="calendar-head"><button aria-label="Previous month" @click=${() => this.changeCalendarMonth(-1)}><ha-icon icon="mdi:chevron-left"></ha-icon></button><strong>${h}</strong><button aria-label="Next month" @click=${() => this.changeCalendarMonth(1)}><ha-icon icon="mdi:chevron-right"></ha-icon></button></div><div class="calendar-message">${this.calendarLoading ? "Checking recording availability…" : this.calendarMessage}</div><div class="calendar-grid">${["S", "M", "T", "W", "T", "F", "S"].map((d) => le`<div class="weekday">${d}</div>`)}${c.map((d) => le`<button class="day ${d.inMonth ? "" : "outside"} ${d.hasRecording ? "recorded" : ""}" ?disabled=${d.future || !d.hasRecording} @click=${() => this.selectCalendarDate(d.date)}>${d.day}</button>`)}</div></div></div>` : ie}
+      ${this.downloadOpen && this.downloadMode !== "timeline" ? le`<div class="calendar-backdrop" @click=${this.closeDownload}><div class="download-dialog" role="dialog" aria-modal="true" aria-label="Download recording" @click=${(d) => d.stopPropagation()}><div class="download-title"><h3>Download recording</h3><button class="dialog-close" aria-label="Close download" @click=${this.closeDownload}><ha-icon icon="mdi:close"></ha-icon></button></div>${this.downloadMode === "menu" ? le`<div class="download-options"><button class="download-option" @click=${this.downloadLastTenMinutes}><ha-icon icon="mdi:history"></ha-icon><span><strong>Last 10 minutes</strong><br><small>Up to the current time</small></span></button><button class="download-option" @click=${this.openDownloadRange}><ha-icon icon="mdi:calendar-clock"></ha-icon><span><strong>Date and time range</strong><br><small>Choose validated start and end fields</small></span></button><button class="download-option" @click=${this.openTimelineDownload}><ha-icon icon="mdi:timeline-clock-outline"></ha-icon><span><strong>Select from timeline</strong><br><small>Adjust both markers with keyframe previews</small></span></button></div>` : this.downloadMode === "range" ? le`<div class="download-form"><label>Start<input type="datetime-local" .value=${this.downloadStartInput} max=${as(Date.now() / 1e3)} @input=${(d) => this.downloadStartInput = d.target.value}></label><label>End<input type="datetime-local" .value=${this.downloadEndInput} max=${as(Date.now() / 1e3)} @input=${(d) => this.downloadEndInput = d.target.value}></label><div class="download-message">${this.downloadMessage}</div><div class="download-actions"><button @click=${() => this.downloadMode = "menu"}>Back</button><button class="primary" @click=${this.downloadEnteredRange}>Download</button></div></div>` : le`<div class="download-progress"><div>${this.downloadMessage}</div><div class="download-percent">${this.downloadProgress}%</div><progress max="100" .value=${this.downloadProgress}></progress>${this.downloadProgress < 100 ? le`<div class="download-actions"><button @click=${this.closeDownload}>Cancel</button></div>` : le`<div class="download-actions"><button class="primary" @click=${this.closeDownload}>Done</button></div>`}</div>`}</div></div>` : ie}
     </div></ha-card>`;
   }
   async loadDownloadBoundaryPreview(r) {
@@ -27482,7 +27516,7 @@ let le = class extends Mt {
   }
   async downloadClip(r, e) {
     if (!this.api || !this.config) return;
-    const t = Oo(r, e);
+    const t = Mo(r, e);
     if (t) {
       this.downloadMessage = t;
       return;
@@ -27500,12 +27534,12 @@ let le = class extends Mt {
       } else
         o = await this.metadataRepository.recordings(a, Math.floor(r), Math.ceil(e), n.signal), this.downloadMessage = "Downloading to this device…";
       if (n.signal.aborted) return;
-      const l = zp(o), c = Math.floor(r), h = Math.ceil(e), d = `${this.integrationPrefix()}recording/${encodeURIComponent(a)}/start/${c}/end/${h}?download=1`, u = this.hass && !this.config.frigate_url ? await this.signed(d, 3600) : this.api.clipUrl(a, c, h), f = await Qp(u, l, (v) => {
+      const l = Xp(o), c = Math.floor(r), h = Math.ceil(e), d = `${this.integrationPrefix()}recording/${encodeURIComponent(a)}/start/${c}/end/${h}?download=1`, u = this.hass && !this.config.frigate_url ? await this.signed(d, 3600) : this.api.clipUrl(a, c, h), f = await Zp(u, l, (v) => {
         n.signal.aborted || (this.downloadProgress = v, this.exporting = `${v}%`);
       }, n.signal);
       if (n.signal.aborted) return;
-      const m = URL.createObjectURL(f), p = document.createElement("a"), g = new Date(r * 1e3).toISOString().replace(/[:.]/g, "-");
-      p.href = m, p.download = `${i}-${g}.mp4`, document.body.append(p), p.click(), p.remove(), setTimeout(() => URL.revokeObjectURL(m), 6e4), this.downloadProgress = 100, this.exporting = "100%", this.downloadMessage = "Download ready. Your device should now offer the file for saving.";
+      const m = URL.createObjectURL(f), g = document.createElement("a"), p = new Date(r * 1e3).toISOString().replace(/[:.]/g, "-");
+      g.href = m, g.download = `${i}-${p}.mp4`, document.body.append(g), g.click(), g.remove(), setTimeout(() => URL.revokeObjectURL(m), 6e4), this.downloadProgress = 100, this.exporting = "100%", this.downloadMessage = "Download ready. Your device should now offer the file for saving.";
     } catch (a) {
       if (a instanceof DOMException && a.name === "AbortError") return;
       this.exporting = "", this.downloadMessage = a instanceof Error ? a.message : String(a), this.error = "Unable to download the selected recording.";
@@ -27516,11 +27550,11 @@ let le = class extends Mt {
   connectionState(r) {
     const e = this.logicalCamera(r).streams ? `${r}:${this.activeQuality}` : r;
     let t = this.connections.get(e);
-    return t || (t = { backoff: new Co(), phase: "connecting", connecting: !1, probing: !1, probeGeneration: 0 }, this.connections.set(e, t)), t;
+    return t || (t = { backoff: new Do(), phase: "connecting", connecting: !1, probing: !1, probeGeneration: 0 }, this.connections.set(e, t)), t;
   }
   renderDiagnostics(r) {
     const e = Date.now(), t = r.lastFrameAt === void 0 ? "Never" : `${Math.max(0, Math.round((e - r.lastFrameAt) / 1e3))}s ago`, i = r.backoff.nextRetryAt ? new Date(r.backoff.nextRetryAt).toLocaleTimeString() : "None";
-    return ce`<dl class="diagnostics-grid">${this.qualityDiagnostic ? ce`<dt>Quality switch</dt><dd>${this.qualityDiagnostic}</dd>` : ne}${this.talkDiagnostic ? ce`<dt>Talk</dt><dd>${this.talkDiagnostic.phase}${this.talkDiagnostic.reason ? ce` · ${this.talkDiagnostic.reason}` : ne}</dd>` : ne}<dt>Provider</dt><dd>${this.mode === "history" ? "Historical HLS" : r.provider ?? "Not connected"}</dd><dt>Last failure</dt><dd>${r.reason ?? "None"}</dd><dt>Attempt</dt><dd>${r.backoff.attempt}</dd><dt>Last frame</dt><dd>${r.lastFrameAt ? new Date(r.lastFrameAt).toLocaleTimeString() : "Never"}</dd><dt>Frame age</dt><dd>${t}</dd><dt>Next retry</dt><dd>${i}</dd>${this.previewDiagnostic ? ce`<dt>Scrub preview</dt><dd>${this.previewDiagnostic}</dd>` : ne}${this.historicalDiagnostic ? ce`<dt>Historical seek</dt><dd>${this.historicalDiagnostic}</dd>` : ne}</dl>`;
+    return le`<dl class="diagnostics-grid">${this.qualityDiagnostic ? le`<dt>Quality switch</dt><dd>${this.qualityDiagnostic}</dd>` : ie}${this.talkDiagnostic ? le`<dt>Talk</dt><dd>${this.talkDiagnostic.phase}${this.talkDiagnostic.reason ? le` · ${this.talkDiagnostic.reason}` : ie}</dd>` : ie}<dt>Provider</dt><dd>${this.mode === "history" ? "Historical HLS" : r.provider ?? "Not connected"}</dd><dt>Last failure</dt><dd>${r.reason ?? "None"}</dd><dt>Attempt</dt><dd>${r.backoff.attempt}</dd><dt>Last frame</dt><dd>${r.lastFrameAt ? new Date(r.lastFrameAt).toLocaleTimeString() : "Never"}</dd><dt>Frame age</dt><dd>${t}</dd><dt>Next retry</dt><dd>${i}</dd>${this.previewDiagnostic ? le`<dt>Scrub preview</dt><dd>${this.previewDiagnostic}</dd>` : ie}${this.historicalDiagnostic ? le`<dt>Historical seek</dt><dd>${this.historicalDiagnostic}</dd>` : ie}</dl>`;
   }
   refreshKeyframe() {
     const r = this.videoStream().camera, e = this.videoStream();
@@ -27549,9 +27583,9 @@ let le = class extends Mt {
     this.cancelQualitySwitch(), this.loadToken++, this.historyRequestToken++, this.playback?.cancel(r), this.historySeekAbort?.abort(), this.source?.cancelPending?.(), this.historyRecovery.cancel(), this.historyHealthySince = void 0, this.historyTail.reset(), this.historyRolloverAfter = 0, this.historyRollover = !1, this.cancelConnectionTimers(this.connectionState(this.camera)), this.connectionState(this.camera).connecting = !1, window.clearTimeout(this.scrubTimer), this.scrubTimer = void 0;
   }
   renderQualityToggle(r) {
-    if (!this.logicalCamera().streams) return ne;
+    if (!this.logicalCamera().streams) return ie;
     const e = this.activeQuality === "sd" ? "hd" : "sd", t = `Video quality: ${this.activeQuality.toUpperCase()}. Switch to ${e.toUpperCase()}`;
-    return ce`<div class="quality-picker ${r ? "detached" : ""}" style=${r ? this.overlayPosition("quality") : ""} @pointerdown=${this.stopControlPointer}>
+    return le`<div class="quality-picker ${r ? "detached" : ""}" style=${r ? this.overlayPosition("quality") : ""} @pointerdown=${this.stopControlPointer}>
       <button class="viewer-control quality-toggle" aria-label=${t} title=${t}
         aria-busy=${this.qualityBusy ? "true" : "false"} ?disabled=${this.busy || !!this.qualityBusy || this.qualityPromoting}
         @click=${() => {
@@ -27560,7 +27594,7 @@ let le = class extends Mt {
     </div>`;
   }
   overlayPosition(r) {
-    return n0(r, this.logicalCamera().overlay_layout, this.isFullscreen, !!this.logicalCamera().talk);
+    return o0(r, this.logicalCamera().overlay_layout, this.isFullscreen, !!this.logicalCamera().talk);
   }
   logicalCamera(r = this.camera) {
     return this.config?.cameras?.find((e) => e.name === r) ?? { name: r };
@@ -27579,13 +27613,13 @@ let le = class extends Mt {
     for (const s of [t, i]) {
       const n = this.qualitySpans[s];
       if (!n || s === i && Date.now() / 1e3 - r < 90) return;
-      if (Zn(n, r, !0) !== "available") continue;
+      if (Xn(n, r, !0) !== "available") continue;
       const a = Sr(r, ii(n), 3);
       if (a) return { quality: s, resolution: a };
     }
   }
   async allRecordings(r, e, t, i) {
-    const s = No(this.logicalCamera(r));
+    const s = Fo(this.logicalCamera(r));
     return (await Promise.all(s.map((n) => this.metadataRepository.recordings(n, e, t, i)))).flat();
   }
   previewCamera(r, e) {
@@ -27635,7 +27669,7 @@ let le = class extends Mt {
         a = Sr(s, d, 3);
       }
       if (!a) throw new Error("The selected quality has no footage at this time");
-      return await new $o(e, r).seek({
+      return await new Oo(e, r).seek({
         requested: s,
         resolution: a,
         force: !0,
@@ -27692,7 +27726,7 @@ let le = class extends Mt {
         signal: t,
         prepare: async (h, d, u) => {
           const f = await this.openQuality(h, d, l, s, this.timestamp, u);
-          o(), f && await $n(d, () => h.mediaTimeForTimestamp(this.timestamp, f.window.start), u, 12e3, () => !this.paused, 3), o();
+          o(), f && await On(d, () => h.mediaTimeForTimestamp(this.timestamp, f.window.start), u, 12e3, () => !this.paused, 3), o();
         },
         promote: async () => {
           o(), this.qualityPromoting = !0, this.loadToken++, this.historySeekAbort?.abort(), this.historyRecovery.cancel(), this.cancelConnectionTimers(this.connectionState(i)), this.video.dataset.mode = "quality-switch";
@@ -27732,7 +27766,7 @@ let le = class extends Mt {
     this.muted = !this.muted, this.playback?.setMuted(this.muted);
   }
   changeCalendarMonth(r) {
-    this.calendarMonth = l0(this.calendarMonth, r), this.loadCalendarCoverage();
+    this.calendarMonth = h0(this.calendarMonth, r), this.loadCalendarCoverage();
   }
   async selectCalendarDate(r) {
     const e = this.camera, t = ++this.calendarToken, i = this.historyRequestToken, s = () => e === this.camera && t === this.calendarToken && i === this.historyRequestToken;
@@ -27744,7 +27778,7 @@ let le = class extends Mt {
     if (!Number.isFinite(n)) {
       this.calendarLoading = !0, this.calendarMessage = "Finding the first recording…";
       try {
-        const [a, o] = Nh(r, Intl.DateTimeFormat().resolvedOptions().timeZone), l = await this.allRecordings(e, a, o);
+        const [a, o] = Bh(r, Intl.DateTimeFormat().resolvedOptions().timeZone), l = await this.allRecordings(e, a, o);
         if (!s()) return;
         if (n = l.slice().sort((c, h) => c.start_time - h.start_time)[0]?.start_time, n === void 0) {
           this.calendarMessage = "No footage is available on that date.";
@@ -27771,21 +27805,21 @@ let le = class extends Mt {
     const e = ++this.calendarToken, t = this.calendarMonth, i = this.camera, s = () => e === this.calendarToken && t === this.calendarMonth && i === this.camera, n = Intl.DateTimeFormat().resolvedOptions().timeZone;
     r || (this.calendarLoading = !0, this.calendarMessage = "", this.calendarRecordingDates = /* @__PURE__ */ new Set());
     try {
-      const a = await Promise.all(No(this.logicalCamera(i)).map(async (l) => this.hass ? Ir(await this.hass.callWS({
+      const a = await Promise.all(Fo(this.logicalCamera(i)).map(async (l) => this.hass ? Ir(await this.hass.callWS({
         type: "frigate/recordings/summary",
         instance_id: this.config.frigate_client_id ?? "frigate",
         camera: l,
         timezone: n
       })) : this.api.recordingSummary(l, n)));
       if (!s()) return;
-      const o = d0(a.flat(), t);
+      const o = f0(a.flat(), t);
       this.calendarRecordingDates = o, this.calendarRecordingStarts = new Map([...o].map((l) => [l, Number.NaN])), this.calendarCoverageKey = `${i}:${t}`, this.calendarMessage = o.size ? "Only dates with footage are selectable." : "No footage is available this month.";
     } catch {
       if (!s()) return;
       try {
-        const { after: a, before: o } = h0(t), l = await this.allRecordings(i, a, o);
+        const { after: a, before: o } = u0(t), l = await this.allRecordings(i, a, o);
         if (!s()) return;
-        this.calendarRecordingStarts = u0(l), this.calendarRecordingDates = new Set(this.calendarRecordingStarts.keys()), this.calendarCoverageKey = `${i}:${t}`, this.calendarMessage = this.calendarRecordingDates.size ? "Only dates with footage are selectable." : "No footage is available this month.";
+        this.calendarRecordingStarts = m0(l), this.calendarRecordingDates = new Set(this.calendarRecordingStarts.keys()), this.calendarCoverageKey = `${i}:${t}`, this.calendarMessage = this.calendarRecordingDates.size ? "Only dates with footage are selectable." : "No footage is available this month.";
       } catch {
         if (!s() || r) return;
         this.calendarRecordingStarts = /* @__PURE__ */ new Map(), this.calendarRecordingDates = /* @__PURE__ */ new Set(), this.calendarMessage = "Recording dates are temporarily unavailable.";
@@ -27853,11 +27887,11 @@ let le = class extends Mt {
     r = this.previewCamera(r, e);
     const a = encodeURIComponent(r), o = encodeURIComponent(this.config.frigate_client_id ?? "frigate"), l = !!this.config.frigate_url;
     if (!l && !this.hass) throw new Error("No authenticated preview route");
-    const c = l ? this.api.snapshotUrl(r, e, 360) : await this.signed(`/api/blue_frigate_preview/${o}/frame/${a}/${e}.jpg`, 180), h = await qp(c, i);
+    const c = l ? this.api.snapshotUrl(r, e, 360) : await this.signed(`/api/blue_frigate_preview/${o}/frame/${a}/${e}.jpg`, 180), h = await jp(c, i);
     let d = h;
     if (!d) {
       const m = l ? this.api.previewUrl(r, e - 1, e + 1) : await this.signed(`${this.integrationPrefix()}recording/${a}/start/${e - 1}/end/${e + 1}`, 180);
-      d = await Po(m, 1, s, i);
+      d = await Co(m, 1, s, i);
     }
     if (i?.aborted) throw new DOMException("Aborted", "AbortError");
     const u = { url: URL.createObjectURL(d), expires: Date.now() + 6e5, format: h ? "recording JPEG" : "video frame" }, f = this.previewUrls.get(t);
@@ -27868,7 +27902,7 @@ let le = class extends Mt {
     return u;
   }
   scrubBucket(r) {
-    return th(r, this.zoom);
+    return ih(r, this.zoom);
   }
   async loadPreview() {
     if (!this.config || !this.api || this.previewInFlight || !this.previewKey) return;
@@ -27895,7 +27929,7 @@ let le = class extends Mt {
     const r = new AbortController();
     this.previewWarmAbort = r;
     const e = this.camera;
-    for (const t of f0(this.timestamp, this.zoom)) {
+    for (const t of g0(this.timestamp, this.zoom)) {
       if (r.signal.aborted || !this.canBackgroundWarm() || e !== this.camera) break;
       if (!this.recordingSpanAt(t)) continue;
       const i = this.previewCacheKey(e, t);
@@ -27922,12 +27956,12 @@ let le = class extends Mt {
   }
   get metadataRepository() {
     const r = this.config?.frigate_client_id ?? "frigate";
-    return (!this.metadata || this.metadataApi !== this.api || this.metadataCall !== this.hass?.callWS || this.metadataInstance !== r) && (this.metadata = new Uh(this.api ?? new zn(), this.hass, r), this.metadataApi = this.api, this.metadataCall = this.hass?.callWS, this.metadataInstance = r), this.metadata;
+    return (!this.metadata || this.metadataApi !== this.api || this.metadataCall !== this.hass?.callWS || this.metadataInstance !== r) && (this.metadata = new Gh(this.api ?? new Yn(), this.hass, r), this.metadataApi = this.api, this.metadataCall = this.hass?.callWS, this.metadataInstance = r), this.metadata;
   }
   async jumpEvent(r) {
     const e = this.camera, t = this.timestamp, i = ++this.historyRequestToken, s = () => e === this.camera && i === this.historyRequestToken;
     try {
-      const n = await this.metadataRepository.adjacentEvent(Fo(this.logicalCamera(e)), t, r, this.lastReviewId);
+      const n = await this.metadataRepository.adjacentEvent($o(this.logicalCamera(e)), t, r, this.lastReviewId);
       if (!s()) return;
       if (!n) {
         r > 0 ? await this.goLive() : this.warning = "No earlier review event found.";
@@ -27980,7 +28014,7 @@ let le = class extends Mt {
     const e = this.camera, t = this.historyRequestToken;
     try {
       const i = await this.allRecordings(e, Math.floor(r - 30), Math.ceil(Math.min(Date.now() / 1e3, r + 600)));
-      return e !== this.camera || t !== this.historyRequestToken ? "unknown" : Fh(i, r) ? (this.verifiedHistorySpan = kt(i, [], r - 30, r + 600).find((s) => s.kind === "recording" && s.start <= r + 0.75 && s.end >= r - 0.75), this.verifiedHistorySpan ? "available" : "unknown") : r >= Date.now() / 1e3 - 30 ? "unknown" : "gap";
+      return e !== this.camera || t !== this.historyRequestToken ? "unknown" : Uh(i, r) ? (this.verifiedHistorySpan = kt(i, [], r - 30, r + 600).find((s) => s.kind === "recording" && s.start <= r + 0.75 && s.end >= r - 0.75), this.verifiedHistorySpan ? "available" : "unknown") : r >= Date.now() / 1e3 - 30 ? "unknown" : "gap";
     } catch {
       return "unknown";
     }
@@ -27996,7 +28030,7 @@ let le = class extends Mt {
     }
     let n = await this.loadTimeline(!1, r);
     if (n === "stale" && i() && (n = await this.loadTimeline(!1, r)), !i()) return;
-    let a = Zn(this.spans, r, n === "ok" && this.timelineReliable);
+    let a = Xn(this.spans, r, n === "ok" && this.timelineReliable);
     if (a === "gap" && (a = await this.confirmRecordingAt(r)), !!i()) {
       if (a === "gap") {
         this.showRecordingGap(r);
@@ -28022,7 +28056,7 @@ let le = class extends Mt {
     const e = this.config?.cameras.find((t) => t.name === r);
     return !!(this.hass && e && !e.live_url && e.live_provider !== "hls");
   }
-  scheduleWebRtcProbe(r, e = $0) {
+  scheduleWebRtcProbe(r, e = N0) {
     const t = this.connectionState(r);
     !this.canProbeWebRtc(r) || t.provider !== "hls" || t.probing || t.probeTimer || document.visibilityState === "hidden" || navigator.onLine === !1 || (t.nextProbeAt = Date.now() + e, t.probeTimer = setTimeout(() => {
       t.probeTimer = void 0, t.nextProbeAt = void 0, this.probeWebRtc(r);
@@ -28061,7 +28095,7 @@ let le = class extends Mt {
     const r = Date.now() / 1e3, e = this.continuousRecordingSpan(this.recordingSpanAt(this.timestamp));
     if (e) return Math.min(e.end, r - 3) > this.timestamp + 1;
     const t = this.historyWindow.end + 0.25, i = this.timelineCoverage;
-    return this.timelineReliable && i?.camera === this.camera && i.before >= t ? !1 : Qr(this.timestamp, r).end > this.historyWindow.end + 1;
+    return this.timelineReliable && i?.camera === this.camera && i.before >= t ? !1 : eh(this.timestamp, r).end > this.historyWindow.end + 1;
   }
   refreshHistoricalTimeline(r) {
     const e = Date.now() / 1e3, t = e - r < 90, i = t ? 3 : this.video.ended ? 5 : 15;
@@ -28110,7 +28144,7 @@ let le = class extends Mt {
     const i = this.mode === "live" ? this.connectionState(this.camera) : void 0;
     if (i?.connecting) return;
     const s = ++this.loadToken, n = i ? this.playback.begin("loading") : void 0;
-    this.historySeekAbort?.abort(), this.busy = !0, this.error = "";
+    this.historySeekAbort?.abort(), this.startupBufferPercent = void 0, this.busy = !0, this.error = "";
     try {
       let a;
       if (this.mode === "live") {
@@ -28146,7 +28180,7 @@ let le = class extends Mt {
           this.showRecordingGap(o);
           return;
         }
-        this.connectionState(this.camera).reason = l, this.video.dataset.mode = "history-load-error", this.error = e0, this.scheduleHistoryRecovery(l);
+        this.connectionState(this.camera).reason = l, this.video.dataset.mode = "history-load-error", this.error = i0, this.scheduleHistoryRecovery(l);
       } else this.scheduleRecovery(a instanceof Error ? a.message : String(a));
     } finally {
       i && s === this.loadToken && (i.connecting = !1), s === this.loadToken && (this.busy = !1, this.requestUpdate());
@@ -28155,64 +28189,68 @@ let le = class extends Mt {
   async loadHistoricalPlayback(r, e, t, i) {
     if (!this.source || !this.config) return;
     const s = this.activeQuality, n = this.source.wallClockTimestamp(this.historyWindow?.start) ?? r, a = !!this.source.currentUrl, o = !!this.logicalCamera().streams;
-    let l = this.spans.filter((g) => g.kind === "recording");
+    let l = this.spans.filter((E) => E.kind === "recording");
     const c = o && !i ? this.cachedHistoryQuality(r) : void 0;
     if (o) {
-      let g = c?.quality;
-      if (!g) {
-        const v = Math.floor(r - 30), T = Math.ceil(Math.min(Date.now() / 1e3, r + 600)), E = await this.qualityRecordings(this.camera, v, T);
+      let E = c?.quality;
+      if (!E) {
+        const S = Math.floor(r - 30), b = Math.ceil(Math.min(Date.now() / 1e3, r + 600)), x = await this.qualityRecordings(this.camera, S, b);
         if (e !== this.loadToken) return;
-        g = br(this.preferredQuality, E, r) ?? this.preferredQuality, l = ii(kt(E[g], [], v, T));
+        E = br(this.preferredQuality, x, r) ?? this.preferredQuality, l = ii(kt(x[E], [], S, b));
       }
-      g !== this.activeQuality && (this.historyWindow = void 0, this.verifiedHistorySpan = void 0), this.activeQuality = g, this.qualityNote = g === this.preferredQuality ? "" : `Using ${g.toUpperCase()} · ${this.preferredQuality.toUpperCase()} unavailable here`;
+      E !== this.activeQuality && (this.historyWindow = void 0, this.verifiedHistorySpan = void 0), this.activeQuality = E, this.qualityNote = E === this.preferredQuality ? "" : `Using ${E.toUpperCase()} · ${this.preferredQuality.toUpperCase()} unavailable here`;
     }
-    const h = this.videoStream().camera, d = c?.resolution ?? Sr(r, l, 3) ?? { timestamp: r, span: o ? void 0 : this.recordingSpanAt(r), adjusted: !1, preference: "nearest" };
-    o || (d.span = this.continuousRecordingSpan(d.span));
-    const u = new AbortController();
-    this.historySeekAbort?.abort(), this.historySeekAbort = u;
-    const f = this.playback?.begin("loading"), m = () => u.abort();
-    f?.signal.addEventListener("abort", m, { once: !0 });
-    const p = this.camera;
+    const h = this.videoStream().camera, d = navigator.connection, f = typeof d?.downlink == "number" && d.downlink > 0 && d.downlink <= 2 || (this.slowHistoryUntil.get(h) ?? 0) > Date.now(), m = c?.resolution ?? Sr(r, l, 3) ?? { timestamp: r, span: o ? void 0 : this.recordingSpanAt(r), adjusted: !1, preference: "nearest" };
+    o || (m.span = this.continuousRecordingSpan(m.span));
+    const g = new AbortController();
+    this.historySeekAbort?.abort(), this.historySeekAbort = g;
+    const p = this.playback?.begin("loading"), v = () => g.abort();
+    p?.signal.addEventListener("abort", v, { once: !0 });
+    const T = this.camera;
     try {
-      const g = new $o(this.video, this.source), v = async () => (this.holdDisplayedFrame(), this.video.pause(), g.seek({
+      const E = new Oo(this.video, this.source), S = async () => (this.holdDisplayedFrame(), this.video.pause(), E.seek({
         requested: r,
-        resolution: d,
+        resolution: m,
         window: this.historyWindow,
         force: i,
         seek: t,
+        preferStarter: f,
         paused: () => this.paused,
-        signal: u.signal,
-        owns: () => e === this.loadToken && p === this.camera,
-        url: async (E, S) => this.config.frigate_url ? this.api.vodUrl(h, E, S) : this.signed(`${this.integrationPrefix()}vod/${encodeURIComponent(h)}/start/${E}/end/${S}/index.m3u8`),
-        progress: (E) => {
-          this.video.dataset.mode = "loading-history", this.video.dataset.start = String(E.window.start), this.historicalDiagnostic = this.historyDiagnostic(E.requested, E.target, E.span, E.window, E.attempt, E.stage, E.error, E.actual) + `; sessionElapsedMs=${E.elapsedMs}${E.previousFailure ? `; previousFailure=${E.previousFailure}` : ""}`;
+        signal: g.signal,
+        owns: () => e === this.loadToken && T === this.camera,
+        url: async (x, A) => this.config.frigate_url ? this.api.vodUrl(h, x, A) : this.signed(`${this.integrationPrefix()}vod/${encodeURIComponent(h)}/start/${x}/end/${A}/index.m3u8`),
+        buffer: (x) => {
+          this.startupBufferPercent = x;
+        },
+        progress: (x) => {
+          !x.window.starter && x.elapsedMs >= 8e3 && (x.stage === "decoded-frame" || x.stage === "media-metadata" && x.error) && this.slowHistoryUntil.set(h, Date.now() + 5 * 6e4), this.video.dataset.mode = "loading-history", this.video.dataset.start = String(x.window.start), this.historicalDiagnostic = this.historyDiagnostic(x.requested, x.target, x.span, x.window, x.attempt, x.stage, x.error, x.actual) + `; sessionElapsedMs=${x.elapsedMs}${x.previousFailure ? `; previousFailure=${x.previousFailure}` : ""}`;
         }
       }));
-      let T;
+      let b;
       if (a && s !== this.activeQuality) {
-        const E = this.activeQuality;
-        this.qualityAbort = u, this.qualityBusy = E, await this.qualityHandoff.run({
+        const x = this.activeQuality;
+        this.qualityAbort = g, this.qualityBusy = x, await this.qualityHandoff.run({
           main: this.video,
           viewport: this.viewport,
-          signal: u.signal,
-          prepare: async (S, b, A) => {
-            await this.openQuality(S, b, E, "history", r, A, d.span ? d : void 0);
+          signal: g.signal,
+          prepare: async (A, R, w) => {
+            await this.openQuality(A, R, x, "history", r, w, m.span ? m : void 0);
           },
           promote: async () => {
-            this.qualityPromoting = !0, T = await v();
+            this.qualityPromoting = !0, b = await S();
           },
           rollback: async () => {
-            this.activeQuality = s, await this.openQuality(this.source, this.video, s, "history", n, u.signal);
+            this.activeQuality = s, await this.openQuality(this.source, this.video, s, "history", n, g.signal);
           },
-          hold: (S) => {
-            this.previewImageUrl = "", this.holdDisplayedFrame(S);
+          hold: (A) => {
+            this.previewImageUrl = "", this.holdDisplayedFrame(A);
           }
         });
-      } else T = await v();
-      if (e !== this.loadToken || u.signal.aborted) return;
-      this.historyWindow = T.window, this.historyTail.reset(), this.video.dataset.mode = "history", this.timestamp = T.timestamp, this.previewTimestamp = T.timestamp, this.playback?.setTimestamp(T.timestamp), f && this.playback?.transition(f, this.paused ? "paused" : "playing"), this.historyHandoff || (this.previewImageUrl = ""), this.error = "", this.warning = "", this.paused && this.video.pause(), this.source.monitorHistory?.(), this.historyHealthySince = Date.now(), this.historyHandoff && this.releaseHistoryHandoff(e);
+      } else b = await S();
+      if (e !== this.loadToken || g.signal.aborted) return;
+      this.historyWindow = b.window, this.historyTail.reset(), this.video.dataset.mode = "history", this.timestamp = b.timestamp, this.previewTimestamp = b.timestamp, this.playback?.setTimestamp(b.timestamp), p && this.playback?.transition(p, this.paused ? "paused" : "playing"), this.historyHandoff || (this.previewImageUrl = ""), this.error = "", this.warning = "", this.paused && this.video.pause(), this.source.monitorHistory?.(), this.historyHealthySince = Date.now(), this.historyHandoff && this.releaseHistoryHandoff(e);
     } finally {
-      this.qualityAbort === u && (this.qualityAbort = void 0, this.qualityBusy = void 0), e === this.loadToken && (this.qualityPromoting = !1), f?.signal.removeEventListener("abort", m);
+      this.qualityAbort === g && (this.qualityAbort = void 0, this.qualityBusy = void 0), e === this.loadToken && (this.qualityPromoting = !1), p?.signal.removeEventListener("abort", v);
     }
   }
   historyDiagnostic(r, e, t, i, s, n, a, o) {
@@ -28252,42 +28290,42 @@ let le = class extends Mt {
     const c = r ? this.timelineToken : ++this.timelineToken;
     r || (this.timelineForegroundToken = c);
     const h = () => i !== this.camera || c !== this.timelineToken || r && this.timelineForegroundToken !== 0, d = Math.min(s * 2.5, 6 * 3600), u = s / 2 + (r ? d : 0), f = { after: Math.floor(e - u), before: Math.ceil(Math.min(n, e + u)) };
-    let { after: m, before: p } = f;
+    let { after: m, before: g } = f;
     if (r && t && a?.camera === i)
       m = Math.max(m, Math.min(a.before - 60, n - 60));
     else if (r) {
-      const g = a?.camera === i && n - a.fetchedAt < 30, v = m0(m, p, g ? a : void 0);
+      const p = a?.camera === i && n - a.fetchedAt < 30, v = p0(m, g, p ? a : void 0);
       if (!v) return "ok";
-      ({ after: m, before: p } = v);
+      ({ after: m, before: g } = v);
     }
     try {
       if (this.config.demo) {
-        const x = [{ start_time: m + u * 0.05, end_time: p - u * 0.15 }, { start_time: e + u * 0.2, end_time: p - u * 0.02 }];
-        return this.reviews = [{ id: "demo-alert", camera: i, start_time: e - u * 0.12, end_time: e - u * 0.08, severity: "alert" }, { id: "demo-detection", camera: i, start_time: e + u * 0.3, end_time: e + u * 0.31, severity: "detection" }], this.spans = kt(x, this.reviews, m, p), this.timelineCoverage = { camera: i, after: m, before: p, fetchedAt: n }, this.timelineReliable = !0, "ok";
+        const A = [{ start_time: m + u * 0.05, end_time: g - u * 0.15 }, { start_time: e + u * 0.2, end_time: g - u * 0.02 }];
+        return this.reviews = [{ id: "demo-alert", camera: i, start_time: e - u * 0.12, end_time: e - u * 0.08, severity: "alert" }, { id: "demo-detection", camera: i, start_time: e + u * 0.3, end_time: e + u * 0.31, severity: "detection" }], this.spans = kt(A, this.reviews, m, g), this.timelineCoverage = { camera: i, after: m, before: g, fetchedAt: n }, this.timelineReliable = !0, "ok";
       }
-      let g = [...this.timelineRequests].find((x) => x.camera === i && x.after <= m && x.before >= p);
-      if (!g) {
-        const x = { camera: i, after: m, before: p, result: this.fetchTimelinePayload(i, m, p) };
-        g = x, this.timelineRequests.add(x), x.result.finally(() => this.timelineRequests.delete(x)).catch(() => {
+      let p = [...this.timelineRequests].find((A) => A.camera === i && A.after <= m && A.before >= g);
+      if (!p) {
+        const A = { camera: i, after: m, before: g, result: this.fetchTimelinePayload(i, m, g) };
+        p = A, this.timelineRequests.add(A), A.result.finally(() => this.timelineRequests.delete(A)).catch(() => {
         });
       }
-      const v = await g.result;
+      const v = await p.result;
       if (h()) return "stale";
-      const T = this.timelineCoverage, E = Qn(this.spans, T?.camera === i ? T : void 0, g.after, g.before, d, f), S = { camera: i, after: E.after, before: E.before, fetchedAt: n }, b = E.recordings.concat(v.recordings);
+      const T = this.timelineCoverage, E = zn(this.spans, T?.camera === i ? T : void 0, p.after, p.before, d, f), S = { camera: i, after: E.after, before: E.before, fetchedAt: n }, b = E.recordings.concat(v.recordings);
       if (v.qualityRecordings) {
-        const x = {};
-        for (const w of ["sd", "hd"]) {
-          const L = Qn(this.qualitySpans[w] ?? [], T?.camera === i ? T : void 0, g.after, g.before, d, f);
-          x[w] = kt(L.recordings.concat(v.qualityRecordings[w]), [], S.after, S.before);
+        const A = {};
+        for (const R of ["sd", "hd"]) {
+          const w = zn(this.qualitySpans[R] ?? [], T?.camera === i ? T : void 0, p.after, p.before, d, f);
+          A[R] = kt(w.recordings.concat(v.qualityRecordings[R]), [], S.after, S.before);
         }
-        this.qualitySpans = x;
+        this.qualitySpans = A;
       }
-      const A = this.reviews.filter((x) => x.camera === i && x.start_time < S.before && (x.end_time ?? x.start_time + 1) > S.after);
-      return this.reviews = A, this.spans = kt(b, A, S.after, S.before), this.timelineCoverage = S, this.timelineReliable = !0, this.warning === "Recording availability is temporarily unavailable." && (this.warning = ""), v.reviews.then((x) => {
+      const x = this.reviews.filter((A) => A.camera === i && A.start_time < S.before && (A.end_time ?? A.start_time + 1) > S.after);
+      return this.reviews = x, this.spans = kt(b, x, S.after, S.before), this.timelineCoverage = S, this.timelineReliable = !0, this.warning === "Recording availability is temporarily unavailable." && (this.warning = ""), v.reviews.then((A) => {
         if (!(this.timelineCoverage !== S || i !== this.camera || c !== this.timelineToken)) {
-          if (x) {
-            const w = A.filter((L) => L.start_time >= g.before || (L.end_time ?? L.start_time + 1) <= g.after);
-            this.reviews = [...new Map([...w, ...x].map((L) => [L.id, L])).values()], this.spans = kt(b, this.reviews, S.after, S.before), this.warning.startsWith("Review") && (this.warning = "");
+          if (A) {
+            const R = x.filter((w) => w.start_time >= p.before || (w.end_time ?? w.start_time + 1) <= p.after);
+            this.reviews = [...new Map([...R, ...A].map((w) => [w.id, w])).values()], this.spans = kt(b, this.reviews, S.after, S.before), this.warning.startsWith("Review") && (this.warning = "");
           } else
             this.warning = "Review events are temporarily unavailable; recording coverage is still current.";
           this.loadTimelineThumbnails(this.reviews, c);
@@ -28300,7 +28338,7 @@ let le = class extends Mt {
     }
   }
   async fetchTimelinePayload(r, e, t) {
-    const i = this.metadataRepository, s = this.logicalCamera(r), n = i.reviews(Fo(s), e, t).then((a) => a.map((o) => ({ ...o, camera: r }))).catch(() => {
+    const i = this.metadataRepository, s = this.logicalCamera(r), n = i.reviews($o(s), e, t).then((a) => a.map((o) => ({ ...o, camera: r }))).catch(() => {
     });
     if (s.streams) {
       const a = await this.qualityRecordings(r, e, t);
@@ -28328,11 +28366,11 @@ let le = class extends Mt {
     try {
       let r;
       try {
-        r = await Wp(this.video, this.config?.frigate_url ? this.api.snapshotUrl(this.videoStream().camera, this.timestamp) : void 0);
+        r = await Yp(this.video, this.config?.frigate_url ? this.api.snapshotUrl(this.videoStream().camera, this.timestamp) : void 0);
       } catch {
         if (!this.hass) throw new Error("Screenshot unavailable");
         const t = Math.max(0, Math.floor(this.timestamp - 5)), i = Math.max(t + 1, Math.min(Math.ceil(Date.now() / 1e3), Math.ceil(this.timestamp + 1))), s = `${this.integrationPrefix()}recording/${encodeURIComponent(this.videoStream().camera)}/start/${t}/end/${i}`;
-        r = await Po(await this.signed(s, 180), Math.min(this.timestamp - t, i - t - 0.05));
+        r = await Co(await this.signed(s, 180), Math.min(this.timestamp - t, i - t - 0.05));
       }
       const e = new File([r], `${this.camera}-${Math.floor(this.timestamp)}.jpg`, { type: r.type });
       if (navigator.share && navigator.canShare?.({ files: [e] })) await navigator.share({ files: [e] });
@@ -28345,7 +28383,7 @@ let le = class extends Mt {
     }
   }
 };
-le.styles = Jr`
+oe.styles = Zr`
     :host{display:block;--accent:#168bff;--surface:#282b2f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f7f7f7}
     ha-card{display:block;background:transparent;border:0;box-shadow:none}
     .shell{position:relative;display:flex;flex-direction:column;gap:18px;padding:18px 12px 22px;background:#0f0f10;border-radius:24px;overflow:hidden;box-shadow:0 4px 24px #0005;box-sizing:border-box}
@@ -28380,6 +28418,8 @@ le.styles = Jr`
     .detection-badge{background:var(--overlay-bg,#0f121659)}
     .detection-badge.active{background:#0a84ff99}
     .status{background:var(--overlay-bg,#0f12167a);font-size:11px;padding:5px 8px}
+    .buffer-status{display:grid;gap:4px;min-width:104px}
+    .buffer-status progress{width:100%;height:4px;accent-color:var(--accent)}
     .status button{min-height:32px}
     .timeline-footer{display:flex;justify-content:center;align-items:center;gap:8px 16px;flex-wrap:wrap}
     .quality-legend{display:inline-flex;align-items:center;gap:6px;color:#c8cdd2;font:10px system-ui;white-space:nowrap}
@@ -28400,129 +28440,132 @@ le.styles = Jr`
     .custom-fullscreen .viewer-controls .viewer-control,.quality-picker.detached .viewer-control{width:44px;height:44px}
     .custom-fullscreen .shell{gap:0}
   `;
-ae([
+re([
   Fe({ attribute: !1 })
-], le.prototype, "hass", 2);
-ae([
-  ue()
-], le.prototype, "config", 2);
-ae([
-  ue()
-], le.prototype, "activeQuality", 2);
-ae([
-  ue()
-], le.prototype, "qualityBusy", 2);
-ae([
-  ue()
-], le.prototype, "qualityNote", 2);
-ae([
-  ue()
-], le.prototype, "qualityDiagnostic", 2);
-ae([
-  ue()
-], le.prototype, "qualitySpans", 2);
-ae([
-  ue()
-], le.prototype, "zoom", 2);
-ae([
-  ue()
-], le.prototype, "spans", 2);
-ae([
-  ue()
-], le.prototype, "busy", 2);
-ae([
-  ue()
-], le.prototype, "error", 2);
-ae([
-  ue()
-], le.prototype, "exporting", 2);
-ae([
-  ue()
-], le.prototype, "previewImageUrl", 2);
-ae([
-  ue()
-], le.prototype, "previewTimestamp", 2);
-ae([
-  ue()
-], le.prototype, "historyHandoff", 2);
-ae([
-  ue()
-], le.prototype, "timelineThumbnails", 2);
-ae([
-  ue()
-], le.prototype, "toolsOpen", 2);
-ae([
-  ue()
-], le.prototype, "isFullscreen", 2);
-ae([
-  ue()
-], le.prototype, "controlsCollapsed", 2);
-ae([
-  ue()
-], le.prototype, "calendarOpen", 2);
-ae([
-  ue()
-], le.prototype, "calendarMonth", 2);
-ae([
-  ue()
-], le.prototype, "calendarRecordingDates", 2);
-ae([
-  ue()
-], le.prototype, "calendarLoading", 2);
-ae([
-  ue()
-], le.prototype, "calendarMessage", 2);
-ae([
-  ue()
-], le.prototype, "keyframeUrl", 2);
-ae([
-  ue()
-], le.prototype, "warning", 2);
-ae([
-  ue()
-], le.prototype, "historicalDiagnostic", 2);
-ae([
-  ue()
-], le.prototype, "previewDiagnostic", 2);
-ae([
-  ue()
-], le.prototype, "talkDiagnostic", 2);
-ae([
-  ue()
-], le.prototype, "downloadOpen", 2);
-ae([
-  ue()
-], le.prototype, "downloadMode", 2);
-ae([
-  ue()
-], le.prototype, "downloadStart", 2);
-ae([
-  ue()
-], le.prototype, "downloadEnd", 2);
-ae([
-  ue()
-], le.prototype, "downloadStartInput", 2);
-ae([
-  ue()
-], le.prototype, "downloadEndInput", 2);
-ae([
-  ue()
-], le.prototype, "downloadMessage", 2);
-ae([
-  ue()
-], le.prototype, "downloadProgress", 2);
-ae([
-  nn("video.media-video")
-], le.prototype, "video", 2);
-ae([
-  nn(".shell")
-], le.prototype, "shell", 2);
-ae([
-  nn(".viewport")
-], le.prototype, "viewport", 2);
-le = ae([
+], oe.prototype, "hass", 2);
+re([
+  de()
+], oe.prototype, "config", 2);
+re([
+  de()
+], oe.prototype, "activeQuality", 2);
+re([
+  de()
+], oe.prototype, "qualityBusy", 2);
+re([
+  de()
+], oe.prototype, "qualityNote", 2);
+re([
+  de()
+], oe.prototype, "qualityDiagnostic", 2);
+re([
+  de()
+], oe.prototype, "qualitySpans", 2);
+re([
+  de()
+], oe.prototype, "zoom", 2);
+re([
+  de()
+], oe.prototype, "spans", 2);
+re([
+  de()
+], oe.prototype, "busy", 2);
+re([
+  de()
+], oe.prototype, "startupBufferPercent", 2);
+re([
+  de()
+], oe.prototype, "error", 2);
+re([
+  de()
+], oe.prototype, "exporting", 2);
+re([
+  de()
+], oe.prototype, "previewImageUrl", 2);
+re([
+  de()
+], oe.prototype, "previewTimestamp", 2);
+re([
+  de()
+], oe.prototype, "historyHandoff", 2);
+re([
+  de()
+], oe.prototype, "timelineThumbnails", 2);
+re([
+  de()
+], oe.prototype, "toolsOpen", 2);
+re([
+  de()
+], oe.prototype, "isFullscreen", 2);
+re([
+  de()
+], oe.prototype, "controlsCollapsed", 2);
+re([
+  de()
+], oe.prototype, "calendarOpen", 2);
+re([
+  de()
+], oe.prototype, "calendarMonth", 2);
+re([
+  de()
+], oe.prototype, "calendarRecordingDates", 2);
+re([
+  de()
+], oe.prototype, "calendarLoading", 2);
+re([
+  de()
+], oe.prototype, "calendarMessage", 2);
+re([
+  de()
+], oe.prototype, "keyframeUrl", 2);
+re([
+  de()
+], oe.prototype, "warning", 2);
+re([
+  de()
+], oe.prototype, "historicalDiagnostic", 2);
+re([
+  de()
+], oe.prototype, "previewDiagnostic", 2);
+re([
+  de()
+], oe.prototype, "talkDiagnostic", 2);
+re([
+  de()
+], oe.prototype, "downloadOpen", 2);
+re([
+  de()
+], oe.prototype, "downloadMode", 2);
+re([
+  de()
+], oe.prototype, "downloadStart", 2);
+re([
+  de()
+], oe.prototype, "downloadEnd", 2);
+re([
+  de()
+], oe.prototype, "downloadStartInput", 2);
+re([
+  de()
+], oe.prototype, "downloadEndInput", 2);
+re([
+  de()
+], oe.prototype, "downloadMessage", 2);
+re([
+  de()
+], oe.prototype, "downloadProgress", 2);
+re([
+  rn("video.media-video")
+], oe.prototype, "video", 2);
+re([
+  rn(".shell")
+], oe.prototype, "shell", 2);
+re([
+  rn(".viewport")
+], oe.prototype, "viewport", 2);
+oe = re([
   Bs("blue-frigate-card")
-], le);
+], oe);
 let Fs = class extends Mt {
   constructor() {
     super(...arguments), this.change = (r) => {
@@ -28534,16 +28577,16 @@ let Fs = class extends Mt {
     this.config = r;
   }
   render() {
-    return ce`<label>Optional direct Frigate URL <input .value=${this.config?.frigate_url ?? ""} @change=${this.change}></label><p>By default, Blue uses the authenticated Home Assistant Frigate integration.</p>`;
+    return le`<label>Optional direct Frigate URL <input .value=${this.config?.frigate_url ?? ""} @change=${this.change}></label><p>By default, Blue uses the authenticated Home Assistant Frigate integration.</p>`;
   }
 };
-ae([
+re([
   Fe({ attribute: !1 })
 ], Fs.prototype, "hass", 2);
-ae([
-  ue()
+re([
+  de()
 ], Fs.prototype, "config", 2);
-Fs = ae([
+Fs = re([
   Bs("blue-frigate-card-editor")
 ], Fs);
 window.customCards = window.customCards ?? [];

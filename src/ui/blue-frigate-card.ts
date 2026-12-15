@@ -1,5 +1,6 @@
 import { LitElement, css, html, nothing } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
+import { ifDefined } from "lit/directives/if-defined.js";
 import type { CameraConfig, CameraStream, VideoQuality, OverlayGroup, CameraOverlay, CardConfig, Hass, RecordingSegment, RecordingSummaryDay, ReviewItem, TimeSpan, ZoomPreset } from "../types";
 import { PlaybackController } from "../state/playback-controller";
 import { FrigateApi } from "../api/frigate-api";
@@ -15,7 +16,7 @@ import { parseFrigateWsArray } from "../api/ha-frigate";
 import { historicalTimestamp, isNearLive } from "../player/media-clock";
 import { seekableRanges, verifiedSeek } from "../player/seek-verifier";
 import { historicalVodWindow, HISTORY_LOAD_ERROR, resolveRecordingTarget, type ResolvedRecordingTarget } from "../player/history-window";
-import { HistorySession } from "../player/history-session";
+import { HistorySession, type HistoryWindow } from "../player/history-session";
 import { HistoryTail } from "../player/history-tail";
 import { overlayStyle, validateOverlayLayout } from "./overlay-layout";
 import { QualityHandoff } from "../player/quality-handoff";
@@ -82,6 +83,7 @@ export class BlueFrigateCard extends LitElement {
   @state() private zoom: ZoomPreset = 15;
   @state() private spans: TimeSpan[] = [];
   @state() private busy = false;
+  @state() private startupBufferPercent?: number;
   @state() private error = "";
   private get paused(): boolean { return this.playback.snapshot.paused; }
   private set paused(value: boolean) { this.playback.setPaused(value); }
@@ -145,9 +147,10 @@ export class BlueFrigateCard extends LitElement {
   private previewAbort?: AbortController;
   private thumbnailUrls = new Map<string,{url:string;expires:number}>();
   private runtimeActive = false;
-  private historyWindow?: {start:number;end:number;url:string};
+  private historyWindow?: HistoryWindow;
   private verifiedHistorySpan?: TimeSpan;
   private historySeekAbort?: AbortController;
+  private readonly slowHistoryUntil = new Map<string, number>();
   private historyRollover = false;
   private readonly historyTail = new HistoryTail();
   private historyRolloverAfter = 0;
@@ -207,6 +210,8 @@ export class BlueFrigateCard extends LitElement {
     .detection-badge{background:var(--overlay-bg,#0f121659)}
     .detection-badge.active{background:#0a84ff99}
     .status{background:var(--overlay-bg,#0f12167a);font-size:11px;padding:5px 8px}
+    .buffer-status{display:grid;gap:4px;min-width:104px}
+    .buffer-status progress{width:100%;height:4px;accent-color:var(--accent)}
     .status button{min-height:32px}
     .timeline-footer{display:flex;justify-content:center;align-items:center;gap:8px 16px;flex-wrap:wrap}
     .quality-legend{display:inline-flex;align-items:center;gap:6px;color:#c8cdd2;font:10px system-ui;white-space:nowrap}
@@ -302,8 +307,9 @@ export class BlueFrigateCard extends LitElement {
     const connection=this.connectionState(this.camera);
     let liveStatus=this.mode==="live"?connectionLabel(connection.phase,connection.backoff.attempt):"";
     if(this.mode==="live"&&this.keyframeUrl)liveStatus=connection.phase==="connecting"?"Connecting · preview image":liveStatus?`${liveStatus} · preview image`:"Preview image";
+    const buffering=this.mode==="history"&&this.busy&&(!this.historyHandoff||!!this.historyWindow?.starter);
     const statusText=this.mode==="live"?(liveStatus||this.qualityNote):
-      (this.busy&&!this.historyHandoff?"Loading footage…":this.error||this.warning||this.qualityNote);
+      (buffering?"Buffering footage…":this.error||this.warning||this.qualityNote);
     const statusError=this.mode==="live"?connection.backoff.attempt>=3:!!this.error;
     const days=this.calendarOpen?calendarDays(this.calendarMonth,new Date(),this.calendarRecordingDates):[];
     const monthLabel=this.calendarOpen?CALENDAR_MONTH_LABEL.format(new Date(`${this.calendarMonth}-01T12:00:00`)):"";
@@ -316,7 +322,12 @@ export class BlueFrigateCard extends LitElement {
         ${this.keyframeUrl&&this.mode==="live"?html`<img class="keyframe" src=${this.keyframeUrl} alt="Camera preview image" @error=${()=>this.keyframeUrl=""}>`:nothing}
         ${this.previewImageUrl?html`<div class="scrub-surface"><img class="scrub-frame" src=${this.previewImageUrl} alt="Decoded recording preview">${this.historyHandoff?nothing:html`<span class="scrub-note">Preview · ${new Date(this.previewTimestamp*1000).toLocaleTimeString()}</span>`}</div>`:nothing}
         ${overlays.length?html`<div class="detections" style=${this.overlayPosition("detections")}>${overlays.map(item=>html`<div class="detection-badge ${this.hass?.states?.[item.entity]?.state==="on"?"active":""}" title=${item.label??item.entity}><ha-icon icon=${item.icon??"mdi:motion-sensor"}></ha-icon></div>`)}</div>`:nothing}
-        ${statusText?html`<div class="status ${statusError?"error":""}" style=${this.overlayPosition("status")} role="status" @pointerdown=${this.stopControlPointer}><span class="status-dot"></span><span>${statusText}</span>${this.mode==="live"&&(connection.phase==="retrying"||connection.phase==="interrupted")?html`<button @click=${this.retryNow}>Retry now</button>`:nothing}</div>`:nothing}
+        ${statusText?html`<div class="status ${statusError?"error":""}" style=${this.overlayPosition("status")} role="status" @pointerdown=${this.stopControlPointer}><span class="status-dot"></span>${buffering?html`
+          <span class="buffer-status">
+            <span>${statusText}<span aria-hidden="true">${this.startupBufferPercent===undefined?nothing:` ${this.startupBufferPercent}%`}</span></span>
+            <progress aria-label="Footage buffering" max="100" value=${ifDefined(this.startupBufferPercent)}></progress>
+          </span>
+        `:html`<span>${statusText}</span>`}${this.mode==="live"&&(connection.phase==="retrying"||connection.phase==="interrupted")?html`<button @click=${this.retryNow}>Retry now</button>`:nothing}</div>`:nothing}
         <div class="viewer-controls" style=${this.overlayPosition("controls")} @pointerdown=${this.stopControlPointer}>
           <div class="control-group controls-left">
             <button class="viewer-control fullscreen-enter" aria-label=${this.isFullscreen?"Exit fullscreen":"Enter fullscreen"} @click=${this.toggleFullscreen}><ha-icon icon=${this.isFullscreen?"mdi:fullscreen-exit":"mdi:fullscreen"}></ha-icon></button>
@@ -1112,6 +1123,7 @@ export class BlueFrigateCard extends LitElement {
     const token=++this.loadToken;
     const operation=liveState?this.playback.begin("loading"):undefined;
     this.historySeekAbort?.abort();
+    this.startupBufferPercent=undefined;
     this.busy=true;
     this.error="";
     try{
@@ -1196,6 +1208,9 @@ export class BlueFrigateCard extends LitElement {
         `Using ${quality.toUpperCase()} · ${this.preferredQuality.toUpperCase()} unavailable here`;
     }
     const recordingCamera = this.videoStream().camera;
+    const connection = (navigator as Navigator & {connection?: {downlink?: number}}).connection;
+    const lowBandwidth = typeof connection?.downlink === "number" && connection.downlink > 0 && connection.downlink <= 2;
+    const preferStarter = lowBandwidth || (this.slowHistoryUntil.get(recordingCamera) ?? 0) > Date.now();
     const resolution = cached?.resolution ?? resolveRecordingTarget(requested, recordingSpans, 3)
       ?? { timestamp: requested, span: multistream ? undefined : this.recordingSpanAt(requested), adjusted: false, preference: "nearest" as const };
     if (!multistream) resolution.span = this.continuousRecordingSpan(resolution.span);
@@ -1211,11 +1226,15 @@ export class BlueFrigateCard extends LitElement {
         this.holdDisplayedFrame();this.video.pause();
         return session.seek({
         requested, resolution, window: this.historyWindow, force: forceHistoryWindow,
-        seek, paused: () => this.paused, signal: controller.signal,
+        seek, preferStarter, paused: () => this.paused, signal: controller.signal,
         owns: () => token === this.loadToken && camera === this.camera,
         url: async (start, end) => this.config!.frigate_url ? this.api!.vodUrl(recordingCamera, start, end)
           : this.signed(`${this.integrationPrefix()}vod/${encodeURIComponent(recordingCamera)}/start/${start}/end/${end}/index.m3u8`),
+        buffer: percent => { this.startupBufferPercent = percent; },
         progress: state => {
+          if (!state.window.starter && state.elapsedMs >= 8_000 && (state.stage === "decoded-frame" || state.stage === "media-metadata" && state.error)) {
+            this.slowHistoryUntil.set(recordingCamera, Date.now() + 5 * 60_000);
+          }
           this.video.dataset.mode = "loading-history";
           this.video.dataset.start = String(state.window.start);
           this.historicalDiagnostic = this.historyDiagnostic(state.requested, state.target, state.span, state.window, state.attempt, state.stage, state.error, state.actual) +

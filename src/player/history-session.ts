@@ -2,13 +2,15 @@ import type { SourceAdapter } from "./source-adapter";
 import { historicalVodWindow, type ResolvedRecordingTarget } from "./history-window";
 import { resolveSeekableTarget, seekableRanges, verifiedSeek } from "./seek-verifier";
 import { abortError, cancellable, retryWait } from "../state/async-request";
+import { MediaMetadataTimeout } from "./frame-health";
 
-export interface HistoryWindow { start: number; end: number; url: string }
+type HistoryRange = { start: number; end: number; starter?: boolean };
+export interface HistoryWindow extends HistoryRange { url: string }
 export interface HistoryProgress {
   requested: number;
   target: number;
   span?: { start: number; end: number };
-  window: { start: number; end: number };
+  window: HistoryRange;
   attempt: number;
   stage: "vod-url" | "media-metadata" | "decoded-frame" | "playback-start" | "complete";
   error?: unknown;
@@ -25,6 +27,8 @@ export interface HistoryRequest {
   paused: boolean | (() => boolean);
   signal: AbortSignal;
   owns: () => boolean;
+  preferStarter?: boolean;
+  buffer?: (percent: number | undefined) => void;
   url: (start: number, end: number) => Promise<string>;
   progress: (state: HistoryProgress) => void;
 }
@@ -47,7 +51,14 @@ export class HistorySession {
     // Safari can repeatedly fetch the previous segment at a VOD boundary.
     const nativeHls = request.seek && Boolean(this.video.canPlayType("application/vnd.apple.mpegurl"));
     let nativeLeadIn = 2;
-    let range = reusable ? old : historicalVodWindow(target, Date.now() / 1000, span, nativeHls ? nativeLeadIn : undefined);
+    const fullWindow = () => historicalVodWindow(target, Date.now() / 1000, span, nativeHls ? nativeLeadIn : undefined);
+    const normal = fullWindow();
+    // Use a short initial VOD only where a full continuation is known. Never
+    // trim a near-live tail or the successor window opened by rollover.
+    const canStartShort = nativeHls && !request.force && !!span && normal.end >= target + 15;
+    const starterWindow = (): HistoryRange => ({ ...normal, end: Math.ceil(target + 5), starter: true });
+    let range: HistoryRange = reusable ? old : canStartShort && request.preferStarter ? starterWindow() : normal;
+    let triedStarter = !!range.starter;
     const started = performance.now();
     let previousFailure: string | undefined;
     let lastError: unknown;
@@ -68,7 +79,16 @@ export class HistorySession {
         stage = "media-metadata"; progress();
         // Any failed decoding/loading attempt gets a fresh source. A readyState
         // from the last frame is not proof that the old playlist is usable.
-        if (!(reusable && attempt === 1)) await this.source.loadHistorical(url, request.force || attempt > 1 || !!this.video.error, request.signal);
+        if (!(reusable && attempt === 1)) {
+          const force = request.force || attempt > 1 || !!this.video.error;
+          if (request.buffer) {
+            request.buffer(undefined);
+            await this.source.loadHistorical(url, force, request.signal, percent => {
+              if (request.owns() && !request.signal.aborted) request.buffer?.(percent);
+            });
+            request.buffer(undefined);
+          } else await this.source.loadHistorical(url, force, request.signal);
+        }
         check();
         let actual = this.video.currentTime;
         if (request.seek) {
@@ -105,10 +125,16 @@ export class HistorySession {
         previousFailure = `attempt ${attempt}, ${stage}, ${Math.round(performance.now() - attemptStarted)} ms: ${lastError instanceof Error ? lastError.message : String(lastError)}`;
         progress(lastError);
         if (attempt < 3) {
-          if (nativeHls && stage === "decoded-frame") {
+          if (range.starter) {
+            // A failed short playlist must never prevent ordinary playback.
+            range = fullWindow();
+          } else if (canStartShort && !triedStarter && error instanceof MediaMetadataTimeout) {
+            range = starterWindow();
+            triedStarter = true;
+          } else if (nativeHls && stage === "decoded-frame") {
             // Reusing the failed boundaries can repeat the same segment loop.
             if (range !== old) nativeLeadIn += 3;
-            range = historicalVodWindow(target, Date.now() / 1000, span, nativeLeadIn);
+            range = fullWindow();
           }
           await retryWait(attempt === 1 ? 400 : 1_200, request.signal);
         }

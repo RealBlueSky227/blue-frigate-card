@@ -84,7 +84,7 @@ export class SourceAdapter extends EventTarget {
     this.markFrame(); this.startHealthMonitor();
   }
 
-  async loadHistorical(url: string, force = false, signal?: AbortSignal): Promise<void> {
+  async loadHistorical(url: string, force = false, signal?: AbortSignal, onBuffer?: (percent: number | undefined) => void): Promise<void> {
     if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
     if (!force && url === this.current && this.kind === "hls" && !this.liveHealth && !this.video.error && this.video.readyState >= HTMLMediaElement.HAVE_METADATA) return;
     const generation = this.beginLoad("hls", url, false);
@@ -96,14 +96,38 @@ export class SourceAdapter extends EventTarget {
     const failure = new Promise<never>((_resolve, reject) => { failed = reject; });
     const onFailure = (event: Event) => failed(new Error((event as CustomEvent<SourceFailure>).detail.reason));
     this.addEventListener("failure", onFailure);
+    const activity = new EventTarget();
+    const native = Boolean(this.video.canPlayType("application/vnd.apple.mpegurl"));
+    let observeTransfer = true;
+    let startupRequest: XMLHttpRequest | undefined;
     try {
-      this.attachHls(url, false);
-      await Promise.race([waitForMediaReady(this.video, this.loadAbort?.signal, 20_000), failure]);
+      this.attachHls(url, false, native ? undefined : (xhr, requestUrl) => {
+        // Frigate offers the browser a separate init file and media fragments.
+        // The first media fragment is the one that gates startup.
+        if (!/\/seg-[^/?]+\.(m4s|ts)(?:[?#]|$)/i.test(requestUrl)) return;
+        startupRequest ??= xhr;
+        let lastBytes = 0;
+        xhr.addEventListener("progress", event => {
+          if (!observeTransfer || generation !== this.generation || event.loaded <= lastBytes) return;
+          lastBytes = event.loaded;
+          activity.dispatchEvent(new Event("progress"));
+          if (xhr === startupRequest && event.lengthComputable && event.total > 0) {
+            onBuffer?.(Math.min(100, 5 * Math.floor(20 * event.loaded / event.total)));
+          }
+        });
+      });
+      // Safari can keep the initial fragment download opaque until metadata is
+      // ready. Allow it to finish a large transfer without a 20-second restart.
+      await Promise.race([
+        waitForMediaReady(this.video, this.loadAbort?.signal, native ? 45_000 : 20_000, { activity, maximumMs: 75_000 }),
+        failure,
+      ]);
       if (generation !== this.generation || signal?.aborted) throw new DOMException("Aborted", "AbortError");
     } catch (error) {
       if (generation === this.generation) this.loadAbort?.abort();
       throw error;
     } finally {
+      observeTransfer = false;
       signal?.removeEventListener("abort", abort);
       this.removeEventListener("failure", onFailure);
     }
@@ -197,13 +221,13 @@ export class SourceAdapter extends EventTarget {
     return this.generation;
   }
 
-  private attachHls(url: string, live: boolean): void {
+  private attachHls(url: string, live: boolean, xhrSetup?: (xhr: XMLHttpRequest, url: string) => void): void {
     this.installNativeMediaListeners(live);
     if (this.video.canPlayType("application/vnd.apple.mpegurl")) {
       this.clearHls(); this.video.src = url; this.video.load();
     } else if (Hls.isSupported()) {
       this.clearHls();
-      const hls = new Hls({ maxBufferLength: 30, backBufferLength: 30, enableWorker: true });
+      const hls = new Hls({ maxBufferLength: 30, backBufferLength: 30, enableWorker: true, xhrSetup });
       this.hls = hls;
       hls.on(Hls.Events.ERROR, (_event, data) => {
         if (!data.fatal || this.hls !== hls) return;

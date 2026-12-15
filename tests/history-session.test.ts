@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { HistorySession, type HistoryRequest } from "../src/player/history-session";
+import { MediaMetadataTimeout } from "../src/player/frame-health";
 import type { SourceAdapter } from "../src/player/source-adapter";
 import { cancellable } from "../src/state/async-request";
 
@@ -43,6 +44,39 @@ describe("historical playback sessions",()=>{
     await session.seek(request);
 
     expect(request.url).toHaveBeenCalledExactlyOnceWith(1003, 1100);
+  });
+
+  it("starts with a short native window on a slow link and opens a full window on rollover", async () => {
+    const {video, request, source, session} = fixture();
+    vi.spyOn(video, "canPlayType").mockReturnValue("maybe");
+    Object.assign(request, {window: undefined, seek: true, preferStarter: true});
+    video.currentTime = 2;
+    const first = await session.seek(request);
+    expect(first.window).toMatchObject({start: 1003, end: 1010, starter: true});
+    expect(first.timestamp).toBe(1005);
+    request.window = first.window;
+    request.force = true;
+    request.requested = request.resolution.timestamp = 1010;
+    source.wallClockTimestamp.mockReturnValue(1010);
+    const second = await session.seek(request);
+    expect(second.window).toMatchObject({start: 1008, end: 1100});
+    expect(second.window.starter).toBeUndefined();
+    expect(second.timestamp).toBe(1010);
+  });
+
+  it("recovers a timed-out native fragment with a short playlist and falls back if that fails", async () => {
+    vi.useFakeTimers();
+    const {video, request, source, session} = fixture();
+    vi.spyOn(video, "canPlayType").mockReturnValue("maybe");
+    Object.assign(request, {window: undefined, seek: true});
+    video.currentTime = 2;
+    source.loadHistorical.mockRejectedValueOnce(new MediaMetadataTimeout()).mockRejectedValueOnce(new Error("HTTP 503"));
+    const pending = session.seek(request);
+    await vi.advanceTimersByTimeAsync(1600);
+    await expect(pending).resolves.toMatchObject({timestamp: 1005, window: {end: 1100}});
+    expect(request.url).toHaveBeenNthCalledWith(1, 1003, 1100);
+    expect(request.url).toHaveBeenNthCalledWith(2, 1003, 1010);
+    expect(request.url).toHaveBeenNthCalledWith(3, 1003, 1100);
   });
 
   it("opens a differently aligned native playlist after an in-window seek stalls", async () => {

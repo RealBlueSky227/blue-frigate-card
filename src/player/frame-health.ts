@@ -100,16 +100,42 @@ export async function waitForFrameAdvance(video: HTMLVideoElement, signal?: Abor
   });
 }
 
-export async function waitForMediaReady(video: HTMLVideoElement, signal?: AbortSignal, timeoutMs = 15_000): Promise<void> {
+export class MediaMetadataTimeout extends Error {
+  constructor() { super("Historical media metadata timed out"); }
+}
+
+export async function waitForMediaReady(
+  video: HTMLVideoElement,
+  signal?: AbortSignal,
+  timeoutMs = 15_000,
+  transfer?: { activity: EventTarget; maximumMs: number },
+): Promise<void> {
   if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
   if (video.readyState >= HTMLMediaElement.HAVE_METADATA) return;
   await new Promise<void>((resolve, reject) => {
-    const cleanup = () => { clearTimeout(timeout); video.removeEventListener("loadedmetadata", ready); video.removeEventListener("durationchange", ready); video.removeEventListener("error", failed); signal?.removeEventListener("abort", aborted); };
+    let idleTimer: ReturnType<typeof setTimeout>;
+    const cleanup = () => {
+      clearTimeout(idleTimer); clearTimeout(deadline);
+      video.removeEventListener("loadedmetadata", ready); video.removeEventListener("durationchange", ready);
+      video.removeEventListener("error", failed); signal?.removeEventListener("abort", aborted);
+      video.removeEventListener("progress", progressing); transfer?.activity.removeEventListener("progress", progressing);
+    };
     const finish = (error?: Error) => { cleanup(); error ? reject(error) : resolve(); };
     const ready = () => { if (video.readyState >= HTMLMediaElement.HAVE_METADATA) finish(); };
     const failed = () => finish(new Error("Historical media failed to load"));
     const aborted = () => finish(new DOMException("Aborted", "AbortError"));
-    const timeout = setTimeout(() => finish(new Error("Historical media metadata timed out")), timeoutMs);
-    video.addEventListener("loadedmetadata", ready, { once: true }); video.addEventListener("durationchange", ready, { once: true }); video.addEventListener("error", failed, { once: true }); signal?.addEventListener("abort", aborted, { once: true });
+    const timedOut = () => finish(new MediaMetadataTimeout());
+    const progressing = () => {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(timedOut, timeoutMs);
+    };
+    const deadline = transfer ? setTimeout(timedOut, transfer.maximumMs) : undefined;
+    progressing();
+    if (transfer) {
+      video.addEventListener("progress", progressing);
+      transfer.activity.addEventListener("progress", progressing);
+    }
+    video.addEventListener("loadedmetadata", ready); video.addEventListener("durationchange", ready);
+    video.addEventListener("error", failed, { once: true }); signal?.addEventListener("abort", aborted, { once: true });
   });
 }
