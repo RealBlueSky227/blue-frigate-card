@@ -64,6 +64,7 @@ export class HistorySession {
     let lastError: unknown;
     for (let attempt = 1; attempt <= 3; attempt++) {
       const attemptStarted = performance.now();
+      let observesBuffer = true;
       let stage: HistoryProgress["stage"] = "vod-url";
       const progress = (error?: unknown, actual?: number) => {
         if (request.owns() && !request.signal.aborted) request.progress({
@@ -84,9 +85,8 @@ export class HistorySession {
           if (request.buffer) {
             request.buffer(undefined);
             await this.source.loadHistorical(url, force, request.signal, percent => {
-              if (request.owns() && !request.signal.aborted) request.buffer?.(percent);
-            });
-            request.buffer(undefined);
+              if (observesBuffer && request.owns() && !request.signal.aborted) request.buffer?.(percent);
+            }, attempt > 1);
           } else await this.source.loadHistorical(url, force, request.signal);
         }
         check();
@@ -116,7 +116,9 @@ export class HistorySession {
         stage = "complete"; progress(undefined, timestamp);
         return { window: { ...range, url }, timestamp };
       } catch (error) {
+        observesBuffer = false;
         check();
+        request.buffer?.(undefined);
         // check() above distinguishes a superseded request from an interruption
         // reported by the browser while this request still owns playback.
         lastError = error instanceof DOMException && error.name === "AbortError"
@@ -138,6 +140,8 @@ export class HistorySession {
           }
           await retryWait(attempt === 1 ? 400 : 1_200, request.signal);
         }
+      } finally {
+        observesBuffer = false;
       }
     }
     throw lastError instanceof Error ? lastError : new Error(String(lastError));

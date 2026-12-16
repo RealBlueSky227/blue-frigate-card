@@ -7,6 +7,13 @@ export type SourceKind = "webrtc" | "hls";
 export interface SourceFailure { provider?: SourceKind; reason: string }
 export interface SourceFrame { provider?: SourceKind; at: number; mediaTime: number }
 
+export function fragmentPercent(loaded: number, total: number, contentRange: string | null): number | undefined {
+  const range = contentRange?.match(/^bytes (\d+)-(\d+)\/(?:\d+|\*)$/);
+  const size = total || (range ? Number(range[2]) - Number(range[1]) + 1 : 0);
+  if (!Number.isSafeInteger(size) || size <= 0 || loaded < 0 || loaded > size) return undefined;
+  return Math.floor(100 * loaded / size);
+}
+
 type FrameVideo = HTMLVideoElement & {
   requestVideoFrameCallback?: (callback: (now: number, metadata: VideoFrameCallbackMetadata) => void) => number;
   cancelVideoFrameCallback?: (id: number) => void;
@@ -17,6 +24,7 @@ type FrameWaiter = typeof waitForFrameAdvance;
 
 export class SourceAdapter extends EventTarget {
   private hls?: Hls;
+  private previousRemotePlayback?: boolean;
   private webRtc?: WebRtcSession;
   private probeSession?: WebRtcSession;
   private probeVideo?: HTMLVideoElement;
@@ -38,6 +46,9 @@ export class SourceAdapter extends EventTarget {
   get currentUrl(): string | undefined { return this.current; }
   get sourceKind(): SourceKind | undefined { return this.kind; }
   get lastSuccessfulFrameAt(): number | undefined { return this.tracker.lastFrameAt; }
+  get supportsMeasuredHistory(): boolean {
+    return "ManagedMediaSource" in globalThis && Hls.isSupported();
+  }
 
   wallClockTimestamp(fallbackStart?: number): number | undefined {
     const playingDate=this.hls?.playingDate;if(playingDate instanceof Date&&Number.isFinite(playingDate.getTime()))return playingDate.getTime()/1000;
@@ -84,7 +95,10 @@ export class SourceAdapter extends EventTarget {
     this.markFrame(); this.startHealthMonitor();
   }
 
-  async loadHistorical(url: string, force = false, signal?: AbortSignal, onBuffer?: (percent: number | undefined) => void): Promise<void> {
+  async loadHistorical(
+    url: string, force = false, signal?: AbortSignal, onBuffer?: (percent: number | undefined) => void,
+    preferNative = false,
+  ): Promise<void> {
     if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
     if (!force && url === this.current && this.kind === "hls" && !this.liveHealth && !this.video.error && this.video.readyState >= HTMLMediaElement.HAVE_METADATA) return;
     const generation = this.beginLoad("hls", url, false);
@@ -97,25 +111,29 @@ export class SourceAdapter extends EventTarget {
     const onFailure = (event: Event) => failed(new Error((event as CustomEvent<SourceFailure>).detail.reason));
     this.addEventListener("failure", onFailure);
     const activity = new EventTarget();
-    const native = Boolean(this.video.canPlayType("application/vnd.apple.mpegurl"));
+    const measured = !!onBuffer && !preferNative && this.supportsMeasuredHistory;
+    const native = !measured && Boolean(this.video.canPlayType("application/vnd.apple.mpegurl"));
     let observeTransfer = true;
-    let startupRequest: XMLHttpRequest | undefined;
+    let startupUrl: string | undefined;
     try {
       this.attachHls(url, false, native ? undefined : (xhr, requestUrl) => {
         // Frigate offers the browser a separate init file and media fragments.
         // The first media fragment is the one that gates startup.
         if (!/\/seg-[^/?]+\.(m4s|ts)(?:[?#]|$)/i.test(requestUrl)) return;
-        startupRequest ??= xhr;
+        startupUrl ??= requestUrl;
+        if (requestUrl === startupUrl) onBuffer?.(undefined);
         let lastBytes = 0;
         xhr.addEventListener("progress", event => {
-          if (!observeTransfer || generation !== this.generation || event.loaded <= lastBytes) return;
+          if (!observeTransfer || signal?.aborted || generation !== this.generation ||
+            xhr.status < 200 || xhr.status >= 300 || event.loaded <= lastBytes) return;
           lastBytes = event.loaded;
           activity.dispatchEvent(new Event("progress"));
-          if (xhr === startupRequest && event.lengthComputable && event.total > 0) {
-            onBuffer?.(Math.min(100, 5 * Math.floor(20 * event.loaded / event.total)));
+          if (requestUrl === startupUrl) {
+            const percent = fragmentPercent(event.loaded, event.lengthComputable ? event.total : 0, xhr.getResponseHeader("Content-Range"));
+            onBuffer?.(percent);
           }
         });
-      });
+      }, measured);
       // Safari can keep the initial fragment download opaque until metadata is
       // ready. Allow it to finish a large transfer without a 20-second restart.
       await Promise.race([
@@ -124,10 +142,10 @@ export class SourceAdapter extends EventTarget {
       ]);
       if (generation !== this.generation || signal?.aborted) throw new DOMException("Aborted", "AbortError");
     } catch (error) {
+      observeTransfer = false;
       if (generation === this.generation) this.loadAbort?.abort();
       throw error;
     } finally {
-      observeTransfer = false;
       signal?.removeEventListener("abort", abort);
       this.removeEventListener("failure", onFailure);
     }
@@ -221,13 +239,17 @@ export class SourceAdapter extends EventTarget {
     return this.generation;
   }
 
-  private attachHls(url: string, live: boolean, xhrSetup?: (xhr: XMLHttpRequest, url: string) => void): void {
+  private attachHls(url: string, live: boolean, xhrSetup?: (xhr: XMLHttpRequest, url: string) => void, measured = false): void {
     this.installNativeMediaListeners(live);
-    if (this.video.canPlayType("application/vnd.apple.mpegurl")) {
+    if (!measured && this.video.canPlayType("application/vnd.apple.mpegurl")) {
       this.clearHls(); this.video.src = url; this.video.load();
     } else if (Hls.isSupported()) {
       this.clearHls();
-      const hls = new Hls({ maxBufferLength: 30, backBufferLength: 30, enableWorker: true, xhrSetup });
+      if (measured) {
+        this.previousRemotePlayback = this.video.disableRemotePlayback;
+        this.video.disableRemotePlayback = true;
+      }
+      const hls = new Hls({ maxBufferLength: 30, backBufferLength: 30, enableWorker: true, xhrSetup, preferManagedMediaSource: measured });
       this.hls = hls;
       hls.on(Hls.Events.ERROR, (_event, data) => {
         if (!data.fatal || this.hls !== hls) return;
@@ -261,7 +283,14 @@ export class SourceAdapter extends EventTarget {
 
   private cancelProbe(): void { this.probeAbort?.abort(); this.probeSession?.destroy(); this.probeVideo?.remove(); this.probeAbort=undefined; this.probeSession=undefined; this.probeVideo=undefined; }
   private removeNativeMediaListeners(): void { if(this.nativeStallTimer!==undefined)clearTimeout(this.nativeStallTimer);this.nativeStallTimer=undefined;this.nativeCleanup.splice(0).forEach(cleanup => cleanup()); }
-  private clearHls(): void { this.hls?.destroy(); this.hls = undefined; }
+  private clearHls(): void {
+    this.hls?.destroy();
+    this.hls = undefined;
+    if (this.previousRemotePlayback !== undefined) {
+      this.video.disableRemotePlayback = this.previousRemotePlayback;
+      this.previousRemotePlayback = undefined;
+    }
+  }
   private stopHealthMonitor(): void {
     if (this.healthTimer !== undefined) clearInterval(this.healthTimer); this.healthTimer=undefined;
     const frameVideo=this.video as FrameVideo;if(this.frameCallbackId!==undefined)frameVideo.cancelVideoFrameCallback?.(this.frameCallbackId);this.frameCallbackId=undefined;

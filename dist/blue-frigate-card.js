@@ -2132,24 +2132,24 @@ function xd(r, e, t, i, s) {
       let E = 0;
       const S = J(T, ["trun"]);
       for (let A = 0; A < S.length; A++) {
-        const R = S[A], w = Math.min(g, K(R, 4));
-        if (w) {
-          Ie(r, R.byteOffset - o + 4, w);
-          const I = K(R, 0) & 16777215, _ = (I & 256 ? 4 : 0) + (I & 512 ? 4 : 0) + (I & 1024 ? 4 : 0) + (I & 2048 ? 4 : 0);
-          aa(r, R, 8 + (I & 1 ? 4 : 0) + (I & 4 ? 4 : 0) + w * _);
+        const w = S[A], R = Math.min(g, K(w, 4));
+        if (R) {
+          Ie(r, w.byteOffset - o + 4, R);
+          const I = K(w, 0) & 16777215, _ = (I & 256 ? 4 : 0) + (I & 512 ? 4 : 0) + (I & 1024 ? 4 : 0) + (I & 2048 ? 4 : 0);
+          aa(r, w, 8 + (I & 1 ? 4 : 0) + (I & 4 ? 4 : 0) + R * _);
         } else
-          Ie(r, R.byteOffset - o - 4, Z.free);
-        g -= w, E += w;
+          Ie(r, w.byteOffset - o - 4, Z.free);
+        g -= R, E += R;
       }
       const b = J(T, ["senc"])[0];
       b && Ie(r, b.byteOffset - o + 4, E);
       const x = J(T, ["saiz"])[0];
       if (x) {
         const A = x[1] << 16 | x[2] << 8 | x[3];
-        let R = 4;
-        A & 1 && (R += 8);
-        const w = x[R];
-        R += 1, Ie(r, x.byteOffset - o + R, E), aa(r, x, R + 4 + (w === 0 ? E : 0));
+        let w = 4;
+        A & 1 && (w += 8);
+        const R = x[w];
+        w += 1, Ie(r, x.byteOffset - o + w, E), aa(r, x, w + 4 + (R === 0 ? E : 0));
       }
     }
     const p = J(r, ["mdat"]);
@@ -2175,10 +2175,10 @@ function xd(r, e, t, i, s) {
         const E = J(p, ["saio"]);
         for (let S = 0; S < E.length; S++) {
           const b = E[S], x = b[0] === 0 ? 4 : 8;
-          let A = K(b, 0) & 1 ? 12 : 4, R = K(b, A);
-          for (A += 4; R--; A += x) {
-            const w = A + x - 4;
-            Ie(u, b.byteOffset - o - v + w, K(b, w) - v);
+          let A = K(b, 0) & 1 ? 12 : 4, w = K(b, A);
+          for (A += 4; w--; A += x) {
+            const R = A + x - 4;
+            Ie(u, b.byteOffset - o - v + R, K(b, R) - v);
           }
         }
       }
@@ -2546,8 +2546,8 @@ function fl(r, e, t, i, s) {
       E = K(f, 4), M === 1 && (E === ct ? t.warn("[mp4-demuxer]: Ignoring assumed invalid signed 64-bit track fragment decode time") : (E *= ct + 1, E += K(f, 8))), U(E) && (!U(T.start) || E < T.start) && (T.start = E), s && U(E) && (s.timeOffset = E / s.timescale);
     }
     const S = s?.trackId === p && v.type === ve.VIDEO, b = v.default, x = K(m, 0) & 16777215;
-    let A = b?.duration || 0, R, w = b?.sampleSize || 0, I = 8;
-    x & 1 && (I += 8), x & 2 && (I += 4), x & 8 && (A = K(m, I), R = m.byteOffset - r.byteOffset + I, I += 4), x & 16 && (w = K(m, I));
+    let A = b?.duration || 0, w, R = b?.sampleSize || 0, I = 8;
+    x & 1 && (I += 8), x & 2 && (I += 4), x & 8 && (A = K(m, I), w = m.byteOffset - r.byteOffset + I, I += 4), x & 16 && (R = K(m, I));
     let _ = 0;
     const D = (x & 1) !== 0, $ = !D && (x & 131072) !== 0;
     D ? (_ = K(m, 8), _ *= Math.pow(2, 32), _ += K(m, 12)) : $ && (_ = u);
@@ -2608,12 +2608,12 @@ function fl(r, e, t, i, s) {
       i && (pe = [], Ge = {
         sampleOffset: ue,
         samples: pe,
-        defaultSampleDurationOffset: R
+        defaultSampleDurationOffset: w
       }, ue <= l && T.trun.push(Ge));
       let pt;
       for (let Ce = 0; Ce < F; Ce++) {
         let Re;
-        q ? (i && (Re = P.byteOffset - r.byteOffset + ne), C = K(P, ne), ne += 4) : C = A, se ? (pt = K(P, ne), ne += 4) : pt = w;
+        q ? (i && (Re = P.byteOffset - r.byteOffset + ne), C = K(P, ne), ne += 4) : C = A, se ? (pt = K(P, ne), ne += 4) : pt = R;
         let It, te;
         Q && (te = P[ne + 1] & 1 ? 1 : 0, i && (It = {
           isNonSync: te,
@@ -2671,7 +2671,7 @@ function Md(r) {
   const i = t[t.length - 1];
   return e.valid = r.slice(0, i.byteOffset - 8), e.remainder = r.slice(i.byteOffset - 8), e;
 }
-function Xe(r, e) {
+function Ze(r, e) {
   const t = new Uint8Array(r.length + e.length);
   return t.set(r), t.set(e, r.length), t;
 }
@@ -2693,9 +2693,9 @@ function Od(r, e) {
         let S = 0;
         const b = (g & 16) !== 0;
         let x = 0;
-        const A = (g & 32) !== 0, R = !p && (g & 131072) !== 0;
-        let w = 8;
-        m === n && (p ? (v = K(f, w), w += 4, v *= Math.pow(2, 32), v += K(f, w), w += 4) : R && (v = c), T && (w += 4), E && (S = K(f, w), w += 4), b && (x = K(f, w), w += 4), A && (w += 4), e.type === "video" && (a = Gi(e.codec)), J(d, ["trun"]).map((I) => {
+        const A = (g & 32) !== 0, w = !p && (g & 131072) !== 0;
+        let R = 8;
+        m === n && (p ? (v = K(f, R), R += 4, v *= Math.pow(2, 32), v += K(f, R), R += 4) : w && (v = c), T && (R += 4), E && (S = K(f, R), R += 4), b && (x = K(f, R), R += 4), A && (R += 4), e.type === "video" && (a = Gi(e.codec)), J(d, ["trun"]).map((I) => {
           const _ = I[0], D = K(I, 0) & 16777215, $ = (D & 1) !== 0;
           let H = 0;
           const B = (D & 4) !== 0, C = (D & 256) !== 0;
@@ -3512,43 +3512,43 @@ function lu(r, e, t, i, s) {
     preferHDR: T,
     allowedVideoRanges: E
   } = au(e, s);
-  for (let R = n.length; R--; ) {
-    const w = r[n[R]];
-    h || (h = w.channels[2] > 0), u = Math.min(u, w.minHeight), f = Math.min(f, w.minFramerate), m = Math.min(m, w.minBitrate), E.filter((_) => w.videoRanges[_] > 0).length > 0 && (d = !0);
+  for (let w = n.length; w--; ) {
+    const R = r[n[w]];
+    h || (h = R.channels[2] > 0), u = Math.min(u, R.minHeight), f = Math.min(f, R.minFramerate), m = Math.min(m, R.minBitrate), E.filter((_) => R.videoRanges[_] > 0).length > 0 && (d = !0);
   }
   u = U(u) ? u : 0, f = U(f) ? f : 0;
   const S = Math.max(1080, u), b = Math.max(30, f);
   m = U(m) ? m : t, t = Math.max(m, t), d || (e = void 0);
   const x = n.length > 1;
   return {
-    codecSet: n.reduce((R, w) => {
-      const I = r[w];
-      if (w === R)
-        return R;
+    codecSet: n.reduce((w, R) => {
+      const I = r[R];
+      if (R === w)
+        return w;
       if (v = d ? E.filter((_) => I.videoRanges[_] > 0) : [], x) {
         if (I.minBitrate > t)
-          return lt(w, `min bitrate of ${I.minBitrate} > current estimate of ${t}`), R;
+          return lt(R, `min bitrate of ${I.minBitrate} > current estimate of ${t}`), w;
         if (!I.hasDefaultAudio)
-          return lt(w, "no renditions with default or auto-select sound found"), R;
-        if (o && w.indexOf(o.substring(0, 4)) % 5 !== 0)
-          return lt(w, `audio codec preference "${o}" not found`), R;
+          return lt(R, "no renditions with default or auto-select sound found"), w;
+        if (o && R.indexOf(o.substring(0, 4)) % 5 !== 0)
+          return lt(R, `audio codec preference "${o}" not found`), w;
         if (a && !c) {
           if (!I.channels[a])
-            return lt(w, `no renditions with ${a} channel sound found (channels options: ${Object.keys(I.channels)})`), R;
+            return lt(R, `no renditions with ${a} channel sound found (channels options: ${Object.keys(I.channels)})`), w;
         } else if ((!o || c) && h && I.channels[2] === 0)
-          return lt(w, "no renditions with stereo sound found"), R;
+          return lt(R, "no renditions with stereo sound found"), w;
         if (I.minHeight > S)
-          return lt(w, `min resolution of ${I.minHeight} > maximum of ${S}`), R;
+          return lt(R, `min resolution of ${I.minHeight} > maximum of ${S}`), w;
         if (I.minFramerate > b)
-          return lt(w, `min framerate of ${I.minFramerate} > maximum of ${b}`), R;
+          return lt(R, `min framerate of ${I.minFramerate} > maximum of ${b}`), w;
         if (!v.some((_) => I.videoRanges[_] > 0))
-          return lt(w, `no variants with VIDEO-RANGE of ${Ee(v)} found`), R;
-        if (l && w.indexOf(l.substring(0, 4)) % 5 !== 0)
-          return lt(w, `video codec preference "${l}" not found`), R;
+          return lt(R, `no variants with VIDEO-RANGE of ${Ee(v)} found`), w;
+        if (l && R.indexOf(l.substring(0, 4)) % 5 !== 0)
+          return lt(R, `video codec preference "${l}" not found`), w;
         if (I.maxScore < p)
-          return lt(w, `max score of ${I.maxScore} < selected max of ${p}`), R;
+          return lt(R, `max score of ${I.maxScore} < selected max of ${p}`), w;
       }
-      return R && (bs(w) >= bs(R) || I.fragmentError > r[R].fragmentError) ? R : (g = I.minIndex, p = I.maxScore, w);
+      return w && (bs(R) >= bs(w) || I.fragmentError > r[w].fragmentError) ? w : (g = I.minIndex, p = I.maxScore, R);
     }, void 0),
     videoRanges: v,
     preferHDR: T,
@@ -3738,23 +3738,23 @@ class fu extends Qe {
       const E = this.bwEstimator.getEstimateTTFB(), S = Math.abs(l.playbackRate);
       if (u <= Math.max(E, 1e3 * (d / (S * 2))))
         return;
-      const b = T ? T.len / S : 0, x = h.loading.first ? h.loading.first - h.loading.start : -1, A = h.loaded && x > -1, R = this.getBwEstimate(), w = a.levels, I = w[m], _ = Math.max(h.loaded, Math.round(d * (s.bitrate || I.averageBitrate) / 8));
+      const b = T ? T.len / S : 0, x = h.loading.first ? h.loading.first - h.loading.start : -1, A = h.loaded && x > -1, w = this.getBwEstimate(), R = a.levels, I = R[m], _ = Math.max(h.loaded, Math.round(d * (s.bitrate || I.averageBitrate) / 8));
       let D = A ? u - x : u;
-      D < 1 && A && (D = Math.min(u, h.loaded * 8 / R));
-      const $ = A ? h.loaded * 1e3 / D : 0, H = E / 1e3, B = $ ? (_ - h.loaded) / $ : _ * 8 / R + H;
+      D < 1 && A && (D = Math.min(u, h.loaded * 8 / w));
+      const $ = A ? h.loaded * 1e3 / D : 0, H = E / 1e3, B = $ ? (_ - h.loaded) / $ : _ * 8 / w + H;
       if (B <= b)
         return;
-      const C = $ ? $ * 8 : R, M = ((i = t?.details || a.latestLevelDetails) == null ? void 0 : i.live) === !0, P = a.config.abrBandWidthUpFactor;
+      const C = $ ? $ * 8 : w, M = ((i = t?.details || a.latestLevelDetails) == null ? void 0 : i.live) === !0, P = a.config.abrBandWidthUpFactor;
       let F = Number.POSITIVE_INFINITY, V;
       for (V = m - 1; V > f; V--) {
-        const q = w[V].maxBitrate, se = !w[V].details || M;
+        const q = R[V].maxBitrate, se = !R[V].details || M;
         if (F = this.getTimeToLoadFrag(H, C, d * q, se), F < Math.min(b, d + H))
           break;
       }
       if (F >= B || F > d * 10)
         return;
       A ? this.bwEstimator.sample(u - Math.min(E, x), h.loaded) : this.bwEstimator.sampleTTFB(u);
-      const O = w[V].maxBitrate;
+      const O = R[V].maxBitrate;
       this.getBwEstimate() * P > O && (this.firstAutoFloor = Math.min(V, a.firstLevel), this.resetEstimator(O));
       const N = this.findBestLevel(O, f, V, 0, b, 1, 1);
       N > -1 && (V = N), this.warn(`Fragment ${s.sn}${n ? " part " + n.index : ""} of level ${m} is loading too slowly;
@@ -3763,7 +3763,7 @@ class fu extends Qe {
       Estimated load time for current fragment: ${B.toFixed(3)} s
       Estimated load time for down switch fragment: ${F.toFixed(3)} s
       TTFB estimate: ${x | 0} ms
-      Current BW estimate: ${U(R) ? R | 0 : "Unknown"} bps
+      Current BW estimate: ${U(w) ? w | 0 : "Unknown"} bps
       New BW estimate: ${this.getBwEstimate() | 0} bps
       Switching to level ${V} @ ${O | 0} bps`), a.nextLoadLevel = a.nextAutoLevel = V, this.clearTimer();
       const z = () => {
@@ -4001,16 +4001,16 @@ class fu extends Qe {
     if (m.length === 1)
       return 0;
     const E = m[f], S = !!(v != null && v.live), b = p === -1 || c === -1;
-    let x, A = "SDR", R = E?.frameRate || 0;
+    let x, A = "SDR", w = E?.frameRate || 0;
     const {
-      audioPreference: w,
+      audioPreference: R,
       videoPreference: I
     } = T, _ = this.audioTracksByGroup || (this.audioTracksByGroup = Al(g));
     let D = -1;
     if (b) {
       if (this.firstSelection !== -1)
         return this.firstSelection;
-      const M = this.codecTiers || (this.codecTiers = cu(m, _, t, i)), P = lu(M, A, e, w, I), {
+      const M = this.codecTiers || (this.codecTiers = cu(m, _, t, i)), P = lu(M, A, e, R, I), {
         codecSet: F,
         videoRanges: V,
         minFramerate: O,
@@ -4018,7 +4018,7 @@ class fu extends Qe {
         minIndex: z,
         preferHDR: q
       } = P;
-      D = z, x = F, A = q ? V[V.length - 1] : V[0], R = O, e = Math.max(e, N), this.log(`picked start tier ${Ee(P)}`);
+      D = z, x = F, A = q ? V[V.length - 1] : V[0], w = O, e = Math.max(e, N), this.log(`picked start tier ${Ee(P)}`);
     } else
       x = E?.codecSet, A = E?.videoRange;
     const $ = d ? d.duration : h ? h.duration : 0, H = this.bwEstimator.getEstimateTTFB() / 1e3, B = [];
@@ -4029,7 +4029,7 @@ class fu extends Qe {
         continue;
       if (T.useMediaCapabilities && !P.supportedResult && !P.supportedPromise) {
         const Q = navigator.mediaCapabilities;
-        typeof Q?.decodingInfo == "function" && Jd(P, _, A, R, e, w) ? (P.supportedPromise = Sl(P, _, Q, this.supportedCache), P.supportedPromise.then((he) => {
+        typeof Q?.decodingInfo == "function" && Jd(P, _, A, w, e, R) ? (P.supportedPromise = Sl(P, _, Q, this.supportedCache), P.supportedPromise.then((he) => {
           if (!this.hls)
             return;
           P.supportedResult = he;
@@ -4039,7 +4039,7 @@ class fu extends Qe {
           this.warn(`Error handling MediaCapabilities decodingInfo: ${he}`);
         })) : P.supportedResult = El;
       }
-      if ((x && P.codecSet !== x || A && P.videoRange !== A || F && R > P.frameRate || !F && R > 0 && R < P.frameRate || (C = P.supportedResult) != null && (C = C.decodingInfoResults) != null && C.some((Q) => Q.smooth === !1)) && (!b || M !== D)) {
+      if ((x && P.codecSet !== x || A && P.videoRange !== A || F && w > P.frameRate || !F && w > 0 && w < P.frameRate || (C = P.supportedResult) != null && (C = C.decodingInfoResults) != null && C.some((Q) => Q.smooth === !1)) && (!b || M !== D)) {
         B.push(M);
         continue;
       }
@@ -4480,18 +4480,18 @@ class vu extends Qe {
         const A = (x + u) % d.length;
         if (A !== u && A >= f && A <= m && (d[A].loadError === 0 || Zo(d[A], i.config.errorPenaltyExpireMs))) {
           var o, l;
-          const R = d[A];
+          const w = d[A];
           if (c === L.FRAG_GAP && g === W.MAIN && e.frag) {
-            const w = d[A].details;
-            if (w) {
-              const I = ai(e.frag, w.fragments, e.frag.start);
+            const R = d[A].details;
+            if (R) {
+              const I = ai(e.frag, R.fragments, e.frag.start);
               if (I != null && I.gap)
                 continue;
             }
           } else {
-            if (S === ce.AUDIO_TRACK && R.hasAudioGroup(b) || S === ce.SUBTITLE_TRACK && R.hasSubtitleGroup(b))
+            if (S === ce.AUDIO_TRACK && w.hasAudioGroup(b) || S === ce.SUBTITLE_TRACK && w.hasSubtitleGroup(b))
               continue;
-            if (g === W.AUDIO && (o = s.audioGroups) != null && o.some((w) => R.hasAudioGroup(w)) || g === W.SUBTITLE && (l = s.subtitleGroups) != null && l.some((w) => R.hasSubtitleGroup(w)) || v && s.audioCodec === R.audioCodec || E && s.codecSet === R.codecSet || !v && s.audioCodec !== R.audioCodec)
+            if (g === W.AUDIO && (o = s.audioGroups) != null && o.some((R) => w.hasAudioGroup(R)) || g === W.SUBTITLE && (l = s.subtitleGroups) != null && l.some((R) => w.hasSubtitleGroup(R)) || v && s.audioCodec === w.audioCodec || E && s.codecSet === w.codecSet || !v && s.audioCodec !== w.audioCodec)
               continue;
           }
           h = A;
@@ -5061,10 +5061,10 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !Jo(s,
         metadata: p,
         id: u
       });
-      const A = hs(b, x), R = A?.replace(Ea, "$1");
-      let w = hs(f, m);
-      const I = (h = w) == null ? void 0 : h.replace(Ea, "$1");
-      w && A && R !== I && (l.slice(0, 5) === "audio" && (w = xs(w, this.appendSource)), this.log(`switching codec ${b} to ${w}`), w !== (T.pendingCodec || T.codec) && (T.pendingCodec = w), T.container = g, this.appendChangeType(l, g, w));
+      const A = hs(b, x), w = A?.replace(Ea, "$1");
+      let R = hs(f, m);
+      const I = (h = R) == null ? void 0 : h.replace(Ea, "$1");
+      R && A && w !== I && (l.slice(0, 5) === "audio" && (R = xs(R, this.appendSource)), this.log(`switching codec ${b} to ${R}`), R !== (T.pendingCodec || T.codec) && (T.pendingCodec = R), T.container = g, this.appendChangeType(l, g, R));
     }), (this.tracksReady || this.sourceBufferCount) && (t.tracks = this.sourceBufferTracks), !this.sourceBufferCount && (this.bufferCodecEventsTotal > 1 && !this.tracks.video && !t.video && ((i = t.audio) == null ? void 0 : i.id) === "main" && (this.log("Main audio-only"), this.bufferCodecEventsTotal = 1), this.mediaSourceOpenOrEnded && this.checkPendingTracks());
   }
   get sourceBufferTracks() {
@@ -5157,13 +5157,13 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !Jo(s,
         this.lastVideoAppendEnd = D, $ < 0 || $ > _.duration ? this.unblockAudio() : this.isAudioBlocked() && this.executeNext("audio");
       }
     }
-    const R = (l || o).start, w = {
+    const w = (l || o).start, R = {
       label: `append-${n}`,
       execute: () => {
         var I;
         d.executeStart = self.performance.now();
         const _ = (I = this.tracks[n]) == null ? void 0 : I.buffer;
-        _ && (u && (f = X.timeRangesToArray(X.getBuffered(_)), m = xa(ir(f, o), o)), b ? this.updateTimestampOffset(_, R, 0.1, n, g, p) : h !== void 0 && U(h) && this.updateTimestampOffset(_, h, 1e-6, n, g, p)), this.appendExecutor(s, n);
+        _ && (u && (f = X.timeRangesToArray(X.getBuffered(_)), m = xa(ir(f, o), o)), b ? this.updateTimestampOffset(_, w, 0.1, n, g, p) : h !== void 0 && U(h) && this.updateTimestampOffset(_, h, 1e-6, n, g, p)), this.appendExecutor(s, n);
       },
       onStart: () => {
       },
@@ -5201,7 +5201,7 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !Jo(s,
           if (C > 0) {
             this._quotaEvictionPending[n] = !0, this.log(`QuotaExceededError on "${n}" append sn: ${g} - evicting back buffer to ${C.toFixed(3)}s and retrying`);
             const M = this.getFlushOp(n, 0, C), P = this.getClearEvictionPendingOp(n);
-            this.insertNext([M, w, P], n);
+            this.insertNext([M, R, P], n);
             return;
           }
           this.warn(`QuotaExceededError on "${n}" sn: ${g} - no back buffer available to evict`);
@@ -5233,7 +5233,7 @@ transfer tracks: ${Ee(s, (l, c) => l === "initSegment" ? void 0 : c)}}`), !Jo(s,
         this.appendError = $, this.hls.trigger(y.ERROR, $), D && this.hls && this.trimBuffers(o.start, 1);
       }
     };
-    this.log(`queuing "${n}" append sn: ${g}${l ? " p: " + l.index : ""} of ${a} playlist ${o.level} cc: ${p} offset: ${h} bytes: ${s.byteLength}`), this.append(w, n, this.isPending(this.tracks[n]));
+    this.log(`queuing "${n}" append sn: ${g}${l ? " p: " + l.index : ""} of ${a} playlist ${o.level} cc: ${p} offset: ${h} bytes: ${s.byteLength}`), this.append(R, n, this.isPending(this.tracks[n]));
   }
   getClearEvictionPendingOp(e) {
     return {
@@ -6399,12 +6399,12 @@ class Lu {
     const s = this.keySize + 6, n = this.invKeySchedule, a = this.invSBox, o = this.invSubMix, l = o[0], c = o[1], h = o[2], d = o[3], u = this.uint8ArrayToUint32Array_(i);
     let f = u[0], m = u[1], g = u[2], p = u[3];
     const v = new Int32Array(e), T = new Int32Array(v.length);
-    let E, S, b, x, A, R, w, I, _, D, $, H, B, C;
+    let E, S, b, x, A, w, R, I, _, D, $, H, B, C;
     const M = this.networkToHostOrderSwap;
     for (; t < v.length; ) {
-      for (_ = M(v[t]), D = M(v[t + 1]), $ = M(v[t + 2]), H = M(v[t + 3]), A = _ ^ n[0], R = H ^ n[1], w = $ ^ n[2], I = D ^ n[3], B = 4, C = 1; C < s; C++)
-        E = l[A >>> 24] ^ c[R >> 16 & 255] ^ h[w >> 8 & 255] ^ d[I & 255] ^ n[B], S = l[R >>> 24] ^ c[w >> 16 & 255] ^ h[I >> 8 & 255] ^ d[A & 255] ^ n[B + 1], b = l[w >>> 24] ^ c[I >> 16 & 255] ^ h[A >> 8 & 255] ^ d[R & 255] ^ n[B + 2], x = l[I >>> 24] ^ c[A >> 16 & 255] ^ h[R >> 8 & 255] ^ d[w & 255] ^ n[B + 3], A = E, R = S, w = b, I = x, B = B + 4;
-      E = a[A >>> 24] << 24 ^ a[R >> 16 & 255] << 16 ^ a[w >> 8 & 255] << 8 ^ a[I & 255] ^ n[B], S = a[R >>> 24] << 24 ^ a[w >> 16 & 255] << 16 ^ a[I >> 8 & 255] << 8 ^ a[A & 255] ^ n[B + 1], b = a[w >>> 24] << 24 ^ a[I >> 16 & 255] << 16 ^ a[A >> 8 & 255] << 8 ^ a[R & 255] ^ n[B + 2], x = a[I >>> 24] << 24 ^ a[A >> 16 & 255] << 16 ^ a[R >> 8 & 255] << 8 ^ a[w & 255] ^ n[B + 3], T[t] = M(E ^ f), T[t + 1] = M(x ^ m), T[t + 2] = M(b ^ g), T[t + 3] = M(S ^ p), f = _, m = D, g = $, p = H, t = t + 4;
+      for (_ = M(v[t]), D = M(v[t + 1]), $ = M(v[t + 2]), H = M(v[t + 3]), A = _ ^ n[0], w = H ^ n[1], R = $ ^ n[2], I = D ^ n[3], B = 4, C = 1; C < s; C++)
+        E = l[A >>> 24] ^ c[w >> 16 & 255] ^ h[R >> 8 & 255] ^ d[I & 255] ^ n[B], S = l[w >>> 24] ^ c[R >> 16 & 255] ^ h[I >> 8 & 255] ^ d[A & 255] ^ n[B + 1], b = l[R >>> 24] ^ c[I >> 16 & 255] ^ h[A >> 8 & 255] ^ d[w & 255] ^ n[B + 2], x = l[I >>> 24] ^ c[A >> 16 & 255] ^ h[w >> 8 & 255] ^ d[R & 255] ^ n[B + 3], A = E, w = S, R = b, I = x, B = B + 4;
+      E = a[A >>> 24] << 24 ^ a[w >> 16 & 255] << 16 ^ a[R >> 8 & 255] << 8 ^ a[I & 255] ^ n[B], S = a[w >>> 24] << 24 ^ a[R >> 16 & 255] << 16 ^ a[I >> 8 & 255] << 8 ^ a[A & 255] ^ n[B + 1], b = a[R >>> 24] << 24 ^ a[I >> 16 & 255] << 16 ^ a[A >> 8 & 255] << 8 ^ a[w & 255] ^ n[B + 2], x = a[I >>> 24] << 24 ^ a[A >> 16 & 255] << 16 ^ a[w >> 8 & 255] << 8 ^ a[R & 255] ^ n[B + 3], T[t] = M(E ^ f), T[t + 1] = M(x ^ m), T[t + 2] = M(b ^ g), T[t + 3] = M(S ^ p), f = _, m = D, g = $, p = H, t = t + 4;
     }
     return T.buffer;
   }
@@ -6480,7 +6480,7 @@ class fn {
     } = this;
     if (s !== Nt.cbc || t.byteLength !== 16)
       return fe.warn("SoftwareDecrypt: can only handle AES-128-CBC"), null;
-    this.logOnce("JS AES decrypt"), o && (e = Xe(o, e), this.remainderData = null);
+    this.logOnce("JS AES decrypt"), o && (e = Ze(o, e), this.remainderData = null);
     const l = this.getValidChunk(e);
     if (!l.length)
       return null;
@@ -7469,11 +7469,11 @@ class mt {
     const l = {
       url: t
     }, c = new Eu(t), h = c.fragments, d = [];
-    let u = null, f = 0, m = 0, g = 0, p = 0, v = 0, T = null, E = new Hi(s, l), S, b, x, A = -1, R = !1, w = null, I;
+    let u = null, f = 0, m = 0, g = 0, p = 0, v = 0, T = null, E = new Hi(s, l), S, b, x, A = -1, w = !1, R = null, I;
     if (rr.lastIndex = 0, c.m3u8 = e, c.hasVariableRefs = _a(e), ((o = rr.exec(e)) == null ? void 0 : o[0]) !== "#EXTM3U")
       return c.playlistParsingError = new Error("Missing format identifier #EXTM3U"), c;
     for (; (S = rr.exec(e)) !== null; ) {
-      R && (R = !1, E = new Hi(s, l), E.playlistOffset = g, E.setStart(g), E.sn = f, E.cc = p, v && (E.bitrate = v), E.level = i, u && (E.initSegment = u, u.rawProgramDateTime && (E.rawProgramDateTime = u.rawProgramDateTime, u.rawProgramDateTime = null), w && (E.setByteRange(w), w = null)));
+      w && (w = !1, E = new Hi(s, l), E.playlistOffset = g, E.setStart(g), E.sn = f, E.cc = p, v && (E.bitrate = v), E.level = i, u && (E.initSegment = u, u.rawProgramDateTime && (E.rawProgramDateTime = u.rawProgramDateTime, u.rawProgramDateTime = null), R && (E.setByteRange(R), R = null)));
       const B = S[1];
       if (B) {
         E.duration = parseFloat(B);
@@ -7490,7 +7490,7 @@ class mt {
             const P = new Hi(s, l);
             P.relurl = E.relurl, P.setByteRange(`${Math.min(M[0], 1316)}@0`), P.level = i, P.sn = "initSegment", x && (P.levelkeys = x, x.identity && (P._decryptdata = x.identity.getDecryptData(0))), u = P, E.initSegment = u;
           }
-          h.push(E), R = !0;
+          h.push(E), w = !0;
         }
       } else {
         if (S = S[0].match(Wu), !S) {
@@ -7593,10 +7593,10 @@ class mt {
               const V = E.byteRangeEndOffset;
               if (V) {
                 const O = E.byteRangeStartOffset;
-                w = `${V - O}@${O}`;
+                R = `${V - O}@${O}`;
               } else
-                w = null;
-              Ga(E, F, i, x), u = E, R = !0;
+                R = null;
+              Ga(E, F, i, x), u = E, w = !0;
             }
             u.cc = p;
             break;
@@ -8581,7 +8581,7 @@ class vn extends Pl {
       data2: o
     } = e;
     let l = a;
-    if (o && (l = Xe(a, o)), !l.length)
+    if (o && (l = Ze(a, o)), !l.length)
       return;
     const c = this.initPTS[t.cc], h = c ? -c.baseTime / c.timescale : void 0, d = {
       type: e.type,
@@ -9538,7 +9538,7 @@ class Sn {
   }
   // feed incoming data to the front of the parsing pipeline
   demux(e, t) {
-    this.cachedData && (e = Xe(this.cachedData, e), this.cachedData = null);
+    this.cachedData && (e = Ze(this.cachedData, e), this.cachedData = null);
     let i = ki(e, 0), s = i ? i.length : 0, n;
     const a = this._audioTrack, o = this._id3Track, l = i ? cn(i) : void 0, c = e.length;
     for ((this.basePTS === null || this.frameIndex === 0 && U(l)) && (this.basePTS = yf(l, t, this.initPTS), this.lastPTS = this.basePTS), this.lastPTS === null && (this.lastPTS = this.basePTS), i && i.length > 0 && o.samples.push({
@@ -9560,7 +9560,7 @@ class Sn {
       }), s += i.length, n = s) : s++;
       if (s === c && n !== c) {
         const h = e.slice(n);
-        this.cachedData ? this.cachedData = Xe(this.cachedData, h) : this.cachedData = h;
+        this.cachedData ? this.cachedData = Ze(this.cachedData, h) : this.cachedData = h;
       }
     }
     return {
@@ -9974,7 +9974,7 @@ class wf {
     let s = e;
     const n = this.videoTrack, a = this.txtTrack;
     if (this.config.progressive) {
-      this.remainderData && (s = Xe(this.remainderData, e));
+      this.remainderData && (s = Ze(this.remainderData, e));
       const c = Md(s);
       this.remainderData = c.remainder, n.samples = c.valid || new Uint8Array();
     } else
@@ -10124,7 +10124,7 @@ class oc {
         });
       else {
         const T = this.getLastNalUnit(e.samples);
-        T && (f > 0 ? T.data = Xe(T.data, t.subarray(0, f)) : v > 0 && (T.data = T.data.subarray(0, T.data.byteLength - v)), T.state = 0);
+        T && (f > 0 ? T.data = Ze(T.data, t.subarray(0, f)) : v > 0 && (T.data = T.data.subarray(0, T.data.byteLength - v)), T.state = 0);
       }
       if (c < s)
         h = c, d = this.getNALuType(t, c);
@@ -10147,7 +10147,7 @@ class oc {
       });
     else if (o.length === 0 && l !== ui) {
       const u = this.getLastNalUnit(e.samples);
-      u && (u.data = Xe(u.data, t), u.state = l);
+      u && (u.data = Ze(u.data, t), u.state = l);
     }
     return e.naluState = l, o;
   }
@@ -10320,9 +10320,9 @@ class Df extends oc {
     h();
     const T = h();
     if (d(5), m(3), h(), p(), T === 100 || T === 110 || T === 122 || T === 244 || T === 44 || T === 83 || T === 86 || T === 118 || T === 128) {
-      const R = u();
-      if (R === 3 && m(1), p(), p(), m(1), f())
-        for (l = R !== 3 ? 8 : 12, c = 0; c < l; c++)
+      const w = u();
+      if (w === 3 && m(1), p(), p(), m(1), f())
+        for (l = w !== 3 ? 8 : 12, c = 0; c < l; c++)
           f() && (c < 6 ? v(16, t) : v(64, t));
     }
     p();
@@ -10548,8 +10548,8 @@ class Cf extends oc {
     const S = t.readUEG();
     S == 3 && t.skipBits(1);
     const b = t.readUEG(), x = t.readUEG(), A = t.readBoolean();
-    let R = 0, w = 0, I = 0, _ = 0;
-    A && (R += t.readUEG(), w += t.readUEG(), I += t.readUEG(), _ += t.readUEG());
+    let w = 0, R = 0, I = 0, _ = 0;
+    A && (w += t.readUEG(), R += t.readUEG(), I += t.readUEG(), _ += t.readUEG());
     const D = t.readUEG(), $ = t.readUEG(), H = t.readUEG(), B = t.readBoolean();
     for (let te = B ? 0 : i; te <= i; te++)
       t.skipUEG(), t.skipUEG(), t.skipUEG();
@@ -10626,7 +10626,7 @@ class Cf extends oc {
     let ue = b, pe = x;
     if (A) {
       let te = 1, ee = 1;
-      S === 1 ? te = ee = 2 : S == 2 && (te = 2), ue = b - te * w - te * R, pe = x - ee * _ - ee * I;
+      S === 1 ? te = ee = 2 : S == 2 && (te = 2), ue = b - te * R - te * w, pe = x - ee * _ - ee * I;
     }
     const Ge = s ? ["A", "B", "C"][s] : "", pt = o << 24 | l << 16 | c << 8 | h;
     let Ce = 0;
@@ -10734,18 +10734,18 @@ class Tt {
     s || (this.sampleAes = null);
     let a;
     const o = this._videoTrack, l = this.videoIntegrityChecker, c = this._audioTrack, h = this._id3Track, d = this._txtTrack, u = i.iframe;
-    let f = o.pid, m = o.pesData, g = c.pid, p = h.pid, v = this._klvPid, T = c.pesData, E = h.pesData, S = null, b = null, x = this.pmtParsed, A = this._pmtId, R = e.length;
-    if (this.remainderData && (e = Xe(this.remainderData, e), R = e.length, this.remainderData = null), R < Le && !n)
+    let f = o.pid, m = o.pesData, g = c.pid, p = h.pid, v = this._klvPid, T = c.pesData, E = h.pesData, S = null, b = null, x = this.pmtParsed, A = this._pmtId, w = e.length;
+    if (this.remainderData && (e = Ze(this.remainderData, e), w = e.length, this.remainderData = null), w < Le && !n)
       return this.remainderData = e, {
         audioTrack: c,
         videoTrack: o,
         id3Track: h,
         textTrack: d
       };
-    const w = Math.max(0, Tt.syncOffset(e));
-    R -= (R - w) % Le, R < e.byteLength && !n && (this.remainderData = new Uint8Array(e.buffer, R, e.buffer.byteLength - R));
+    const R = Math.max(0, Tt.syncOffset(e));
+    w -= (w - R) % Le, w < e.byteLength && !n && (this.remainderData = new Uint8Array(e.buffer, w, e.buffer.byteLength - w));
     let I = 0;
-    for (let D = w; D < R; D += Le)
+    for (let D = R; D < w; D += Le)
       if (e[D] === 71) {
         const $ = !!(e[D + 1] & 64), H = Ps(e, D), B = (e[D + 3] & 48) >> 4;
         let C;
@@ -10806,7 +10806,7 @@ class Tt {
           case A: {
             $ && (C += e[C] + 1);
             const M = Mf(e, C, this.typeSupported, s, this.observer, this.logger, this.config, i);
-            f = M.videoPid, f > 0 && (o.pid = f, o.segmentCodec = M.segmentVideoCodec), g = M.audioPid, g > 0 && (c.pid = g, c.segmentCodec = M.segmentAudioCodec), p = M.id3Pid, p > 0 && (h.pid = p), v = M.klvPid, v > 0 && (this._klvPid = v), b !== null && !x && (this.logger.warn(`MPEG-TS PMT found at ${D} after unknown PID '${b}'. Backtracking to sync byte @${w} to parse all TS packets.`), b = null, D = w - 188), x = this.pmtParsed = !0;
+            f = M.videoPid, f > 0 && (o.pid = f, o.segmentCodec = M.segmentVideoCodec), g = M.audioPid, g > 0 && (c.pid = g, c.segmentCodec = M.segmentAudioCodec), p = M.id3Pid, p > 0 && (h.pid = p), v = M.klvPid, v > 0 && (this._klvPid = v), b !== null && !x && (this.logger.warn(`MPEG-TS PMT found at ${D} after unknown PID '${b}'. Backtracking to sync byte @${R} to parse all TS packets.`), b = null, D = R - 188), x = this.pmtParsed = !0;
             break;
           }
           case 17:
@@ -10898,7 +10898,7 @@ class Tt {
       this.aacOverFlow = null;
       const u = n.missing, f = n.sample.unit.byteLength;
       if (u === -1)
-        a = Xe(n.sample.unit, a);
+        a = Ze(n.sample.unit, a);
       else {
         const m = f - u;
         n.sample.unit.set(a.subarray(0, u), m), e.samples.push(n.sample), s = n.missing;
@@ -11130,7 +11130,7 @@ function Gt(r, e) {
   if (!r || r.size === 0)
     return null;
   for (; l[0].length < 19 && l.length > 1; )
-    l[0] = Xe(l[0], l[1]), l.splice(1, 1);
+    l[0] = Ze(l[0], l[1]), l.splice(1, 1);
   if (i = l[0], (i[0] << 16) + (i[1] << 8) + i[2] === 1) {
     if (s = (i[4] << 8) + i[5], s && s > r.size - 6)
       return null;
@@ -12167,7 +12167,7 @@ class G {
   }
   static initSegment(e) {
     const t = G.moov(e);
-    return Xe(G.FTYP, t);
+    return Ze(G.FTYP, t);
   }
   static hvc1(e) {
     const t = e.params, i = [e.vps, e.sps, e.pps], s = 4, n = new Uint8Array([1, t.general_profile_space << 6 | (t.general_tier_flag ? 32 : 0) | t.general_profile_idc, t.general_profile_compatibility_flags[0], t.general_profile_compatibility_flags[1], t.general_profile_compatibility_flags[2], t.general_profile_compatibility_flags[3], t.general_constraint_indicator_flags[0], t.general_constraint_indicator_flags[1], t.general_constraint_indicator_flags[2], t.general_constraint_indicator_flags[3], t.general_constraint_indicator_flags[4], t.general_constraint_indicator_flags[5], t.general_level_idc, 240 | t.min_spatial_segmentation_idc >> 8, 255 & t.min_spatial_segmentation_idc, 252 | t.parallelismType, 252 | t.chroma_format_idc, 248 | t.bit_depth_luma_minus8, 248 | t.bit_depth_chroma_minus8, 0, parseInt(t.frame_rate.fps), s - 1 | t.temporal_id_nested << 2 | t.num_temporal_layers << 3 | (t.frame_rate.fixed ? 64 : 0), i.length]);
@@ -12418,9 +12418,9 @@ class fs extends Qe {
     const E = !c.iframe && e.pid > -1, S = t.pid > -1, b = t.samples.length, x = e.samples.length > 0, A = o && b > 0 || b > 1;
     if ((!E || x) && (!S || A) || this.ISGenerated || o) {
       if (this.ISGenerated) {
-        var w, I, _, D;
+        var R, I, _, D;
         const C = this.videoTrackConfig;
-        (C && (t.width !== C.width || t.height !== C.height || ((w = t.pixelRatio) == null ? void 0 : w[0]) !== ((I = C.pixelRatio) == null ? void 0 : I[0]) || ((_ = t.pixelRatio) == null ? void 0 : _[1]) !== ((D = C.pixelRatio) == null ? void 0 : D[1])) || !C && A || this.nextAudioTs === null && x) && this.resetInitSegment();
+        (C && (t.width !== C.width || t.height !== C.height || ((R = t.pixelRatio) == null ? void 0 : R[0]) !== ((I = C.pixelRatio) == null ? void 0 : I[0]) || ((_ = t.pixelRatio) == null ? void 0 : _[1]) !== ((D = C.pixelRatio) == null ? void 0 : D[1])) || !C && A || this.nextAudioTs === null && x) && this.resetInitSegment();
       }
       this.ISGenerated || (u = this.generateIS(e, t, n, a));
       const $ = this.isVideoContiguous;
@@ -12571,16 +12571,16 @@ class fs extends Qe {
       }
     }
     g = Math.max(0, g);
-    let A = 0, R = 0, w = g;
+    let A = 0, w = 0, R = g;
     for (let O = 0; O < c; O++) {
       const N = o[O], z = N.units, q = z.length;
       let se = 0;
       for (let Q = 0; Q < q; Q++)
         se += z[Q].data.length;
-      R += se, A += q, N.length = se, N.dts < w ? (N.dts = w, w += x / 4 | 0 || 1) : w = N.dts, v = Math.min(N.pts, v), T = Math.max(N.pts, T);
+      w += se, A += q, N.length = se, N.dts < R ? (N.dts = R, R += x / 4 | 0 || 1) : R = N.dts, v = Math.min(N.pts, v), T = Math.max(N.pts, T);
     }
     p = o[c - 1].dts;
-    const I = R + 4 * A + 8;
+    const I = w + 4 * A + 8;
     let _;
     try {
       _ = new Uint8Array(I);
@@ -12708,19 +12708,19 @@ class fs extends Qe {
         V.pts = F, F += d;
       }
     }
-    let b = null, x = null, A, R = 0, w = p.length;
-    for (; w--; )
-      R += p[w].unit.byteLength;
+    let b = null, x = null, A, w = 0, R = p.length;
+    for (; R--; )
+      w += p[R].unit.byteLength;
     for (let M = 0, P = p.length; M < P; M++) {
       const F = p[M], V = F.unit;
       let O = F.pts;
       if (x !== null) {
         const z = m[M - 1];
         z.duration = Math.round((O - x) / c);
-      } else if (i && e.segmentCodec === "aac" && (O = T + E), b = O, R > 0) {
-        R += v;
+      } else if (i && e.segmentCodec === "aac" && (O = T + E), b = O, w > 0) {
+        w += v;
         try {
-          A = new Uint8Array(R);
+          A = new Uint8Array(w);
         } catch (z) {
           this.observer.emit(y.ERROR, y.ERROR, {
             type: Y.MUX_ERROR,
@@ -12728,12 +12728,12 @@ class fs extends Qe {
             fatal: !1,
             chunkMeta: a,
             error: z,
-            bytes: R,
-            reason: `fail allocating audio mdat ${R}`
+            bytes: w,
+            reason: `fail allocating audio mdat ${w}`
           });
           return;
         }
-        f || (Ie(A, 0, R), Ie(A, 4, Z.mdat));
+        f || (Ie(A, 0, w), Ie(A, 4, Z.mdat));
       } else
         return;
       A && A.set(V, v);
@@ -12905,13 +12905,13 @@ class Qf extends Qe {
       }
     }
     this.emitInitSegment && (E.tracks = this.initTracks, p.initSegment = E, this.emitInitSegment = !1);
-    const A = c.iframe, R = d && (!A || d.includeSampleDetails) ? d.tracks : Cd(v, S, c, this, A), w = S.audio ? R[S.audio.id] : null, I = S.video ? R[S.video.id] : null, _ = !!S.audio, D = !!S.video;
+    const A = c.iframe, w = d && (!A || d.includeSampleDetails) ? d.tracks : Cd(v, S, c, this, A), R = S.audio ? w[S.audio.id] : null, I = S.video ? w[S.video.id] : null, _ = !!S.audio, D = !!S.video;
     let $ = "";
     _ && ($ += "audio"), D && ($ += "video");
-    const H = Qi(I, 1 / 0), B = Qi(w, 1 / 0), C = Qi(I, 0, !0), M = Qi(w, 0, !0);
+    const H = Qi(I, 1 / 0), B = Qi(R, 1 / 0), C = Qi(I, 0, !0), M = Qi(R, 0, !0);
     let P = n, F = 0;
-    I && w && S.audio && (B > C || H > M) && this.warn(`audio and video track sample timestamps do not overlap. v: ${H}-${C} a: ${B}-${M}}`, I, w);
-    const V = !!w && (!I || !m && B < H || !!m && m.trackId === S.audio.id), O = V ? w : I;
+    I && R && S.audio && (B > C || H > M) && this.warn(`audio and video track sample timestamps do not overlap. v: ${H}-${C} a: ${B}-${M}}`, I, R);
+    const V = !!R && (!I || !m && B < H || !!m && m.trackId === S.audio.id), O = V ? R : I;
     if (!O)
       return this.log(`No media samples found in ${l} ${c.level} ${c.part === -1 ? "" : `part: ${c.part} of`} sn: ${c.sn} at playlist time: ${n}`), p;
     let N = v, z, q;
@@ -13083,22 +13083,22 @@ class Ja {
       initSegmentData: E
     } = l, S = em(a, t);
     if (S && si(S.method)) {
-      const R = this.getDecrypter(), w = pn(S.method);
-      return this.asyncResult = !0, this.decryptionPromise = R.decrypt(a, S.key.buffer, S.iv.buffer, w, i.decryptRange).then((I) => {
+      const w = this.getDecrypter(), R = pn(S.method);
+      return this.asyncResult = !0, this.decryptionPromise = w.decrypt(a, S.key.buffer, S.iv.buffer, R, i.decryptRange).then((I) => {
         const _ = this.push(I, null, i);
         return this.decryptionPromise = null, _;
       }), this.decryptionPromise;
     }
     const b = this.needsProbing(h, d);
     if (b) {
-      const R = i.iframe && E && Tt.probe(E, this.logger) ? E : a, w = this.configureTransmuxer(R);
-      if (w)
-        return this.logger.warn(`[transmuxer] ${w.message}`), this.observer.emit(y.ERROR, y.ERROR, {
+      const w = i.iframe && E && Tt.probe(E, this.logger) ? E : a, R = this.configureTransmuxer(w);
+      if (R)
+        return this.logger.warn(`[transmuxer] ${R.message}`), this.observer.emit(y.ERROR, y.ERROR, {
           type: Y.MEDIA_ERROR,
           details: L.FRAG_PARSING_ERROR,
           fatal: !1,
-          error: w,
-          reason: w.message
+          error: R,
+          reason: R.message
         }), n.executeEnd = Ct(), Xi(i);
     }
     (h || d || m || b) && this.resetInitSegment(E, g, p, T, t, i), (h || m || b) && this.resetInitialTimestamp(v), c || this.resetContiguity();
@@ -13374,17 +13374,17 @@ class dc {
     const {
       instanceNo: f,
       transmuxer: m
-    } = this, g = a ? a.start : n.start, p = n.decryptdata, v = this.frag, T = v ? n.cc !== v.cc : !0, E = v ? c.level !== v.level : !0, S = v ? c.sn - v.sn : -1, b = this.part ? c.part - this.part.index : -1, x = S === 0 && c.id > 1 && c.id === v?.stats.chunkCount, A = !E && (S === 1 || S === 0 && (b === 1 || x && b <= 0)), R = self.performance.now();
-    (E || S || n.stats.parsing.start === 0) && (n.stats.parsing.start = R), a && (b || !A) && (a.stats.parsing.start = R);
-    const w = !(v && ((d = n.initSegment) == null ? void 0 : d.url) === ((u = v.initSegment) == null ? void 0 : u.url)), I = new im(T, A, l, E, g, w);
-    if (!A || T || w) {
+    } = this, g = a ? a.start : n.start, p = n.decryptdata, v = this.frag, T = v ? n.cc !== v.cc : !0, E = v ? c.level !== v.level : !0, S = v ? c.sn - v.sn : -1, b = this.part ? c.part - this.part.index : -1, x = S === 0 && c.id > 1 && c.id === v?.stats.chunkCount, A = !E && (S === 1 || S === 0 && (b === 1 || x && b <= 0)), w = self.performance.now();
+    (E || S || n.stats.parsing.start === 0) && (n.stats.parsing.start = w), a && (b || !A) && (a.stats.parsing.start = w);
+    const R = !(v && ((d = n.initSegment) == null ? void 0 : d.url) === ((u = v.initSegment) == null ? void 0 : u.url)), I = new im(T, A, l, E, g, R);
+    if (!A || T || R) {
       this.hls.logger.log(`[transmuxer-interface]: Starting new transmux session for ${n.type} sn: ${c.sn}${c.part > -1 ? " part: " + c.part : ""} ${this.id} playlist: ${c.level} id: ${c.id}
         discontinuity: ${T}
         trackSwitch: ${E}
         contiguous: ${A}
         accurateTimeOffset: ${l}
         timeOffset: ${g}
-        initSegmentChange: ${w}`);
+        initSegmentChange: ${R}`);
       const _ = new tm(i, s, t, o, h);
       this.configureTransmuxer(_);
     }
@@ -14127,8 +14127,8 @@ class An extends Qe {
         return;
       let T, E, S;
       if (s.canBlockReload && s.advanced) {
-        const b = this.hls.config.lowLatencyMode, x = s.lastPartSn, A = s.endSN, R = s.lastPartIndex, w = R !== -1, I = x === A;
-        w ? I ? (E = A + 1, S = b ? 0 : R) : (E = x, S = b ? R + 1 : s.maxPartIndex) : E = A + 1;
+        const b = this.hls.config.lowLatencyMode, x = s.lastPartSn, A = s.endSN, w = s.lastPartIndex, R = w !== -1, I = x === A;
+        R ? I ? (E = A + 1, S = b ? 0 : w) : (E = x, S = b ? w + 1 : s.maxPartIndex) : E = A + 1;
         const _ = s.age, D = _ + s.ageHeader;
         let $ = Math.min(D - s.partTarget, s.targetduration * 1.5);
         if ($ > 0) {
@@ -14805,7 +14805,7 @@ function Lc(r, e = {}) {
   }
   return t;
 }
-const vt = "CMCD-Object", We = "CMCD-Request", Jt = "CMCD-Session", Ze = "CMCD-Status", qm = {
+const vt = "CMCD-Object", We = "CMCD-Request", Jt = "CMCD-Session", Je = "CMCD-Status", qm = {
   REQUEST: We
 }, jm = {
   ab: vt,
@@ -14836,17 +14836,17 @@ const vt = "CMCD-Object", We = "CMCD-Request", Jt = "CMCD-Session", Ze = "CMCD-S
   sid: Jt,
   st: Jt,
   v: Jt,
-  bg: Ze,
-  bs: Ze,
-  bsa: Ze,
-  bsd: Ze,
-  bsda: Ze,
-  cdn: Ze,
-  ec: Ze,
-  nr: Ze,
-  pr: Ze,
-  pt: Ze,
-  rtp: Ze
+  bg: Je,
+  bs: Je,
+  bsa: Je,
+  bsd: Je,
+  bsda: Je,
+  cdn: Je,
+  ec: Je,
+  nr: Je,
+  pr: Je,
+  pt: Je,
+  rtp: Je
 };
 function Ym(r) {
   return Object.keys(r).reduce((e, t) => {
@@ -14894,7 +14894,7 @@ const Zm = 30, Hr = [...Ws, ...xc, ...Ic, ...bc].filter((r, e, t) => t.indexOf(r
   TIMED_TEXT: "tt",
   KEY: "k",
   OTHER: "o"
-}, Je = {
+}, et = {
   STARTING: "s",
   PLAYING: "p",
   SEEKING: "k",
@@ -15291,18 +15291,18 @@ function co(r) {
 class dg {
   constructor(e) {
     this.hls = void 0, this.config = void 0, this.media = void 0, this.initialized = !1, this.starved = !1, this.buffering = !0, this.playerState = void 0, this.reporter = void 0, this.playheadLevel = void 0, this.onWaiting = () => {
-      this.initialized && (this.starved = !0, this.setPlayerState(Je.REBUFFERING)), this.buffering = !0;
+      this.initialized && (this.starved = !0, this.setPlayerState(et.REBUFFERING)), this.buffering = !0;
     }, this.onPlay = () => {
-      this.initialized || this.setPlayerState(Je.STARTING);
+      this.initialized || this.setPlayerState(et.STARTING);
     }, this.onPlaying = () => {
-      this.initialized || (this.initialized = !0), this.buffering = !1, this.setPlayerState(Je.PLAYING);
+      this.initialized || (this.initialized = !0), this.buffering = !1, this.setPlayerState(et.PLAYING);
     }, this.onPause = () => {
-      this.media && !this.media.ended && this.setPlayerState(Je.PAUSED);
+      this.media && !this.media.ended && this.setPlayerState(et.PAUSED);
     }, this.onSeeking = () => {
-      this.initialized && this.setPlayerState(Je.SEEKING);
+      this.initialized && this.setPlayerState(et.SEEKING);
     }, this.onSeeked = () => {
       var s;
-      this.initialized && (s = this.media) != null && s.paused && this.setPlayerState(Je.PAUSED);
+      this.initialized && (s = this.media) != null && s.paused && this.setPlayerState(et.PAUSED);
     }, this.onRateChange = () => {
       this.reporter && this.media && this.reporter.update({
         pr: this.media.playbackRate
@@ -15443,20 +15443,20 @@ class dg {
   }
   onMediaAttaching(e, t) {
     const i = this.media = t.media;
-    this.setPlayerState(this.media.autoplay ? Je.STARTING : Je.PRELOADING), ge(i, "waiting", this.onWaiting), ge(i, "play", this.onPlay), ge(i, "playing", this.onPlaying), ge(i, "pause", this.onPause), ge(i, "seeking", this.onSeeking), ge(i, "seeked", this.onSeeked), ge(i, "ratechange", this.onRateChange);
+    this.setPlayerState(this.media.autoplay ? et.STARTING : et.PRELOADING), ge(i, "waiting", this.onWaiting), ge(i, "play", this.onPlay), ge(i, "playing", this.onPlaying), ge(i, "pause", this.onPause), ge(i, "seeking", this.onSeeking), ge(i, "seeked", this.onSeeked), ge(i, "ratechange", this.onRateChange);
   }
   onMediaDetached() {
     const e = this.media;
     e && (me(e, "waiting", this.onWaiting), me(e, "play", this.onPlay), me(e, "playing", this.onPlaying), me(e, "pause", this.onPause), me(e, "seeking", this.onSeeking), me(e, "seeked", this.onSeeked), me(e, "ratechange", this.onRateChange), this.media = null);
   }
   onMediaEnded(e, t) {
-    this.setPlayerState(Je.ENDED);
+    this.setPlayerState(et.ENDED);
   }
   onManifestLoading(e, t) {
-    this.initialized = !1, this.starved = !1, this.buffering = !0, this.reporter && (this.reporter.stop(!0), this.reporter = void 0), this.createReporter(), this.media || this.setPlayerState(Je.PRELOADING);
+    this.initialized = !1, this.starved = !1, this.buffering = !0, this.reporter && (this.reporter.stop(!0), this.reporter = void 0), this.createReporter(), this.media || this.setPlayerState(et.PRELOADING);
   }
   onError(e, t) {
-    t.fatal && (this.setPlayerState(Je.FATAL_ERROR), this.reporter && this.reporter.recordEvent(Ji.ERROR, {
+    t.fatal && (this.setPlayerState(et.FATAL_ERROR), this.reporter && this.reporter.recordEvent(Ji.ERROR, {
       ec: [t.details]
     }));
   }
@@ -15990,7 +15990,7 @@ class mg {
     e && (e.readyState !== XMLHttpRequest.DONE && e.abort(), this.licenseXhr = void 0), this.onmessage = this.onkeystatuseschange = void 0;
   }
 }
-class tt extends Error {
+class it extends Error {
   constructor(e, t) {
     super(t), this.data = void 0, e.error || (e.error = new Error(t)), this.data = e, e.err = e.error;
   }
@@ -16087,7 +16087,7 @@ class Bi extends Qe {
           keySystem: h,
           mediaKeys: d
         })).catch((d) => {
-          c.length ? l(c) : d instanceof tt ? o(d) : o(new tt({
+          c.length ? l(c) : d instanceof it ? o(d) : o(new it({
             type: Y.KEY_SYSTEM_ERROR,
             details: L.KEY_SYSTEM_NO_ACCESS,
             error: d,
@@ -16310,7 +16310,7 @@ class Bi extends Qe {
   }
   handleError(e, t) {
     if (this.hls)
-      if (e instanceof tt) {
+      if (e instanceof it) {
         t && (e.data.frag = t);
         const i = e.data.decryptdata;
         this.error(`${e.message}${i ? ` (${_e(i.keyId || [])})` : ""}`), this.hls.trigger(y.ERROR, e.data);
@@ -16329,7 +16329,7 @@ class Bi extends Qe {
   }
   getKeySystemSelectionPromise(e) {
     if (e.length || (e = di(this.config)), e.length === 0)
-      throw new tt({
+      throw new it({
         type: Y.KEY_SYSTEM_ERROR,
         details: L.KEY_SYSTEM_NO_CONFIGURED_LICENSE,
         fatal: !0
@@ -16448,8 +16448,8 @@ class Bi extends Qe {
             return;
           const A = this.getKeyStatus(t);
           if (A && A !== "status-pending") {
-            var R;
-            return this.log(`No status for keyId ${c} in key-session "${(R = e.mediaKeysSession) == null ? void 0 : R.sessionId}". Using session key-status ${A} from other session.`), h(A);
+            var w;
+            return this.log(`No status for keyId ${c} in key-session "${(w = e.mediaKeysSession) == null ? void 0 : w.sessionId}". Using session key-status ${A} from other session.`), h(A);
           }
           this.log(`key status for ${c} in key-session "${(x = e.mediaKeysSession) == null ? void 0 : x.sessionId}" timed out after 1000ms`), E = "internal-error", h(E);
         }, 1e3)), this.log(`No status for keyId ${c} (${Ee(g)}).`);
@@ -16461,7 +16461,7 @@ class Bi extends Qe {
       var f;
       l.status = "generated", this.log(`Request generated for key-session "${(f = e.mediaKeysSession) == null ? void 0 : f.sessionId}" keyId: ${c} URI: ${o}`);
     }).catch((f) => {
-      throw this.log(`mediaKeysSession.generateRequest failed: ${f}`), new tt({
+      throw this.log(`mediaKeysSession.generateRequest failed: ${f}`), new it({
         type: Y.KEY_SYSTEM_ERROR,
         details: L.KEY_SYSTEM_NO_SESSION,
         error: f,
@@ -16511,7 +16511,7 @@ class Bi extends Qe {
           a(u.data);
         },
         onError: (u, f, m, g) => {
-          o(new tt({
+          o(new it({
             type: Y.KEY_SYSTEM_ERROR,
             details: L.KEY_SYSTEM_SERVER_CERTIFICATE_REQUEST_FAILED,
             fatal: !0,
@@ -16523,7 +16523,7 @@ class Bi extends Qe {
           }, `"${e}" certificate request failed (${n}). Status: ${u.code} (${u.text})`));
         },
         onTimeout: (u, f, m) => {
-          o(new tt({
+          o(new it({
             type: Y.KEY_SYSTEM_ERROR,
             details: L.KEY_SYSTEM_SERVER_CERTIFICATE_REQUEST_FAILED,
             fatal: !0,
@@ -16546,7 +16546,7 @@ class Bi extends Qe {
       e.setServerCertificate(i).then((a) => {
         this.log(`setServerCertificate ${a ? "success" : "not supported by CDM"} (${i.byteLength}) on "${t}"`), s(e);
       }).catch((a) => {
-        n(new tt({
+        n(new it({
           type: Y.KEY_SYSTEM_ERROR,
           details: L.KEY_SYSTEM_SERVER_CERTIFICATE_UPDATE_FAILED,
           error: a,
@@ -16557,7 +16557,7 @@ class Bi extends Qe {
   }
   renewLicense(e, t, i) {
     return this.requestLicense(e, t, new Uint8Array(i)).then((s) => this.updateKeySession(e, t, new Uint8Array(s)).catch((n) => {
-      throw new tt({
+      throw new it({
         type: Y.KEY_SYSTEM_ERROR,
         details: L.KEY_SYSTEM_SESSION_UPDATE_FAILED,
         decryptdata: t,
@@ -16637,7 +16637,7 @@ class Bi extends Qe {
               status: c.status,
               message: c.statusText
             }), o.requestErrors.length > d || c.status >= 400 && c.status < 500)
-              n(new tt({
+              n(new it({
                 type: Y.KEY_SYSTEM_ERROR,
                 details: L.KEY_SYSTEM_LICENSE_REQUEST_FAILED,
                 decryptdata: t,
@@ -16795,7 +16795,7 @@ function dr(r, e) {
 }
 function uo(r, e) {
   const t = r === "output-restricted", i = t ? L.KEY_SYSTEM_STATUS_OUTPUT_RESTRICTED : L.KEY_SYSTEM_STATUS_INTERNAL_ERROR;
-  return new tt({
+  return new it({
     type: Y.KEY_SYSTEM_ERROR,
     details: i,
     fatal: !1,
@@ -16888,7 +16888,7 @@ var Cn = (function() {
       enumerable: !0
     };
     h.hasBeenReset = !1;
-    let u = "", f = !1, m = o, g = l, p = c, v = null, T = "", E = !0, S = "auto", b = "start", x = 50, A = "middle", R = 50, w = "middle";
+    let u = "", f = !1, m = o, g = l, p = c, v = null, T = "", E = !0, S = "auto", b = "start", x = 50, A = "middle", w = 50, R = "middle";
     Object.defineProperty(h, "id", n({}, d, {
       get: function() {
         return u;
@@ -16992,22 +16992,22 @@ var Cn = (function() {
       }
     })), Object.defineProperty(h, "size", n({}, d, {
       get: function() {
-        return R;
+        return w;
       },
       set: function(I) {
         if (I < 0 || I > 100)
           throw new Error("Size must be between 0 and 100.");
-        R = I, this.hasBeenReset = !0;
+        w = I, this.hasBeenReset = !0;
       }
     })), Object.defineProperty(h, "align", n({}, d, {
       get: function() {
-        return w;
+        return R;
       },
       set: function(I) {
         const _ = s(I);
         if (!_)
           throw new SyntaxError("An invalid or illegal string was specified.");
-        w = _, this.hasBeenReset = !0;
+        R = _, this.hasBeenReset = !0;
       }
     })), h.displayState = void 0;
   }
@@ -17887,8 +17887,8 @@ class Fg extends Pl {
     u && this.hls && Eo(d, e, u, this.hls);
     const f = d.nextStart || 0;
     if (o && u && this.hls) {
-      const x = yo(this.hls.inFlightFragments, e), A = d.len > gs, R = !f || x || f - e > gs && !u.getPartialFragment(e);
-      if (A || R)
+      const x = yo(this.hls.inFlightFragments, e), A = d.len > gs, w = !f || x || f - e > gs && !u.getPartialFragment(e);
+      if (A || w)
         return;
       this.moved = !1;
     }
@@ -17896,8 +17896,8 @@ class Fg extends Pl {
     if (!this.moved && this.stalled !== null && u) {
       if (!(d.len > 0) && !f)
         return;
-      const A = Math.max(f, d.start || 0) - e, w = !!(m != null && m.live) ? m.targetduration * 2 : gs, I = vi(e, u);
-      if (A > 0 && (A <= w || I)) {
+      const A = Math.max(f, d.start || 0) - e, R = !!(m != null && m.live) ? m.targetduration * 2 : gs, I = vi(e, u);
+      if (A > 0 && (A <= R || I)) {
         a.paused || this._trySkipBufferHole(I);
         return;
       }
@@ -18356,9 +18356,9 @@ class Ug {
         let b = E?.durationKnown || !1, x = ts;
         const {
           duration: A,
-          endDate: R
+          endDate: w
         } = v;
-        if (R && A !== null)
+        if (w && A !== null)
           x = T + A, b = !0;
         else if (v.endOnNext && !b) {
           const I = h.reduce((_, D) => {
@@ -18371,9 +18371,9 @@ class Ug {
           }, null);
           I && (x = I.startTime, b = !0);
         }
-        const w = Object.keys(v.attr);
-        for (let I = 0; I < w.length; I++) {
-          const _ = w[I];
+        const R = Object.keys(v.attr);
+        for (let I = 0; I < R.length; I++) {
+          const _ = R[I];
           if (!$u(_))
             continue;
           const D = S[_];
@@ -18418,7 +18418,7 @@ function Gg() {
   const e = Uc();
   return typeof (e == null || (r = e.prototype) == null ? void 0 : r.changeType) == "function";
 }
-var et = {
+var tt = {
   DISABLED: 0,
   SWITCHING: 1,
   SWITCHED: 2
@@ -18426,7 +18426,7 @@ var et = {
 const Hg = 100;
 class Gc extends vn {
   constructor(e, t, i) {
-    super(e, t, i, "stream-controller", W.MAIN), this.audioCodecSwap = !1, this.level = -1, this._forceStartLoad = !1, this._hasEnoughToStart = !1, this.altAudio = et.DISABLED, this.audioOnly = !1, this._couldBacktrack = !1, this._backtrackFragment = void 0, this.audioCodecSwitch = !1, this.videoBuffer = null, this.onMediaPlaying = () => {
+    super(e, t, i, "stream-controller", W.MAIN), this.audioCodecSwap = !1, this.level = -1, this._forceStartLoad = !1, this._hasEnoughToStart = !1, this.altAudio = tt.DISABLED, this.audioOnly = !1, this._couldBacktrack = !1, this._backtrackFragment = void 0, this.audioCodecSwitch = !1, this.videoBuffer = null, this.onMediaPlaying = () => {
       this.tick();
     }, this.onMediaSeeked = () => {
       const s = this.media, n = s ? s.currentTime : null;
@@ -18517,7 +18517,7 @@ class Gc extends vn {
     if (o === null)
       return;
     const l = this.getLevelDetails();
-    if (l && this._streamEnded(o, l) && this.altAudio !== et.SWITCHING) {
+    if (l && this._streamEnded(o, l) && this.altAudio !== tt.SWITCHING) {
       const g = {
         type: this.targetBufferType()
       };
@@ -18563,7 +18563,7 @@ class Gc extends vn {
      - and trigger a buffer flush
   */
   immediateLevelSwitch() {
-    if (this.abortCurrentFrag(), this.flushMainBuffer(0, Number.POSITIVE_INFINITY), this.altAudio !== et.DISABLED) {
+    if (this.abortCurrentFrag(), this.flushMainBuffer(0, Number.POSITIVE_INFINITY), this.altAudio !== tt.DISABLED) {
       var e;
       (((e = this.getLevelDetails()) == null ? void 0 : e.fragmentStart) || 0) > this.lastCurrentTime && super.flushMainBuffer(0, Number.POSITIVE_INFINITY, "audio");
     }
@@ -18573,7 +18573,7 @@ class Gc extends vn {
    * Override to use altAudio logic in stream-controller.
    */
   getBufferOutput() {
-    return this.mediaBuffer && this.altAudio === et.SWITCHED ? this.mediaBuffer : this.media;
+    return this.mediaBuffer && this.altAudio === tt.SWITCHED ? this.mediaBuffer : this.media;
   }
   checkFragmentChanged() {
     const e = this.fragPlaying;
@@ -18622,7 +18622,7 @@ class Gc extends vn {
     super.flushMainBuffer(e, t, this.targetBufferType());
   }
   targetBufferType() {
-    return this.altAudio === et.SWITCHED && !this.audioOnly ? "video" : null;
+    return this.altAudio === tt.SWITCHED && !this.audioOnly ? "video" : null;
   }
   onMediaAttached(e, t) {
     super.onMediaAttached(e, t);
@@ -18636,7 +18636,7 @@ class Gc extends vn {
     i && (me(i, "playing", this.onMediaPlaying), me(i, "seeked", this.onMediaSeeked)), this.videoBuffer = null, super.onMediaDetaching(e, t), !t.transferMedia && (this._hasEnoughToStart = !1);
   }
   onManifestLoading() {
-    super.onManifestLoading(), this.log("Trigger BUFFER_RESET"), this.hls.trigger(y.BUFFER_RESET, void 0), this.couldBacktrack = !1, this.backtrackFragment = void 0, this.altAudio = et.DISABLED, this.audioOnly = !1;
+    super.onManifestLoading(), this.log("Trigger BUFFER_RESET"), this.hls.trigger(y.BUFFER_RESET, void 0), this.couldBacktrack = !1, this.backtrackFragment = void 0, this.altAudio = tt.DISABLED, this.audioOnly = !1;
   }
   onManifestParsed(e, t) {
     let i = !1, s = !1;
@@ -18748,9 +18748,9 @@ class Gc extends vn {
     f.push(n, d, u, c, i, s, l.totalduration, h, T, E);
   }
   onAudioTrackSwitching(e, t) {
-    const i = this.hls, s = this.altAudio !== et.DISABLED;
+    const i = this.hls, s = this.altAudio !== tt.DISABLED;
     if (Is(t.url, i))
-      this.altAudio = et.SWITCHING;
+      this.altAudio = tt.SWITCHING;
     else {
       if (this.mediaBuffer !== this.media) {
         this.log("Switching on main audio, use media.buffered to schedule main fragment loading"), this.mediaBuffer = this.media;
@@ -18758,7 +18758,7 @@ class Gc extends vn {
         a && (this.log("Switching to main audio track, cancel main fragment load"), a.abortRequests(), this.fragmentTracker.removeFragment(a)), this.resetTransmuxer(), this.resetLoadingState();
       } else this.audioOnly && this.resetTransmuxer();
       if (s) {
-        this.altAudio = et.DISABLED, this.fragmentTracker.removeAllFragments(), i.once(y.BUFFER_FLUSHED, () => {
+        this.altAudio = tt.DISABLED, this.fragmentTracker.removeAllFragments(), i.once(y.BUFFER_FLUSHED, () => {
           this.hls && this.hls.trigger(y.AUDIO_TRACK_SWITCHED, t);
         }), i.trigger(y.BUFFER_FLUSHING, {
           startOffset: 0,
@@ -18776,7 +18776,7 @@ class Gc extends vn {
       const s = this.videoBuffer;
       s && this.mediaBuffer !== s && (this.log("Switching on alternate audio, use video.buffered to schedule main fragment loading"), this.mediaBuffer = s);
     }
-    this.altAudio = i ? et.SWITCHED : et.DISABLED, this.tick();
+    this.altAudio = i ? tt.SWITCHED : tt.DISABLED, this.tick();
   }
   onBufferCreated(e, t) {
     const i = t.tracks;
@@ -18995,8 +18995,8 @@ class Gc extends vn {
             endDTS: x
           };
         else if (h.firstKeyFrame && h.independent && n.id === 1 && !T && (this.couldBacktrack = !0), h.dropped && h.independent) {
-          const A = this.getMainFwdBufferInfo(), R = (A ? A.end : this.getLoadPosition()) + this.config.maxBufferHole, w = h.firstKeyFramePTS ? h.firstKeyFramePTS : E;
-          if (!v && R < w - this.config.maxBufferHole && !T) {
+          const A = this.getMainFwdBufferInfo(), w = (A ? A.end : this.getLoadPosition()) + this.config.maxBufferHole, R = h.firstKeyFramePTS ? h.firstKeyFramePTS : E;
+          if (!v && w < R - this.config.maxBufferHole && !T) {
             this.backtrack(o);
             return;
           } else T && (o.gap = !0);
@@ -20079,7 +20079,7 @@ class Jg extends Qe {
       let c = 0, h = 0;
       if (e.forEach((d, u) => {
         const f = d.cue.pre, m = d.cue.post, g = e[u - 1] || null, p = d.appendInPlace, v = m ? a : d.startOffset, T = d.duration, E = d.timelineOccupancy === Os.Range ? T : 0, S = f && n.live ? i + (d.resumeOffset || 0) : 0, b = S || d.resumptionOffset, x = g?.startTime === v, A = v + d.cumulativeDuration;
-        let R = p ? A + T : v + b;
+        let w = p ? A + T : v + b;
         if (f || !m && v <= 0) {
           const I = h;
           h += E, d.timelineStart = A;
@@ -20087,7 +20087,7 @@ class Jg extends Qe {
           o += T, s.push({
             event: d,
             start: A,
-            end: R,
+            end: w,
             playout: {
               start: _,
               end: o
@@ -20122,14 +20122,14 @@ class Jg extends Qe {
               s.push(C);
             } else D > 0 && g && (g.cumulativeDuration += D, s[s.length - 1].end = v);
           }
-          m && (R = A), d.timelineStart = A;
+          m && (w = A), d.timelineStart = A;
           const I = h;
           h += E;
           const _ = o;
           o += T, s.push({
             event: d,
             start: A,
-            end: R,
+            end: w,
             playout: {
               start: _,
               end: o
@@ -20141,8 +20141,8 @@ class Jg extends Qe {
           });
         } else
           return;
-        const w = S || d.resumeTime;
-        m || w > a ? c = a : !f && R && d.appendInPlaceStarted && w - R > vr ? c = R : c = w;
+        const R = S || d.resumeTime;
+        m || R > a ? c = a : !f && w && d.appendInPlaceStarted && R - w > vr ? c = w : c = R;
       }), c < a) {
         var l;
         const d = c, u = h, f = a - c;
@@ -20521,11 +20521,11 @@ Schedule: ${l.map((p) => Ke(p))} pos: ${this.timelinePos}`), h.length && this.lo
       e.log(`seek to ${d} "${u}"`);
       const p = e.effectivePlayingItem, v = e.schedule.findItemIndexAtTime(d, u), T = (m = e.schedule.items) == null ? void 0 : m[v], E = e.getBufferingPlayer(), S = E?.interstitial, b = S?.appendInPlace, x = p && e.itemsMatch(p, T);
       if (p && (b || x)) {
-        const A = i(e.playingAsset), R = A?.media || e.primaryMedia;
-        if (R) {
-          const w = u === "primary" ? R.currentTime : s(p, u, e.playingAsset, "timelinePos", "currentTime"), I = d - w, _ = (b ? w : R.currentTime) + I;
+        const A = i(e.playingAsset), w = A?.media || e.primaryMedia;
+        if (w) {
+          const R = u === "primary" ? w.currentTime : s(p, u, e.playingAsset, "timelinePos", "currentTime"), I = d - R, _ = (b ? R : w.currentTime) + I;
           if (_ >= 0 && (!A || b || _ <= A.duration)) {
-            R.currentTime = _;
+            w.currentTime = _;
             return;
           }
         }
@@ -20533,24 +20533,24 @@ Schedule: ${l.map((p) => Ke(p))} pos: ${this.timelinePos}`), h.length && this.lo
       if (T) {
         let A = d;
         if (u !== "primary") {
-          const w = T[u].start, I = d - w;
+          const R = T[u].start, I = d - R;
           A = T.start + I;
         }
-        const R = !e.isInterstitial(T);
-        if ((!e.isInterstitial(p) || p.event.appendInPlace) && (R || T.event.appendInPlace)) {
-          const w = e.media || (b ? E?.media : null);
-          w && (w.currentTime = A);
+        const w = !e.isInterstitial(T);
+        if ((!e.isInterstitial(p) || p.event.appendInPlace) && (w || T.event.appendInPlace)) {
+          const R = e.media || (b ? E?.media : null);
+          R && (R.currentTime = A);
         } else if (p) {
-          const w = e.findItemIndex(p);
-          if (v > w) {
-            const _ = e.schedule.findJumpRestrictedIndex(w + 1, v);
-            if (_ > w) {
+          const R = e.findItemIndex(p);
+          if (v > R) {
+            const _ = e.schedule.findJumpRestrictedIndex(R + 1, v);
+            if (_ > R) {
               e.setSchedulePosition(_);
               return;
             }
           }
           let I = 0;
-          if (R)
+          if (w)
             e.timelinePos = A, e.checkBuffer();
           else {
             const _ = T.event.assetList, D = d - (T[u] || T).start;
@@ -21451,13 +21451,13 @@ Schedule: ${l.map((p) => Ke(p))} pos: ${this.timelinePos}`), h.length && this.lo
     let g = !0;
     const p = (S) => {
       if (S.live) {
-        const A = new Error(`Interstitials MUST be VOD assets ${e}`), R = {
+        const A = new Error(`Interstitials MUST be VOD assets ${e}`), w = {
           fatal: !0,
           type: Y.OTHER_ERROR,
           details: L.INTERSTITIAL_ASSET_ITEM_ERROR,
           error: A
-        }, w = this.findEventIndex(e.identifier);
-        this.handleAssetItemError(R, e, w, i, A.message);
+        }, R = this.findEventIndex(e.identifier);
+        this.handleAssetItemError(w, e, R, i, A.message);
         return;
       }
       const b = S.edge - S.fragmentStart, x = t.duration;
@@ -22337,7 +22337,7 @@ const ap = {
   // Box drawings heavy up and right
   207: 9499
   // Box drawings heavy up and left
-}, Kc = (r) => String.fromCharCode(ap[r] || r), st = 15, it = 42, op = {
+}, Kc = (r) => String.fromCharCode(ap[r] || r), rt = 15, st = 42, op = {
   17: 1,
   18: 3,
   21: 5,
@@ -22501,13 +22501,13 @@ class fp {
 class mp {
   constructor(e) {
     this.chars = [], this.pos = 0, this.currPenState = new Wc(), this.cueStartTime = null, this.logger = void 0;
-    for (let t = 0; t < it; t++)
+    for (let t = 0; t < st; t++)
       this.chars.push(new fp());
     this.logger = e;
   }
   equals(e) {
     const t = this.chars, i = e.chars;
-    for (let s = 0; s < it; s++) {
+    for (let s = 0; s < st; s++) {
       const n = t[s], a = i[s];
       if (n.uchar !== a.uchar)
         return !1;
@@ -22518,12 +22518,12 @@ class mp {
     return !0;
   }
   copy(e) {
-    for (let t = 0; t < it; t++)
+    for (let t = 0; t < st; t++)
       this.chars[t].copy(e.chars[t]);
   }
   isEmpty() {
     const e = this.chars;
-    for (let t = 0; t < it; t++) {
+    for (let t = 0; t < st; t++) {
       const i = e[t];
       if (i.uchar !== " ")
         return !1;
@@ -22537,13 +22537,13 @@ class mp {
    *  Set the cursor to a valid column.
    */
   setCursor(e) {
-    this.pos !== e && (this.pos = e), this.pos < 0 ? (this.logger.log(3, "Negative cursor position " + this.pos), this.pos = 0) : this.pos >= it && (this.logger.log(3, "Too large cursor position " + this.pos), this.pos = it - 1);
+    this.pos !== e && (this.pos = e), this.pos < 0 ? (this.logger.log(3, "Negative cursor position " + this.pos), this.pos = 0) : this.pos >= st && (this.logger.log(3, "Too large cursor position " + this.pos), this.pos = st - 1);
   }
   /**
    * Move the cursor relative to current position.
    */
   moveCursor(e) {
-    const t = Math.min(this.pos + e, it);
+    const t = Math.min(this.pos + e, st);
     if (e > 1)
       for (let i = this.pos + 1; i < t; i++)
         this.chars[i].setPenState(this.currPenState);
@@ -22558,7 +22558,7 @@ class mp {
   insertChar(e) {
     e >= 144 && this.backSpace();
     const t = Kc(e);
-    if (this.pos >= it) {
+    if (this.pos >= st) {
       this.logger.log(0, () => "Cannot insert " + e.toString(16) + " (" + t + ") at position " + this.pos + ". Skipping it!");
       return;
     }
@@ -22566,7 +22566,7 @@ class mp {
   }
   clearFromPos(e) {
     let t;
-    for (t = e; t < it; t++)
+    for (t = e; t < st; t++)
       this.chars[t].reset();
   }
   clear() {
@@ -22578,7 +22578,7 @@ class mp {
   getTextString() {
     const e = [];
     let t = !0;
-    for (let i = 0; i < it; i++) {
+    for (let i = 0; i < st; i++) {
       const s = this.chars[i].uchar;
       s !== " " && (t = !1), e.push(s);
     }
@@ -22590,19 +22590,19 @@ class mp {
 }
 class Er {
   constructor(e) {
-    this.rows = [], this.currRow = st - 1, this.nrRollUpRows = null, this.lastOutputScreen = null, this.logger = void 0;
-    for (let t = 0; t < st; t++)
+    this.rows = [], this.currRow = rt - 1, this.nrRollUpRows = null, this.lastOutputScreen = null, this.logger = void 0;
+    for (let t = 0; t < rt; t++)
       this.rows.push(new mp(e));
     this.logger = e;
   }
   reset() {
-    for (let e = 0; e < st; e++)
+    for (let e = 0; e < rt; e++)
       this.rows[e].clear();
-    this.currRow = st - 1;
+    this.currRow = rt - 1;
   }
   equals(e) {
     let t = !0;
-    for (let i = 0; i < st; i++)
+    for (let i = 0; i < rt; i++)
       if (!this.rows[i].equals(e.rows[i])) {
         t = !1;
         break;
@@ -22610,9 +22610,9 @@ class Er {
     return t;
   }
   copy(e) {
-    for (let t = 0; t < st; t++) {
+    for (let t = 0; t < rt; t++) {
       const i = this.rows[t].chars, s = e.rows[t].chars;
-      for (let n = 0; n < it; n++) {
+      for (let n = 0; n < st; n++) {
         const a = i[n], o = s[n];
         a.uchar = o.uchar, a.penState.styles = o.penState.styles;
       }
@@ -22620,7 +22620,7 @@ class Er {
   }
   isEmpty() {
     let e = !0;
-    for (let t = 0; t < st; t++)
+    for (let t = 0; t < rt; t++)
       if (!this.rows[t].isEmpty()) {
         e = !1;
         break;
@@ -22652,7 +22652,7 @@ class Er {
     this.logger.log(2, () => "pacData = " + Ee(e));
     let t = e.row - 1;
     if (this.nrRollUpRows && t < this.nrRollUpRows - 1 && (t = this.nrRollUpRows - 1), this.nrRollUpRows && this.currRow !== t) {
-      for (let o = 0; o < st; o++)
+      for (let o = 0; o < rt; o++)
         this.rows[o].clear();
       const n = this.currRow + 1 - this.nrRollUpRows, a = this.lastOutputScreen;
       if (a) {
@@ -22702,7 +22702,7 @@ class Er {
     e = e || !1;
     const t = [];
     let i = "", s = -1;
-    for (let n = 0; n < st; n++) {
+    for (let n = 0; n < rt; n++) {
       const a = this.rows[n].getTextString();
       a && (s = n + 1, e ? t.push("Row " + s + ": '" + a + "'") : t.push(a.trim()));
     }
@@ -22715,10 +22715,10 @@ class Er {
 }
 class gp {
   constructor(e, t, i) {
-    this.chNr = void 0, this.outputFilter = void 0, this.mode = void 0, this.verbose = void 0, this.displayedMemory = void 0, this.nonDisplayedMemory = void 0, this.lastOutputScreen = void 0, this.currRollUpRow = void 0, this.writeScreen = void 0, this.cueStartTime = void 0, this.logger = void 0, this.chNr = e, this.outputFilter = t, this.mode = null, this.verbose = 0, this.displayedMemory = new Er(i), this.nonDisplayedMemory = new Er(i), this.lastOutputScreen = new Er(i), this.currRollUpRow = this.displayedMemory.rows[st - 1], this.writeScreen = this.displayedMemory, this.mode = null, this.cueStartTime = null, this.logger = i;
+    this.chNr = void 0, this.outputFilter = void 0, this.mode = void 0, this.verbose = void 0, this.displayedMemory = void 0, this.nonDisplayedMemory = void 0, this.lastOutputScreen = void 0, this.currRollUpRow = void 0, this.writeScreen = void 0, this.cueStartTime = void 0, this.logger = void 0, this.chNr = e, this.outputFilter = t, this.mode = null, this.verbose = 0, this.displayedMemory = new Er(i), this.nonDisplayedMemory = new Er(i), this.lastOutputScreen = new Er(i), this.currRollUpRow = this.displayedMemory.rows[rt - 1], this.writeScreen = this.displayedMemory, this.mode = null, this.cueStartTime = null, this.logger = i;
   }
   reset() {
-    this.mode = null, this.displayedMemory.reset(), this.nonDisplayedMemory.reset(), this.lastOutputScreen.reset(), this.outputFilter.reset(), this.currRollUpRow = this.displayedMemory.rows[st - 1], this.writeScreen = this.displayedMemory, this.mode = null, this.cueStartTime = null;
+    this.mode = null, this.displayedMemory.reset(), this.nonDisplayedMemory.reset(), this.lastOutputScreen.reset(), this.outputFilter.reset(), this.currRollUpRow = this.displayedMemory.rows[rt - 1], this.writeScreen = this.displayedMemory, this.mode = null, this.cueStartTime = null;
   }
   getHandler() {
     return this.outputFilter;
@@ -23212,7 +23212,7 @@ class vp {
       o.push(e);
       return;
     }
-    const c = this.hls, h = (t = i.initSegment) == null ? void 0 : t.data, d = h ? Xe(h, new Uint8Array(s)).buffer : s;
+    const c = this.hls, h = (t = i.initSegment) == null ? void 0 : t.data, d = h ? Ze(h, new Uint8Array(s)).buffer : s;
     Ig(d, this.initPTS[i.cc], this.vttCCs, i.cc, (n && !h ? n : i).start, (u) => {
       this._appendCues(u, i.level), c.trigger(y.SUBTITLE_FRAG_PROCESSED, {
         success: !0,
@@ -24132,8 +24132,8 @@ class $p extends An {
         "HDCP-LEVEL": b,
         "PATHWAY-ID": x,
         RESOLUTION: A,
-        "VIDEO-RANGE": R
-      } = u, I = `${`${x || "."}-`}${d.bitrate}-${A}-${S}-${E}-${R}-${b}`;
+        "VIDEO-RANGE": w
+      } = u, I = `${`${x || "."}-`}${d.bitrate}-${A}-${S}-${E}-${w}-${b}`;
       if (n[I])
         if (n[I].uri !== d.url && !d.attrs["PATHWAY-ID"]) {
           const _ = a[I] += 1;
@@ -24163,12 +24163,12 @@ class $p extends An {
       videoCodec: b,
       videoRange: x,
       width: A,
-      height: R
-    }) => (!!b || !!(A && R)) && ru(x))), s && a && (h = h.filter((b) => !b.imageCodec)), h.length === 0) {
+      height: w
+    }) => (!!b || !!(A && w)) && ru(x))), s && a && (h = h.filter((b) => !b.imageCodec)), h.length === 0) {
       Promise.resolve().then(() => {
         if (this.hls) {
           let b = "no level with compatible codecs found in manifest", x = b;
-          t.levels.length && (x = `one or more CODECS in variant not supported: ${Ee(t.levels.map((R) => R.attrs.CODECS).filter((R, w, I) => I.indexOf(R) === w))}`, this.warn(x), b += ` (${x})`);
+          t.levels.length && (x = `one or more CODECS in variant not supported: ${Ee(t.levels.map((w) => w.attrs.CODECS).filter((w, R, I) => I.indexOf(w) === R))}`, this.warn(x), b += ` (${x})`);
           const A = new Error(b);
           this.hls.trigger(y.ERROR, {
             type: Y.MEDIA_ERROR,
@@ -24194,14 +24194,14 @@ class $p extends An {
       if (b.videoRange !== x.videoRange)
         return As.indexOf(b.videoRange) - As.indexOf(x.videoRange);
       if (b.videoCodec !== x.videoCodec) {
-        const A = la(b.videoCodec), R = la(x.videoCodec);
-        if (A !== R)
-          return R - A;
+        const A = la(b.videoCodec), w = la(x.videoCodec);
+        if (A !== w)
+          return w - A;
       }
       if (b.uri === x.uri && b.codecSet !== x.codecSet) {
-        const A = bs(b.codecSet), R = bs(x.codecSet);
-        if (A !== R)
-          return R - A;
+        const A = bs(b.codecSet), w = bs(x.codecSet);
+        if (A !== w)
+          return w - A;
       }
       return b.averageBitrate !== x.averageBitrate ? b.averageBitrate - x.averageBitrate : 0;
     });
@@ -24220,8 +24220,8 @@ class $p extends An {
         this._firstLevel = b;
         const x = m.bitrate, A = this.hls.bandwidthEstimate;
         if (this.log(`manifest loaded, ${h.length} level(s) found, first bitrate: ${x}`), ((g = this.hls.userConfig) == null ? void 0 : g.abrEwmaDefaultEstimate) === void 0) {
-          const R = Math.min(x, this.hls.config.abrEwmaDefaultEstimateMax);
-          R > A && A === this.hls.abrEwmaDefaultEstimate && (this.hls.bandwidthEstimate = R);
+          const w = Math.min(x, this.hls.config.abrEwmaDefaultEstimateMax);
+          w > A && A === this.hls.abrEwmaDefaultEstimate && (this.hls.bandwidthEstimate = w);
         }
         break;
       }
@@ -24861,9 +24861,9 @@ class Np {
           audioCodec: x,
           videoCodec: A
         } = E;
-        for (let R = S.length; R--; ) {
-          const w = S[R];
-          Ci(w, "audio", b) ? (E.audioCodec = x = x ? `${x},${w}` : w, ni.audio[x.substring(0, 4)] = 2, S.splice(R, 1)) : Ci(w, "video", b) && (E.videoCodec = A = A ? `${A},${w}` : w, ni.video[A.substring(0, 4)] = 2, S.splice(R, 1));
+        for (let w = S.length; w--; ) {
+          const R = S[w];
+          Ci(R, "audio", b) ? (E.audioCodec = x = x ? `${x},${R}` : R, ni.audio[x.substring(0, 4)] = 2, S.splice(w, 1)) : Ci(R, "video", b) && (E.videoCodec = A = A ? `${A},${R}` : R, ni.video[A.substring(0, 4)] = 2, S.splice(w, 1));
         }
       }
     });
@@ -25086,7 +25086,7 @@ class Np {
     }
   }
 }
-class rt {
+class Xe {
   /**
    * Get the video-dev/hls.js package version.
    */
@@ -25127,13 +25127,13 @@ class rt {
    * Get the default configuration applied to new instances.
    */
   static get DefaultConfig() {
-    return rt.defaultConfig ? rt.defaultConfig : Cp;
+    return Xe.defaultConfig ? Xe.defaultConfig : Cp;
   }
   /**
    * Replace the default configuration applied to new instances.
    */
   static set DefaultConfig(e) {
-    rt.defaultConfig = e;
+    Xe.defaultConfig = e;
   }
   /**
    * Creates an instance of an HLS client that can attach to exactly one `HTMLMediaElement`.
@@ -25141,7 +25141,7 @@ class rt {
    */
   constructor(e = {}) {
     this.config = void 0, this.userConfig = void 0, this.logger = void 0, this._url = null, this.streamController = void 0, this.coreComponents = void 0, this.networkControllers = void 0, this._emitter = new En(), this._autoLevelCapping = -1, this._maxHdcpLevel = null, this.abrController = void 0, this.bufferController = void 0, this.capLevelController = void 0, this.latencyController = void 0, this.levelController = void 0, this.audioStreamController = void 0, this.subtititleStreamController = void 0, this.audioTrackController = void 0, this.subtitleTrackController = void 0, this.interstitialsController = void 0, this.iframeController = void 0, this.gapController = void 0, this.emeController = void 0, this.cmcdController = void 0, this._media = null, this._sessionId = void 0, this.triggeringException = void 0, this.started = !1;
-    const t = this.logger = id(e.debug || !1, "Hls instance", e.loggerId || e.assetPlayerId), i = this.config = Mp(rt.DefaultConfig, e, t);
+    const t = this.logger = id(e.debug || !1, "Hls instance", e.loggerId || e.assetPlayerId), i = this.config = Mp(Xe.DefaultConfig, e, t);
     this.userConfig = e, i.progressive && Op(i, t);
     const {
       streamController: s,
@@ -25153,16 +25153,16 @@ class rt {
       id3TrackController: h,
       iframeController: d,
       gapController: u
-    } = i, f = new l(this), m = this.abrController = new n(this), g = new Iu(this), p = i.interstitialsController, v = p ? this.interstitialsController = new p(this, rt) : null, T = a ? this.bufferController = new a(this, g) : null, E = o ? this.capLevelController = new o(this) : null, S = c ? new c(this) : null, b = i.cmcdController, x = b ? this.cmcdController = new b(this) : null, A = new Np(this), R = i.contentSteeringController, w = R ? new R(this) : null, I = this.levelController = new $p(this, w), _ = h ? new h(this) : void 0, D = new Fp(this.config, this.logger), $ = this.streamController = new s(this, g, D), H = this.gapController = u ? new u(this, g) : void 0;
+    } = i, f = new l(this), m = this.abrController = new n(this), g = new Iu(this), p = i.interstitialsController, v = p ? this.interstitialsController = new p(this, Xe) : null, T = a ? this.bufferController = new a(this, g) : null, E = o ? this.capLevelController = new o(this) : null, S = c ? new c(this) : null, b = i.cmcdController, x = b ? this.cmcdController = new b(this) : null, A = new Np(this), w = i.contentSteeringController, R = w ? new w(this) : null, I = this.levelController = new $p(this, R), _ = h ? new h(this) : void 0, D = new Fp(this.config, this.logger), $ = this.streamController = new s(this, g, D), H = this.gapController = u ? new u(this, g) : void 0;
     E && E.setStreamController($);
     const B = [A, I, $];
-    v && B.splice(1, 0, v), w && B.splice(1, 0, w), this.networkControllers = B;
+    v && B.splice(1, 0, v), R && B.splice(1, 0, R), this.networkControllers = B;
     const C = [m];
     T && C.push(T), H && C.push(H), E && C.push(E), S && (S.setStreamController($), C.push(S)), _ && C.push(_), C.push(g), this.audioTrackController = this.createController(i.audioTrackController, B);
     const M = i.audioStreamController;
     M && B.push(this.audioStreamController = new M(this, g, D)), this.subtitleTrackController = this.createController(i.subtitleTrackController, B);
     const P = i.subtitleStreamController;
-    P && B.push(this.subtititleStreamController = new P(this, g, D)), this.createController(i.timelineController, C), D.emeController = this.emeController = this.createController(i.emeController, C), x && C.push(x), this.latencyController = this.createController(i.latencyController, C), this.coreComponents = C, this.iframeController = d ? new d(this, rt) : void 0, B.push(f);
+    P && B.push(this.subtititleStreamController = new P(this, g, D)), this.createController(i.timelineController, C), D.emeController = this.emeController = this.createController(i.emeController, C), x && C.push(x), this.latencyController = this.createController(i.latencyController, C), this.coreComponents = C, this.iframeController = d ? new d(this, Xe) : void 0, B.push(f);
     const F = f.onErrorOut;
     typeof F == "function" && this.on(y.ERROR, F, f), this.on(y.MANIFEST_LOADED, A.onManifestLoaded, A);
   }
@@ -25854,7 +25854,7 @@ class rt {
     return Sl(e, i, navigator.mediaCapabilities);
   }
 }
-rt.defaultConfig = void 0;
+Xe.defaultConfig = void 0;
 const Up = {
   bundlePolicy: "max-bundle",
   iceServers: [
@@ -26050,14 +26050,14 @@ async function On(r, e, t, i = 12e3, s = !1, n = 3, a = "nearest") {
     let h = !1, d = !1, u = 0, f = !1, m = !1, g, p, v = !1, T = 0, E;
     const S = () => r.webkitDecodedFrameCount ?? r.getVideoPlaybackQuality?.().totalVideoFrames;
     let b = S();
-    const x = Date.now(), A = x + i, R = r, w = typeof R.requestVideoFrameCallback == "function", I = () => {
-      window.clearInterval(P), window.clearTimeout(F), r.removeEventListener("seeked", C), r.removeEventListener("error", $), r.removeEventListener("loadeddata", C), r.removeEventListener("seeked", H), t?.removeEventListener("abort", D), g !== void 0 && R.cancelVideoFrameCallback?.(g);
+    const x = Date.now(), A = x + i, w = r, R = typeof w.requestVideoFrameCallback == "function", I = () => {
+      window.clearInterval(P), window.clearTimeout(F), r.removeEventListener("seeked", C), r.removeEventListener("error", $), r.removeEventListener("loadeddata", C), r.removeEventListener("seeked", H), t?.removeEventListener("abort", D), g !== void 0 && w.cancelVideoFrameCallback?.(g);
     }, _ = (V, O) => {
       h || (h = !0, I(), O ? c(O) : l(V ?? (typeof e == "function" ? e() : e)));
     }, D = () => _(void 0, new DOMException("Aborted", "AbortError")), $ = () => _(void 0, new Error("Historical video could not be decoded")), H = () => {
       v = !0, T = Date.now(), C();
     }, B = () => {
-      !R.requestVideoFrameCallback || h || (g = R.requestVideoFrameCallback((V, O) => {
+      !w.requestVideoFrameCallback || h || (g = w.requestVideoFrameCallback((V, O) => {
         g = void 0;
         const N = O?.mediaTime;
         m = v && !r.seeking, p = typeof N == "number" ? N : r.currentTime, C(), h || B();
@@ -26067,7 +26067,7 @@ async function On(r, e, t, i = 12e3, s = !1, n = 3, a = "nearest") {
       const V = typeof e == "function" ? e() : e, O = S(), N = b !== void 0 && O !== void 0 && O > b, z = r.currentTime, q = E !== void 0 && Math.abs(z - E) <= 0.75;
       let se = !1;
       for (let pe = 0; pe < (r.buffered?.length ?? 0); pe++) z >= r.buffered.start(pe) && z <= r.buffered.end(pe) && (se = !0);
-      const Q = v && q && r.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && r.videoWidth > 0 && (N || !w || Date.now() - T >= 250 && se), he = p !== void 0 && E !== void 0 && Math.abs(p - E) <= 0.75, ne = !he && o() && m && p !== void 0 && E !== void 0 && p >= E && p - E <= n && Math.abs(z - p) <= 0.75 && $s(r).some((pe) => pe.start <= E && p <= pe.end), ue = w && (he || ne) ? p : Q ? z : void 0;
+      const Q = v && q && r.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && r.videoWidth > 0 && (N || !R || Date.now() - T >= 250 && se), he = p !== void 0 && E !== void 0 && Math.abs(p - E) <= 0.75, ne = !he && o() && m && p !== void 0 && E !== void 0 && p >= E && p - E <= n && Math.abs(z - p) <= 0.75 && $s(r).some((pe) => pe.start <= E && p <= pe.end), ue = R && (he || ne) ? p : Q ? z : void 0;
       ue !== void 0 && (Math.abs(ue - V) > n + 0.1 || _(ue));
     }, M = () => {
       if (h || t?.aborted) {
@@ -26104,6 +26104,11 @@ async function On(r, e, t, i = 12e3, s = !1, n = 3, a = "nearest") {
     });
   });
 }
+function Vp(r, e, t) {
+  const i = t?.match(/^bytes (\d+)-(\d+)\/(?:\d+|\*)$/), s = e || (i ? Number(i[2]) - Number(i[1]) + 1 : 0);
+  if (!(!Number.isSafeInteger(s) || s <= 0 || r < 0 || r > s))
+    return Math.floor(100 * r / s);
+}
 class Jc extends EventTarget {
   constructor(e, t = (s) => new Bp(s), i = Gp) {
     super(), this.video = e, this.sessionFactory = t, this.waitForFrames = i, this.generation = 0, this.tracker = new ns(), this.failureSent = !1, this.nativeCleanup = [], this.liveHealth = !1, this.lastFrameDispatchAt = 0;
@@ -26116,6 +26121,9 @@ class Jc extends EventTarget {
   }
   get lastSuccessfulFrameAt() {
     return this.tracker.lastFrameAt;
+  }
+  get supportsMeasuredHistory() {
+    return "ManagedMediaSource" in globalThis && Xe.isSupported();
   }
   wallClockTimestamp(e) {
     const t = this.hls?.playingDate;
@@ -26161,38 +26169,41 @@ class Jc extends EventTarget {
     }), await this.waitForFrames(this.video, this.loadAbort?.signal, 12e3)), s !== this.generation) throw new DOMException("Aborted", "AbortError");
     this.markFrame(), this.startHealthMonitor();
   }
-  async loadHistorical(e, t = !1, i, s) {
+  async loadHistorical(e, t = !1, i, s, n = !1) {
     if (i?.aborted) throw new DOMException("Aborted", "AbortError");
     if (!t && e === this.current && this.kind === "hls" && !this.liveHealth && !this.video.error && this.video.readyState >= HTMLMediaElement.HAVE_METADATA) return;
-    const n = this.beginLoad("hls", e, !1);
+    const a = this.beginLoad("hls", e, !1);
     this.webRtc?.destroy(), this.webRtc = void 0, this.video.srcObject = null, this.video.preload = "auto";
-    const a = () => {
-      n === this.generation && this.cancelPending();
+    const o = () => {
+      a === this.generation && this.cancelPending();
     };
-    i?.addEventListener("abort", a, { once: !0 });
-    let o;
-    const l = new Promise((m, g) => {
-      o = g;
-    }), c = (m) => o(new Error(m.detail.reason));
-    this.addEventListener("failure", c);
-    const h = new EventTarget(), d = !!this.video.canPlayType("application/vnd.apple.mpegurl");
-    let u = !0, f;
+    i?.addEventListener("abort", o, { once: !0 });
+    let l;
+    const c = new Promise((p, v) => {
+      l = v;
+    }), h = (p) => l(new Error(p.detail.reason));
+    this.addEventListener("failure", h);
+    const d = new EventTarget(), u = !!s && !n && this.supportsMeasuredHistory, f = !u && !!this.video.canPlayType("application/vnd.apple.mpegurl");
+    let m = !0, g;
     try {
-      if (this.attachHls(e, !1, d ? void 0 : (m, g) => {
-        if (!/\/seg-[^/?]+\.(m4s|ts)(?:[?#]|$)/i.test(g)) return;
-        f ??= m;
-        let p = 0;
-        m.addEventListener("progress", (v) => {
-          !u || n !== this.generation || v.loaded <= p || (p = v.loaded, h.dispatchEvent(new Event("progress")), m === f && v.lengthComputable && v.total > 0 && s?.(Math.min(100, 5 * Math.floor(20 * v.loaded / v.total))));
+      if (this.attachHls(e, !1, f ? void 0 : (p, v) => {
+        if (!/\/seg-[^/?]+\.(m4s|ts)(?:[?#]|$)/i.test(v)) return;
+        g ??= v, v === g && s?.(void 0);
+        let T = 0;
+        p.addEventListener("progress", (E) => {
+          if (!(!m || i?.aborted || a !== this.generation || p.status < 200 || p.status >= 300 || E.loaded <= T) && (T = E.loaded, d.dispatchEvent(new Event("progress")), v === g)) {
+            const S = Vp(E.loaded, E.lengthComputable ? E.total : 0, p.getResponseHeader("Content-Range"));
+            s?.(S);
+          }
         });
-      }), await Promise.race([
-        Xc(this.video, this.loadAbort?.signal, d ? 45e3 : 2e4, { activity: h, maximumMs: 75e3 }),
-        l
-      ]), n !== this.generation || i?.aborted) throw new DOMException("Aborted", "AbortError");
-    } catch (m) {
-      throw n === this.generation && this.loadAbort?.abort(), m;
+      }, u), await Promise.race([
+        Xc(this.video, this.loadAbort?.signal, f ? 45e3 : 2e4, { activity: d, maximumMs: 75e3 }),
+        c
+      ]), a !== this.generation || i?.aborted) throw new DOMException("Aborted", "AbortError");
+    } catch (p) {
+      throw m = !1, a === this.generation && this.loadAbort?.abort(), p;
     } finally {
-      u = !1, i?.removeEventListener("abort", a), this.removeEventListener("failure", c);
+      i?.removeEventListener("abort", o), this.removeEventListener("failure", h);
     }
   }
   async probeWebRTC(e, t = !0) {
@@ -26252,15 +26263,15 @@ class Jc extends EventTarget {
   beginLoad(e, t, i) {
     return this.generation += 1, this.loadAbort?.abort(), this.cancelProbe(), this.loadAbort = new AbortController(), this.stopHealthMonitor(), this.removeNativeMediaListeners(), this.kind = e, this.current = t, this.liveHealth = i, this.failureSent = !1, this.tracker = new ns(), this.lastFrameDispatchAt = 0, this.generation;
   }
-  attachHls(e, t, i) {
-    if (this.installNativeMediaListeners(t), this.video.canPlayType("application/vnd.apple.mpegurl"))
+  attachHls(e, t, i, s = !1) {
+    if (this.installNativeMediaListeners(t), !s && this.video.canPlayType("application/vnd.apple.mpegurl"))
       this.clearHls(), this.video.src = e, this.video.load();
-    else if (rt.isSupported()) {
-      this.clearHls();
-      const s = new rt({ maxBufferLength: 30, backBufferLength: 30, enableWorker: !0, xhrSetup: i });
-      this.hls = s, s.on(rt.Events.ERROR, (n, a) => {
-        !a.fatal || this.hls !== s || this.fail(`HLS ${a.type}: ${a.details}`);
-      }), s.loadSource(e), s.attachMedia(this.video);
+    else if (Xe.isSupported()) {
+      this.clearHls(), s && (this.previousRemotePlayback = this.video.disableRemotePlayback, this.video.disableRemotePlayback = !0);
+      const n = new Xe({ maxBufferLength: 30, backBufferLength: 30, enableWorker: !0, xhrSetup: i, preferManagedMediaSource: s });
+      this.hls = n, n.on(Xe.Events.ERROR, (a, o) => {
+        !o.fatal || this.hls !== n || this.fail(`HLS ${o.type}: ${o.details}`);
+      }), n.loadSource(e), n.attachMedia(this.video);
     } else throw new Error("HLS is not supported by this browser");
   }
   async restoreHlsAfterPromotion(e) {
@@ -26291,7 +26302,7 @@ class Jc extends EventTarget {
     this.nativeStallTimer !== void 0 && clearTimeout(this.nativeStallTimer), this.nativeStallTimer = void 0, this.nativeCleanup.splice(0).forEach((e) => e());
   }
   clearHls() {
-    this.hls?.destroy(), this.hls = void 0;
+    this.hls?.destroy(), this.hls = void 0, this.previousRemotePlayback !== void 0 && (this.video.disableRemotePlayback = this.previousRemotePlayback, this.previousRemotePlayback = void 0);
   }
   stopHealthMonitor() {
     this.healthTimer !== void 0 && clearInterval(this.healthTimer), this.healthTimer = void 0;
@@ -26322,11 +26333,11 @@ class Jc extends EventTarget {
   }
 }
 const ko = [3e3, 7e3, 15e3, 3e4, 6e4];
-function Vp(r, e = Math.random) {
+function Kp(r, e = Math.random) {
   const t = ko[Math.min(Math.max(0, r - 1), ko.length - 1)], i = 0.85 + Math.max(0, Math.min(1, e())) * 0.3;
   return Math.round(t * i);
 }
-function Kp(r, e = 0) {
+function Wp(r, e = 0) {
   return r === "connecting" ? "Connecting to camera…" : r === "switching" ? "Switching to a more reliable connection…" : r === "interrupted" || r === "retrying" && e < 3 ? "Connection interrupted. Reconnecting…" : r === "retrying" ? "Unable to connect. Retrying automatically…" : "";
 }
 class Do {
@@ -26335,7 +26346,7 @@ class Do {
   }
   schedule(e, t = Date.now()) {
     this.cancel(), this.attempt += 1;
-    const i = Vp(this.attempt, this.random);
+    const i = Kp(this.attempt, this.random);
     return this.nextRetryAt = t + i, this.timer = this.setTimer(() => {
       this.timer = void 0, this.nextRetryAt = void 0, e();
     }, i), i;
@@ -26347,7 +26358,7 @@ class Do {
     this.cancel(), this.attempt = 0;
   }
 }
-class Wp extends EventTarget {
+class qp extends EventTarget {
   constructor(e) {
     super(), this.container = e, this.active = !1, this.previousOverflow = "", this.onKeyDown = (t) => {
       t.key !== "Escape" || t.defaultPrevented || (t.preventDefault(), this.exit());
@@ -26369,7 +26380,7 @@ class Wp extends EventTarget {
     this.exit();
   }
 }
-class qp extends EventTarget {
+class jp extends EventTarget {
   constructor(e, t) {
     super(), this.host = e, this.target = t, this.value = { scale: 1, x: 0, y: 0 }, this.pointers = /* @__PURE__ */ new Map(), this.lastTap = 0, this.down = (i) => {
       i.target?.closest("button,select,input,label") || (this.host.setPointerCapture(i.pointerId), this.pointers.set(i.pointerId, i), this.pointers.size === 1 && i.timeStamp - this.lastTap < 320 && (this.value = this.value.scale > 1 ? { scale: 1, x: 0, y: 0 } : { scale: 2, x: 0, y: 0 }, this.apply()), this.lastTap = i.timeStamp);
@@ -26405,7 +26416,7 @@ class qp extends EventTarget {
     this.host.removeEventListener("pointerdown", this.down), this.host.removeEventListener("pointermove", this.move), this.host.removeEventListener("pointerup", this.up), this.host.removeEventListener("pointercancel", this.up);
   }
 }
-async function jp(r, e) {
+async function Yp(r, e) {
   if (e?.aborted) throw new DOMException("Aborted", "AbortError");
   const t = new AbortController(), i = () => t.abort(), s = setTimeout(i, 2e3);
   e?.addEventListener("abort", i, { once: !0 });
@@ -26423,7 +26434,7 @@ async function jp(r, e) {
     clearTimeout(s), e?.removeEventListener("abort", i);
   }
 }
-async function Yp(r, e) {
+async function zp(r, e) {
   try {
     const t = document.createElement("canvas");
     if (t.width = r.videoWidth, t.height = r.videoHeight, !t.width || !t.height) throw new Error("Video frame is not ready");
@@ -26435,7 +26446,7 @@ async function Yp(r, e) {
     return i.blob();
   }
 }
-async function zp(r, e, t, i = 12e3) {
+async function Qp(r, e, t, i = 12e3) {
   const s = new AbortController(), n = () => s.abort();
   t?.addEventListener("abort", n, { once: !0 });
   const a = setTimeout(n, i);
@@ -26455,7 +26466,7 @@ async function Co(r, e = 1, t = 12e3, i) {
   const s = document.createElement("video");
   s.muted = !0, s.playsInline = !0, s.preload = "auto", s.crossOrigin = "anonymous", s.setAttribute("aria-hidden", "true"), s.tabIndex = -1, s.style.cssText = "position:fixed;width:2px;height:2px;left:0;bottom:0;opacity:.01;pointer-events:none", document.body.append(s);
   try {
-    s.src = r, s.load(), await zp(s, e, i, t);
+    s.src = r, s.load(), await Qp(s, e, i, t);
     const n = document.createElement("canvas");
     if (n.width = s.videoWidth, n.height = s.videoHeight, !n.width || !n.height) throw new Error("Authenticated recording frame is empty");
     return n.getContext("2d").drawImage(s, 0, 0), await new Promise((a, o) => n.toBlob((l) => l ? a(l) : o(new Error("Canvas export failed")), "image/jpeg", 0.85));
@@ -26463,7 +26474,7 @@ async function Co(r, e = 1, t = 12e3, i) {
     s.pause(), s.removeAttribute("src"), s.load(), s.remove();
   }
 }
-const Qp = 7200;
+const Xp = 7200;
 function as(r) {
   const e = new Date(r * 1e3), t = (i) => String(i).padStart(2, "0");
   return `${e.getFullYear()}-${t(e.getMonth() + 1)}-${t(e.getDate())}T${t(e.getHours())}:${t(e.getMinutes())}`;
@@ -26476,13 +26487,13 @@ function Mo(r, e, t = Date.now() / 1e3) {
   if (!Number.isFinite(r) || !Number.isFinite(e)) return "Choose a valid start and end date and time.";
   if (e <= r) return "End must be after start.";
   if (e > t + 1) return "End cannot be in the future.";
-  if (e - r > Qp) return "Choose a range of two hours or less.";
+  if (e - r > Xp) return "Choose a range of two hours or less.";
 }
-function Xp(r) {
+function Zp(r) {
   const e = r.reduce((t, i) => t + (i.segment_size ?? 0), 0);
   return e > 0 ? e * 1024 * 1024 : void 0;
 }
-async function Zp(r, e, t, i, s = globalThis.fetch.bind(globalThis)) {
+async function Jp(r, e, t, i, s = globalThis.fetch.bind(globalThis)) {
   const n = await s(r, { credentials: "same-origin", signal: i });
   if (!n.ok) throw new Error(`Download failed (${n.status})`);
   const a = Number(n.headers.get("content-length")), o = a > 0 ? a : e;
@@ -26499,16 +26510,16 @@ async function Zp(r, e, t, i, s = globalThis.fetch.bind(globalThis)) {
   }
   return t(100), new Blob(c, { type: n.headers.get("content-type") ?? "video/mp4" });
 }
-const Jp = 946684800;
-function e0(r, e, t = Date.now() / 1e3) {
+const e0 = 946684800;
+function t0(r, e, t = Date.now() / 1e3) {
   const i = Number(r), s = i + e;
-  if (!(!Number.isFinite(i) || i < Jp) && !(!Number.isFinite(e) || e < 0) && !(!Number.isFinite(s) || s > t + 2))
+  if (!(!Number.isFinite(i) || i < e0) && !(!Number.isFinite(e) || e < 0) && !(!Number.isFinite(s) || s > t + 2))
     return s;
 }
 function os(r, e = Date.now() / 1e3, t = 3) {
   return r >= e - t;
 }
-const t0 = 600, i0 = "This recording is temporarily unavailable. Please try again.";
+const i0 = 600, s0 = "This recording is temporarily unavailable. Please try again.";
 function Sr(r, e, t = 3) {
   const i = e.find((n) => n.start <= r && n.end >= r);
   if (i) {
@@ -26521,7 +26532,7 @@ function Sr(r, e, t = 3) {
   ]).filter((n) => n.distance <= t).sort((n, a) => n.distance - a.distance)[0];
 }
 function eh(r, e, t, i = t ? 30 : 10) {
-  const s = Math.max(0, Math.floor(Math.max(t?.start ?? 0, r - i))), n = e - 3, a = t?.end ?? Number.POSITIVE_INFINITY, o = Math.min(n, a, r + t0), l = Math.min(n, a, Math.max(s + 0.25, r + 0.25));
+  const s = Math.max(0, Math.floor(Math.max(t?.start ?? 0, r - i))), n = e - 3, a = t?.end ?? Number.POSITIVE_INFINITY, o = Math.min(n, a, r + i0), l = Math.min(n, a, Math.max(s + 0.25, r + 0.25));
   return { start: s, end: Math.max(s + 1, Math.ceil(Math.max(l, o))) };
 }
 class Oo {
@@ -26539,17 +26550,17 @@ class Oo {
     let T, E;
     for (let S = 1; S <= 3; S++) {
       const b = performance.now();
-      let x = "vod-url";
-      const A = (R, w) => {
+      let x = !0, A = "vod-url";
+      const w = (R, I) => {
         e.owns() && !e.signal.aborted && e.progress({
           requested: e.requested,
           target: i,
           span: s,
           window: g,
           attempt: S,
-          stage: x,
+          stage: A,
           error: R,
-          actual: w,
+          actual: I,
           elapsedMs: Math.round(performance.now() - v),
           previousFailure: T
         });
@@ -26557,15 +26568,15 @@ class Oo {
       try {
         t();
         const R = l && S === 1 ? o.url : await nt(e.url(g.start, g.end), e.signal);
-        if (t(), x = "media-metadata", A(), !(l && S === 1)) {
-          const _ = e.force || S > 1 || !!this.video.error;
-          e.buffer ? (e.buffer(void 0), await this.source.loadHistorical(R, _, e.signal, (D) => {
-            e.owns() && !e.signal.aborted && e.buffer?.(D);
-          }), e.buffer(void 0)) : await this.source.loadHistorical(R, _, e.signal);
+        if (t(), A = "media-metadata", w(), !(l && S === 1)) {
+          const D = e.force || S > 1 || !!this.video.error;
+          e.buffer ? (e.buffer(void 0), await this.source.loadHistorical(R, D, e.signal, ($) => {
+            x && e.owns() && !e.signal.aborted && e.buffer?.($);
+          }, S > 1)) : await this.source.loadHistorical(R, D, e.signal);
         }
         t();
-        let w = this.video.currentTime;
-        e.seek && (x = "decoded-frame", A(), w = await On(
+        let I = this.video.currentTime;
+        e.seek && (A = "decoded-frame", w(), I = await On(
           this.video,
           () => this.source.mediaTimeForTimestamp(i, g.start),
           e.signal,
@@ -26574,27 +26585,29 @@ class Oo {
           3,
           n
         )), t();
-        const I = this.source.wallClockTimestamp(g.start) ?? g.start + w;
-        if (!Number.isFinite(I) || Math.abs(I - e.requested) > 3.1)
+        const _ = this.source.wallClockTimestamp(g.start) ?? g.start + I;
+        if (!Number.isFinite(_) || Math.abs(_ - e.requested) > 3.1)
           throw new Error("Decoded frame was outside the requested recording position");
         if (a()) {
-          x = "playback-start", A();
+          A = "playback-start", w();
           try {
             await nt(this.video.play(), e.signal, 8e3);
-          } catch (_) {
-            if (t(), a()) throw _;
+          } catch (D) {
+            if (t(), a()) throw D;
           }
           t();
         }
-        return x = "complete", A(void 0, I), { window: { ...g, url: R }, timestamp: I };
+        return A = "complete", w(void 0, _), { window: { ...g, url: R }, timestamp: _ };
       } catch (R) {
-        t(), E = R instanceof DOMException && R.name === "AbortError" ? new Error(`Browser interrupted historical playback during ${x}`, { cause: R }) : R, T = `attempt ${S}, ${x}, ${Math.round(performance.now() - b)} ms: ${E instanceof Error ? E.message : String(E)}`, A(E), S < 3 && (g.starter ? g = d() : f && !p && R instanceof Qc ? (g = m(), p = !0) : c && x === "decoded-frame" && (g !== o && (h += 3), g = d()), await $h(S === 1 ? 400 : 1200, e.signal));
+        x = !1, t(), e.buffer?.(void 0), E = R instanceof DOMException && R.name === "AbortError" ? new Error(`Browser interrupted historical playback during ${A}`, { cause: R }) : R, T = `attempt ${S}, ${A}, ${Math.round(performance.now() - b)} ms: ${E instanceof Error ? E.message : String(E)}`, w(E), S < 3 && (g.starter ? g = d() : f && !p && R instanceof Qc ? (g = m(), p = !0) : c && A === "decoded-frame" && (g !== o && (h += 3), g = d()), await $h(S === 1 ? 400 : 1200, e.signal));
+      } finally {
+        x = !1;
       }
     }
     throw E instanceof Error ? E : new Error(String(E));
   }
 }
-class s0 {
+class r0 {
   constructor() {
     this.advancedAt = 0;
   }
@@ -26605,8 +26618,8 @@ class s0 {
     return e.seeking ? (this.reset(), !1) : ((this.time === void 0 || Math.abs(e.currentTime - this.time) > 0.02) && (this.time = e.currentTime, this.advancedAt = t), e.ended || Number.isFinite(e.duration) && e.duration > 0 && e.currentTime >= e.duration - 0.75 && t - this.advancedAt >= 1500);
   }
 }
-const r0 = ["quality", "detections", "controls", "status"], n0 = ["top-left", "top-right", "bottom-left", "bottom-right"];
-function a0(r) {
+const n0 = ["quality", "detections", "controls", "status"], a0 = ["top-left", "top-right", "bottom-left", "bottom-right"];
+function o0(r) {
   if (r === void 0) return;
   const e = (t, i = !1) => {
     if (!t || typeof t != "object" || Array.isArray(t)) throw new Error("overlay_layout must contain positioning groups");
@@ -26615,11 +26628,11 @@ function a0(r) {
         e(n, !0);
         continue;
       }
-      if (!r0.includes(s)) throw new Error(`Unknown overlay group: ${s}`);
+      if (!n0.includes(s)) throw new Error(`Unknown overlay group: ${s}`);
       if (!n || typeof n != "object" || Array.isArray(n)) throw new Error("Overlay position must be an object");
       for (const [a, o] of Object.entries(n))
         if (a === "anchor") {
-          if (!n0.includes(o)) throw new Error("Invalid overlay anchor");
+          if (!a0.includes(o)) throw new Error("Invalid overlay anchor");
         } else if (a === "x" || a === "y" || a === "background_opacity") {
           if (typeof o != "number" || !Number.isFinite(o) || o < 0 || o > (a === "background_opacity" ? 1 : 500))
             throw new Error(`Invalid overlay ${a}`);
@@ -26628,7 +26641,7 @@ function a0(r) {
   };
   e(r);
 }
-function o0(r, e, t = !1, i = !1) {
+function l0(r, e, t = !1, i = !1) {
   const n = { ...{
     quality: { anchor: "top-right", x: 12, y: 38, background_opacity: 0.32 },
     detections: { anchor: "top-left", x: 12, y: t ? 68 : 12, background_opacity: 0.35 },
@@ -26637,7 +26650,7 @@ function o0(r, e, t = !1, i = !1) {
   }[r], ...e?.[r], ...t ? e?.fullscreen?.[r] : void 0 }, [a, o] = n.anchor.split("-"), l = (c, h) => t ? `calc(env(safe-area-inset-${c}, 0px) + ${h}px)` : `${h}px`;
   return `top:auto;right:auto;bottom:auto;left:auto;${a}:${l(a, n.y)};${o}:${l(o, n.x)};${r === "controls" ? `${o === "left" ? "right" : "left"}:${l(o === "left" ? "right" : "left", n.x)};` : ""}--overlay-bg:rgb(15 18 22 / ${n.background_opacity})`;
 }
-class l0 {
+class c0 {
   constructor(e = (t) => new Jc(t)) {
     this.makeSource = e;
   }
@@ -26673,7 +26686,7 @@ class l0 {
     }
   }
 }
-function c0(r) {
+function h0(r) {
   if (r.review_camera !== void 0 && (typeof r.review_camera != "string" || !r.review_camera.trim()))
     throw new Error("review_camera must be a Frigate camera name");
   if (r.default_quality !== void 0 && r.default_quality !== "sd" && r.default_quality !== "hd")
@@ -26716,11 +26729,11 @@ function br(r, e, t, i = t) {
 function vs(r = /* @__PURE__ */ new Date()) {
   return `${r.getFullYear()}-${String(r.getMonth() + 1).padStart(2, "0")}`;
 }
-function h0(r, e) {
+function d0(r, e) {
   const [t, i] = r.split("-").map(Number);
   return vs(new Date(t, i - 1 + e, 1, 12));
 }
-function d0(r, e = /* @__PURE__ */ new Date(), t = /* @__PURE__ */ new Set()) {
+function u0(r, e = /* @__PURE__ */ new Date(), t = /* @__PURE__ */ new Set()) {
   const [i, s] = r.split("-").map(Number), n = new Date(i, s - 1, 1, 12), a = new Date(i, s - 1, 1 - n.getDay(), 12), o = new Date(e.getFullYear(), e.getMonth(), e.getDate(), 23, 59, 59, 999).getTime();
   return Array.from({ length: 42 }, (l, c) => {
     const h = new Date(a);
@@ -26735,14 +26748,14 @@ function d0(r, e = /* @__PURE__ */ new Date(), t = /* @__PURE__ */ new Set()) {
     };
   });
 }
-function u0(r) {
+function f0(r) {
   const [e, t] = r.split("-").map(Number);
   return { after: new Date(e, t - 1, 1).getTime() / 1e3, before: new Date(e, t, 1).getTime() / 1e3 };
 }
-function f0(r, e) {
+function m0(r, e) {
   return new Set(r.filter((t) => t.day.startsWith(`${e}-`) && (t.hours?.some((i) => i.duration > 0) ?? !1)).map((t) => t.day));
 }
-function m0(r) {
+function g0(r) {
   const e = /* @__PURE__ */ new Map();
   for (const t of r) {
     const i = t.end_time || t.start_time + (t.duration ?? 0), s = new Date(t.start_time * 1e3);
@@ -26762,16 +26775,16 @@ function ih(r, e, t = Date.now() / 1e3) {
   const i = th(e);
   return Math.floor(Math.min(r, t - 3) / i) * i;
 }
-function g0(r, e, t = Date.now() / 1e3) {
+function p0(r, e, t = Date.now() / 1e3) {
   const i = th(e);
   return [...new Set([1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144].map((s) => ih(r - s * i, e, t)))];
 }
-function p0(r, e, t) {
+function y0(r, e, t) {
   if (!t || t.before <= r || t.after >= e) return { after: r, before: e };
   if (!(t.after <= r && t.before >= e))
     return t.after - r >= e - t.before ? { after: r, before: Math.min(e, t.after + 10) } : { after: Math.max(r, t.before - 10), before: e };
 }
-const y0 = { CHILD: 2 }, sh = (r) => (...e) => ({ _$litDirective$: r, values: e });
+const v0 = { CHILD: 2 }, sh = (r) => (...e) => ({ _$litDirective$: r, values: e });
 let rh = class {
   constructor(e) {
   }
@@ -26788,11 +26801,11 @@ let rh = class {
     return this.render(...t);
   }
 };
-const { I: v0 } = wh, Uo = (r) => r, Bo = () => document.createComment(""), gi = (r, e, t) => {
+const { I: E0 } = wh, Uo = (r) => r, Bo = () => document.createComment(""), gi = (r, e, t) => {
   const i = r._$AA.parentNode, s = e === void 0 ? r._$AB : e._$AA;
   if (t === void 0) {
     const n = i.insertBefore(Bo(), s), a = i.insertBefore(Bo(), s);
-    t = new v0(n, a, r, r.options);
+    t = new E0(n, a, r, r.options);
   } else {
     const n = t._$AB.nextSibling, a = t._$AM, o = a !== r;
     if (o) {
@@ -26808,7 +26821,7 @@ const { I: v0 } = wh, Uo = (r) => r, Bo = () => document.createComment(""), gi =
     }
   }
   return t;
-}, Kt = (r, e, t = r) => (r._$AI(e, t), r), E0 = {}, T0 = (r, e = E0) => r._$AH = e, S0 = (r) => r._$AH, xr = (r) => {
+}, Kt = (r, e, t = r) => (r._$AI(e, t), r), T0 = {}, S0 = (r, e = T0) => r._$AH = e, b0 = (r) => r._$AH, xr = (r) => {
   r._$AR(), r._$AA.remove();
 };
 const Go = (r, e, t) => {
@@ -26817,7 +26830,7 @@ const Go = (r, e, t) => {
   return i;
 }, Ar = sh(class extends rh {
   constructor(r) {
-    if (super(r), r.type !== y0.CHILD) throw Error("repeat() can only be used in text expressions");
+    if (super(r), r.type !== v0.CHILD) throw Error("repeat() can only be used in text expressions");
   }
   dt(r, e, t) {
     let i;
@@ -26831,7 +26844,7 @@ const Go = (r, e, t) => {
     return this.dt(r, e, t).values;
   }
   update(r, [e, t, i]) {
-    const s = S0(r), { values: n, keys: a } = this.dt(e, t, i);
+    const s = b0(r), { values: n, keys: a } = this.dt(e, t, i);
     if (!Array.isArray(s)) return this.ut = a, n;
     const o = this.ut ??= [], l = [];
     let c, h, d = 0, u = s.length - 1, f = 0, m = n.length - 1;
@@ -26858,12 +26871,12 @@ const Go = (r, e, t) => {
       const g = s[d++];
       g !== null && xr(g);
     }
-    return this.ut = a, T0(r, l), bt;
+    return this.ut = a, S0(r, l), bt;
   }
 });
-const b0 = {}, x0 = sh(class extends rh {
+const x0 = {}, A0 = sh(class extends rh {
   constructor() {
-    super(...arguments), this.ot = b0;
+    super(...arguments), this.ot = x0;
   }
   render(r, e) {
     return e();
@@ -26881,18 +26894,18 @@ function nh(r) {
     maxTravel: Math.min(Math.max(r * 0.08, 8), 180)
   };
 }
-function A0(r, e) {
+function I0(r, e) {
   const t = nh(e).maxVelocity;
   return Math.max(-t, Math.min(t, r));
 }
-function I0(r, e) {
+function R0(r, e) {
   const t = Math.max(0, Math.min(e, 0.05)), i = r * Math.exp(-9 * t);
   return { delta: i * t, velocity: i };
 }
-var R0 = Object.defineProperty, w0 = Object.getOwnPropertyDescriptor, At = (r, e, t, i) => {
-  for (var s = i > 1 ? void 0 : i ? w0(e, t) : e, n = r.length - 1, a; n >= 0; n--)
+var w0 = Object.defineProperty, L0 = Object.getOwnPropertyDescriptor, At = (r, e, t, i) => {
+  for (var s = i > 1 ? void 0 : i ? L0(e, t) : e, n = r.length - 1, a; n >= 0; n--)
     (a = r[n]) && (s = (i ? a(e, t, s) : a(s)) || s);
-  return i && s && R0(e, t, s), s;
+  return i && s && w0(e, t, s), s;
 };
 const ah = {
   weekday: "short",
@@ -26900,7 +26913,7 @@ const ah = {
   day: "numeric",
   hour: "numeric",
   minute: "2-digit"
-}, L0 = new Intl.DateTimeFormat(void 0, ah), _0 = new Intl.DateTimeFormat(void 0, { ...ah, second: "2-digit" });
+}, _0 = new Intl.DateTimeFormat(void 0, ah), k0 = new Intl.DateTimeFormat(void 0, { ...ah, second: "2-digit" });
 let ot = class extends Mt {
   constructor() {
     super(...arguments), this.timestamp = Date.now() / 1e3, this.zoom = 60, this.spans = [], this.hdSpans = [], this.thumbnails = /* @__PURE__ */ new Map(), this.rangeSelection = !1, this.selectionStart = 0, this.selectionEnd = 0, this.dragging = !1, this.startX = 0, this.startTimestamp = 0, this.dragWidth = 1, this.velocity = 0, this.displaySpans = [], this.trackAnchor = Number.NaN, this.trackSpans = [], this.trackHd = [], this.flushDrag = () => {
@@ -26917,7 +26930,7 @@ let ot = class extends Mt {
       const r = this.timestamp, e = nh(Et(this.zoom)).maxTravel, t = performance.now();
       let i = t, s = this.velocity;
       const n = (a) => {
-        const o = I0(s, (a - i) / 1e3);
+        const o = R0(s, (a - i) / 1e3);
         i = a, s = o.velocity;
         const l = e - Math.abs(this.timestamp - r), c = Math.sign(o.delta) * Math.min(Math.abs(o.delta), Math.max(0, l)), h = Math.min(Date.now() / 1e3, this.timestamp + c);
         if (a - t >= 280 || l <= 0.01 || Math.abs(s) < 0.8 || h >= Date.now() / 1e3 - 0.05) {
@@ -26939,10 +26952,10 @@ let ot = class extends Mt {
     t && (this.trackAnchor = this.timestamp), (t || r.has("spans")) && (this.trackSpans = this.displaySpans.filter((i) => i.kind !== "gap" && i.end >= this.trackAnchor - e * 1.5 && i.start <= this.trackAnchor + e * 1.5)), (t || r.has("hdSpans")) && (this.trackHd = ii(this.hdSpans).filter((i) => i.kind === "recording" && i.end >= this.trackAnchor - e * 1.5 && i.start <= this.trackAnchor + e * 1.5));
   }
   render() {
-    const r = Et(this.zoom), e = this.timestamp - r / 2, t = this.zoom <= 15 ? _0 : L0, i = this.trackAnchor - r / 2, s = Math.max(0, Math.min(100, (this.selectionStart - e) / r * 100)), n = Math.max(0, Math.min(100, (this.selectionEnd - e) / r * 100));
+    const r = Et(this.zoom), e = this.timestamp - r / 2, t = this.zoom <= 15 ? k0 : _0, i = this.trackAnchor - r / 2, s = Math.max(0, Math.min(100, (this.selectionStart - e) / r * 100)), n = Math.max(0, Math.min(100, (this.selectionEnd - e) / r * 100));
     return le`<div class="interaction" @pointerdown=${this.down} @pointermove=${this.move} @pointerup=${this.release} @pointercancel=${this.cancel} @lostpointercapture=${this.cancel} @contextmenu=${(a) => a.preventDefault()} @wheel=${this.wheel}></div><div class="ticks">
       <div class="track" style=${`position:absolute;inset:0;will-change:transform;transform:translate3d(${(this.trackAnchor - this.timestamp) / r * 100}%,0,0)`}>
-      ${x0([this.trackSpans, this.trackHd, this.thumbnails, this.zoom], () => le`
+      ${A0([this.trackSpans, this.trackHd, this.thumbnails, this.zoom], () => le`
       ${Ar(this.trackHd, (a) => a.id, (a) => le`<div class="hd-coverage" title="HD recording available" style=${`left:${(Math.max(a.start, i - r) - i) / r * 100}%;width:${(Math.min(a.end, i + r * 2) - Math.max(a.start, i - r)) / r * 100}%`}></div>`)}
       ${Ar(this.trackSpans, (a) => a.id, (a) => {
       const o = (Math.max(a.start, i - r) - i) / r * 100, l = (Math.min(a.end, i + r * 2) - Math.max(a.start, i - r)) / r * 100;
@@ -26964,7 +26977,7 @@ let ot = class extends Mt {
     const e = Et(this.zoom), t = this.startTimestamp - (r.clientX - this.startX) / this.dragWidth * e;
     if (this.lastMove && r.timeStamp > this.lastMove.time) {
       const i = (t - this.lastMove.timestamp) / ((r.timeStamp - this.lastMove.time) / 1e3);
-      this.velocity = A0(this.velocity * 0.55 + i * 0.45, e);
+      this.velocity = I0(this.velocity * 0.55 + i * 0.45, e);
     }
     this.lastMove = { timestamp: t, time: r.timeStamp }, this.pendingTimestamp = t, this.dragFrame ??= requestAnimationFrame(this.flushDrag);
   }
@@ -27025,11 +27038,11 @@ ot = At([
   Bs("blue-timeline")
 ], ot);
 let pi;
-const k0 = {
+const D0 = {
   bundlePolicy: "max-bundle",
   iceServers: [{ urls: ["stun:stun.cloudflare.com:3478", "stun:stun.l.google.com:19302"] }]
-}, D0 = 12e4;
-class C0 extends EventTarget {
+}, C0 = 12e4;
+class P0 extends EventTarget {
   constructor() {
     super(...arguments), this.status = { phase: "idle", message: "Tap to talk" }, this.generation = 0;
   }
@@ -27041,7 +27054,7 @@ class C0 extends EventTarget {
     if (this.active) return;
     pi?.stop(), pi = this;
     const t = ++this.generation, i = () => t === this.generation && pi === this;
-    this.setStatus("requesting", "Allow microphone access…"), this.limitTimer = setTimeout(() => this.stop("Microphone off · time limit reached"), D0);
+    this.setStatus("requesting", "Allow microphone access…"), this.limitTimer = setTimeout(() => this.stop("Microphone off · time limit reached"), C0);
     try {
       if (!navigator.mediaDevices?.getUserMedia) throw new Error("microphone-unavailable");
       const s = await navigator.mediaDevices.getUserMedia({
@@ -27060,7 +27073,7 @@ class C0 extends EventTarget {
       }, this.setStatus("connecting", "Connecting microphone…"), this.startupTimer = setTimeout(() => this.fail("Talk signaling/ICE startup timed out"), 15e3);
       const a = await e();
       if (!i()) return;
-      const o = this.peer = new RTCPeerConnection(k0);
+      const o = this.peer = new RTCPeerConnection(D0);
       o.addTransceiver(n, { direction: "sendonly" });
       const l = this.socket = new WebSocket(a);
       let c = !1, h = !1;
@@ -27146,7 +27159,7 @@ class C0 extends EventTarget {
     this.status = { phase: e, message: t, reason: i }, this.dispatchEvent(new CustomEvent("change", { detail: this.status }));
   }
 }
-async function P0(r, e, t = "frigate", i = window.location.origin) {
+async function M0(r, e, t = "frigate", i = window.location.origin) {
   if (!r.stream_name?.trim()) throw new Error("Talk requires a dedicated stream_name");
   let s;
   if (r.go2rtc_url) {
@@ -27163,14 +27176,14 @@ async function P0(r, e, t = "frigate", i = window.location.origin) {
     throw new Error("HTTPS requires a secure talk proxy");
   return s.toString();
 }
-var M0 = Object.defineProperty, O0 = Object.getOwnPropertyDescriptor, zt = (r, e, t, i) => {
-  for (var s = i > 1 ? void 0 : i ? O0(e, t) : e, n = r.length - 1, a; n >= 0; n--)
+var O0 = Object.defineProperty, $0 = Object.getOwnPropertyDescriptor, zt = (r, e, t, i) => {
+  for (var s = i > 1 ? void 0 : i ? $0(e, t) : e, n = r.length - 1, a; n >= 0; n--)
     (a = r[n]) && (s = (i ? a(e, t, s) : a(s)) || s);
-  return i && s && M0(e, t, s), s;
+  return i && s && O0(e, t, s), s;
 };
 let xt = class extends Mt {
   constructor() {
-    super(), this.camera = "", this.instance = "frigate", this.available = !0, this.status = { phase: "idle", message: "Tap to talk" }, this.session = new C0(), this.context = "", this.visibilityChanged = () => {
+    super(), this.camera = "", this.instance = "frigate", this.available = !0, this.status = { phase: "idle", message: "Tap to talk" }, this.session = new P0(), this.context = "", this.visibilityChanged = () => {
       document.hidden && this.stop();
     }, this.stop = () => {
       this.session.stop();
@@ -27183,7 +27196,7 @@ let xt = class extends Mt {
       }
       if (!this.available || !this.config || !this.isConnected || document.hidden || navigator.onLine === !1) return;
       const e = this.config, t = this.hass, i = this.instance;
-      this.dispatchEvent(new Event("talk-start")), this.session.start(() => P0(e, t, i));
+      this.dispatchEvent(new Event("talk-start")), this.session.start(() => M0(e, t, i));
     }, this.session.addEventListener("change", (r) => {
       this.status = r.detail, this.dispatchEvent(new CustomEvent("talk-status", { detail: this.status, bubbles: !0, composed: !0 }));
     });
@@ -27242,15 +27255,15 @@ zt([
 xt = zt([
   Bs("blue-talk-control")
 ], xt);
-var $0 = Object.defineProperty, F0 = Object.getOwnPropertyDescriptor, re = (r, e, t, i) => {
-  for (var s = i > 1 ? void 0 : i ? F0(e, t) : e, n = r.length - 1, a; n >= 0; n--)
+var F0 = Object.defineProperty, N0 = Object.getOwnPropertyDescriptor, re = (r, e, t, i) => {
+  for (var s = i > 1 ? void 0 : i ? N0(e, t) : e, n = r.length - 1, a; n >= 0; n--)
     (a = r[n]) && (s = (i ? a(e, t, s) : a(s)) || s);
-  return i && s && $0(e, t, s), s;
+  return i && s && F0(e, t, s), s;
 };
-const Ho = 2e4, N0 = 6e4, U0 = new Intl.DateTimeFormat(void 0, { month: "long", year: "numeric" }), B0 = [];
+const Ho = 2e4, U0 = 6e4, B0 = new Intl.DateTimeFormat(void 0, { month: "long", year: "numeric" }), G0 = [];
 let oe = class extends Mt {
   constructor() {
-    super(), this.playback = new Oh(""), this.activeQuality = "sd", this.preferredQuality = "sd", this.qualityNote = "", this.qualityDiagnostic = "", this.qualitySpans = {}, this.qualityPromoting = !1, this.qualityHandoff = new l0(), this.zoom = 15, this.spans = [], this.busy = !1, this.error = "", this.exporting = "", this.previewImageUrl = "", this.previewTimestamp = Date.now() / 1e3, this.historyHandoff = !1, this.timelineThumbnails = /* @__PURE__ */ new Map(), this.toolsOpen = !1, this.isFullscreen = !1, this.controlsCollapsed = !1, this.calendarOpen = !1, this.calendarMonth = vs(), this.calendarRecordingDates = /* @__PURE__ */ new Set(), this.calendarLoading = !1, this.calendarMessage = "", this.keyframeUrl = "", this.warning = "", this.historicalDiagnostic = "", this.previewDiagnostic = "", this.downloadOpen = !1, this.downloadMode = "menu", this.downloadStart = 0, this.downloadEnd = 0, this.downloadStartInput = "", this.downloadEndInput = "", this.downloadMessage = "", this.downloadProgress = 0, this.reviews = [], this.loadToken = 0, this.timelineToken = 0, this.timelineForegroundToken = 0, this.timelineRequests = /* @__PURE__ */ new Set(), this.historyRequestToken = 0, this.timelineLoadedAt = 0, this.timelineReliable = !1, this.previewKey = "", this.previewInFlight = !1, this.previewUrls = /* @__PURE__ */ new Map(), this.previewRequestToken = 0, this.thumbnailUrls = /* @__PURE__ */ new Map(), this.runtimeActive = !1, this.slowHistoryUntil = /* @__PURE__ */ new Map(), this.historyRollover = !1, this.historyTail = new s0(), this.historyRolloverAfter = 0, this.historyRecovery = new Do(), this.historyTimelineRefreshAt = 0, this.calendarToken = 0, this.calendarRecordingStarts = /* @__PURE__ */ new Map(), this.calendarCoverageKey = "", this.connections = /* @__PURE__ */ new Map(), this.backgroundPrefetchKey = "", this.updateViewport = () => this.shell?.style.setProperty("--viewport-height", `${window.visualViewport?.height ?? window.innerHeight}px`), this.stopControlPointer = (r) => r.stopPropagation(), this.toggleFullscreen = (r) => {
+    super(), this.playback = new Oh(""), this.activeQuality = "sd", this.preferredQuality = "sd", this.qualityNote = "", this.qualityDiagnostic = "", this.qualitySpans = {}, this.qualityPromoting = !1, this.qualityHandoff = new c0(), this.zoom = 15, this.spans = [], this.busy = !1, this.error = "", this.exporting = "", this.previewImageUrl = "", this.previewTimestamp = Date.now() / 1e3, this.historyHandoff = !1, this.timelineThumbnails = /* @__PURE__ */ new Map(), this.toolsOpen = !1, this.isFullscreen = !1, this.controlsCollapsed = !1, this.calendarOpen = !1, this.calendarMonth = vs(), this.calendarRecordingDates = /* @__PURE__ */ new Set(), this.calendarLoading = !1, this.calendarMessage = "", this.keyframeUrl = "", this.warning = "", this.historicalDiagnostic = "", this.previewDiagnostic = "", this.downloadOpen = !1, this.downloadMode = "menu", this.downloadStart = 0, this.downloadEnd = 0, this.downloadStartInput = "", this.downloadEndInput = "", this.downloadMessage = "", this.downloadProgress = 0, this.reviews = [], this.loadToken = 0, this.timelineToken = 0, this.timelineForegroundToken = 0, this.timelineRequests = /* @__PURE__ */ new Set(), this.historyRequestToken = 0, this.timelineLoadedAt = 0, this.timelineReliable = !1, this.previewKey = "", this.previewInFlight = !1, this.previewUrls = /* @__PURE__ */ new Map(), this.previewRequestToken = 0, this.thumbnailUrls = /* @__PURE__ */ new Map(), this.runtimeActive = !1, this.slowHistoryUntil = /* @__PURE__ */ new Map(), this.historyRollover = !1, this.historyTail = new r0(), this.historyRolloverAfter = 0, this.historyRecovery = new Do(), this.historyTimelineRefreshAt = 0, this.calendarToken = 0, this.calendarRecordingStarts = /* @__PURE__ */ new Map(), this.calendarCoverageKey = "", this.connections = /* @__PURE__ */ new Map(), this.backgroundPrefetchKey = "", this.updateViewport = () => this.shell?.style.setProperty("--viewport-height", `${window.visualViewport?.height ?? window.innerHeight}px`), this.stopControlPointer = (r) => r.stopPropagation(), this.toggleFullscreen = (r) => {
       r?.stopPropagation(), this.fullscreen?.toggle(), this.updateComplete.then(() => {
         this.updateViewport(), this.renderRoot.querySelector(this.isFullscreen ? ".fullscreen-exit" : ".fullscreen-enter")?.focus({ preventScroll: !0 });
       });
@@ -27352,7 +27365,7 @@ let oe = class extends Mt {
       this.connectionReturned();
     }, this.mediaTimeUpdate = () => {
       if (this.mode !== "history" || this.video.dataset.mode !== "history" || this.video.seeking) return;
-      const r = Number(this.video.dataset.start), e = this.source?.wallClockTimestamp(r) ?? e0(this.video.dataset.start, this.video.currentTime);
+      const r = Number(this.video.dataset.start), e = this.source?.wallClockTimestamp(r) ?? t0(this.video.dataset.start, this.video.currentTime);
       if (e !== void 0) {
         if (os(e)) {
           this.goLive();
@@ -27397,7 +27410,7 @@ let oe = class extends Mt {
   setConfig(r) {
     if (!r.cameras?.length) throw new Error("blue-frigate-card requires at least one camera");
     for (const t of r.cameras) {
-      if (c0(t), a0(t.overlay_layout), t.talk && (typeof t.talk.stream_name != "string" || !t.talk.stream_name.trim()))
+      if (h0(t), o0(t.overlay_layout), t.talk && (typeof t.talk.stream_name != "string" || !t.talk.stream_name.trim()))
         throw new Error("Camera talk requires a dedicated stream_name");
       if (t.talk?.go2rtc_url !== void 0 && typeof t.talk.go2rtc_url != "string")
         throw new Error("Camera talk go2rtc_url must be a proxy URL");
@@ -27421,7 +27434,7 @@ let oe = class extends Mt {
     this.setupRuntime();
   }
   setupRuntime() {
-    this.runtimeActive || !this.playback || !this.video || (this.runtimeActive = !0, this.playback.attach(this.video), this.source = new Jc(this.video), this.source.addEventListener("failure", this.sourceFailure), this.source.addEventListener("frame", this.sourceFrame), this.fullscreen = new Wp(this.shell), this.fullscreen.addEventListener("change", (r) => this.isFullscreen = r.detail), this.transform = new qp(this.viewport, this.video), this.resize = new ResizeObserver(() => this.updateViewport()), this.resize.observe(this.shell), window.visualViewport?.addEventListener("resize", this.updateViewport), window.addEventListener("orientationchange", this.updateViewport), window.addEventListener("online", this.connectionReturned), window.addEventListener("offline", this.connectionLost), window.addEventListener("pageshow", this.connectionReturned), document.addEventListener("visibilitychange", this.visibilityChanged), this.video.addEventListener("timeupdate", this.mediaTimeUpdate), this.video.addEventListener("ended", this.mediaEnded), this.clock = window.setInterval(() => {
+    this.runtimeActive || !this.playback || !this.video || (this.runtimeActive = !0, this.playback.attach(this.video), this.source = new Jc(this.video), this.source.addEventListener("failure", this.sourceFailure), this.source.addEventListener("frame", this.sourceFrame), this.fullscreen = new qp(this.shell), this.fullscreen.addEventListener("change", (r) => this.isFullscreen = r.detail), this.transform = new jp(this.viewport, this.video), this.resize = new ResizeObserver(() => this.updateViewport()), this.resize.observe(this.shell), window.visualViewport?.addEventListener("resize", this.updateViewport), window.addEventListener("orientationchange", this.updateViewport), window.addEventListener("online", this.connectionReturned), window.addEventListener("offline", this.connectionLost), window.addEventListener("pageshow", this.connectionReturned), document.addEventListener("visibilitychange", this.visibilityChanged), this.video.addEventListener("timeupdate", this.mediaTimeUpdate), this.video.addEventListener("ended", this.mediaEnded), this.clock = window.setInterval(() => {
       this.mode === "live" ? (this.timestamp = Date.now() / 1e3, this.timestamp - this.timelineLoadedAt >= 15 && this.loadTimeline(), (this.toolsOpen || this.connectionState(this.camera).phase !== "healthy") && this.requestUpdate()) : !this.paused && this.video.dataset.mode === "history" && (this.refreshHistoricalTimeline(this.timestamp), this.mediaEnded());
     }, 1e3), this.load(this.mode === "history"), this.loadTimeline());
   }
@@ -27437,9 +27450,9 @@ let oe = class extends Mt {
   render() {
     if (!this.config) return ie;
     const r = this.config.cameras.find((d) => d.name === this.camera)?.talk, e = this.cameraOverlays(), t = this.logicalCamera().overlay_layout, i = !!(t?.quality || this.isFullscreen && t?.fullscreen?.quality), s = this.connectionState(this.camera);
-    let n = this.mode === "live" ? Kp(s.phase, s.backoff.attempt) : "";
+    let n = this.mode === "live" ? Wp(s.phase, s.backoff.attempt) : "";
     this.mode === "live" && this.keyframeUrl && (n = s.phase === "connecting" ? "Connecting · preview image" : n ? `${n} · preview image` : "Preview image");
-    const a = this.mode === "history" && this.busy && (!this.historyHandoff || !!this.historyWindow?.starter), o = this.mode === "live" ? n || this.qualityNote : a ? "Buffering footage…" : this.error || this.warning || this.qualityNote, l = this.mode === "live" ? s.backoff.attempt >= 3 : !!this.error, c = this.calendarOpen ? d0(this.calendarMonth, /* @__PURE__ */ new Date(), this.calendarRecordingDates) : [], h = this.calendarOpen ? U0.format(/* @__PURE__ */ new Date(`${this.calendarMonth}-01T12:00:00`)) : "";
+    const a = this.mode === "history" && this.busy && (!this.historyHandoff || !!this.historyWindow?.starter), o = this.mode === "live" ? n || this.qualityNote : a ? "Buffering footage…" : this.error || this.warning || this.qualityNote, l = this.mode === "live" ? s.backoff.attempt >= 3 : !!this.error, c = this.calendarOpen ? u0(this.calendarMonth, /* @__PURE__ */ new Date(), this.calendarRecordingDates) : [], h = this.calendarOpen ? B0.format(/* @__PURE__ */ new Date(`${this.calendarMonth}-01T12:00:00`)) : "";
     return le`<ha-card><div class="shell ${this.isFullscreen ? "custom-fullscreen" : ""} ${this.controlsCollapsed ? "controls-collapsed" : ""} ${r ? "has-talk" : ""}">
       ${this.isFullscreen ? le`<button class="viewer-control fullscreen-exit" aria-label="Exit fullscreen" @click=${this.toggleFullscreen}><ha-icon icon="mdi:fullscreen-exit"></ha-icon></button>` : ie}
       ${this.config.cameras.length > 1 ? le`<div class="camera-header"><select class="camera-select" aria-label="Camera" .value=${this.camera} @change=${this.cameraChanged}>${this.config.cameras.map((d) => le`<option value=${d.name}>${d.title ?? d.name}</option>`)}</select></div>` : ie}
@@ -27474,7 +27487,7 @@ let oe = class extends Mt {
         </div>
       </div></div>
       <div class="control-drawer ${this.controlsCollapsed ? "collapsed" : ""}">
-      <div class="timeline-panel"><div class="timeline-row"><blue-timeline .timestamp=${this.timestamp} .zoom=${this.zoom} .spans=${this.spans} .hdSpans=${this.qualitySpans.hd ?? B0} .thumbnails=${this.timelineThumbnails} .rangeSelection=${this.downloadOpen && this.downloadMode === "timeline"} .selectionStart=${this.downloadStart} .selectionEnd=${this.downloadEnd} @timeline-seek=${this.timelineSeek} @range-change=${this.downloadRangeChanged}></blue-timeline><button class="live ${this.mode === "live" ? "active" : ""}" @click=${this.goLive}>Live</button></div>
+      <div class="timeline-panel"><div class="timeline-row"><blue-timeline .timestamp=${this.timestamp} .zoom=${this.zoom} .spans=${this.spans} .hdSpans=${this.qualitySpans.hd ?? G0} .thumbnails=${this.timelineThumbnails} .rangeSelection=${this.downloadOpen && this.downloadMode === "timeline"} .selectionStart=${this.downloadStart} .selectionEnd=${this.downloadEnd} @timeline-seek=${this.timelineSeek} @range-change=${this.downloadRangeChanged}></blue-timeline><button class="live ${this.mode === "live" ? "active" : ""}" @click=${this.goLive}>Live</button></div>
         <div class="timeline-footer">${this.logicalCamera().streams ? le`<span class="quality-legend" title="The thin line marks times with HD recordings"><span class="hd-swatch" aria-hidden="true"></span>HD available</span>` : ie}
         <div class="scale-picker">${Fh.map((d) => le`<button class=${d === this.zoom ? "selected" : ""} @click=${() => {
       this.zoom = d, this.timelineCoverage = void 0, this.backgroundPrefetchKey = "", this.loadTimeline();
@@ -27534,7 +27547,7 @@ let oe = class extends Mt {
       } else
         o = await this.metadataRepository.recordings(a, Math.floor(r), Math.ceil(e), n.signal), this.downloadMessage = "Downloading to this device…";
       if (n.signal.aborted) return;
-      const l = Xp(o), c = Math.floor(r), h = Math.ceil(e), d = `${this.integrationPrefix()}recording/${encodeURIComponent(a)}/start/${c}/end/${h}?download=1`, u = this.hass && !this.config.frigate_url ? await this.signed(d, 3600) : this.api.clipUrl(a, c, h), f = await Zp(u, l, (v) => {
+      const l = Zp(o), c = Math.floor(r), h = Math.ceil(e), d = `${this.integrationPrefix()}recording/${encodeURIComponent(a)}/start/${c}/end/${h}?download=1`, u = this.hass && !this.config.frigate_url ? await this.signed(d, 3600) : this.api.clipUrl(a, c, h), f = await Jp(u, l, (v) => {
         n.signal.aborted || (this.downloadProgress = v, this.exporting = `${v}%`);
       }, n.signal);
       if (n.signal.aborted) return;
@@ -27594,7 +27607,7 @@ let oe = class extends Mt {
     </div>`;
   }
   overlayPosition(r) {
-    return o0(r, this.logicalCamera().overlay_layout, this.isFullscreen, !!this.logicalCamera().talk);
+    return l0(r, this.logicalCamera().overlay_layout, this.isFullscreen, !!this.logicalCamera().talk);
   }
   logicalCamera(r = this.camera) {
     return this.config?.cameras?.find((e) => e.name === r) ?? { name: r };
@@ -27766,7 +27779,7 @@ let oe = class extends Mt {
     this.muted = !this.muted, this.playback?.setMuted(this.muted);
   }
   changeCalendarMonth(r) {
-    this.calendarMonth = h0(this.calendarMonth, r), this.loadCalendarCoverage();
+    this.calendarMonth = d0(this.calendarMonth, r), this.loadCalendarCoverage();
   }
   async selectCalendarDate(r) {
     const e = this.camera, t = ++this.calendarToken, i = this.historyRequestToken, s = () => e === this.camera && t === this.calendarToken && i === this.historyRequestToken;
@@ -27812,14 +27825,14 @@ let oe = class extends Mt {
         timezone: n
       })) : this.api.recordingSummary(l, n)));
       if (!s()) return;
-      const o = f0(a.flat(), t);
+      const o = m0(a.flat(), t);
       this.calendarRecordingDates = o, this.calendarRecordingStarts = new Map([...o].map((l) => [l, Number.NaN])), this.calendarCoverageKey = `${i}:${t}`, this.calendarMessage = o.size ? "Only dates with footage are selectable." : "No footage is available this month.";
     } catch {
       if (!s()) return;
       try {
-        const { after: a, before: o } = u0(t), l = await this.allRecordings(i, a, o);
+        const { after: a, before: o } = f0(t), l = await this.allRecordings(i, a, o);
         if (!s()) return;
-        this.calendarRecordingStarts = m0(l), this.calendarRecordingDates = new Set(this.calendarRecordingStarts.keys()), this.calendarCoverageKey = `${i}:${t}`, this.calendarMessage = this.calendarRecordingDates.size ? "Only dates with footage are selectable." : "No footage is available this month.";
+        this.calendarRecordingStarts = g0(l), this.calendarRecordingDates = new Set(this.calendarRecordingStarts.keys()), this.calendarCoverageKey = `${i}:${t}`, this.calendarMessage = this.calendarRecordingDates.size ? "Only dates with footage are selectable." : "No footage is available this month.";
       } catch {
         if (!s() || r) return;
         this.calendarRecordingStarts = /* @__PURE__ */ new Map(), this.calendarRecordingDates = /* @__PURE__ */ new Set(), this.calendarMessage = "Recording dates are temporarily unavailable.";
@@ -27887,7 +27900,7 @@ let oe = class extends Mt {
     r = this.previewCamera(r, e);
     const a = encodeURIComponent(r), o = encodeURIComponent(this.config.frigate_client_id ?? "frigate"), l = !!this.config.frigate_url;
     if (!l && !this.hass) throw new Error("No authenticated preview route");
-    const c = l ? this.api.snapshotUrl(r, e, 360) : await this.signed(`/api/blue_frigate_preview/${o}/frame/${a}/${e}.jpg`, 180), h = await jp(c, i);
+    const c = l ? this.api.snapshotUrl(r, e, 360) : await this.signed(`/api/blue_frigate_preview/${o}/frame/${a}/${e}.jpg`, 180), h = await Yp(c, i);
     let d = h;
     if (!d) {
       const m = l ? this.api.previewUrl(r, e - 1, e + 1) : await this.signed(`${this.integrationPrefix()}recording/${a}/start/${e - 1}/end/${e + 1}`, 180);
@@ -27929,7 +27942,7 @@ let oe = class extends Mt {
     const r = new AbortController();
     this.previewWarmAbort = r;
     const e = this.camera;
-    for (const t of g0(this.timestamp, this.zoom)) {
+    for (const t of p0(this.timestamp, this.zoom)) {
       if (r.signal.aborted || !this.canBackgroundWarm() || e !== this.camera) break;
       if (!this.recordingSpanAt(t)) continue;
       const i = this.previewCacheKey(e, t);
@@ -28056,7 +28069,7 @@ let oe = class extends Mt {
     const e = this.config?.cameras.find((t) => t.name === r);
     return !!(this.hass && e && !e.live_url && e.live_provider !== "hls");
   }
-  scheduleWebRtcProbe(r, e = N0) {
+  scheduleWebRtcProbe(r, e = U0) {
     const t = this.connectionState(r);
     !this.canProbeWebRtc(r) || t.provider !== "hls" || t.probing || t.probeTimer || document.visibilityState === "hidden" || navigator.onLine === !1 || (t.nextProbeAt = Date.now() + e, t.probeTimer = setTimeout(() => {
       t.probeTimer = void 0, t.nextProbeAt = void 0, this.probeWebRtc(r);
@@ -28180,7 +28193,7 @@ let oe = class extends Mt {
           this.showRecordingGap(o);
           return;
         }
-        this.connectionState(this.camera).reason = l, this.video.dataset.mode = "history-load-error", this.error = i0, this.scheduleHistoryRecovery(l);
+        this.connectionState(this.camera).reason = l, this.video.dataset.mode = "history-load-error", this.error = s0, this.scheduleHistoryRecovery(l);
       } else this.scheduleRecovery(a instanceof Error ? a.message : String(a));
     } finally {
       i && s === this.loadToken && (i.connecting = !1), s === this.loadToken && (this.busy = !1, this.requestUpdate());
@@ -28233,8 +28246,8 @@ let oe = class extends Mt {
           main: this.video,
           viewport: this.viewport,
           signal: g.signal,
-          prepare: async (A, R, w) => {
-            await this.openQuality(A, R, x, "history", r, w, m.span ? m : void 0);
+          prepare: async (A, w, R) => {
+            await this.openQuality(A, w, x, "history", r, R, m.span ? m : void 0);
           },
           promote: async () => {
             this.qualityPromoting = !0, b = await S();
@@ -28294,7 +28307,7 @@ let oe = class extends Mt {
     if (r && t && a?.camera === i)
       m = Math.max(m, Math.min(a.before - 60, n - 60));
     else if (r) {
-      const p = a?.camera === i && n - a.fetchedAt < 30, v = p0(m, g, p ? a : void 0);
+      const p = a?.camera === i && n - a.fetchedAt < 30, v = y0(m, g, p ? a : void 0);
       if (!v) return "ok";
       ({ after: m, before: g } = v);
     }
@@ -28314,9 +28327,9 @@ let oe = class extends Mt {
       const T = this.timelineCoverage, E = zn(this.spans, T?.camera === i ? T : void 0, p.after, p.before, d, f), S = { camera: i, after: E.after, before: E.before, fetchedAt: n }, b = E.recordings.concat(v.recordings);
       if (v.qualityRecordings) {
         const A = {};
-        for (const R of ["sd", "hd"]) {
-          const w = zn(this.qualitySpans[R] ?? [], T?.camera === i ? T : void 0, p.after, p.before, d, f);
-          A[R] = kt(w.recordings.concat(v.qualityRecordings[R]), [], S.after, S.before);
+        for (const w of ["sd", "hd"]) {
+          const R = zn(this.qualitySpans[w] ?? [], T?.camera === i ? T : void 0, p.after, p.before, d, f);
+          A[w] = kt(R.recordings.concat(v.qualityRecordings[w]), [], S.after, S.before);
         }
         this.qualitySpans = A;
       }
@@ -28324,8 +28337,8 @@ let oe = class extends Mt {
       return this.reviews = x, this.spans = kt(b, x, S.after, S.before), this.timelineCoverage = S, this.timelineReliable = !0, this.warning === "Recording availability is temporarily unavailable." && (this.warning = ""), v.reviews.then((A) => {
         if (!(this.timelineCoverage !== S || i !== this.camera || c !== this.timelineToken)) {
           if (A) {
-            const R = x.filter((w) => w.start_time >= p.before || (w.end_time ?? w.start_time + 1) <= p.after);
-            this.reviews = [...new Map([...R, ...A].map((w) => [w.id, w])).values()], this.spans = kt(b, this.reviews, S.after, S.before), this.warning.startsWith("Review") && (this.warning = "");
+            const w = x.filter((R) => R.start_time >= p.before || (R.end_time ?? R.start_time + 1) <= p.after);
+            this.reviews = [...new Map([...w, ...A].map((R) => [R.id, R])).values()], this.spans = kt(b, this.reviews, S.after, S.before), this.warning.startsWith("Review") && (this.warning = "");
           } else
             this.warning = "Review events are temporarily unavailable; recording coverage is still current.";
           this.loadTimelineThumbnails(this.reviews, c);
@@ -28366,7 +28379,7 @@ let oe = class extends Mt {
     try {
       let r;
       try {
-        r = await Yp(this.video, this.config?.frigate_url ? this.api.snapshotUrl(this.videoStream().camera, this.timestamp) : void 0);
+        r = await zp(this.video, this.config?.frigate_url ? this.api.snapshotUrl(this.videoStream().camera, this.timestamp) : void 0);
       } catch {
         if (!this.hass) throw new Error("Screenshot unavailable");
         const t = Math.max(0, Math.floor(this.timestamp - 5)), i = Math.max(t + 1, Math.min(Math.ceil(Date.now() / 1e3), Math.ceil(this.timestamp + 1))), s = `${this.integrationPrefix()}recording/${encodeURIComponent(this.videoStream().camera)}/start/${t}/end/${i}`;

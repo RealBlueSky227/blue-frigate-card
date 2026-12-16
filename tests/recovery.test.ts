@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FrameProgressTracker, MediaMetadataTimeout, waitForMediaReady } from "../src/player/frame-health";
 import { connectionLabel, RecoveryBackoff, retryDelayMs } from "../src/player/recovery";
+import { fragmentPercent } from "../src/player/source-adapter";
 
 describe("live connection recovery", () => {
   afterEach(() => vi.useRealTimers());
@@ -88,5 +89,20 @@ describe("live connection recovery", () => {
     await vi.advanceTimersByTimeAsync(5_000);
     await result;
     expect(vi.getTimerCount()).toBe(0);
+  });
+});
+
+describe("measured historical buffering", () => {
+  it("reports whole percentages from exact byte counts", () => {
+    expect(fragmentPercent(4_397, 10_000, null)).toBe(43);
+    expect(fragmentPercent(9_999, 10_000, null)).toBe(99);
+    expect(fragmentPercent(10_000, 10_000, null)).toBe(100);
+  });
+
+  it("uses the returned byte range when transfer length is unavailable", () => {
+    expect(fragmentPercent(500, 0, "bytes 1000-1999/12000")).toBe(50);
+    expect(fragmentPercent(500, 0, "bytes 0-999/*")).toBe(50);
+    expect(fragmentPercent(500, 0, null)).toBeUndefined();
+    expect(fragmentPercent(1001, 0, "bytes 0-999/1000")).toBeUndefined();
   });
 });

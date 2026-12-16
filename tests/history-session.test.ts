@@ -79,6 +79,26 @@ describe("historical playback sessions",()=>{
     expect(request.url).toHaveBeenNthCalledWith(3, 1003, 1100);
   });
 
+  it("switches to native fallback after a measured load failure and ignores superseded progress", async () => {
+    vi.useFakeTimers();
+    const {request, source, session} = fixture();
+    request.force = true;
+    request.buffer = vi.fn();
+    let obsoleteProgress!: (percent: number) => void;
+    source.loadHistorical.mockImplementationOnce(async (_url, _force, _signal, report) => {
+      obsoleteProgress = report;
+      report(21);
+      throw new Error("Media source codec rejected");
+    });
+    const pending = session.seek(request);
+    await vi.advanceTimersByTimeAsync(400);
+    await expect(pending).resolves.toMatchObject({timestamp: 1005});
+    expect(source.loadHistorical.mock.calls.map(call => call[4])).toEqual([false, true]);
+    obsoleteProgress(90);
+    expect(request.buffer).toHaveBeenCalledWith(21);
+    expect(request.buffer).not.toHaveBeenCalledWith(90);
+  });
+
   it("opens a differently aligned native playlist after an in-window seek stalls", async () => {
     vi.useFakeTimers();
     const {video, source, request, session} = fixture();
